@@ -34,6 +34,10 @@ import { Route as ProductsTestProductLongTextRouteImport } from './routes/produc
 import { Route as ProductsTestProductLowStockRouteImport } from './routes/products_.test-product-low-stock'
 import { Route as ProductsTestProductNoImageRouteImport } from './routes/products_.test-product-no-image'
 import { Route as ProductsTestProductVariantsRouteImport } from './routes/products_.test-product-variants'
+import { Route as ResourcesTestArticleEyehealthRouteImport } from './routes/resources_.test-article-eyehealth'
+import { Route as ResourcesTestArticleFaceshapeRouteImport } from './routes/resources_.test-article-faceshape'
+import { Route as ResourcesTestArticleFramesizeRouteImport } from './routes/resources_.test-article-framesize'
+import { Route as ResourcesTestArticleLensguideRouteImport } from './routes/resources_.test-article-lensguide'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -171,6 +175,30 @@ const ProductsTestProductVariantsRoute =
     path: '/products/test-product-variants',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ResourcesTestArticleEyehealthRoute =
+  ResourcesTestArticleEyehealthRouteImport.update({
+    id: '/resources_/test-article-eyehealth',
+    path: '/resources/test-article-eyehealth',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleFaceshapeRoute =
+  ResourcesTestArticleFaceshapeRouteImport.update({
+    id: '/resources_/test-article-faceshape',
+    path: '/resources/test-article-faceshape',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleFramesizeRoute =
+  ResourcesTestArticleFramesizeRouteImport.update({
+    id: '/resources_/test-article-framesize',
+    path: '/resources/test-article-framesize',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleLensguideRoute =
+  ResourcesTestArticleLensguideRouteImport.update({
+    id: '/resources_/test-article-lensguide',
+    path: '/resources/test-article-lensguide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -198,6 +226,10 @@ export interface FileRoutesByFullPath {
   '/products/test-product-low-stock': typeof ProductsTestProductLowStockRoute
   '/products/test-product-no-image': typeof ProductsTestProductNoImageRoute
   '/products/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
+  '/resources/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
+  '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
+  '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -225,6 +257,10 @@ export interface FileRoutesByTo {
   '/products/test-product-low-stock': typeof ProductsTestProductLowStockRoute
   '/products/test-product-no-image': typeof ProductsTestProductNoImageRoute
   '/products/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
+  '/resources/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
+  '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
+  '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -253,6 +289,10 @@ export interface FileRoutesById {
   '/products_/test-product-low-stock': typeof ProductsTestProductLowStockRoute
   '/products_/test-product-no-image': typeof ProductsTestProductNoImageRoute
   '/products_/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources_/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
+  '/resources_/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
+  '/resources_/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
+  '/resources_/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -282,6 +322,10 @@ export interface FileRouteTypes {
     | '/products/test-product-low-stock'
     | '/products/test-product-no-image'
     | '/products/test-product-variants'
+    | '/resources/test-article-eyehealth'
+    | '/resources/test-article-faceshape'
+    | '/resources/test-article-framesize'
+    | '/resources/test-article-lensguide'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -309,6 +353,10 @@ export interface FileRouteTypes {
     | '/products/test-product-low-stock'
     | '/products/test-product-no-image'
     | '/products/test-product-variants'
+    | '/resources/test-article-eyehealth'
+    | '/resources/test-article-faceshape'
+    | '/resources/test-article-framesize'
+    | '/resources/test-article-lensguide'
   id:
     | '__root__'
     | '/'
@@ -336,6 +384,10 @@ export interface FileRouteTypes {
     | '/products_/test-product-low-stock'
     | '/products_/test-product-no-image'
     | '/products_/test-product-variants'
+    | '/resources_/test-article-eyehealth'
+    | '/resources_/test-article-faceshape'
+    | '/resources_/test-article-framesize'
+    | '/resources_/test-article-lensguide'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -364,6 +416,10 @@ export interface RootRouteChildren {
   ProductsTestProductLowStockRoute: typeof ProductsTestProductLowStockRoute
   ProductsTestProductNoImageRoute: typeof ProductsTestProductNoImageRoute
   ProductsTestProductVariantsRoute: typeof ProductsTestProductVariantsRoute
+  ResourcesTestArticleEyehealthRoute: typeof ResourcesTestArticleEyehealthRoute
+  ResourcesTestArticleFaceshapeRoute: typeof ResourcesTestArticleFaceshapeRoute
+  ResourcesTestArticleFramesizeRoute: typeof ResourcesTestArticleFramesizeRoute
+  ResourcesTestArticleLensguideRoute: typeof ResourcesTestArticleLensguideRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -543,6 +599,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsTestProductVariantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources_/test-article-eyehealth': {
+      id: '/resources_/test-article-eyehealth'
+      path: '/resources/test-article-eyehealth'
+      fullPath: '/resources/test-article-eyehealth'
+      preLoaderRoute: typeof ResourcesTestArticleEyehealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-faceshape': {
+      id: '/resources_/test-article-faceshape'
+      path: '/resources/test-article-faceshape'
+      fullPath: '/resources/test-article-faceshape'
+      preLoaderRoute: typeof ResourcesTestArticleFaceshapeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-framesize': {
+      id: '/resources_/test-article-framesize'
+      path: '/resources/test-article-framesize'
+      fullPath: '/resources/test-article-framesize'
+      preLoaderRoute: typeof ResourcesTestArticleFramesizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-lensguide': {
+      id: '/resources_/test-article-lensguide'
+      path: '/resources/test-article-lensguide'
+      fullPath: '/resources/test-article-lensguide'
+      preLoaderRoute: typeof ResourcesTestArticleLensguideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -572,6 +656,10 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsTestProductLowStockRoute: ProductsTestProductLowStockRoute,
   ProductsTestProductNoImageRoute: ProductsTestProductNoImageRoute,
   ProductsTestProductVariantsRoute: ProductsTestProductVariantsRoute,
+  ResourcesTestArticleEyehealthRoute: ResourcesTestArticleEyehealthRoute,
+  ResourcesTestArticleFaceshapeRoute: ResourcesTestArticleFaceshapeRoute,
+  ResourcesTestArticleFramesizeRoute: ResourcesTestArticleFramesizeRoute,
+  ResourcesTestArticleLensguideRoute: ResourcesTestArticleLensguideRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
