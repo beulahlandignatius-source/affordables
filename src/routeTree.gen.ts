@@ -26,9 +26,14 @@ import { Route as WarrantyRouteImport } from './routes/warranty'
 import { Route as ProductsGavynSunnies602600RouteImport } from './routes/products_.gavyn-sunnies-602600'
 import { Route as ProductsQuavoFrames824191RouteImport } from './routes/products_.quavo-frames-824191'
 import { Route as ProductsTestProductAlphaRouteImport } from './routes/products_.test-product-alpha'
+import { Route as ProductsTestProductBetaRouteImport } from './routes/products_.test-product-beta'
 import { Route as ProductsTestProductDiscountedRouteImport } from './routes/products_.test-product-discounted'
 import { Route as ProductsTestProductFeaturedRouteImport } from './routes/products_.test-product-featured'
 import { Route as ProductsTestProductInStockRouteImport } from './routes/products_.test-product-in-stock'
+import { Route as ProductsTestProductLongTextRouteImport } from './routes/products_.test-product-long-text'
+import { Route as ProductsTestProductLowStockRouteImport } from './routes/products_.test-product-low-stock'
+import { Route as ProductsTestProductNoImageRouteImport } from './routes/products_.test-product-no-image'
+import { Route as ProductsTestProductVariantsRouteImport } from './routes/products_.test-product-variants'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -119,6 +124,11 @@ const ProductsTestProductAlphaRoute =
     path: '/products/test-product-alpha',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProductsTestProductBetaRoute = ProductsTestProductBetaRouteImport.update({
+  id: '/products_/test-product-beta',
+  path: '/products/test-product-beta',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsTestProductDiscountedRoute =
   ProductsTestProductDiscountedRouteImport.update({
     id: '/products_/test-product-discounted',
@@ -135,6 +145,30 @@ const ProductsTestProductInStockRoute =
   ProductsTestProductInStockRouteImport.update({
     id: '/products_/test-product-in-stock',
     path: '/products/test-product-in-stock',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductLongTextRoute =
+  ProductsTestProductLongTextRouteImport.update({
+    id: '/products_/test-product-long-text',
+    path: '/products/test-product-long-text',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductLowStockRoute =
+  ProductsTestProductLowStockRouteImport.update({
+    id: '/products_/test-product-low-stock',
+    path: '/products/test-product-low-stock',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductNoImageRoute =
+  ProductsTestProductNoImageRouteImport.update({
+    id: '/products_/test-product-no-image',
+    path: '/products/test-product-no-image',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductVariantsRoute =
+  ProductsTestProductVariantsRouteImport.update({
+    id: '/products_/test-product-variants',
+    path: '/products/test-product-variants',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -156,9 +190,14 @@ export interface FileRoutesByFullPath {
   '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
   '/products/test-product-alpha': typeof ProductsTestProductAlphaRoute
+  '/products/test-product-beta': typeof ProductsTestProductBetaRoute
   '/products/test-product-discounted': typeof ProductsTestProductDiscountedRoute
   '/products/test-product-featured': typeof ProductsTestProductFeaturedRoute
   '/products/test-product-in-stock': typeof ProductsTestProductInStockRoute
+  '/products/test-product-long-text': typeof ProductsTestProductLongTextRoute
+  '/products/test-product-low-stock': typeof ProductsTestProductLowStockRoute
+  '/products/test-product-no-image': typeof ProductsTestProductNoImageRoute
+  '/products/test-product-variants': typeof ProductsTestProductVariantsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -178,9 +217,14 @@ export interface FileRoutesByTo {
   '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
   '/products/test-product-alpha': typeof ProductsTestProductAlphaRoute
+  '/products/test-product-beta': typeof ProductsTestProductBetaRoute
   '/products/test-product-discounted': typeof ProductsTestProductDiscountedRoute
   '/products/test-product-featured': typeof ProductsTestProductFeaturedRoute
   '/products/test-product-in-stock': typeof ProductsTestProductInStockRoute
+  '/products/test-product-long-text': typeof ProductsTestProductLongTextRoute
+  '/products/test-product-low-stock': typeof ProductsTestProductLowStockRoute
+  '/products/test-product-no-image': typeof ProductsTestProductNoImageRoute
+  '/products/test-product-variants': typeof ProductsTestProductVariantsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -201,9 +245,14 @@ export interface FileRoutesById {
   '/products_/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products_/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
   '/products_/test-product-alpha': typeof ProductsTestProductAlphaRoute
+  '/products_/test-product-beta': typeof ProductsTestProductBetaRoute
   '/products_/test-product-discounted': typeof ProductsTestProductDiscountedRoute
   '/products_/test-product-featured': typeof ProductsTestProductFeaturedRoute
   '/products_/test-product-in-stock': typeof ProductsTestProductInStockRoute
+  '/products_/test-product-long-text': typeof ProductsTestProductLongTextRoute
+  '/products_/test-product-low-stock': typeof ProductsTestProductLowStockRoute
+  '/products_/test-product-no-image': typeof ProductsTestProductNoImageRoute
+  '/products_/test-product-variants': typeof ProductsTestProductVariantsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -225,9 +274,14 @@ export interface FileRouteTypes {
     | '/products/gavyn-sunnies-602600'
     | '/products/quavo-frames-824191'
     | '/products/test-product-alpha'
+    | '/products/test-product-beta'
     | '/products/test-product-discounted'
     | '/products/test-product-featured'
     | '/products/test-product-in-stock'
+    | '/products/test-product-long-text'
+    | '/products/test-product-low-stock'
+    | '/products/test-product-no-image'
+    | '/products/test-product-variants'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -247,9 +301,14 @@ export interface FileRouteTypes {
     | '/products/gavyn-sunnies-602600'
     | '/products/quavo-frames-824191'
     | '/products/test-product-alpha'
+    | '/products/test-product-beta'
     | '/products/test-product-discounted'
     | '/products/test-product-featured'
     | '/products/test-product-in-stock'
+    | '/products/test-product-long-text'
+    | '/products/test-product-low-stock'
+    | '/products/test-product-no-image'
+    | '/products/test-product-variants'
   id:
     | '__root__'
     | '/'
@@ -269,9 +328,14 @@ export interface FileRouteTypes {
     | '/products_/gavyn-sunnies-602600'
     | '/products_/quavo-frames-824191'
     | '/products_/test-product-alpha'
+    | '/products_/test-product-beta'
     | '/products_/test-product-discounted'
     | '/products_/test-product-featured'
     | '/products_/test-product-in-stock'
+    | '/products_/test-product-long-text'
+    | '/products_/test-product-low-stock'
+    | '/products_/test-product-no-image'
+    | '/products_/test-product-variants'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -292,9 +356,14 @@ export interface RootRouteChildren {
   ProductsGavynSunnies602600Route: typeof ProductsGavynSunnies602600Route
   ProductsQuavoFrames824191Route: typeof ProductsQuavoFrames824191Route
   ProductsTestProductAlphaRoute: typeof ProductsTestProductAlphaRoute
+  ProductsTestProductBetaRoute: typeof ProductsTestProductBetaRoute
   ProductsTestProductDiscountedRoute: typeof ProductsTestProductDiscountedRoute
   ProductsTestProductFeaturedRoute: typeof ProductsTestProductFeaturedRoute
   ProductsTestProductInStockRoute: typeof ProductsTestProductInStockRoute
+  ProductsTestProductLongTextRoute: typeof ProductsTestProductLongTextRoute
+  ProductsTestProductLowStockRoute: typeof ProductsTestProductLowStockRoute
+  ProductsTestProductNoImageRoute: typeof ProductsTestProductNoImageRoute
+  ProductsTestProductVariantsRoute: typeof ProductsTestProductVariantsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -418,6 +487,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsTestProductAlphaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products_/test-product-beta': {
+      id: '/products_/test-product-beta'
+      path: '/products/test-product-beta'
+      fullPath: '/products/test-product-beta'
+      preLoaderRoute: typeof ProductsTestProductBetaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products_/test-product-discounted': {
       id: '/products_/test-product-discounted'
       path: '/products/test-product-discounted'
@@ -437,6 +513,34 @@ declare module '@tanstack/react-router' {
       path: '/products/test-product-in-stock'
       fullPath: '/products/test-product-in-stock'
       preLoaderRoute: typeof ProductsTestProductInStockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-long-text': {
+      id: '/products_/test-product-long-text'
+      path: '/products/test-product-long-text'
+      fullPath: '/products/test-product-long-text'
+      preLoaderRoute: typeof ProductsTestProductLongTextRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-low-stock': {
+      id: '/products_/test-product-low-stock'
+      path: '/products/test-product-low-stock'
+      fullPath: '/products/test-product-low-stock'
+      preLoaderRoute: typeof ProductsTestProductLowStockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-no-image': {
+      id: '/products_/test-product-no-image'
+      path: '/products/test-product-no-image'
+      fullPath: '/products/test-product-no-image'
+      preLoaderRoute: typeof ProductsTestProductNoImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-variants': {
+      id: '/products_/test-product-variants'
+      path: '/products/test-product-variants'
+      fullPath: '/products/test-product-variants'
+      preLoaderRoute: typeof ProductsTestProductVariantsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -460,9 +564,14 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsGavynSunnies602600Route: ProductsGavynSunnies602600Route,
   ProductsQuavoFrames824191Route: ProductsQuavoFrames824191Route,
   ProductsTestProductAlphaRoute: ProductsTestProductAlphaRoute,
+  ProductsTestProductBetaRoute: ProductsTestProductBetaRoute,
   ProductsTestProductDiscountedRoute: ProductsTestProductDiscountedRoute,
   ProductsTestProductFeaturedRoute: ProductsTestProductFeaturedRoute,
   ProductsTestProductInStockRoute: ProductsTestProductInStockRoute,
+  ProductsTestProductLongTextRoute: ProductsTestProductLongTextRoute,
+  ProductsTestProductLowStockRoute: ProductsTestProductLowStockRoute,
+  ProductsTestProductNoImageRoute: ProductsTestProductNoImageRoute,
+  ProductsTestProductVariantsRoute: ProductsTestProductVariantsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
