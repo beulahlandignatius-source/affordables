@@ -47,11 +47,20 @@
  {
   "route": "index",
   "viewport": "desktop",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "present (sits behind the hero as on the source)",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
   "control": "hero Next slide + CTA",
   "expected": "second slide fills the hero",
-  "status": "failed",
-  "observed": "Locator expected to have attribute 'https://affordablesgh.com/shop'\nActual value: None\nError: strict mode violation: locator(\"main [aria-roledescription=\\\"carousel\\\"]\").first.get_by_role(\"link\", name=\"Shop Now\") resolved to 4 elements:\n    1) <a href=\"https://affordablesgh.com/shop\" data-tsd-source=",
-  "screenshot": null
+  "status": "pass",
+  "observed": "slide 2 heading x=16",
+  "screenshot": "preview/index-d-hero-next.png"
  },
  {
   "route": "index",
@@ -65,7 +74,7 @@
  {
   "route": "index",
   "viewport": "desktop",
-  "control": "bestsellers Next slide",
+  "control": "bestsellers Next slide (swipe on phone)",
   "expected": "cards advance",
   "status": "pass",
   "observed": "first card moved 36->-385",
@@ -85,8 +94,8 @@
   "viewport": "desktop",
   "control": "runtime errors",
   "expected": "none",
-  "status": "failed",
-  "observed": "CONSOLE A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={some; CONSOLE A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={some",
+  "status": "pass",
+  "observed": "none",
   "screenshot": null
  },
  {
@@ -130,8 +139,17 @@
   "viewport": "desktop",
   "control": "desktop navigation",
   "expected": "links keep source paths on preview origin",
-  "status": "failed",
-  "observed": "Locator expected to have attribute '/store'\nActual value: ? \n",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
   "screenshot": null
  },
  {
@@ -158,7 +176,7 @@
   "control": "wheel scroll to bottom",
   "expected": "footer in view",
   "status": "pass",
-  "observed": "bottom reached at 3348/3348",
+  "observed": "bottom reached at 3228/3228",
   "screenshot": "preview/store-d-bottom.png"
  },
  {
@@ -211,8 +229,17 @@
   "viewport": "desktop",
   "control": "desktop navigation",
   "expected": "links keep source paths on preview origin",
-  "status": "failed",
-  "observed": "Locator expected to have attribute '/resources'\nActual value: # \n",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "resources",
+  "viewport": "desktop",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
   "screenshot": null
  },
  {
@@ -274,8 +301,17 @@
   "viewport": "desktop",
   "control": "desktop navigation",
   "expected": "links keep source paths on preview origin",
-  "status": "failed",
-  "observed": "Locator expected to have attribute '/frequently-asked-questions'\nActual value: # \n",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
   "screenshot": null
  },
  {
@@ -355,8 +391,17 @@
   "viewport": "desktop",
   "control": "desktop navigation",
   "expected": "links keep source paths on preview origin",
-  "status": "failed",
-  "observed": "Locator expected to have attribute '/about-us'\nActual value: # \n",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
   "screenshot": null
  },
  {
@@ -416,11 +461,20 @@
  {
   "route": "index",
   "viewport": "phone",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "present (sits behind the hero as on the source)",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "phone",
   "control": "hero Next slide + CTA",
   "expected": "second slide fills the hero",
-  "status": "failed",
-  "observed": "Locator expected to have attribute 'https://affordablesgh.com/shop'\nActual value: None\nError: strict mode violation: locator(\"main [aria-roledescription=\\\"carousel\\\"]\").first.get_by_role(\"link\", name=\"Shop Now\") resolved to 4 elements:\n    1) <a href=\"https://affordablesgh.com/shop\" data-tsd-source=",
-  "screenshot": null
+  "status": "pass",
+  "observed": "slide 2 heading x=16",
+  "screenshot": "preview/index-p-hero-next.png"
  },
  {
   "route": "index",
@@ -434,10 +488,10 @@
  {
   "route": "index",
   "viewport": "phone",
-  "control": "bestsellers Next slide",
+  "control": "bestsellers Next slide (swipe on phone)",
   "expected": "cards advance",
-  "status": "failed",
-  "observed": "Locator.click: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.\n",
+  "status": "pass",
+  "observed": "first card moved 36->-338",
   "screenshot": null
  },
  {
@@ -454,8 +508,8 @@
   "viewport": "phone",
   "control": "runtime errors",
   "expected": "none",
-  "status": "failed",
-  "observed": "CONSOLE A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={some; CONSOLE A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={some",
+  "status": "pass",
+  "observed": "none",
   "screenshot": null
  },
  {
@@ -472,9 +526,9 @@
   "viewport": "phone",
   "control": "phone menu Search",
   "expected": "search dialog opens from menu",
-  "status": "failed",
-  "observed": "Locator expected to have count '0'\nActual value: 2 \n",
-  "screenshot": null
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/store-p-search.png"
  },
  {
   "route": "store",
@@ -483,6 +537,15 @@
   "expected": "menu closes",
   "status": "pass",
   "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "phone",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
   "screenshot": null
  },
  {
@@ -542,10 +605,19 @@
  {
   "route": "resources",
   "viewport": "phone",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
+  "screenshot": null
+ },
+ {
+  "route": "resources",
+  "viewport": "phone",
   "control": "wheel scroll to bottom",
   "expected": "footer in view",
   "status": "pass",
-  "observed": "bottom reached at 5797/5797",
+  "observed": "bottom reached at 5581/5581",
   "screenshot": "preview/resources-p-bottom.png"
  },
  {
@@ -582,6 +654,15 @@
   "expected": "menu closes",
   "status": "pass",
   "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "phone",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
   "screenshot": null
  },
  {
@@ -645,6 +726,15 @@
   "expected": "menu closes",
   "status": "pass",
   "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "phone",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
   "screenshot": null
  },
  {
