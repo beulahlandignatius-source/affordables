@@ -17,7 +17,7 @@ function Index() {
   const menuRoot0 = useRef<Element | null>(null);
   useEffect(() => {
     if (!openMenu0) return;
-    const closeOutside = (event: MouseEvent) => {
+    const closeOutside = (event: globalThis.MouseEvent) => {
       if (event.target instanceof Node && ![menuRoot0.current].some(root => root?.contains(event.target as Node))) setOpenMenu0(null);
     };
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpenMenu0(null); };
