@@ -1,0 +1,1025 @@
+[
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "desktop",
+  "control": "initial tabs/panels/variants",
+  "observed": {
+   "tabs": [
+    [
+     "Description",
+     "active",
+     "bits-c19",
+     "bits-c21"
+    ],
+    [
+     "FAQs",
+     "inactive",
+     "bits-c20",
+     "bits-c23"
+    ]
+   ],
+   "panels": [
+    [
+     "bits-c21",
+     "bits-c19",
+     false,
+     "Test Product Discounted is a seeded test product. These lightweight frames are b"
+    ],
+    [
+     "bits-c22",
+     null,
+     true,
+     "Product Details Brand Aspen Frame Material  Frame Type  Gender Unisex Sizing Fra"
+    ],
+    [
+     "bits-c23",
+     "bits-c20",
+     true,
+     ""
+    ]
+   ],
+   "thumbs": 1,
+   "pressed": [
+    [
+     "black",
+     "false",
+     false
+    ]
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "desktop",
+  "control": "FAQs tab",
+  "observed": {
+   "text": "",
+   "len": 370
+  },
+  "screenshot": "source2/test-product-discounted-desktop-faqs.png"
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "desktop",
+  "control": "quantity +",
+  "observed": {
+   "before": "Quantity\n-\n1\n+",
+   "after": "Quantity\n-\n2\n+",
+   "total": "Total Payable:\n\nGH₵79.98\n\nGH₵99.98",
+   "minus_disabled_after": false
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "-",
+  "control": "ERROR",
+  "observed": "Locator.scroll_into_view_if_needed: Error: strict mode violation: get_by_role(\"button\", name=\"More sharing options\") resolved to 2 elements:\n    1) <button id=\"bits-c16\" type=\"button\" aschild=\"true\" data-state=\"closed\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-dropdown-menu-trigger=\"\">…</butto",
+  "screenshot": null
+ },
+ {
+  "route": "/products/quavo-frames-824191",
+  "viewport": "desktop",
+  "control": "initial tabs/panels/variants",
+  "observed": {
+   "tabs": [
+    [
+     "Description",
+     "active",
+     "bits-c19",
+     "bits-c21"
+    ],
+    [
+     "FAQs",
+     "inactive",
+     "bits-c20",
+     "bits-c23"
+    ]
+   ],
+   "panels": [
+    [
+     "bits-c21",
+     "bits-c19",
+     false,
+     "Lightweight blue light protection frame"
+    ],
+    [
+     "bits-c22",
+     null,
+     true,
+     "Product Details  Frame Material  Frame Type  Gender Unisex Sizing Frame Width 13"
+    ],
+    [
+     "bits-c23",
+     "bits-c20",
+     true,
+     ""
+    ]
+   ],
+   "thumbs": 1,
+   "pressed": [
+    [
+     "blue",
+     "false",
+     false
+    ],
+    [
+     "unisex",
+     "false",
+     false
+    ],
+    [
+     "pc",
+     "false",
+     false
+    ],
+    [
+     "55",
+     "false",
+     false
+    ],
+    [
+     "round",
+     "false",
+     false
+    ],
+    [
+     "17",
+     "false",
+     false
+    ],
+    [
+     "138",
+     "false",
+     false
+    ],
+    [
+     "yes",
+     "false",
+     false
+    ]
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/quavo-frames-824191",
+  "viewport": "desktop",
+  "control": "FAQs tab",
+  "observed": {
+   "text": "",
+   "len": 370
+  },
+  "screenshot": "source2/quavo-frames-824191-desktop-faqs.png"
+ },
+ {
+  "route": "/products/quavo-frames-824191",
+  "viewport": "desktop",
+  "control": "quantity +",
+  "observed": {
+   "before": "Quantity\n-\n1\n+",
+   "after": "Quantity\n-\n2\n+",
+   "total": "Total Payable:\n\nGH₵370.00",
+   "minus_disabled_after": false
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/quavo-frames-824191",
+  "viewport": "-",
+  "control": "ERROR",
+  "observed": "Locator.scroll_into_view_if_needed: Error: strict mode violation: get_by_role(\"button\", name=\"More sharing options\") resolved to 2 elements:\n    1) <button id=\"bits-c16\" type=\"button\" aschild=\"true\" data-state=\"closed\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-dropdown-menu-trigger=\"\">…</butto",
+  "screenshot": null
+ },
+ {
+  "route": "/auth",
+  "viewport": "desktop",
+  "control": "initial",
+  "observed": {
+   "tabs": [
+    [
+     "Login",
+     "active"
+    ],
+    [
+     "Register",
+     "inactive"
+    ]
+   ],
+   "buttons": [
+    "",
+    "",
+    "Sign In",
+    "",
+    "",
+    " Create Account "
+   ],
+   "remember": "false"
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/auth",
+  "viewport": "desktop",
+  "control": "Register tab",
+  "observed": {
+   "labels": [
+    "Email",
+    "Password",
+    "Remember me for 30 days",
+    "Full Name",
+    "Email",
+    "Phone",
+    "Password",
+    "Password Confirmation",
+    "I agree to the Terms of Service and Privacy Policy"
+   ],
+   "buttons": [
+    "",
+    "",
+    " Sign In ",
+    " Sign in with a passkey",
+    "",
+    "",
+    "Create Account"
+   ],
+   "url": "https://v0.affordablesgh.com/auth"
+  },
+  "screenshot": "source2/auth-desktop-register.png"
+ },
+ {
+  "route": "/auth",
+  "viewport": "desktop",
+  "control": "Remember me click",
+  "observed": {
+   "aria-checked": "true"
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/auth",
+  "viewport": "desktop",
+  "control": "password eye",
+  "observed": {
+   "type": "text"
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/auth",
+  "viewport": "desktop",
+  "control": "links",
+  "observed": [
+   [
+    "Login",
+    "/auth"
+   ],
+   [
+    "",
+    "/"
+   ],
+   [
+    "Forgot password?",
+    "/auth/forgot-password/request"
+   ],
+   [
+    "Terms of Service",
+    "/terms"
+   ],
+   [
+    "Privacy Policy",
+    "/privacy-policy"
+   ],
+   [
+    "Terms of Service",
+    "/terms"
+   ],
+   [
+    "Privacy Policy.",
+    "/privacy-policy"
+   ]
+  ],
+  "screenshot": null
+ },
+ {
+  "route": "/contact-us",
+  "viewport": "desktop",
+  "control": "main links/buttons/inputs",
+  "observed": {
+   "links": [
+    [
+     "hello@affordablesgh.com",
+     "mailto:hello@affordablesgh.com"
+    ],
+    [
+     "+233 30 000 0001",
+     "tel:+233300000001"
+    ],
+    [
+     "+233 30 000 0002",
+     "tel:+233300000002"
+    ],
+    [
+     "Call Now",
+     "tel:+233300000001"
+    ],
+    [
+     "View All FAQs",
+     "/frequently-asked-questions"
+    ]
+   ],
+   "buttons": [
+    [
+     "Send Message",
+     null,
+     "submit"
+    ]
+   ],
+   "inputs": [
+    [
+     "name",
+     "text",
+     "John Doe"
+    ],
+    [
+     "email",
+     "email",
+     "john@example.com"
+    ],
+    [
+     "subject",
+     "text",
+     "How can we help you?"
+    ],
+    [
+     "message",
+     "textarea",
+     "Please describe your inquiry..."
+    ],
+    [
+     "website",
+     "text",
+     ""
+    ]
+   ],
+   "heads": [
+    "Contact Us",
+    "Email Us",
+    "Call Us",
+    "Send Us a Message",
+    "Visit us",
+    "Frequently Asked Questions"
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/help",
+  "viewport": "desktop",
+  "control": "main links/buttons/inputs",
+  "observed": {
+   "links": [
+    [
+     "Using your account",
+     "/guides/using-your-account"
+    ],
+    [
+     "All questions",
+     "/frequently-asked-questions"
+    ],
+    [
+     "Using your account\nEverything a buyer ne",
+     "/guides/using-your-account"
+    ],
+    [
+     "All guides",
+     "/guides"
+    ],
+    [
+     "hello@affordablesgh.com",
+     "mailto:hello@affordablesgh.com"
+    ],
+    [
+     "+233 30 000 0001",
+     "tel:+233300000001"
+    ],
+    [
+     "Open the Contact page",
+     "/contact-us"
+    ]
+   ],
+   "buttons": [],
+   "inputs": [
+    [
+     "",
+     "search",
+     "How can we help? e.g. delivery, returns"
+    ]
+   ],
+   "heads": [
+    "Support & Help",
+    "Browse by topic",
+    "Your account",
+    "Common questions",
+    "Popular guides",
+    "Still need a hand?",
+    "Still need help? Talk to us"
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/cart",
+  "viewport": "desktop",
+  "control": "main links/buttons/inputs",
+  "observed": {
+   "links": [
+    [
+     "Continue Shopping",
+     "/store"
+    ]
+   ],
+   "buttons": [],
+   "inputs": [],
+   "heads": [
+    "Your cart is empty"
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/resources/test-article-caretips",
+  "viewport": "desktop",
+  "control": "main links/buttons/inputs",
+  "observed": {
+   "links": [
+    [
+     "Back to Resources",
+     "/resources"
+    ],
+    [
+     "Care & Maintenance",
+     "/resources?category=caretips"
+    ]
+   ],
+   "buttons": [
+    [
+     "WhatsApp",
+     null,
+     "button"
+    ],
+    [
+     "Copy Link",
+     null,
+     "button"
+    ]
+   ],
+   "inputs": [],
+   "heads": [
+    "Test Article Caretips",
+    "Test Article Caretips"
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/terms",
+  "viewport": "desktop",
+  "control": "main links/buttons/inputs",
+  "observed": {
+   "links": [],
+   "buttons": [],
+   "inputs": [],
+   "heads": [
+    "Terms of Service",
+    "Your account",
+    "Orders and prices",
+    "Payment",
+    "Pickup and delivery",
+    "Returns and warranty",
+    "Reviews",
+    "Changes and contact"
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/help",
+  "viewport": "desktop",
+  "control": "type 'delivery' in search",
+  "observed": {
+   "url": "https://v0.affordablesgh.com/help",
+   "main_text": "Support & Help\n\nSearch our answers and guides, or reach us below.\n\nPages\nOrder tracking\nCheck where your order is.\nGuides\nThe stages an order goes through\nUsing your account\n…ayment confirmed Being prepared Ready for pickup or Out for delivery Completed An order can also end in one of these: Part of the payment received, Delivery could not be completed, Refunded, Cancell…\nStill need a hand?\nStill need help? Talk to us\nhello@affordablesgh.com\n+233 30 000 0001\nOpen the Contact page"
+  },
+  "screenshot": "source2/help-desktop-search.png"
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "phone",
+  "control": "initial tabs/panels/variants",
+  "observed": {
+   "tabs": [
+    [
+     "Description",
+     "active",
+     "bits-c19",
+     "bits-c21"
+    ],
+    [
+     "FAQs",
+     "inactive",
+     "bits-c20",
+     "bits-c23"
+    ]
+   ],
+   "panels": [
+    [
+     "bits-c21",
+     "bits-c19",
+     false,
+     "Test Product Discounted is a seeded test product. These lightweight frames are b"
+    ],
+    [
+     "bits-c22",
+     null,
+     true,
+     "Product Details Brand Aspen Frame Material  Frame Type  Gender Unisex Sizing Fra"
+    ],
+    [
+     "bits-c23",
+     "bits-c20",
+     true,
+     ""
+    ]
+   ],
+   "thumbs": 1,
+   "pressed": [
+    [
+     "black",
+     "false",
+     false
+    ]
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "phone",
+  "control": "FAQs tab",
+  "observed": {
+   "text": "",
+   "len": 370
+  },
+  "screenshot": "source2/test-product-discounted-phone-faqs.png"
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "phone",
+  "control": "quantity +",
+  "observed": {
+   "before": "Quantity\n-\n1\n+",
+   "after": "Quantity\n-\n2\n+",
+   "total": "Total Payable:\n\nGH₵79.98\n\nGH₵99.98",
+   "minus_disabled_after": false
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "-",
+  "control": "ERROR",
+  "observed": "Locator.scroll_into_view_if_needed: Error: strict mode violation: get_by_role(\"button\", name=\"More sharing options\") resolved to 2 elements:\n    1) <button id=\"bits-c16\" type=\"button\" aschild=\"true\" data-state=\"closed\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-dropdown-menu-trigger=\"\">…</butto",
+  "screenshot": null
+ },
+ {
+  "route": "/products/quavo-frames-824191",
+  "viewport": "phone",
+  "control": "initial tabs/panels/variants",
+  "observed": {
+   "tabs": [
+    [
+     "Description",
+     "active",
+     "bits-c19",
+     "bits-c21"
+    ],
+    [
+     "FAQs",
+     "inactive",
+     "bits-c20",
+     "bits-c23"
+    ]
+   ],
+   "panels": [
+    [
+     "bits-c21",
+     "bits-c19",
+     false,
+     "Lightweight blue light protection frame"
+    ],
+    [
+     "bits-c22",
+     null,
+     true,
+     "Product Details  Frame Material  Frame Type  Gender Unisex Sizing Frame Width 13"
+    ],
+    [
+     "bits-c23",
+     "bits-c20",
+     true,
+     ""
+    ]
+   ],
+   "thumbs": 1,
+   "pressed": [
+    [
+     "blue",
+     "false",
+     false
+    ],
+    [
+     "unisex",
+     "false",
+     false
+    ],
+    [
+     "pc",
+     "false",
+     false
+    ],
+    [
+     "55",
+     "false",
+     false
+    ],
+    [
+     "round",
+     "false",
+     false
+    ],
+    [
+     "17",
+     "false",
+     false
+    ],
+    [
+     "138",
+     "false",
+     false
+    ],
+    [
+     "yes",
+     "false",
+     false
+    ]
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/quavo-frames-824191",
+  "viewport": "phone",
+  "control": "FAQs tab",
+  "observed": {
+   "text": "",
+   "len": 370
+  },
+  "screenshot": "source2/quavo-frames-824191-phone-faqs.png"
+ },
+ {
+  "route": "/products/quavo-frames-824191",
+  "viewport": "phone",
+  "control": "quantity +",
+  "observed": {
+   "before": "Quantity\n-\n1\n+",
+   "after": "Quantity\n-\n2\n+",
+   "total": "Total Payable:\n\nGH₵370.00",
+   "minus_disabled_after": false
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/quavo-frames-824191",
+  "viewport": "-",
+  "control": "ERROR",
+  "observed": "Locator.scroll_into_view_if_needed: Error: strict mode violation: get_by_role(\"button\", name=\"More sharing options\") resolved to 2 elements:\n    1) <button id=\"bits-c16\" type=\"button\" aschild=\"true\" data-state=\"closed\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-dropdown-menu-trigger=\"\">…</butto",
+  "screenshot": null
+ },
+ {
+  "route": "/auth",
+  "viewport": "phone",
+  "control": "initial",
+  "observed": {
+   "tabs": [
+    [
+     "Login",
+     "active"
+    ],
+    [
+     "Register",
+     "inactive"
+    ]
+   ],
+   "buttons": [
+    "",
+    "",
+    "Sign In",
+    "",
+    "",
+    " Create Account "
+   ],
+   "remember": "false"
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/auth",
+  "viewport": "phone",
+  "control": "Register tab",
+  "observed": {
+   "labels": [
+    "Email",
+    "Password",
+    "Remember me for 30 days",
+    "Full Name",
+    "Email",
+    "Phone",
+    "Password",
+    "Password Confirmation",
+    "I agree to the Terms of Service and Privacy Policy"
+   ],
+   "buttons": [
+    "",
+    "",
+    " Sign In ",
+    " Sign in with a passkey",
+    "",
+    "",
+    "Create Account"
+   ],
+   "url": "https://v0.affordablesgh.com/auth"
+  },
+  "screenshot": "source2/auth-phone-register.png"
+ },
+ {
+  "route": "/auth",
+  "viewport": "phone",
+  "control": "Remember me click",
+  "observed": {
+   "aria-checked": "true"
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/auth",
+  "viewport": "phone",
+  "control": "password eye",
+  "observed": {
+   "type": "text"
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/auth",
+  "viewport": "phone",
+  "control": "links",
+  "observed": [
+   [
+    "Login",
+    "/auth"
+   ],
+   [
+    "",
+    "/"
+   ],
+   [
+    "Forgot password?",
+    "/auth/forgot-password/request"
+   ],
+   [
+    "Terms of Service",
+    "/terms"
+   ],
+   [
+    "Privacy Policy",
+    "/privacy-policy"
+   ],
+   [
+    "Terms of Service",
+    "/terms"
+   ],
+   [
+    "Privacy Policy.",
+    "/privacy-policy"
+   ]
+  ],
+  "screenshot": null
+ },
+ {
+  "route": "/contact-us",
+  "viewport": "phone",
+  "control": "main links/buttons/inputs",
+  "observed": {
+   "links": [
+    [
+     "hello@affordablesgh.com",
+     "mailto:hello@affordablesgh.com"
+    ],
+    [
+     "+233 30 000 0001",
+     "tel:+233300000001"
+    ],
+    [
+     "+233 30 000 0002",
+     "tel:+233300000002"
+    ],
+    [
+     "Call Now",
+     "tel:+233300000001"
+    ],
+    [
+     "View All FAQs",
+     "/frequently-asked-questions"
+    ]
+   ],
+   "buttons": [
+    [
+     "Send Message",
+     null,
+     "submit"
+    ]
+   ],
+   "inputs": [
+    [
+     "name",
+     "text",
+     "John Doe"
+    ],
+    [
+     "email",
+     "email",
+     "john@example.com"
+    ],
+    [
+     "subject",
+     "text",
+     "How can we help you?"
+    ],
+    [
+     "message",
+     "textarea",
+     "Please describe your inquiry..."
+    ],
+    [
+     "website",
+     "text",
+     ""
+    ]
+   ],
+   "heads": [
+    "Contact Us",
+    "Email Us",
+    "Call Us",
+    "Send Us a Message",
+    "Visit us",
+    "Frequently Asked Questions"
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/help",
+  "viewport": "phone",
+  "control": "main links/buttons/inputs",
+  "observed": {
+   "links": [
+    [
+     "Using your account",
+     "/guides/using-your-account"
+    ],
+    [
+     "All questions",
+     "/frequently-asked-questions"
+    ],
+    [
+     "Using your account\nEverything a buyer ne",
+     "/guides/using-your-account"
+    ],
+    [
+     "All guides",
+     "/guides"
+    ],
+    [
+     "hello@affordablesgh.com",
+     "mailto:hello@affordablesgh.com"
+    ],
+    [
+     "+233 30 000 0001",
+     "tel:+233300000001"
+    ],
+    [
+     "Open the Contact page",
+     "/contact-us"
+    ]
+   ],
+   "buttons": [],
+   "inputs": [
+    [
+     "",
+     "search",
+     "How can we help? e.g. delivery, returns"
+    ]
+   ],
+   "heads": [
+    "Support & Help",
+    "Browse by topic",
+    "Your account",
+    "Common questions",
+    "Popular guides",
+    "Still need a hand?",
+    "Still need help? Talk to us"
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/cart",
+  "viewport": "phone",
+  "control": "main links/buttons/inputs",
+  "observed": {
+   "links": [],
+   "buttons": [],
+   "inputs": [],
+   "heads": []
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/resources/test-article-caretips",
+  "viewport": "phone",
+  "control": "main links/buttons/inputs",
+  "observed": {
+   "links": [
+    [
+     "Back to Resources",
+     "/resources"
+    ],
+    [
+     "Care & Maintenance",
+     "/resources?category=caretips"
+    ]
+   ],
+   "buttons": [
+    [
+     "WhatsApp",
+     null,
+     "button"
+    ],
+    [
+     "Copy Link",
+     null,
+     "button"
+    ]
+   ],
+   "inputs": [],
+   "heads": [
+    "Test Article Caretips",
+    "Test Article Caretips"
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/terms",
+  "viewport": "phone",
+  "control": "main links/buttons/inputs",
+  "observed": {
+   "links": [],
+   "buttons": [],
+   "inputs": [],
+   "heads": [
+    "Terms of Service",
+    "Your account",
+    "Orders and prices",
+    "Payment",
+    "Pickup and delivery",
+    "Returns and warranty",
+    "Reviews",
+    "Changes and contact"
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/help",
+  "viewport": "phone",
+  "control": "type 'delivery' in search",
+  "observed": {
+   "url": "https://v0.affordablesgh.com/help",
+   "main_text": "Support & Help\n\nSearch our answers and guides, or reach us below.\n\nPages\nOrder tracking\nCheck where your order is.\nGuides\nThe stages an order goes through\nUsing your account\n…ayment confirmed Being prepared Ready for pickup or Out for delivery Completed An order can also end in one of these: Part of the payment received, Delivery could not be completed, Refunded, Cancell…\nStill need a hand?\nStill need help? Talk to us\nhello@affordablesgh.com\n+233 30 000 0001\nOpen the Contact page"
+  },
+  "screenshot": "source2/help-phone-search.png"
+ }
+]
