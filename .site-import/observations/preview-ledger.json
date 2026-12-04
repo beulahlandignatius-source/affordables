@@ -1,0 +1,767 @@
+[
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "header Search",
+  "expected": "search dialog with suggested links",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/index-d-search.png"
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "Search Escape",
+  "expected": "dialog closes, focus returns",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "Help button",
+  "expected": "help dialog with popular questions",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/index-d-help.png"
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "Help Close",
+  "expected": "dialog closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "desktop navigation",
+  "expected": "links keep source paths on preview origin",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "present (sits behind the hero as on the source)",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "hero Next slide + CTA",
+  "expected": "second slide fills the hero",
+  "status": "pass",
+  "observed": "slide 2 heading x=16",
+  "screenshot": "preview/index-d-hero-next.png"
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "collections Next slide",
+  "expected": "cards advance by one",
+  "status": "pass",
+  "observed": "'Test Slide Small 1' now first, x=72",
+  "screenshot": "preview/index-d-collections-next.png"
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "bestsellers Next slide (swipe on phone)",
+  "expected": "cards advance",
+  "status": "pass",
+  "observed": "first card moved 36->-385",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "wheel scroll to bottom",
+  "expected": "footer in view",
+  "status": "pass",
+  "observed": "bottom reached at 5657/5657",
+  "screenshot": "preview/index-d-bottom.png"
+ },
+ {
+  "route": "index",
+  "viewport": "desktop",
+  "control": "runtime errors",
+  "expected": "none",
+  "status": "pass",
+  "observed": "none",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "header Search",
+  "expected": "search dialog with suggested links",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/store-d-search.png"
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "Search Escape",
+  "expected": "dialog closes, focus returns",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "Help button",
+  "expected": "help dialog with popular questions",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/store-d-help.png"
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "Help Close",
+  "expected": "dialog closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "desktop navigation",
+  "expected": "links keep source paths on preview origin",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "store product grid",
+  "expected": "11 products visible with images",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/store-d-grid.png"
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "store filter group toggle",
+  "expected": "collapses and expands",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "wheel scroll to bottom",
+  "expected": "footer in view",
+  "status": "pass",
+  "observed": "bottom reached at 3228/3228",
+  "screenshot": "preview/store-d-bottom.png"
+ },
+ {
+  "route": "store",
+  "viewport": "desktop",
+  "control": "runtime errors",
+  "expected": "none",
+  "status": "pass",
+  "observed": "none",
+  "screenshot": null
+ },
+ {
+  "route": "resources",
+  "viewport": "desktop",
+  "control": "header Search",
+  "expected": "search dialog with suggested links",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/resources-d-search.png"
+ },
+ {
+  "route": "resources",
+  "viewport": "desktop",
+  "control": "Search Escape",
+  "expected": "dialog closes, focus returns",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "resources",
+  "viewport": "desktop",
+  "control": "Help button",
+  "expected": "help dialog with popular questions",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/resources-d-help.png"
+ },
+ {
+  "route": "resources",
+  "viewport": "desktop",
+  "control": "Help Close",
+  "expected": "dialog closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "resources",
+  "viewport": "desktop",
+  "control": "desktop navigation",
+  "expected": "links keep source paths on preview origin",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "resources",
+  "viewport": "desktop",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
+  "screenshot": null
+ },
+ {
+  "route": "resources",
+  "viewport": "desktop",
+  "control": "wheel scroll to bottom",
+  "expected": "footer in view",
+  "status": "pass",
+  "observed": "bottom reached at 2882/2882",
+  "screenshot": "preview/resources-d-bottom.png"
+ },
+ {
+  "route": "resources",
+  "viewport": "desktop",
+  "control": "runtime errors",
+  "expected": "none",
+  "status": "pass",
+  "observed": "none",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "header Search",
+  "expected": "search dialog with suggested links",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/faq-d-search.png"
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "Search Escape",
+  "expected": "dialog closes, focus returns",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "Help button",
+  "expected": "help dialog with popular questions",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/faq-d-help.png"
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "Help Close",
+  "expected": "dialog closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "desktop navigation",
+  "expected": "links keep source paths on preview origin",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "FAQ accordion",
+  "expected": "one answer open at a time",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/faq-d-accordion.png"
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "Install the app prompt",
+  "expected": "opens from footer, closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "wheel scroll to bottom",
+  "expected": "footer in view",
+  "status": "pass",
+  "observed": "bottom reached at 1935/1935",
+  "screenshot": "preview/faq-d-bottom.png"
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "control": "runtime errors",
+  "expected": "none",
+  "status": "pass",
+  "observed": "none",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "control": "header Search",
+  "expected": "search dialog with suggested links",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/about-d-search.png"
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "control": "Search Escape",
+  "expected": "dialog closes, focus returns",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "control": "Help button",
+  "expected": "help dialog with popular questions",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/about-d-help.png"
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "control": "Help Close",
+  "expected": "dialog closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "control": "desktop navigation",
+  "expected": "links keep source paths on preview origin",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "control": "Install the app prompt",
+  "expected": "opens from footer, closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "control": "wheel scroll to bottom",
+  "expected": "footer in view",
+  "status": "pass",
+  "observed": "bottom reached at 1800/1800",
+  "screenshot": "preview/about-d-bottom.png"
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "control": "runtime errors",
+  "expected": "none",
+  "status": "pass",
+  "observed": "none",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "phone",
+  "control": "phone menu",
+  "expected": "panel with 7 links + icons",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/index-p-menu.png"
+ },
+ {
+  "route": "index",
+  "viewport": "phone",
+  "control": "phone menu Search",
+  "expected": "search dialog opens from menu",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/index-p-search.png"
+ },
+ {
+  "route": "index",
+  "viewport": "phone",
+  "control": "phone menu Escape",
+  "expected": "menu closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "phone",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "present (sits behind the hero as on the source)",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "phone",
+  "control": "hero Next slide + CTA",
+  "expected": "second slide fills the hero",
+  "status": "pass",
+  "observed": "slide 2 heading x=16",
+  "screenshot": "preview/index-p-hero-next.png"
+ },
+ {
+  "route": "index",
+  "viewport": "phone",
+  "control": "collections Next slide",
+  "expected": "cards advance by one",
+  "status": "pass",
+  "observed": "'Test Slide Small 1' now first, x=72",
+  "screenshot": "preview/index-p-collections-next.png"
+ },
+ {
+  "route": "index",
+  "viewport": "phone",
+  "control": "bestsellers Next slide (swipe on phone)",
+  "expected": "cards advance",
+  "status": "pass",
+  "observed": "first card moved 36->-338",
+  "screenshot": null
+ },
+ {
+  "route": "index",
+  "viewport": "phone",
+  "control": "wheel scroll to bottom",
+  "expected": "footer in view",
+  "status": "pass",
+  "observed": "bottom reached at 6916/6916",
+  "screenshot": "preview/index-p-bottom.png"
+ },
+ {
+  "route": "index",
+  "viewport": "phone",
+  "control": "runtime errors",
+  "expected": "none",
+  "status": "pass",
+  "observed": "none",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "phone",
+  "control": "phone menu",
+  "expected": "panel with 7 links + icons",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/store-p-menu.png"
+ },
+ {
+  "route": "store",
+  "viewport": "phone",
+  "control": "phone menu Search",
+  "expected": "search dialog opens from menu",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/store-p-search.png"
+ },
+ {
+  "route": "store",
+  "viewport": "phone",
+  "control": "phone menu Escape",
+  "expected": "menu closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "phone",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
+  "screenshot": null
+ },
+ {
+  "route": "store",
+  "viewport": "phone",
+  "control": "store product grid",
+  "expected": "11 products visible with images",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/store-p-grid.png"
+ },
+ {
+  "route": "store",
+  "viewport": "phone",
+  "control": "wheel scroll to bottom",
+  "expected": "footer in view",
+  "status": "pass",
+  "observed": "bottom reached at 4935/4935",
+  "screenshot": "preview/store-p-bottom.png"
+ },
+ {
+  "route": "store",
+  "viewport": "phone",
+  "control": "runtime errors",
+  "expected": "none",
+  "status": "pass",
+  "observed": "none",
+  "screenshot": null
+ },
+ {
+  "route": "resources",
+  "viewport": "phone",
+  "control": "phone menu",
+  "expected": "panel with 7 links + icons",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/resources-p-menu.png"
+ },
+ {
+  "route": "resources",
+  "viewport": "phone",
+  "control": "phone menu Search",
+  "expected": "search dialog opens from menu",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/resources-p-search.png"
+ },
+ {
+  "route": "resources",
+  "viewport": "phone",
+  "control": "phone menu Escape",
+  "expected": "menu closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "resources",
+  "viewport": "phone",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
+  "screenshot": null
+ },
+ {
+  "route": "resources",
+  "viewport": "phone",
+  "control": "wheel scroll to bottom",
+  "expected": "footer in view",
+  "status": "pass",
+  "observed": "bottom reached at 5581/5581",
+  "screenshot": "preview/resources-p-bottom.png"
+ },
+ {
+  "route": "resources",
+  "viewport": "phone",
+  "control": "runtime errors",
+  "expected": "none",
+  "status": "pass",
+  "observed": "none",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "phone",
+  "control": "phone menu",
+  "expected": "panel with 7 links + icons",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/faq-p-menu.png"
+ },
+ {
+  "route": "faq",
+  "viewport": "phone",
+  "control": "phone menu Search",
+  "expected": "search dialog opens from menu",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/faq-p-search.png"
+ },
+ {
+  "route": "faq",
+  "viewport": "phone",
+  "control": "phone menu Escape",
+  "expected": "menu closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "phone",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "phone",
+  "control": "FAQ accordion",
+  "expected": "one answer open at a time",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/faq-p-accordion.png"
+ },
+ {
+  "route": "faq",
+  "viewport": "phone",
+  "control": "Install the app prompt",
+  "expected": "opens from footer, closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "faq",
+  "viewport": "phone",
+  "control": "wheel scroll to bottom",
+  "expected": "footer in view",
+  "status": "pass",
+  "observed": "bottom reached at 3581/3581",
+  "screenshot": "preview/faq-p-bottom.png"
+ },
+ {
+  "route": "faq",
+  "viewport": "phone",
+  "control": "runtime errors",
+  "expected": "none",
+  "status": "pass",
+  "observed": "none",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "phone",
+  "control": "phone menu",
+  "expected": "panel with 7 links + icons",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/about-p-menu.png"
+ },
+ {
+  "route": "about",
+  "viewport": "phone",
+  "control": "phone menu Search",
+  "expected": "search dialog opens from menu",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": "preview/about-p-search.png"
+ },
+ {
+  "route": "about",
+  "viewport": "phone",
+  "control": "phone menu Escape",
+  "expected": "menu closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "phone",
+  "control": "promo banner",
+  "expected": "banner under header, dismissible",
+  "status": "pass",
+  "observed": "visible under header, dismissed",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "phone",
+  "control": "Install the app prompt",
+  "expected": "opens from footer, closes",
+  "status": "pass",
+  "observed": "as expected",
+  "screenshot": null
+ },
+ {
+  "route": "about",
+  "viewport": "phone",
+  "control": "wheel scroll to bottom",
+  "expected": "footer in view",
+  "status": "pass",
+  "observed": "bottom reached at 2239/2239",
+  "screenshot": "preview/about-p-bottom.png"
+ },
+ {
+  "route": "about",
+  "viewport": "phone",
+  "control": "runtime errors",
+  "expected": "none",
+  "status": "pass",
+  "observed": "none",
+  "screenshot": null
+ }
+]

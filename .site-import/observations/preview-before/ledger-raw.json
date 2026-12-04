@@ -1,0 +1,107 @@
+[
+ {
+  "step": "d-home-top",
+  "note": "home at load",
+  "url": "http://localhost:8080/",
+  "scrollY": 0,
+  "htmlClass": "dark",
+  "overlays": [],
+  "shot": "preview-before/d-home-top.png",
+  "heroTitle": "Cihan Frames",
+  "banner": 1
+ },
+ {
+  "step": "d-hero-next",
+  "note": "hero Next slide clicked",
+  "url": "http://localhost:8080/",
+  "scrollY": 0,
+  "htmlClass": "dark",
+  "overlays": [],
+  "shot": "preview-before/d-hero-next.png",
+  "heroTitles": [
+   "Cihan Frames",
+   "Test Slide Large 1",
+   "Test Slide Large 2",
+   "Test Slide Large 3"
+  ]
+ },
+ {
+  "step": "d-hero-autoplay",
+  "heroBoxes": [
+   -3090,
+   -1794,
+   -498,
+   798
+  ]
+ },
+ {
+  "step": "d-appearance",
+  "note": "Appearance menu opened",
+  "url": "http://localhost:8080/",
+  "scrollY": 0,
+  "htmlClass": "dark",
+  "overlays": [],
+  "shot": "preview-before/d-appearance.png"
+ },
+ {
+  "step": "d-appearance-dark",
+  "note": "picked Dark",
+  "status": "error",
+  "error": "Locator.click: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.\nCall log:\n "
+ },
+ {
+  "step": "d-search",
+  "note": "Search opened",
+  "url": "http://localhost:8080/",
+  "scrollY": 0,
+  "htmlClass": "dark",
+  "overlays": [],
+  "shot": "preview-before/d-search.png"
+ },
+ {
+  "step": "d-help",
+  "note": "Help opened",
+  "url": "http://localhost:8080/",
+  "scrollY": 0,
+  "htmlClass": "dark",
+  "overlays": [],
+  "shot": "preview-before/d-help.png"
+ },
+ {
+  "step": "d-scrolled-header",
+  "note": "header after scrolling 900",
+  "url": "http://localhost:8080/",
+  "scrollY": 900,
+  "htmlClass": "dark",
+  "overlays": [],
+  "shot": "preview-before/d-scrolled-header.png",
+  "headerClass": "app-fixed-top fixed top-0 right-0 left-0 z-50 min-h-20 transition-[height] duration-300 bg-white/90 py-3 text-primary shadow-xs backdrop-blur-md dark:bg-neutral-900/80"
+ },
+ {
+  "step": "d-collections-next",
+  "note": "collections Next slide",
+  "url": "http://localhost:8080/",
+  "scrollY": 2017,
+  "htmlClass": "dark",
+  "overlays": [],
+  "shot": "preview-before/d-collections-next.png"
+ },
+ {
+  "step": "p-home-top",
+  "note": "phone home at load",
+  "url": "http://localhost:8080/",
+  "scrollY": 0,
+  "htmlClass": "dark",
+  "overlays": [],
+  "shot": "preview-before/p-home-top.png"
+ },
+ {
+  "step": "p-menu",
+  "note": "phone menu opened",
+  "url": "http://localhost:8080/",
+  "scrollY": 0,
+  "htmlClass": "dark",
+  "overlays": [],
+  "shot": "preview-before/p-menu.png"
+ }
+]

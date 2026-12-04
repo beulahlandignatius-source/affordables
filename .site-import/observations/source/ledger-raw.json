@@ -1,0 +1,254 @@
+[
+ {
+  "step": "d-home-top",
+  "note": "home at load",
+  "url": "https://v0.affordablesgh.com/",
+  "scrollY": 0,
+  "htmlClass": "",
+  "overlays": [],
+  "shot": "source/d-home-top.png",
+  "heroTitle": "Cihan Frames",
+  "banner": 1
+ },
+ {
+  "step": "d-hero-next",
+  "note": "hero Next slide clicked",
+  "url": "https://v0.affordablesgh.com/",
+  "scrollY": 0,
+  "htmlClass": "",
+  "overlays": [],
+  "shot": "source/d-hero-next.png",
+  "heroTitles": [
+   "Cihan Frames",
+   "Test Slide Large 1",
+   "Test Slide Large 2",
+   "Test Slide Large 3"
+  ]
+ },
+ {
+  "step": "d-hero-autoplay",
+  "heroBoxes": [
+   -1312,
+   -16,
+   1280,
+   2576
+  ]
+ },
+ {
+  "step": "d-appearance",
+  "note": "Appearance menu opened",
+  "url": "https://v0.affordablesgh.com/",
+  "scrollY": 0,
+  "htmlClass": "",
+  "overlays": [
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "rect": [
+     1228,
+     22,
+     36,
+     36
+    ],
+    "text": "",
+    "html": 2278
+   },
+   {
+    "tag": "DIV",
+    "role": null,
+    "rect": [
+     943,
+     62,
+     321,
+     64
+    ],
+    "text": "Light\nDark\nAuto\nMatch device",
+    "html": 2786
+   }
+  ],
+  "shot": "source/d-appearance.png"
+ },
+ {
+  "step": "d-appearance-dark",
+  "note": "picked Dark",
+  "status": "error",
+  "error": "Locator.click: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.\nCall log:\n "
+ },
+ {
+  "step": "d-search",
+  "note": "Search opened",
+  "url": "https://v0.affordablesgh.com/",
+  "scrollY": 0,
+  "htmlClass": "",
+  "overlays": [
+   {
+    "tag": "DIV",
+    "role": null,
+    "rect": [
+     0,
+     0,
+     1280,
+     1800
+    ],
+    "text": "",
+    "html": 318
+   },
+   {
+    "tag": "DIV",
+    "role": "dialog",
+    "rect": [
+     352,
+     216,
+     576,
+     299
+    ],
+    "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite",
+    "html": 3879
+   },
+   {
+    "tag": "DIV",
+    "role": "heading",
+    "rect": [
+     352,
+     216,
+     1,
+     1
+    ],
+    "text": "Search",
+    "html": 122
+   },
+   {
+    "tag": "DIV",
+    "role": null,
+    "rect": [
+     352,
+     216,
+     1,
+     1
+    ],
+    "text": "Type to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.",
+    "html": 187
+   },
+   {
+    "tag": "DIV",
+    "role": "listbox",
+    "rect": [
+     353,
+     278,
+     574,
+     236
+    ],
+    "text": "SUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite",
+    "html": 1991
+   }
+  ],
+  "shot": "source/d-search.png"
+ },
+ {
+  "step": "d-help",
+  "note": "Help opened",
+  "url": "https://v0.affordablesgh.com/",
+  "scrollY": 0,
+  "htmlClass": "",
+  "overlays": [
+   {
+    "tag": "DIV",
+    "role": null,
+    "rect": [
+     0,
+     0,
+     1280,
+     1800
+    ],
+    "text": "",
+    "html": 318
+   },
+   {
+    "tag": "DIV",
+    "role": "dialog",
+    "rect": [
+     352,
+     144,
+     576,
+     675
+    ],
+    "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision lenses (for one visual distance), bifocal lenses (with two distinct viewing areas for near and far vision),\u2026\nWhat's the difference between progressive and bifocal lenses?\nBifocal lenses have two distinct areas with a visible line separating them - typically the upper portion for distance viewing and the lower portion for near vision. Progressive len",
+    "html": 5631
+   },
+   {
+    "tag": "DIV",
+    "role": "heading",
+    "rect": [
+     352,
+     144,
+     1,
+     1
+    ],
+    "text": "Help",
+    "html": 121
+   },
+   {
+    "tag": "DIV",
+    "role": null,
+    "rect": [
+     352,
+     144,
+     1,
+     1
+    ],
+    "text": "Ask a question to find answers, guides and ways to contact us.",
+    "html": 155
+   },
+   {
+    "tag": "BUTTON",
+    "role": null,
+    "rect": [
+     863,
+     157,
+     52,
+     36
+    ],
+    "text": "Close",
+    "html": 182
+   }
+  ],
+  "shot": "source/d-help.png"
+ },
+ {
+  "step": "d-scrolled-header",
+  "note": "header after scrolling 900",
+  "url": "https://v0.affordablesgh.com/",
+  "scrollY": 900,
+  "htmlClass": "",
+  "overlays": [],
+  "shot": "source/d-scrolled-header.png",
+  "headerClass": "app-fixed-top fixed top-0 right-0 left-0 z-50 min-h-20 transition-[height] duration-300  bg-white/90 py-3 text-primary shadow-xs backdrop-blur-md dark:bg-neutral-900/80"
+ },
+ {
+  "step": "d-collections-next",
+  "note": "collections Next slide",
+  "url": "https://v0.affordablesgh.com/",
+  "scrollY": 2017,
+  "htmlClass": "",
+  "overlays": [],
+  "shot": "source/d-collections-next.png"
+ },
+ {
+  "step": "p-home-top",
+  "note": "phone home at load",
+  "url": "https://v0.affordablesgh.com/",
+  "scrollY": 0,
+  "htmlClass": "",
+  "overlays": [],
+  "shot": "source/p-home-top.png"
+ },
+ {
+  "step": "p-menu",
+  "note": "phone menu opened",
+  "url": "https://v0.affordablesgh.com/",
+  "scrollY": 0,
+  "htmlClass": "",
+  "overlays": [],
+  "shot": "source/p-menu.png"
+ }
+]
