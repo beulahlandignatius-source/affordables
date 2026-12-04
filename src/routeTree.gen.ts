@@ -34,10 +34,14 @@ import { Route as ProductsTestProductLongTextRouteImport } from './routes/produc
 import { Route as ProductsTestProductLowStockRouteImport } from './routes/products_.test-product-low-stock'
 import { Route as ProductsTestProductNoImageRouteImport } from './routes/products_.test-product-no-image'
 import { Route as ProductsTestProductVariantsRouteImport } from './routes/products_.test-product-variants'
+import { Route as ResourcesTestArticleCaretipsRouteImport } from './routes/resources_.test-article-caretips'
 import { Route as ResourcesTestArticleEyehealthRouteImport } from './routes/resources_.test-article-eyehealth'
 import { Route as ResourcesTestArticleFaceshapeRouteImport } from './routes/resources_.test-article-faceshape'
+import { Route as ResourcesTestArticleFitguideRouteImport } from './routes/resources_.test-article-fitguide'
+import { Route as ResourcesTestArticleFramematerialRouteImport } from './routes/resources_.test-article-framematerial'
 import { Route as ResourcesTestArticleFramesizeRouteImport } from './routes/resources_.test-article-framesize'
 import { Route as ResourcesTestArticleLensguideRouteImport } from './routes/resources_.test-article-lensguide'
+import { Route as ResourcesTestArticleSearchLaravelRouteImport } from './routes/resources_.test-article-search-laravel'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -175,6 +179,12 @@ const ProductsTestProductVariantsRoute =
     path: '/products/test-product-variants',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ResourcesTestArticleCaretipsRoute =
+  ResourcesTestArticleCaretipsRouteImport.update({
+    id: '/resources_/test-article-caretips',
+    path: '/resources/test-article-caretips',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ResourcesTestArticleEyehealthRoute =
   ResourcesTestArticleEyehealthRouteImport.update({
     id: '/resources_/test-article-eyehealth',
@@ -187,6 +197,18 @@ const ResourcesTestArticleFaceshapeRoute =
     path: '/resources/test-article-faceshape',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ResourcesTestArticleFitguideRoute =
+  ResourcesTestArticleFitguideRouteImport.update({
+    id: '/resources_/test-article-fitguide',
+    path: '/resources/test-article-fitguide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleFramematerialRoute =
+  ResourcesTestArticleFramematerialRouteImport.update({
+    id: '/resources_/test-article-framematerial',
+    path: '/resources/test-article-framematerial',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ResourcesTestArticleFramesizeRoute =
   ResourcesTestArticleFramesizeRouteImport.update({
     id: '/resources_/test-article-framesize',
@@ -197,6 +219,12 @@ const ResourcesTestArticleLensguideRoute =
   ResourcesTestArticleLensguideRouteImport.update({
     id: '/resources_/test-article-lensguide',
     path: '/resources/test-article-lensguide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleSearchLaravelRoute =
+  ResourcesTestArticleSearchLaravelRouteImport.update({
+    id: '/resources_/test-article-search-laravel',
+    path: '/resources/test-article-search-laravel',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -226,10 +254,14 @@ export interface FileRoutesByFullPath {
   '/products/test-product-low-stock': typeof ProductsTestProductLowStockRoute
   '/products/test-product-no-image': typeof ProductsTestProductNoImageRoute
   '/products/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources/test-article-caretips': typeof ResourcesTestArticleCaretipsRoute
   '/resources/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
   '/resources/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
+  '/resources/test-article-fitguide': typeof ResourcesTestArticleFitguideRoute
+  '/resources/test-article-framematerial': typeof ResourcesTestArticleFramematerialRoute
   '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
+  '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -257,10 +289,14 @@ export interface FileRoutesByTo {
   '/products/test-product-low-stock': typeof ProductsTestProductLowStockRoute
   '/products/test-product-no-image': typeof ProductsTestProductNoImageRoute
   '/products/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources/test-article-caretips': typeof ResourcesTestArticleCaretipsRoute
   '/resources/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
   '/resources/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
+  '/resources/test-article-fitguide': typeof ResourcesTestArticleFitguideRoute
+  '/resources/test-article-framematerial': typeof ResourcesTestArticleFramematerialRoute
   '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
+  '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -289,10 +325,14 @@ export interface FileRoutesById {
   '/products_/test-product-low-stock': typeof ProductsTestProductLowStockRoute
   '/products_/test-product-no-image': typeof ProductsTestProductNoImageRoute
   '/products_/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources_/test-article-caretips': typeof ResourcesTestArticleCaretipsRoute
   '/resources_/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
   '/resources_/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
+  '/resources_/test-article-fitguide': typeof ResourcesTestArticleFitguideRoute
+  '/resources_/test-article-framematerial': typeof ResourcesTestArticleFramematerialRoute
   '/resources_/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources_/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
+  '/resources_/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -322,10 +362,14 @@ export interface FileRouteTypes {
     | '/products/test-product-low-stock'
     | '/products/test-product-no-image'
     | '/products/test-product-variants'
+    | '/resources/test-article-caretips'
     | '/resources/test-article-eyehealth'
     | '/resources/test-article-faceshape'
+    | '/resources/test-article-fitguide'
+    | '/resources/test-article-framematerial'
     | '/resources/test-article-framesize'
     | '/resources/test-article-lensguide'
+    | '/resources/test-article-search-laravel'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -353,10 +397,14 @@ export interface FileRouteTypes {
     | '/products/test-product-low-stock'
     | '/products/test-product-no-image'
     | '/products/test-product-variants'
+    | '/resources/test-article-caretips'
     | '/resources/test-article-eyehealth'
     | '/resources/test-article-faceshape'
+    | '/resources/test-article-fitguide'
+    | '/resources/test-article-framematerial'
     | '/resources/test-article-framesize'
     | '/resources/test-article-lensguide'
+    | '/resources/test-article-search-laravel'
   id:
     | '__root__'
     | '/'
@@ -384,10 +432,14 @@ export interface FileRouteTypes {
     | '/products_/test-product-low-stock'
     | '/products_/test-product-no-image'
     | '/products_/test-product-variants'
+    | '/resources_/test-article-caretips'
     | '/resources_/test-article-eyehealth'
     | '/resources_/test-article-faceshape'
+    | '/resources_/test-article-fitguide'
+    | '/resources_/test-article-framematerial'
     | '/resources_/test-article-framesize'
     | '/resources_/test-article-lensguide'
+    | '/resources_/test-article-search-laravel'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -416,10 +468,14 @@ export interface RootRouteChildren {
   ProductsTestProductLowStockRoute: typeof ProductsTestProductLowStockRoute
   ProductsTestProductNoImageRoute: typeof ProductsTestProductNoImageRoute
   ProductsTestProductVariantsRoute: typeof ProductsTestProductVariantsRoute
+  ResourcesTestArticleCaretipsRoute: typeof ResourcesTestArticleCaretipsRoute
   ResourcesTestArticleEyehealthRoute: typeof ResourcesTestArticleEyehealthRoute
   ResourcesTestArticleFaceshapeRoute: typeof ResourcesTestArticleFaceshapeRoute
+  ResourcesTestArticleFitguideRoute: typeof ResourcesTestArticleFitguideRoute
+  ResourcesTestArticleFramematerialRoute: typeof ResourcesTestArticleFramematerialRoute
   ResourcesTestArticleFramesizeRoute: typeof ResourcesTestArticleFramesizeRoute
   ResourcesTestArticleLensguideRoute: typeof ResourcesTestArticleLensguideRoute
+  ResourcesTestArticleSearchLaravelRoute: typeof ResourcesTestArticleSearchLaravelRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -599,6 +655,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsTestProductVariantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources_/test-article-caretips': {
+      id: '/resources_/test-article-caretips'
+      path: '/resources/test-article-caretips'
+      fullPath: '/resources/test-article-caretips'
+      preLoaderRoute: typeof ResourcesTestArticleCaretipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources_/test-article-eyehealth': {
       id: '/resources_/test-article-eyehealth'
       path: '/resources/test-article-eyehealth'
@@ -613,6 +676,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesTestArticleFaceshapeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources_/test-article-fitguide': {
+      id: '/resources_/test-article-fitguide'
+      path: '/resources/test-article-fitguide'
+      fullPath: '/resources/test-article-fitguide'
+      preLoaderRoute: typeof ResourcesTestArticleFitguideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-framematerial': {
+      id: '/resources_/test-article-framematerial'
+      path: '/resources/test-article-framematerial'
+      fullPath: '/resources/test-article-framematerial'
+      preLoaderRoute: typeof ResourcesTestArticleFramematerialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources_/test-article-framesize': {
       id: '/resources_/test-article-framesize'
       path: '/resources/test-article-framesize'
@@ -625,6 +702,13 @@ declare module '@tanstack/react-router' {
       path: '/resources/test-article-lensguide'
       fullPath: '/resources/test-article-lensguide'
       preLoaderRoute: typeof ResourcesTestArticleLensguideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-search-laravel': {
+      id: '/resources_/test-article-search-laravel'
+      path: '/resources/test-article-search-laravel'
+      fullPath: '/resources/test-article-search-laravel'
+      preLoaderRoute: typeof ResourcesTestArticleSearchLaravelRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -656,10 +740,16 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsTestProductLowStockRoute: ProductsTestProductLowStockRoute,
   ProductsTestProductNoImageRoute: ProductsTestProductNoImageRoute,
   ProductsTestProductVariantsRoute: ProductsTestProductVariantsRoute,
+  ResourcesTestArticleCaretipsRoute: ResourcesTestArticleCaretipsRoute,
   ResourcesTestArticleEyehealthRoute: ResourcesTestArticleEyehealthRoute,
   ResourcesTestArticleFaceshapeRoute: ResourcesTestArticleFaceshapeRoute,
+  ResourcesTestArticleFitguideRoute: ResourcesTestArticleFitguideRoute,
+  ResourcesTestArticleFramematerialRoute:
+    ResourcesTestArticleFramematerialRoute,
   ResourcesTestArticleFramesizeRoute: ResourcesTestArticleFramesizeRoute,
   ResourcesTestArticleLensguideRoute: ResourcesTestArticleLensguideRoute,
+  ResourcesTestArticleSearchLaravelRoute:
+    ResourcesTestArticleSearchLaravelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
