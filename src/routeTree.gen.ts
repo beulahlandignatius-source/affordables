@@ -11,7 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as FrequentlyAskedQuestionsRouteImport } from './routes/frequently-asked-questions'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as PrescriptionsRouteImport } from './routes/prescriptions'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as StoreRouteImport } from './routes/store'
 
@@ -25,12 +30,37 @@ const AboutUsRoute = AboutUsRouteImport.update({
   path: '/about-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FrequentlyAskedQuestionsRoute =
   FrequentlyAskedQuestionsRouteImport.update({
     id: '/frequently-asked-questions',
     path: '/frequently-asked-questions',
     getParentRoute: () => rootRouteImport,
   } as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrescriptionsRoute = PrescriptionsRouteImport.update({
+  id: '/prescriptions',
+  path: '/prescriptions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
@@ -45,14 +75,24 @@ const StoreRoute = StoreRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/auth': typeof AuthRoute
+  '/cart': typeof CartRoute
+  '/contact-us': typeof ContactUsRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
+  '/help': typeof HelpRoute
+  '/prescriptions': typeof PrescriptionsRoute
   '/resources': typeof ResourcesRoute
   '/store': typeof StoreRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/auth': typeof AuthRoute
+  '/cart': typeof CartRoute
+  '/contact-us': typeof ContactUsRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
+  '/help': typeof HelpRoute
+  '/prescriptions': typeof PrescriptionsRoute
   '/resources': typeof ResourcesRoute
   '/store': typeof StoreRoute
 }
@@ -60,22 +100,50 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/auth': typeof AuthRoute
+  '/cart': typeof CartRoute
+  '/contact-us': typeof ContactUsRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
+  '/help': typeof HelpRoute
+  '/prescriptions': typeof PrescriptionsRoute
   '/resources': typeof ResourcesRoute
   '/store': typeof StoreRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about-us' | '/frequently-asked-questions' | '/resources' | '/store'
+    | '/'
+    | '/about-us'
+    | '/auth'
+    | '/cart'
+    | '/contact-us'
+    | '/frequently-asked-questions'
+    | '/help'
+    | '/prescriptions'
+    | '/resources'
+    | '/store'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/about-us' | '/frequently-asked-questions' | '/resources' | '/store'
+    | '/'
+    | '/about-us'
+    | '/auth'
+    | '/cart'
+    | '/contact-us'
+    | '/frequently-asked-questions'
+    | '/help'
+    | '/prescriptions'
+    | '/resources'
+    | '/store'
   id:
     | '__root__'
     | '/'
     | '/about-us'
+    | '/auth'
+    | '/cart'
+    | '/contact-us'
     | '/frequently-asked-questions'
+    | '/help'
+    | '/prescriptions'
     | '/resources'
     | '/store'
   fileRoutesById: FileRoutesById
@@ -83,7 +151,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
+  AuthRoute: typeof AuthRoute
+  CartRoute: typeof CartRoute
+  ContactUsRoute: typeof ContactUsRoute
   FrequentlyAskedQuestionsRoute: typeof FrequentlyAskedQuestionsRoute
+  HelpRoute: typeof HelpRoute
+  PrescriptionsRoute: typeof PrescriptionsRoute
   ResourcesRoute: typeof ResourcesRoute
   StoreRoute: typeof StoreRoute
 }
@@ -104,11 +177,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/frequently-asked-questions': {
       id: '/frequently-asked-questions'
       path: '/frequently-asked-questions'
       fullPath: '/frequently-asked-questions'
       preLoaderRoute: typeof FrequentlyAskedQuestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prescriptions': {
+      id: '/prescriptions'
+      path: '/prescriptions'
+      fullPath: '/prescriptions'
+      preLoaderRoute: typeof PrescriptionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -131,7 +239,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
+  AuthRoute: AuthRoute,
+  CartRoute: CartRoute,
+  ContactUsRoute: ContactUsRoute,
   FrequentlyAskedQuestionsRoute: FrequentlyAskedQuestionsRoute,
+  HelpRoute: HelpRoute,
+  PrescriptionsRoute: PrescriptionsRoute,
   ResourcesRoute: ResourcesRoute,
   StoreRoute: StoreRoute,
 }
