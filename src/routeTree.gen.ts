@@ -17,8 +17,13 @@ import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as FrequentlyAskedQuestionsRouteImport } from './routes/frequently-asked-questions'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as PrescriptionsRouteImport } from './routes/prescriptions'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ReturnsPolicyRouteImport } from './routes/returns-policy'
 import { Route as StoreRouteImport } from './routes/store'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WarrantyRouteImport } from './routes/warranty'
+import { Route as ProductsTestProductFeaturedRouteImport } from './routes/products_.test-product-featured'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -61,9 +66,19 @@ const PrescriptionsRoute = PrescriptionsRouteImport.update({
   path: '/prescriptions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnsPolicyRoute = ReturnsPolicyRouteImport.update({
+  id: '/returns-policy',
+  path: '/returns-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoreRoute = StoreRouteImport.update({
@@ -71,6 +86,22 @@ const StoreRoute = StoreRouteImport.update({
   path: '/store',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WarrantyRoute = WarrantyRouteImport.update({
+  id: '/warranty',
+  path: '/warranty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsTestProductFeaturedRoute =
+  ProductsTestProductFeaturedRouteImport.update({
+    id: '/products_/test-product-featured',
+    path: '/products/test-product-featured',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -81,8 +112,13 @@ export interface FileRoutesByFullPath {
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
   '/help': typeof HelpRoute
   '/prescriptions': typeof PrescriptionsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/resources': typeof ResourcesRoute
+  '/returns-policy': typeof ReturnsPolicyRoute
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
+  '/warranty': typeof WarrantyRoute
+  '/products/test-product-featured': typeof ProductsTestProductFeaturedRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -93,8 +129,13 @@ export interface FileRoutesByTo {
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
   '/help': typeof HelpRoute
   '/prescriptions': typeof PrescriptionsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/resources': typeof ResourcesRoute
+  '/returns-policy': typeof ReturnsPolicyRoute
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
+  '/warranty': typeof WarrantyRoute
+  '/products/test-product-featured': typeof ProductsTestProductFeaturedRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -106,8 +147,13 @@ export interface FileRoutesById {
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
   '/help': typeof HelpRoute
   '/prescriptions': typeof PrescriptionsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/resources': typeof ResourcesRoute
+  '/returns-policy': typeof ReturnsPolicyRoute
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
+  '/warranty': typeof WarrantyRoute
+  '/products_/test-product-featured': typeof ProductsTestProductFeaturedRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -120,8 +166,13 @@ export interface FileRouteTypes {
     | '/frequently-asked-questions'
     | '/help'
     | '/prescriptions'
+    | '/privacy-policy'
     | '/resources'
+    | '/returns-policy'
     | '/store'
+    | '/terms'
+    | '/warranty'
+    | '/products/test-product-featured'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -132,8 +183,13 @@ export interface FileRouteTypes {
     | '/frequently-asked-questions'
     | '/help'
     | '/prescriptions'
+    | '/privacy-policy'
     | '/resources'
+    | '/returns-policy'
     | '/store'
+    | '/terms'
+    | '/warranty'
+    | '/products/test-product-featured'
   id:
     | '__root__'
     | '/'
@@ -144,8 +200,13 @@ export interface FileRouteTypes {
     | '/frequently-asked-questions'
     | '/help'
     | '/prescriptions'
+    | '/privacy-policy'
     | '/resources'
+    | '/returns-policy'
     | '/store'
+    | '/terms'
+    | '/warranty'
+    | '/products_/test-product-featured'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -157,8 +218,13 @@ export interface RootRouteChildren {
   FrequentlyAskedQuestionsRoute: typeof FrequentlyAskedQuestionsRoute
   HelpRoute: typeof HelpRoute
   PrescriptionsRoute: typeof PrescriptionsRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ResourcesRoute: typeof ResourcesRoute
+  ReturnsPolicyRoute: typeof ReturnsPolicyRoute
   StoreRoute: typeof StoreRoute
+  TermsRoute: typeof TermsRoute
+  WarrantyRoute: typeof WarrantyRoute
+  ProductsTestProductFeaturedRoute: typeof ProductsTestProductFeaturedRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -219,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrescriptionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources': {
       id: '/resources'
       path: '/resources'
@@ -226,11 +299,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/returns-policy': {
+      id: '/returns-policy'
+      path: '/returns-policy'
+      fullPath: '/returns-policy'
+      preLoaderRoute: typeof ReturnsPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/store': {
       id: '/store'
       path: '/store'
       fullPath: '/store'
       preLoaderRoute: typeof StoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/warranty': {
+      id: '/warranty'
+      path: '/warranty'
+      fullPath: '/warranty'
+      preLoaderRoute: typeof WarrantyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-featured': {
+      id: '/products_/test-product-featured'
+      path: '/products/test-product-featured'
+      fullPath: '/products/test-product-featured'
+      preLoaderRoute: typeof ProductsTestProductFeaturedRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -245,8 +346,13 @@ const rootRouteChildren: RootRouteChildren = {
   FrequentlyAskedQuestionsRoute: FrequentlyAskedQuestionsRoute,
   HelpRoute: HelpRoute,
   PrescriptionsRoute: PrescriptionsRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ResourcesRoute: ResourcesRoute,
+  ReturnsPolicyRoute: ReturnsPolicyRoute,
   StoreRoute: StoreRoute,
+  TermsRoute: TermsRoute,
+  WarrantyRoute: WarrantyRoute,
+  ProductsTestProductFeaturedRoute: ProductsTestProductFeaturedRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
