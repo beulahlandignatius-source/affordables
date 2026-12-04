@@ -81,11 +81,7 @@ function Index() {
           </div>
         </div>
         <div className={"\x6db-6 \x6dd:\x68idden"}>
-          <div className={"bb-custom-select-container bb-customSelect"}>
-            <span className={"bb-custom-select-opener"} role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-bx4e7-panel" aria-activedescendant="bb-customSelect-bx4e7-selectedOption" tabIndex={0}>
-              <span>All</span>
-            </span>
-            <select className={"\x77-full \x72ounded-md \x62order \x62order-input \x62g-background \x70x-3 \x70y-2 \x74ext-sm"} tabIndex={-1} defaultValue="all">
+            <select className={"\x77-full \x72ounded-md \x62order \x62order-input \x62g-background \x70x-3 \x70y-2 \x74ext-sm"} defaultValue="all">
               <option value="all">All</option>
               <option value="eyehealth">Eye Health</option>
               <option value="fitguide">Fit Guides</option>
@@ -95,17 +91,6 @@ function Index() {
               <option value="framesize">Frame Size Information</option>
               <option value="framematerial">Frame Materials</option>
             </select>
-            <div id="bb-customSelect-bx4e7-panel" className={"bb-custom-select-panel"} role="listbox">
-              <div className={"bb-custom-select-option bb-is-selected bb-has-focus"} role="option" id="bb-customSelect-bx4e7-selectedOption">All</div>
-              <div className={"bb-custom-select-option"} role="option">Eye Health</div>
-              <div className={"bb-custom-select-option"} role="option">Fit Guides</div>
-              <div className={"bb-custom-select-option"} role="option">Lens Guides</div>
-              <div className={"bb-custom-select-option"} role="option">Care &amp; Maintenance</div>
-              <div className={"bb-custom-select-option"} role="option">Face Shape Guides</div>
-              <div className={"bb-custom-select-option"} role="option">Frame Size Information</div>
-              <div className={"bb-custom-select-option"} role="option">Frame Materials</div>
-            </div>
-          </div>
         </div>
         <div className={"\x6dx-auto \x6db-10 \x6dax-w-3xl"}>
           <div className={"\x72elative"}>
