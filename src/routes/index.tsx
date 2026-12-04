@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Fragment } from "react";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import capturedCSS from "../styles/captured.css?raw";
+import capturedCSS from "../styles/pages/index.css?raw";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "AffordablesGH — Premium Eyewear in Ghana" }] }),
