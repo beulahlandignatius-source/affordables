@@ -870,15 +870,15 @@ function Index() {
                       </div>
                       <div className="relative">
                         <div>
-                          <span role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-qmJPW-panel" aria-activedescendant="bb-customSelect-qmJPW-selectedOption" tabIndex={0}>
+                          <span role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-J6fO3-panel" aria-activedescendant="bb-customSelect-J6fO3-selectedOption" tabIndex={0}>
                             <span>List by: Products</span>
                           </span>
                           <select className={"appearance-none rounded-full \x62order \x62order-gray-300 bg-white py-2 pr-10 pl-4 \x66ocus:\x62order-primary \x66ocus:\x72ing-2 \x66ocus:\x72ing-primary/\x320 \x66ocus:\x6futline-hidden"} tabIndex={-1} defaultValue="products">
                             <option value="products">List by: Products</option>
                             <option value="variants">List by: Variants</option>
                           </select>
-                          <div id="bb-customSelect-qmJPW-panel" role="listbox">
-                            <div role="option" id="bb-customSelect-qmJPW-selectedOption">List by: Products</div>
+                          <div id="bb-customSelect-J6fO3-panel" role="listbox">
+                            <div role="option" id="bb-customSelect-J6fO3-selectedOption">List by: Products</div>
                             <div role="option">List by: Variants</div>
                           </div>
                         </div>
@@ -888,7 +888,7 @@ function Index() {
                       </div>
                       <div className="relative">
                         <div>
-                          <span role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-ILrd0-panel" aria-activedescendant="bb-customSelect-ILrd0-selectedOption" tabIndex={0}>
+                          <span role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-8g0YG-panel" aria-activedescendant="bb-customSelect-8g0YG-selectedOption" tabIndex={0}>
                             <span>Sort by: Default</span>
                           </span>
                           <select className={"appearance-none rounded-full \x62order \x62order-gray-300 bg-white py-2 pr-10 pl-4 \x66ocus:\x62order-primary \x66ocus:\x72ing-2 \x66ocus:\x72ing-primary/\x320 \x66ocus:\x6futline-hidden"} tabIndex={-1} defaultValue="default">
@@ -898,8 +898,8 @@ function Index() {
                             <option value="name-asc">Name: A to Z</option>
                             <option value="name-desc">Name: Z to A</option>
                           </select>
-                          <div id="bb-customSelect-ILrd0-panel" role="listbox">
-                            <div role="option" id="bb-customSelect-ILrd0-selectedOption">Sort by: Default</div>
+                          <div id="bb-customSelect-8g0YG-panel" role="listbox">
+                            <div role="option" id="bb-customSelect-8g0YG-selectedOption">Sort by: Default</div>
                             <div role="option">Price: Low to High</div>
                             <div role="option">Price: High to Low</div>
                             <div role="option">Name: A to Z</div>
