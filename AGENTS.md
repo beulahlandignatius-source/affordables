@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported site (v0.affordablesgh.com)
+
+- Each imported page keeps its own markup, header, footer, popups and hooks inside its route file in `src/routes/`; do not extract shared components. Why: the site importer re-imports and repairs one route file at a time.
+- Captured styles live in `src/styles/pages/<slug>.css` and are injected per route inside CSS layers that include a reset. New UI added to an imported page must use Tailwind important utilities (`pt-20!`). Why: the captured reset layer otherwise zeroes spacing from normal utilities.
+- Class strings written with `\x..` escapes are intentional; leave them escaped. Why: they keep Tailwind from regenerating classes that the captured CSS already styles.
+- Rebuilt popups and banners take their colours from the `importedDialogTokens` style object in the route file. Why: the root theme tokens in `src/styles.css` are approximations of the source theme.
+- Links between imported pages stay plain `<a href>` with the source path. Why: unimported pages must keep their source path on the preview origin.
+- Observations and the control ledger for the import are in `.site-import/observations/`. Why: repairs are replayed against them.

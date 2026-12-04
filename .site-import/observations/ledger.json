@@ -1,0 +1,1108 @@
+{
+ "source_observations": [
+  {
+   "step": "d-home-top",
+   "note": "home at load",
+   "url": "https://v0.affordablesgh.com/",
+   "scrollY": 0,
+   "htmlClass": "",
+   "overlays": [],
+   "shot": "source/d-home-top.png",
+   "heroTitle": "Cihan Frames",
+   "banner": 1
+  },
+  {
+   "step": "d-hero-next",
+   "note": "hero Next slide clicked",
+   "url": "https://v0.affordablesgh.com/",
+   "scrollY": 0,
+   "htmlClass": "",
+   "overlays": [],
+   "shot": "source/d-hero-next.png",
+   "heroTitles": [
+    "Cihan Frames",
+    "Test Slide Large 1",
+    "Test Slide Large 2",
+    "Test Slide Large 3"
+   ]
+  },
+  {
+   "step": "d-hero-autoplay",
+   "heroBoxes": [
+    -1312,
+    -16,
+    1280,
+    2576
+   ]
+  },
+  {
+   "step": "d-appearance",
+   "note": "Appearance menu opened",
+   "url": "https://v0.affordablesgh.com/",
+   "scrollY": 0,
+   "htmlClass": "",
+   "overlays": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "rect": [
+      1228,
+      22,
+      36,
+      36
+     ],
+     "text": "",
+     "html": 2278
+    },
+    {
+     "tag": "DIV",
+     "role": null,
+     "rect": [
+      943,
+      62,
+      321,
+      64
+     ],
+     "text": "Light\nDark\nAuto\nMatch device",
+     "html": 2786
+    }
+   ],
+   "shot": "source/d-appearance.png"
+  },
+  {
+   "step": "d-appearance-dark",
+   "note": "picked Dark",
+   "status": "error",
+   "error": "Locator.click: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.\nCall log:\n "
+  },
+  {
+   "step": "d-search",
+   "note": "Search opened",
+   "url": "https://v0.affordablesgh.com/",
+   "scrollY": 0,
+   "htmlClass": "",
+   "overlays": [
+    {
+     "tag": "DIV",
+     "role": null,
+     "rect": [
+      0,
+      0,
+      1280,
+      1800
+     ],
+     "text": "",
+     "html": 318
+    },
+    {
+     "tag": "DIV",
+     "role": "dialog",
+     "rect": [
+      352,
+      216,
+      576,
+      299
+     ],
+     "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite",
+     "html": 3879
+    },
+    {
+     "tag": "DIV",
+     "role": "heading",
+     "rect": [
+      352,
+      216,
+      1,
+      1
+     ],
+     "text": "Search",
+     "html": 122
+    },
+    {
+     "tag": "DIV",
+     "role": null,
+     "rect": [
+      352,
+      216,
+      1,
+      1
+     ],
+     "text": "Type to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.",
+     "html": 187
+    },
+    {
+     "tag": "DIV",
+     "role": "listbox",
+     "rect": [
+      353,
+      278,
+      574,
+      236
+     ],
+     "text": "SUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite",
+     "html": 1991
+    }
+   ],
+   "shot": "source/d-search.png"
+  },
+  {
+   "step": "d-help",
+   "note": "Help opened",
+   "url": "https://v0.affordablesgh.com/",
+   "scrollY": 0,
+   "htmlClass": "",
+   "overlays": [
+    {
+     "tag": "DIV",
+     "role": null,
+     "rect": [
+      0,
+      0,
+      1280,
+      1800
+     ],
+     "text": "",
+     "html": 318
+    },
+    {
+     "tag": "DIV",
+     "role": "dialog",
+     "rect": [
+      352,
+      144,
+      576,
+      675
+     ],
+     "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision lenses (for one visual distance), bifocal lenses (with two distinct viewing areas for near and far vision),\u2026\nWhat's the difference between progressive and bifocal lenses?\nBifocal lenses have two distinct areas with a visible line separating them - typically the upper portion for distance viewing and the lower portion for near vision. Progressive len",
+     "html": 5631
+    },
+    {
+     "tag": "DIV",
+     "role": "heading",
+     "rect": [
+      352,
+      144,
+      1,
+      1
+     ],
+     "text": "Help",
+     "html": 121
+    },
+    {
+     "tag": "DIV",
+     "role": null,
+     "rect": [
+      352,
+      144,
+      1,
+      1
+     ],
+     "text": "Ask a question to find answers, guides and ways to contact us.",
+     "html": 155
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "rect": [
+      863,
+      157,
+      52,
+      36
+     ],
+     "text": "Close",
+     "html": 182
+    }
+   ],
+   "shot": "source/d-help.png"
+  },
+  {
+   "step": "d-scrolled-header",
+   "note": "header after scrolling 900",
+   "url": "https://v0.affordablesgh.com/",
+   "scrollY": 900,
+   "htmlClass": "",
+   "overlays": [],
+   "shot": "source/d-scrolled-header.png",
+   "headerClass": "app-fixed-top fixed top-0 right-0 left-0 z-50 min-h-20 transition-[height] duration-300  bg-white/90 py-3 text-primary shadow-xs backdrop-blur-md dark:bg-neutral-900/80"
+  },
+  {
+   "step": "d-collections-next",
+   "note": "collections Next slide",
+   "url": "https://v0.affordablesgh.com/",
+   "scrollY": 2017,
+   "htmlClass": "",
+   "overlays": [],
+   "shot": "source/d-collections-next.png"
+  },
+  {
+   "step": "p-home-top",
+   "note": "phone home at load",
+   "url": "https://v0.affordablesgh.com/",
+   "scrollY": 0,
+   "htmlClass": "",
+   "overlays": [],
+   "shot": "source/p-home-top.png"
+  },
+  {
+   "step": "p-menu",
+   "note": "phone menu opened",
+   "url": "https://v0.affordablesgh.com/",
+   "scrollY": 0,
+   "htmlClass": "",
+   "overlays": [],
+   "shot": "source/p-menu.png"
+  }
+ ],
+ "preview_replay": [
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "header Search",
+   "expected": "search dialog with suggested links",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/index-d-search.png"
+  },
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "Search Escape",
+   "expected": "dialog closes, focus returns",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "Help button",
+   "expected": "help dialog with popular questions",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/index-d-help.png"
+  },
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "Help Close",
+   "expected": "dialog closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "desktop navigation",
+   "expected": "links keep source paths on preview origin",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "promo banner",
+   "expected": "banner under header, dismissible",
+   "status": "pass",
+   "observed": "present (sits behind the hero as on the source)",
+   "screenshot": null
+  },
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "hero Next slide + CTA",
+   "expected": "second slide fills the hero",
+   "status": "pass",
+   "observed": "slide 2 heading x=16",
+   "screenshot": "preview/index-d-hero-next.png"
+  },
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "collections Next slide",
+   "expected": "cards advance by one",
+   "status": "pass",
+   "observed": "'Test Slide Small 1' now first, x=72",
+   "screenshot": "preview/index-d-collections-next.png"
+  },
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "bestsellers Next slide (swipe on phone)",
+   "expected": "cards advance",
+   "status": "pass",
+   "observed": "first card moved 36->-385",
+   "screenshot": null
+  },
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "wheel scroll to bottom",
+   "expected": "footer in view",
+   "status": "pass",
+   "observed": "bottom reached at 5657/5657",
+   "screenshot": "preview/index-d-bottom.png"
+  },
+  {
+   "route": "index",
+   "viewport": "desktop",
+   "control": "runtime errors",
+   "expected": "none",
+   "status": "pass",
+   "observed": "none",
+   "screenshot": null
+  },
+  {
+   "route": "store",
+   "viewport": "desktop",
+   "control": "header Search",
+   "expected": "search dialog with suggested links",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/store-d-search.png"
+  },
+  {
+   "route": "store",
+   "viewport": "desktop",
+   "control": "Search Escape",
+   "expected": "dialog closes, focus returns",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "store",
+   "viewport": "desktop",
+   "control": "Help button",
+   "expected": "help dialog with popular questions",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/store-d-help.png"
+  },
+  {
+   "route": "store",
+   "viewport": "desktop",
+   "control": "Help Close",
+   "expected": "dialog closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "store",
+   "viewport": "desktop",
+   "control": "desktop navigation",
+   "expected": "links keep source paths on preview origin",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "store",
+   "viewport": "desktop",
+   "control": "promo banner",
+   "expected": "banner under header, dismissible",
+   "status": "pass",
+   "observed": "visible under header, dismissed",
+   "screenshot": null
+  },
+  {
+   "route": "store",
+   "viewport": "desktop",
+   "control": "store product grid",
+   "expected": "11 products visible with images",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/store-d-grid.png"
+  },
+  {
+   "route": "store",
+   "viewport": "desktop",
+   "control": "store filter group toggle",
+   "expected": "collapses and expands",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "store",
+   "viewport": "desktop",
+   "control": "wheel scroll to bottom",
+   "expected": "footer in view",
+   "status": "pass",
+   "observed": "bottom reached at 3228/3228",
+   "screenshot": "preview/store-d-bottom.png"
+  },
+  {
+   "route": "store",
+   "viewport": "desktop",
+   "control": "runtime errors",
+   "expected": "none",
+   "status": "pass",
+   "observed": "none",
+   "screenshot": null
+  },
+  {
+   "route": "resources",
+   "viewport": "desktop",
+   "control": "header Search",
+   "expected": "search dialog with suggested links",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/resources-d-search.png"
+  },
+  {
+   "route": "resources",
+   "viewport": "desktop",
+   "control": "Search Escape",
+   "expected": "dialog closes, focus returns",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "resources",
+   "viewport": "desktop",
+   "control": "Help button",
+   "expected": "help dialog with popular questions",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/resources-d-help.png"
+  },
+  {
+   "route": "resources",
+   "viewport": "desktop",
+   "control": "Help Close",
+   "expected": "dialog closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "resources",
+   "viewport": "desktop",
+   "control": "desktop navigation",
+   "expected": "links keep source paths on preview origin",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "resources",
+   "viewport": "desktop",
+   "control": "promo banner",
+   "expected": "banner under header, dismissible",
+   "status": "pass",
+   "observed": "visible under header, dismissed",
+   "screenshot": null
+  },
+  {
+   "route": "resources",
+   "viewport": "desktop",
+   "control": "wheel scroll to bottom",
+   "expected": "footer in view",
+   "status": "pass",
+   "observed": "bottom reached at 2882/2882",
+   "screenshot": "preview/resources-d-bottom.png"
+  },
+  {
+   "route": "resources",
+   "viewport": "desktop",
+   "control": "runtime errors",
+   "expected": "none",
+   "status": "pass",
+   "observed": "none",
+   "screenshot": null
+  },
+  {
+   "route": "faq",
+   "viewport": "desktop",
+   "control": "header Search",
+   "expected": "search dialog with suggested links",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/faq-d-search.png"
+  },
+  {
+   "route": "faq",
+   "viewport": "desktop",
+   "control": "Search Escape",
+   "expected": "dialog closes, focus returns",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "faq",
+   "viewport": "desktop",
+   "control": "Help button",
+   "expected": "help dialog with popular questions",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/faq-d-help.png"
+  },
+  {
+   "route": "faq",
+   "viewport": "desktop",
+   "control": "Help Close",
+   "expected": "dialog closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "faq",
+   "viewport": "desktop",
+   "control": "desktop navigation",
+   "expected": "links keep source paths on preview origin",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "faq",
+   "viewport": "desktop",
+   "control": "promo banner",
+   "expected": "banner under header, dismissible",
+   "status": "pass",
+   "observed": "visible under header, dismissed",
+   "screenshot": null
+  },
+  {
+   "route": "faq",
+   "viewport": "desktop",
+   "control": "FAQ accordion",
+   "expected": "one answer open at a time",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/faq-d-accordion.png"
+  },
+  {
+   "route": "faq",
+   "viewport": "desktop",
+   "control": "Install the app prompt",
+   "expected": "opens from footer, closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "faq",
+   "viewport": "desktop",
+   "control": "wheel scroll to bottom",
+   "expected": "footer in view",
+   "status": "pass",
+   "observed": "bottom reached at 1935/1935",
+   "screenshot": "preview/faq-d-bottom.png"
+  },
+  {
+   "route": "faq",
+   "viewport": "desktop",
+   "control": "runtime errors",
+   "expected": "none",
+   "status": "pass",
+   "observed": "none",
+   "screenshot": null
+  },
+  {
+   "route": "about",
+   "viewport": "desktop",
+   "control": "header Search",
+   "expected": "search dialog with suggested links",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/about-d-search.png"
+  },
+  {
+   "route": "about",
+   "viewport": "desktop",
+   "control": "Search Escape",
+   "expected": "dialog closes, focus returns",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "about",
+   "viewport": "desktop",
+   "control": "Help button",
+   "expected": "help dialog with popular questions",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/about-d-help.png"
+  },
+  {
+   "route": "about",
+   "viewport": "desktop",
+   "control": "Help Close",
+   "expected": "dialog closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "about",
+   "viewport": "desktop",
+   "control": "desktop navigation",
+   "expected": "links keep source paths on preview origin",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "about",
+   "viewport": "desktop",
+   "control": "promo banner",
+   "expected": "banner under header, dismissible",
+   "status": "pass",
+   "observed": "visible under header, dismissed",
+   "screenshot": null
+  },
+  {
+   "route": "about",
+   "viewport": "desktop",
+   "control": "Install the app prompt",
+   "expected": "opens from footer, closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "about",
+   "viewport": "desktop",
+   "control": "wheel scroll to bottom",
+   "expected": "footer in view",
+   "status": "pass",
+   "observed": "bottom reached at 1800/1800",
+   "screenshot": "preview/about-d-bottom.png"
+  },
+  {
+   "route": "about",
+   "viewport": "desktop",
+   "control": "runtime errors",
+   "expected": "none",
+   "status": "pass",
+   "observed": "none",
+   "screenshot": null
+  },
+  {
+   "route": "index",
+   "viewport": "phone",
+   "control": "phone menu",
+   "expected": "panel with 7 links + icons",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/index-p-menu.png"
+  },
+  {
+   "route": "index",
+   "viewport": "phone",
+   "control": "phone menu Search",
+   "expected": "search dialog opens from menu",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/index-p-search.png"
+  },
+  {
+   "route": "index",
+   "viewport": "phone",
+   "control": "phone menu Escape",
+   "expected": "menu closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "index",
+   "viewport": "phone",
+   "control": "promo banner",
+   "expected": "banner under header, dismissible",
+   "status": "pass",
+   "observed": "present (sits behind the hero as on the source)",
+   "screenshot": null
+  },
+  {
+   "route": "index",
+   "viewport": "phone",
+   "control": "hero Next slide + CTA",
+   "expected": "second slide fills the hero",
+   "status": "pass",
+   "observed": "slide 2 heading x=16",
+   "screenshot": "preview/index-p-hero-next.png"
+  },
+  {
+   "route": "index",
+   "viewport": "phone",
+   "control": "collections Next slide",
+   "expected": "cards advance by one",
+   "status": "pass",
+   "observed": "'Test Slide Small 1' now first, x=72",
+   "screenshot": "preview/index-p-collections-next.png"
+  },
+  {
+   "route": "index",
+   "viewport": "phone",
+   "control": "bestsellers Next slide (swipe on phone)",
+   "expected": "cards advance",
+   "status": "pass",
+   "observed": "first card moved 36->-338",
+   "screenshot": null
+  },
+  {
+   "route": "index",
+   "viewport": "phone",
+   "control": "wheel scroll to bottom",
+   "expected": "footer in view",
+   "status": "pass",
+   "observed": "bottom reached at 6916/6916",
+   "screenshot": "preview/index-p-bottom.png"
+  },
+  {
+   "route": "index",
+   "viewport": "phone",
+   "control": "runtime errors",
+   "expected": "none",
+   "status": "pass",
+   "observed": "none",
+   "screenshot": null
+  },
+  {
+   "route": "store",
+   "viewport": "phone",
+   "control": "phone menu",
+   "expected": "panel with 7 links + icons",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/store-p-menu.png"
+  },
+  {
+   "route": "store",
+   "viewport": "phone",
+   "control": "phone menu Search",
+   "expected": "search dialog opens from menu",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/store-p-search.png"
+  },
+  {
+   "route": "store",
+   "viewport": "phone",
+   "control": "phone menu Escape",
+   "expected": "menu closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "store",
+   "viewport": "phone",
+   "control": "promo banner",
+   "expected": "banner under header, dismissible",
+   "status": "pass",
+   "observed": "visible under header, dismissed",
+   "screenshot": null
+  },
+  {
+   "route": "store",
+   "viewport": "phone",
+   "control": "store product grid",
+   "expected": "11 products visible with images",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/store-p-grid.png"
+  },
+  {
+   "route": "store",
+   "viewport": "phone",
+   "control": "wheel scroll to bottom",
+   "expected": "footer in view",
+   "status": "pass",
+   "observed": "bottom reached at 4935/4935",
+   "screenshot": "preview/store-p-bottom.png"
+  },
+  {
+   "route": "store",
+   "viewport": "phone",
+   "control": "runtime errors",
+   "expected": "none",
+   "status": "pass",
+   "observed": "none",
+   "screenshot": null
+  },
+  {
+   "route": "resources",
+   "viewport": "phone",
+   "control": "phone menu",
+   "expected": "panel with 7 links + icons",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/resources-p-menu.png"
+  },
+  {
+   "route": "resources",
+   "viewport": "phone",
+   "control": "phone menu Search",
+   "expected": "search dialog opens from menu",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/resources-p-search.png"
+  },
+  {
+   "route": "resources",
+   "viewport": "phone",
+   "control": "phone menu Escape",
+   "expected": "menu closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "resources",
+   "viewport": "phone",
+   "control": "promo banner",
+   "expected": "banner under header, dismissible",
+   "status": "pass",
+   "observed": "visible under header, dismissed",
+   "screenshot": null
+  },
+  {
+   "route": "resources",
+   "viewport": "phone",
+   "control": "wheel scroll to bottom",
+   "expected": "footer in view",
+   "status": "pass",
+   "observed": "bottom reached at 5581/5581",
+   "screenshot": "preview/resources-p-bottom.png"
+  },
+  {
+   "route": "resources",
+   "viewport": "phone",
+   "control": "runtime errors",
+   "expected": "none",
+   "status": "pass",
+   "observed": "none",
+   "screenshot": null
+  },
+  {
+   "route": "faq",
+   "viewport": "phone",
+   "control": "phone menu",
+   "expected": "panel with 7 links + icons",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/faq-p-menu.png"
+  },
+  {
+   "route": "faq",
+   "viewport": "phone",
+   "control": "phone menu Search",
+   "expected": "search dialog opens from menu",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/faq-p-search.png"
+  },
+  {
+   "route": "faq",
+   "viewport": "phone",
+   "control": "phone menu Escape",
+   "expected": "menu closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "faq",
+   "viewport": "phone",
+   "control": "promo banner",
+   "expected": "banner under header, dismissible",
+   "status": "pass",
+   "observed": "visible under header, dismissed",
+   "screenshot": null
+  },
+  {
+   "route": "faq",
+   "viewport": "phone",
+   "control": "FAQ accordion",
+   "expected": "one answer open at a time",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/faq-p-accordion.png"
+  },
+  {
+   "route": "faq",
+   "viewport": "phone",
+   "control": "Install the app prompt",
+   "expected": "opens from footer, closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "faq",
+   "viewport": "phone",
+   "control": "wheel scroll to bottom",
+   "expected": "footer in view",
+   "status": "pass",
+   "observed": "bottom reached at 3581/3581",
+   "screenshot": "preview/faq-p-bottom.png"
+  },
+  {
+   "route": "faq",
+   "viewport": "phone",
+   "control": "runtime errors",
+   "expected": "none",
+   "status": "pass",
+   "observed": "none",
+   "screenshot": null
+  },
+  {
+   "route": "about",
+   "viewport": "phone",
+   "control": "phone menu",
+   "expected": "panel with 7 links + icons",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/about-p-menu.png"
+  },
+  {
+   "route": "about",
+   "viewport": "phone",
+   "control": "phone menu Search",
+   "expected": "search dialog opens from menu",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": "preview/about-p-search.png"
+  },
+  {
+   "route": "about",
+   "viewport": "phone",
+   "control": "phone menu Escape",
+   "expected": "menu closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "about",
+   "viewport": "phone",
+   "control": "promo banner",
+   "expected": "banner under header, dismissible",
+   "status": "pass",
+   "observed": "visible under header, dismissed",
+   "screenshot": null
+  },
+  {
+   "route": "about",
+   "viewport": "phone",
+   "control": "Install the app prompt",
+   "expected": "opens from footer, closes",
+   "status": "pass",
+   "observed": "as expected",
+   "screenshot": null
+  },
+  {
+   "route": "about",
+   "viewport": "phone",
+   "control": "wheel scroll to bottom",
+   "expected": "footer in view",
+   "status": "pass",
+   "observed": "bottom reached at 2239/2239",
+   "screenshot": "preview/about-p-bottom.png"
+  },
+  {
+   "route": "about",
+   "viewport": "phone",
+   "control": "runtime errors",
+   "expected": "none",
+   "status": "pass",
+   "observed": "none",
+   "screenshot": null
+  }
+ ],
+ "not_passing": [
+  {
+   "route": "all",
+   "viewport": "desktop+phone",
+   "control": "Appearance (theme) button",
+   "source": "popover with Light / Dark / Auto / Match device (source/d-appearance.png)",
+   "status": "failed",
+   "reason": "not rebuilt; the copy always shows the dark look that was captured"
+  },
+  {
+   "route": "all",
+   "viewport": "desktop+phone",
+   "control": "Search dialog typing",
+   "source": "live results from the shop backend",
+   "status": "blocked",
+   "reason": "dialog opens with the suggested links only; no backend to query"
+  },
+  {
+   "route": "all",
+   "viewport": "desktop+phone",
+   "control": "Help dialog typing",
+   "source": "filters answers and guides",
+   "status": "blocked",
+   "reason": "dialog shows the captured popular questions and contact links only"
+  },
+  {
+   "route": "/frequently-asked-questions, /resources",
+   "viewport": "desktop+phone",
+   "control": "category tabs / phone category select",
+   "source": "filter the list (e.g. Shipping shows no questions)",
+   "status": "failed",
+   "reason": "only the All state was captured"
+  },
+  {
+   "route": "/store",
+   "viewport": "desktop+phone",
+   "control": "filters, product groups, sort/list selects, product search, pagination, phone Filter drawer",
+   "source": "filter live product data",
+   "status": "failed",
+   "reason": "static snapshot of the unfiltered list (11 products restored from the source DOM)"
+  },
+  {
+   "route": "/, /store",
+   "viewport": "desktop+phone",
+   "control": "Add to cart / wishlist buttons",
+   "source": "cart actions",
+   "status": "blocked",
+   "reason": "need cart backend; not exercised on the source to avoid changing state"
+  },
+  {
+   "route": "/, /store, /resources",
+   "viewport": "desktop+phone",
+   "control": "footer Install the app",
+   "source": "install prompt",
+   "status": "failed",
+   "reason": "prompt markup was captured on FAQ and About only, where it opens and closes"
+  },
+  {
+   "route": "all",
+   "viewport": "desktop+phone",
+   "control": "links to pages not imported",
+   "source": "/contact-us, /auth, /cart, /prescriptions, /help, /promotions, /products/*, /resources/*, policy pages",
+   "status": "blocked",
+   "reason": "links keep their source paths on the preview origin; those pages are not imported yet"
+  },
+  {
+   "route": "/",
+   "viewport": "desktop+phone",
+   "control": "carousel looping",
+   "source": "Embla seamless loop / drag",
+   "status": "partial",
+   "reason": "arrows and touch swipe move slides; wrap-around rewinds instead of looping seamlessly; mouse drag not rebuilt"
+  },
+  {
+   "route": "all",
+   "viewport": "desktop+phone",
+   "control": "visual comparison in dark theme",
+   "source": "source rendered in its light (Auto) theme in the review browser",
+   "status": "blocked",
+   "reason": "layout, sections and content compared; dark colours compared only against the capture reference screenshots"
+  }
+ ],
+ "normal_flow_placements": [],
+ "static_fallbacks": [],
+ "video": "none on the imported pages"
+}

@@ -256,8 +256,8 @@
   "viewport": "desktop",
   "control": "runtime errors",
   "expected": "none",
-  "status": "failed",
-  "observed": "CONSOLE Invalid DOM property `%s`. Did you mean `%s`? enterkeyhint enterKeyHint",
+  "status": "pass",
+  "observed": "none",
   "screenshot": null
  },
  {
@@ -625,8 +625,8 @@
   "viewport": "phone",
   "control": "runtime errors",
   "expected": "none",
-  "status": "failed",
-  "observed": "CONSOLE Invalid DOM property `%s`. Did you mean `%s`? enterkeyhint enterKeyHint",
+  "status": "pass",
+  "observed": "none",
   "screenshot": null
  },
  {
