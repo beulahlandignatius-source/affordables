@@ -11,9 +11,37 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as FrequentlyAskedQuestionsRouteImport } from './routes/frequently-asked-questions'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as PrescriptionsRouteImport } from './routes/prescriptions'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ReturnsPolicyRouteImport } from './routes/returns-policy'
 import { Route as StoreRouteImport } from './routes/store'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WarrantyRouteImport } from './routes/warranty'
+import { Route as ProductsGavynSunnies602600RouteImport } from './routes/products_.gavyn-sunnies-602600'
+import { Route as ProductsQuavoFrames824191RouteImport } from './routes/products_.quavo-frames-824191'
+import { Route as ProductsTestProductAlphaRouteImport } from './routes/products_.test-product-alpha'
+import { Route as ProductsTestProductBetaRouteImport } from './routes/products_.test-product-beta'
+import { Route as ProductsTestProductDiscountedRouteImport } from './routes/products_.test-product-discounted'
+import { Route as ProductsTestProductFeaturedRouteImport } from './routes/products_.test-product-featured'
+import { Route as ProductsTestProductInStockRouteImport } from './routes/products_.test-product-in-stock'
+import { Route as ProductsTestProductLongTextRouteImport } from './routes/products_.test-product-long-text'
+import { Route as ProductsTestProductLowStockRouteImport } from './routes/products_.test-product-low-stock'
+import { Route as ProductsTestProductNoImageRouteImport } from './routes/products_.test-product-no-image'
+import { Route as ProductsTestProductVariantsRouteImport } from './routes/products_.test-product-variants'
+import { Route as ResourcesTestArticleCaretipsRouteImport } from './routes/resources_.test-article-caretips'
+import { Route as ResourcesTestArticleEyehealthRouteImport } from './routes/resources_.test-article-eyehealth'
+import { Route as ResourcesTestArticleFaceshapeRouteImport } from './routes/resources_.test-article-faceshape'
+import { Route as ResourcesTestArticleFitguideRouteImport } from './routes/resources_.test-article-fitguide'
+import { Route as ResourcesTestArticleFramematerialRouteImport } from './routes/resources_.test-article-framematerial'
+import { Route as ResourcesTestArticleFramesizeRouteImport } from './routes/resources_.test-article-framesize'
+import { Route as ResourcesTestArticleLensguideRouteImport } from './routes/resources_.test-article-lensguide'
+import { Route as ResourcesTestArticleSearchLaravelRouteImport } from './routes/resources_.test-article-search-laravel'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -25,15 +53,50 @@ const AboutUsRoute = AboutUsRouteImport.update({
   path: '/about-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FrequentlyAskedQuestionsRoute =
   FrequentlyAskedQuestionsRouteImport.update({
     id: '/frequently-asked-questions',
     path: '/frequently-asked-questions',
     getParentRoute: () => rootRouteImport,
   } as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrescriptionsRoute = PrescriptionsRouteImport.update({
+  id: '/prescriptions',
+  path: '/prescriptions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnsPolicyRoute = ReturnsPolicyRouteImport.update({
+  id: '/returns-policy',
+  path: '/returns-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoreRoute = StoreRouteImport.update({
@@ -41,51 +104,378 @@ const StoreRoute = StoreRouteImport.update({
   path: '/store',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WarrantyRoute = WarrantyRouteImport.update({
+  id: '/warranty',
+  path: '/warranty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsGavynSunnies602600Route =
+  ProductsGavynSunnies602600RouteImport.update({
+    id: '/products_/gavyn-sunnies-602600',
+    path: '/products/gavyn-sunnies-602600',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsQuavoFrames824191Route =
+  ProductsQuavoFrames824191RouteImport.update({
+    id: '/products_/quavo-frames-824191',
+    path: '/products/quavo-frames-824191',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductAlphaRoute =
+  ProductsTestProductAlphaRouteImport.update({
+    id: '/products_/test-product-alpha',
+    path: '/products/test-product-alpha',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductBetaRoute = ProductsTestProductBetaRouteImport.update({
+  id: '/products_/test-product-beta',
+  path: '/products/test-product-beta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsTestProductDiscountedRoute =
+  ProductsTestProductDiscountedRouteImport.update({
+    id: '/products_/test-product-discounted',
+    path: '/products/test-product-discounted',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductFeaturedRoute =
+  ProductsTestProductFeaturedRouteImport.update({
+    id: '/products_/test-product-featured',
+    path: '/products/test-product-featured',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductInStockRoute =
+  ProductsTestProductInStockRouteImport.update({
+    id: '/products_/test-product-in-stock',
+    path: '/products/test-product-in-stock',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductLongTextRoute =
+  ProductsTestProductLongTextRouteImport.update({
+    id: '/products_/test-product-long-text',
+    path: '/products/test-product-long-text',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductLowStockRoute =
+  ProductsTestProductLowStockRouteImport.update({
+    id: '/products_/test-product-low-stock',
+    path: '/products/test-product-low-stock',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductNoImageRoute =
+  ProductsTestProductNoImageRouteImport.update({
+    id: '/products_/test-product-no-image',
+    path: '/products/test-product-no-image',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsTestProductVariantsRoute =
+  ProductsTestProductVariantsRouteImport.update({
+    id: '/products_/test-product-variants',
+    path: '/products/test-product-variants',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleCaretipsRoute =
+  ResourcesTestArticleCaretipsRouteImport.update({
+    id: '/resources_/test-article-caretips',
+    path: '/resources/test-article-caretips',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleEyehealthRoute =
+  ResourcesTestArticleEyehealthRouteImport.update({
+    id: '/resources_/test-article-eyehealth',
+    path: '/resources/test-article-eyehealth',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleFaceshapeRoute =
+  ResourcesTestArticleFaceshapeRouteImport.update({
+    id: '/resources_/test-article-faceshape',
+    path: '/resources/test-article-faceshape',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleFitguideRoute =
+  ResourcesTestArticleFitguideRouteImport.update({
+    id: '/resources_/test-article-fitguide',
+    path: '/resources/test-article-fitguide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleFramematerialRoute =
+  ResourcesTestArticleFramematerialRouteImport.update({
+    id: '/resources_/test-article-framematerial',
+    path: '/resources/test-article-framematerial',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleFramesizeRoute =
+  ResourcesTestArticleFramesizeRouteImport.update({
+    id: '/resources_/test-article-framesize',
+    path: '/resources/test-article-framesize',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleLensguideRoute =
+  ResourcesTestArticleLensguideRouteImport.update({
+    id: '/resources_/test-article-lensguide',
+    path: '/resources/test-article-lensguide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesTestArticleSearchLaravelRoute =
+  ResourcesTestArticleSearchLaravelRouteImport.update({
+    id: '/resources_/test-article-search-laravel',
+    path: '/resources/test-article-search-laravel',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/auth': typeof AuthRoute
+  '/cart': typeof CartRoute
+  '/contact-us': typeof ContactUsRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
+  '/help': typeof HelpRoute
+  '/prescriptions': typeof PrescriptionsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/resources': typeof ResourcesRoute
+  '/returns-policy': typeof ReturnsPolicyRoute
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
+  '/warranty': typeof WarrantyRoute
+  '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
+  '/products/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
+  '/products/test-product-alpha': typeof ProductsTestProductAlphaRoute
+  '/products/test-product-beta': typeof ProductsTestProductBetaRoute
+  '/products/test-product-discounted': typeof ProductsTestProductDiscountedRoute
+  '/products/test-product-featured': typeof ProductsTestProductFeaturedRoute
+  '/products/test-product-in-stock': typeof ProductsTestProductInStockRoute
+  '/products/test-product-long-text': typeof ProductsTestProductLongTextRoute
+  '/products/test-product-low-stock': typeof ProductsTestProductLowStockRoute
+  '/products/test-product-no-image': typeof ProductsTestProductNoImageRoute
+  '/products/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources/test-article-caretips': typeof ResourcesTestArticleCaretipsRoute
+  '/resources/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
+  '/resources/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
+  '/resources/test-article-fitguide': typeof ResourcesTestArticleFitguideRoute
+  '/resources/test-article-framematerial': typeof ResourcesTestArticleFramematerialRoute
+  '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
+  '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
+  '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/auth': typeof AuthRoute
+  '/cart': typeof CartRoute
+  '/contact-us': typeof ContactUsRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
+  '/help': typeof HelpRoute
+  '/prescriptions': typeof PrescriptionsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/resources': typeof ResourcesRoute
+  '/returns-policy': typeof ReturnsPolicyRoute
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
+  '/warranty': typeof WarrantyRoute
+  '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
+  '/products/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
+  '/products/test-product-alpha': typeof ProductsTestProductAlphaRoute
+  '/products/test-product-beta': typeof ProductsTestProductBetaRoute
+  '/products/test-product-discounted': typeof ProductsTestProductDiscountedRoute
+  '/products/test-product-featured': typeof ProductsTestProductFeaturedRoute
+  '/products/test-product-in-stock': typeof ProductsTestProductInStockRoute
+  '/products/test-product-long-text': typeof ProductsTestProductLongTextRoute
+  '/products/test-product-low-stock': typeof ProductsTestProductLowStockRoute
+  '/products/test-product-no-image': typeof ProductsTestProductNoImageRoute
+  '/products/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources/test-article-caretips': typeof ResourcesTestArticleCaretipsRoute
+  '/resources/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
+  '/resources/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
+  '/resources/test-article-fitguide': typeof ResourcesTestArticleFitguideRoute
+  '/resources/test-article-framematerial': typeof ResourcesTestArticleFramematerialRoute
+  '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
+  '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
+  '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/auth': typeof AuthRoute
+  '/cart': typeof CartRoute
+  '/contact-us': typeof ContactUsRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
+  '/help': typeof HelpRoute
+  '/prescriptions': typeof PrescriptionsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/resources': typeof ResourcesRoute
+  '/returns-policy': typeof ReturnsPolicyRoute
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
+  '/warranty': typeof WarrantyRoute
+  '/products_/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
+  '/products_/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
+  '/products_/test-product-alpha': typeof ProductsTestProductAlphaRoute
+  '/products_/test-product-beta': typeof ProductsTestProductBetaRoute
+  '/products_/test-product-discounted': typeof ProductsTestProductDiscountedRoute
+  '/products_/test-product-featured': typeof ProductsTestProductFeaturedRoute
+  '/products_/test-product-in-stock': typeof ProductsTestProductInStockRoute
+  '/products_/test-product-long-text': typeof ProductsTestProductLongTextRoute
+  '/products_/test-product-low-stock': typeof ProductsTestProductLowStockRoute
+  '/products_/test-product-no-image': typeof ProductsTestProductNoImageRoute
+  '/products_/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources_/test-article-caretips': typeof ResourcesTestArticleCaretipsRoute
+  '/resources_/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
+  '/resources_/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
+  '/resources_/test-article-fitguide': typeof ResourcesTestArticleFitguideRoute
+  '/resources_/test-article-framematerial': typeof ResourcesTestArticleFramematerialRoute
+  '/resources_/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
+  '/resources_/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
+  '/resources_/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about-us' | '/frequently-asked-questions' | '/resources' | '/store'
+    | '/'
+    | '/about-us'
+    | '/auth'
+    | '/cart'
+    | '/contact-us'
+    | '/frequently-asked-questions'
+    | '/help'
+    | '/prescriptions'
+    | '/privacy-policy'
+    | '/resources'
+    | '/returns-policy'
+    | '/store'
+    | '/terms'
+    | '/warranty'
+    | '/products/gavyn-sunnies-602600'
+    | '/products/quavo-frames-824191'
+    | '/products/test-product-alpha'
+    | '/products/test-product-beta'
+    | '/products/test-product-discounted'
+    | '/products/test-product-featured'
+    | '/products/test-product-in-stock'
+    | '/products/test-product-long-text'
+    | '/products/test-product-low-stock'
+    | '/products/test-product-no-image'
+    | '/products/test-product-variants'
+    | '/resources/test-article-caretips'
+    | '/resources/test-article-eyehealth'
+    | '/resources/test-article-faceshape'
+    | '/resources/test-article-fitguide'
+    | '/resources/test-article-framematerial'
+    | '/resources/test-article-framesize'
+    | '/resources/test-article-lensguide'
+    | '/resources/test-article-search-laravel'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/about-us' | '/frequently-asked-questions' | '/resources' | '/store'
+    | '/'
+    | '/about-us'
+    | '/auth'
+    | '/cart'
+    | '/contact-us'
+    | '/frequently-asked-questions'
+    | '/help'
+    | '/prescriptions'
+    | '/privacy-policy'
+    | '/resources'
+    | '/returns-policy'
+    | '/store'
+    | '/terms'
+    | '/warranty'
+    | '/products/gavyn-sunnies-602600'
+    | '/products/quavo-frames-824191'
+    | '/products/test-product-alpha'
+    | '/products/test-product-beta'
+    | '/products/test-product-discounted'
+    | '/products/test-product-featured'
+    | '/products/test-product-in-stock'
+    | '/products/test-product-long-text'
+    | '/products/test-product-low-stock'
+    | '/products/test-product-no-image'
+    | '/products/test-product-variants'
+    | '/resources/test-article-caretips'
+    | '/resources/test-article-eyehealth'
+    | '/resources/test-article-faceshape'
+    | '/resources/test-article-fitguide'
+    | '/resources/test-article-framematerial'
+    | '/resources/test-article-framesize'
+    | '/resources/test-article-lensguide'
+    | '/resources/test-article-search-laravel'
   id:
     | '__root__'
     | '/'
     | '/about-us'
+    | '/auth'
+    | '/cart'
+    | '/contact-us'
     | '/frequently-asked-questions'
+    | '/help'
+    | '/prescriptions'
+    | '/privacy-policy'
     | '/resources'
+    | '/returns-policy'
     | '/store'
+    | '/terms'
+    | '/warranty'
+    | '/products_/gavyn-sunnies-602600'
+    | '/products_/quavo-frames-824191'
+    | '/products_/test-product-alpha'
+    | '/products_/test-product-beta'
+    | '/products_/test-product-discounted'
+    | '/products_/test-product-featured'
+    | '/products_/test-product-in-stock'
+    | '/products_/test-product-long-text'
+    | '/products_/test-product-low-stock'
+    | '/products_/test-product-no-image'
+    | '/products_/test-product-variants'
+    | '/resources_/test-article-caretips'
+    | '/resources_/test-article-eyehealth'
+    | '/resources_/test-article-faceshape'
+    | '/resources_/test-article-fitguide'
+    | '/resources_/test-article-framematerial'
+    | '/resources_/test-article-framesize'
+    | '/resources_/test-article-lensguide'
+    | '/resources_/test-article-search-laravel'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
+  AuthRoute: typeof AuthRoute
+  CartRoute: typeof CartRoute
+  ContactUsRoute: typeof ContactUsRoute
   FrequentlyAskedQuestionsRoute: typeof FrequentlyAskedQuestionsRoute
+  HelpRoute: typeof HelpRoute
+  PrescriptionsRoute: typeof PrescriptionsRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ResourcesRoute: typeof ResourcesRoute
+  ReturnsPolicyRoute: typeof ReturnsPolicyRoute
   StoreRoute: typeof StoreRoute
+  TermsRoute: typeof TermsRoute
+  WarrantyRoute: typeof WarrantyRoute
+  ProductsGavynSunnies602600Route: typeof ProductsGavynSunnies602600Route
+  ProductsQuavoFrames824191Route: typeof ProductsQuavoFrames824191Route
+  ProductsTestProductAlphaRoute: typeof ProductsTestProductAlphaRoute
+  ProductsTestProductBetaRoute: typeof ProductsTestProductBetaRoute
+  ProductsTestProductDiscountedRoute: typeof ProductsTestProductDiscountedRoute
+  ProductsTestProductFeaturedRoute: typeof ProductsTestProductFeaturedRoute
+  ProductsTestProductInStockRoute: typeof ProductsTestProductInStockRoute
+  ProductsTestProductLongTextRoute: typeof ProductsTestProductLongTextRoute
+  ProductsTestProductLowStockRoute: typeof ProductsTestProductLowStockRoute
+  ProductsTestProductNoImageRoute: typeof ProductsTestProductNoImageRoute
+  ProductsTestProductVariantsRoute: typeof ProductsTestProductVariantsRoute
+  ResourcesTestArticleCaretipsRoute: typeof ResourcesTestArticleCaretipsRoute
+  ResourcesTestArticleEyehealthRoute: typeof ResourcesTestArticleEyehealthRoute
+  ResourcesTestArticleFaceshapeRoute: typeof ResourcesTestArticleFaceshapeRoute
+  ResourcesTestArticleFitguideRoute: typeof ResourcesTestArticleFitguideRoute
+  ResourcesTestArticleFramematerialRoute: typeof ResourcesTestArticleFramematerialRoute
+  ResourcesTestArticleFramesizeRoute: typeof ResourcesTestArticleFramesizeRoute
+  ResourcesTestArticleLensguideRoute: typeof ResourcesTestArticleLensguideRoute
+  ResourcesTestArticleSearchLaravelRoute: typeof ResourcesTestArticleSearchLaravelRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -104,11 +494,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/frequently-asked-questions': {
       id: '/frequently-asked-questions'
       path: '/frequently-asked-questions'
       fullPath: '/frequently-asked-questions'
       preLoaderRoute: typeof FrequentlyAskedQuestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prescriptions': {
+      id: '/prescriptions'
+      path: '/prescriptions'
+      fullPath: '/prescriptions'
+      preLoaderRoute: typeof PrescriptionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -118,11 +550,165 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/returns-policy': {
+      id: '/returns-policy'
+      path: '/returns-policy'
+      fullPath: '/returns-policy'
+      preLoaderRoute: typeof ReturnsPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/store': {
       id: '/store'
       path: '/store'
       fullPath: '/store'
       preLoaderRoute: typeof StoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/warranty': {
+      id: '/warranty'
+      path: '/warranty'
+      fullPath: '/warranty'
+      preLoaderRoute: typeof WarrantyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/gavyn-sunnies-602600': {
+      id: '/products_/gavyn-sunnies-602600'
+      path: '/products/gavyn-sunnies-602600'
+      fullPath: '/products/gavyn-sunnies-602600'
+      preLoaderRoute: typeof ProductsGavynSunnies602600RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/quavo-frames-824191': {
+      id: '/products_/quavo-frames-824191'
+      path: '/products/quavo-frames-824191'
+      fullPath: '/products/quavo-frames-824191'
+      preLoaderRoute: typeof ProductsQuavoFrames824191RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-alpha': {
+      id: '/products_/test-product-alpha'
+      path: '/products/test-product-alpha'
+      fullPath: '/products/test-product-alpha'
+      preLoaderRoute: typeof ProductsTestProductAlphaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-beta': {
+      id: '/products_/test-product-beta'
+      path: '/products/test-product-beta'
+      fullPath: '/products/test-product-beta'
+      preLoaderRoute: typeof ProductsTestProductBetaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-discounted': {
+      id: '/products_/test-product-discounted'
+      path: '/products/test-product-discounted'
+      fullPath: '/products/test-product-discounted'
+      preLoaderRoute: typeof ProductsTestProductDiscountedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-featured': {
+      id: '/products_/test-product-featured'
+      path: '/products/test-product-featured'
+      fullPath: '/products/test-product-featured'
+      preLoaderRoute: typeof ProductsTestProductFeaturedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-in-stock': {
+      id: '/products_/test-product-in-stock'
+      path: '/products/test-product-in-stock'
+      fullPath: '/products/test-product-in-stock'
+      preLoaderRoute: typeof ProductsTestProductInStockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-long-text': {
+      id: '/products_/test-product-long-text'
+      path: '/products/test-product-long-text'
+      fullPath: '/products/test-product-long-text'
+      preLoaderRoute: typeof ProductsTestProductLongTextRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-low-stock': {
+      id: '/products_/test-product-low-stock'
+      path: '/products/test-product-low-stock'
+      fullPath: '/products/test-product-low-stock'
+      preLoaderRoute: typeof ProductsTestProductLowStockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-no-image': {
+      id: '/products_/test-product-no-image'
+      path: '/products/test-product-no-image'
+      fullPath: '/products/test-product-no-image'
+      preLoaderRoute: typeof ProductsTestProductNoImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products_/test-product-variants': {
+      id: '/products_/test-product-variants'
+      path: '/products/test-product-variants'
+      fullPath: '/products/test-product-variants'
+      preLoaderRoute: typeof ProductsTestProductVariantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-caretips': {
+      id: '/resources_/test-article-caretips'
+      path: '/resources/test-article-caretips'
+      fullPath: '/resources/test-article-caretips'
+      preLoaderRoute: typeof ResourcesTestArticleCaretipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-eyehealth': {
+      id: '/resources_/test-article-eyehealth'
+      path: '/resources/test-article-eyehealth'
+      fullPath: '/resources/test-article-eyehealth'
+      preLoaderRoute: typeof ResourcesTestArticleEyehealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-faceshape': {
+      id: '/resources_/test-article-faceshape'
+      path: '/resources/test-article-faceshape'
+      fullPath: '/resources/test-article-faceshape'
+      preLoaderRoute: typeof ResourcesTestArticleFaceshapeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-fitguide': {
+      id: '/resources_/test-article-fitguide'
+      path: '/resources/test-article-fitguide'
+      fullPath: '/resources/test-article-fitguide'
+      preLoaderRoute: typeof ResourcesTestArticleFitguideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-framematerial': {
+      id: '/resources_/test-article-framematerial'
+      path: '/resources/test-article-framematerial'
+      fullPath: '/resources/test-article-framematerial'
+      preLoaderRoute: typeof ResourcesTestArticleFramematerialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-framesize': {
+      id: '/resources_/test-article-framesize'
+      path: '/resources/test-article-framesize'
+      fullPath: '/resources/test-article-framesize'
+      preLoaderRoute: typeof ResourcesTestArticleFramesizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-lensguide': {
+      id: '/resources_/test-article-lensguide'
+      path: '/resources/test-article-lensguide'
+      fullPath: '/resources/test-article-lensguide'
+      preLoaderRoute: typeof ResourcesTestArticleLensguideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/test-article-search-laravel': {
+      id: '/resources_/test-article-search-laravel'
+      path: '/resources/test-article-search-laravel'
+      fullPath: '/resources/test-article-search-laravel'
+      preLoaderRoute: typeof ResourcesTestArticleSearchLaravelRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -131,9 +717,39 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
+  AuthRoute: AuthRoute,
+  CartRoute: CartRoute,
+  ContactUsRoute: ContactUsRoute,
   FrequentlyAskedQuestionsRoute: FrequentlyAskedQuestionsRoute,
+  HelpRoute: HelpRoute,
+  PrescriptionsRoute: PrescriptionsRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ResourcesRoute: ResourcesRoute,
+  ReturnsPolicyRoute: ReturnsPolicyRoute,
   StoreRoute: StoreRoute,
+  TermsRoute: TermsRoute,
+  WarrantyRoute: WarrantyRoute,
+  ProductsGavynSunnies602600Route: ProductsGavynSunnies602600Route,
+  ProductsQuavoFrames824191Route: ProductsQuavoFrames824191Route,
+  ProductsTestProductAlphaRoute: ProductsTestProductAlphaRoute,
+  ProductsTestProductBetaRoute: ProductsTestProductBetaRoute,
+  ProductsTestProductDiscountedRoute: ProductsTestProductDiscountedRoute,
+  ProductsTestProductFeaturedRoute: ProductsTestProductFeaturedRoute,
+  ProductsTestProductInStockRoute: ProductsTestProductInStockRoute,
+  ProductsTestProductLongTextRoute: ProductsTestProductLongTextRoute,
+  ProductsTestProductLowStockRoute: ProductsTestProductLowStockRoute,
+  ProductsTestProductNoImageRoute: ProductsTestProductNoImageRoute,
+  ProductsTestProductVariantsRoute: ProductsTestProductVariantsRoute,
+  ResourcesTestArticleCaretipsRoute: ResourcesTestArticleCaretipsRoute,
+  ResourcesTestArticleEyehealthRoute: ResourcesTestArticleEyehealthRoute,
+  ResourcesTestArticleFaceshapeRoute: ResourcesTestArticleFaceshapeRoute,
+  ResourcesTestArticleFitguideRoute: ResourcesTestArticleFitguideRoute,
+  ResourcesTestArticleFramematerialRoute:
+    ResourcesTestArticleFramematerialRoute,
+  ResourcesTestArticleFramesizeRoute: ResourcesTestArticleFramesizeRoute,
+  ResourcesTestArticleLensguideRoute: ResourcesTestArticleLensguideRoute,
+  ResourcesTestArticleSearchLaravelRoute:
+    ResourcesTestArticleSearchLaravelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
