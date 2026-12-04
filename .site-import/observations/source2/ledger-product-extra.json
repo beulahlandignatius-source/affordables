@@ -1,0 +1,224 @@
+[
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "desktop",
+  "control": "initial tabs/panels/variants",
+  "observed": {
+   "tabs": [
+    [
+     "Description",
+     "active",
+     "bits-c19",
+     "bits-c21"
+    ],
+    [
+     "FAQs",
+     "inactive",
+     "bits-c20",
+     "bits-c23"
+    ]
+   ],
+   "panels": [
+    [
+     "bits-c21",
+     "bits-c19",
+     false,
+     "Test Product Discounted is a seeded test product. These lightweight frames are b"
+    ],
+    [
+     "bits-c22",
+     null,
+     true,
+     "Product Details Brand Aspen Frame Material  Frame Type  Gender Unisex Sizing Fra"
+    ],
+    [
+     "bits-c23",
+     "bits-c20",
+     true,
+     ""
+    ]
+   ],
+   "thumbs": 1,
+   "pressed": [
+    [
+     "black",
+     "false",
+     false
+    ]
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "desktop",
+  "control": "More sharing options",
+  "observed": {
+   "items": "Copy link\nShare on Telegram\nShare on LinkedIn\nShare on Wechat\nShare on Messenger",
+   "box": {
+    "x": 1136,
+    "y": 945,
+    "width": 128,
+    "height": 234
+   }
+  },
+  "screenshot": "source2/test-product-discounted-desktop-share.png"
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "desktop",
+  "control": "variant chip click",
+  "observed": {
+   "before": "false",
+   "after": "true",
+   "selected": "Selected variant:",
+   "url": "https://v0.affordablesgh.com/products/test-product-discounted"
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "desktop",
+  "control": "Similar Products carousel",
+  "observed": {
+   "slides": 6,
+   "next_disabled": false,
+   "prev_disabled": true,
+   "links": [
+    "/products/test-product-low-stock",
+    "/products/test-product-no-image",
+    "/products/test-product-variants",
+    "/products/test-product-long-text",
+    "/products/test-product-in-stock",
+    "/products/test-product-featured"
+   ],
+   "after_next": {
+    "prev_disabled": false,
+    "transform": "matrix(1, 0, 0, 1, -145.83, 0)"
+   }
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "desktop",
+  "control": "Write a Review",
+  "observed": {
+   "url": "https://v0.affordablesgh.com/products/test-product-discounted",
+   "dialogs": 1,
+   "dialog_text": "Write a Review\nShare your experience with this product\nYour Rating *\nClick to rate\nTitle\nYour Review\n\n0/2000 characters\n\nAdd Photos (optional, max 5) Add Photo (0/5)\nSubmit anonymously\nCancel\nSubmit Review\nClose"
+  },
+  "screenshot": "source2/test-product-discounted-desktop-review.png"
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "phone",
+  "control": "initial tabs/panels/variants",
+  "observed": {
+   "tabs": [
+    [
+     "Description",
+     "active",
+     "bits-c19",
+     "bits-c21"
+    ],
+    [
+     "FAQs",
+     "inactive",
+     "bits-c20",
+     "bits-c23"
+    ]
+   ],
+   "panels": [
+    [
+     "bits-c21",
+     "bits-c19",
+     false,
+     "Test Product Discounted is a seeded test product. These lightweight frames are b"
+    ],
+    [
+     "bits-c22",
+     null,
+     true,
+     "Product Details Brand Aspen Frame Material  Frame Type  Gender Unisex Sizing Fra"
+    ],
+    [
+     "bits-c23",
+     "bits-c20",
+     true,
+     ""
+    ]
+   ],
+   "thumbs": 1,
+   "pressed": [
+    [
+     "black",
+     "false",
+     false
+    ]
+   ]
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "phone",
+  "control": "More sharing options",
+  "observed": {
+   "items": "Copy link\nShare on Telegram\nShare on LinkedIn\nShare on Wechat\nShare on Messenger",
+   "box": {
+    "x": 246,
+    "y": 444,
+    "width": 128,
+    "height": 234
+   }
+  },
+  "screenshot": "source2/test-product-discounted-phone-share.png"
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "phone",
+  "control": "variant chip click",
+  "observed": {
+   "before": "false",
+   "after": "true",
+   "selected": "Selected variant:",
+   "url": "https://v0.affordablesgh.com/products/test-product-discounted"
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "phone",
+  "control": "Similar Products carousel",
+  "observed": {
+   "slides": 6,
+   "next_disabled": false,
+   "prev_disabled": true,
+   "links": [
+    "/products/test-product-low-stock",
+    "/products/test-product-no-image",
+    "/products/test-product-variants",
+    "/products/test-product-long-text",
+    "/products/test-product-in-stock",
+    "/products/test-product-featured"
+   ],
+   "after_next": {
+    "prev_disabled": false,
+    "transform": "matrix(1, 0, 0, 1, -373.51, 0)"
+   }
+  },
+  "screenshot": null
+ },
+ {
+  "route": "/products/test-product-discounted",
+  "viewport": "phone",
+  "control": "Write a Review",
+  "observed": {
+   "url": "https://v0.affordablesgh.com/products/test-product-discounted",
+   "dialogs": 1,
+   "dialog_text": "Write a Review\nShare your experience with this product\nYour Rating *\nClick to rate\nTitle\nYour Review\n\n0/2000 characters\n\nAdd Photos (optional, max 5) Add Photo (0/5)\nSubmit anonymously\nCancel\nSubmit Review\nClose"
+  },
+  "screenshot": "source2/test-product-discounted-phone-review.png"
+ }
+]
