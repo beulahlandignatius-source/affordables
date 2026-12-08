@@ -1,1407 +1,1344 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, MouseEvent, TouchEvent } from "react";
+import { useRef } from "react";
 import { useEffect } from "react";
 import { Fragment } from "react";
 import { useState } from "react";
-import { useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import capturedCSS from "../styles/captured.css?raw";
+import capturedCSS from "../styles/pages/index.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Customer Reviews — Affordables" }] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  head: () => ({ meta: [{ title: "AffordablesGH — Premium Eyewear in Ghana" }, { name: "description", content: "Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions." }, { property: "og:title", content: "AffordablesGH — Premium Eyewear in Ghana" }, { property: "og:description", content: "Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 
 function Index() {
-  const [openMenu0, setOpenMenu0] = useState(null as string | null);
-  const menuRoot0 = useRef<Element | null>(null);
-  const [activeSlide2, setActiveSlide2] = useState(1);
-  useEffect(() => {
-    if (!openMenu0) return;
-    const closeOutside = (event: MouseEvent) => {
-      if (event.target instanceof Node && ![menuRoot0.current].some(root => root?.contains(event.target as Node))) setOpenMenu0(null);
-    };
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpenMenu0(null); };
-    document.addEventListener("click", closeOutside);
-    document.addEventListener("keydown", closeOnEscape);
-    return () => { document.removeEventListener("click", closeOutside); document.removeEventListener("keydown", closeOnEscape); };
-  }, [openMenu0]);
+  const [activeSlide0, setActiveSlide0] = useState(0);
   useImportedLayout();
+  const heroTouch = useRef<number | null>(null);
+  const { menuOpen, onMenuToggle, onSearch, onHelp, overlay, closeOverlay, promoOpen, onPromoClose } = useImportedChrome();
   const carouselContent0 = (<>
-{activeSlide2 === 0 && <Fragment key={0}>
-<section aria-label="Notifications alt+T" tabIndex={-1} aria-live="polite" aria-relevant="additions text" aria-atomic="false" className={"svelte-nbs0zk"} />
-<div className={"\x66lex \x6din-h-screen \x66lex-col \x62g-white \x64ark:\x62g-stone-950"}>
-  <div data-website-chrome="" className={"\x72elative \x6dt-20 \x2dmb-15 \x62g-primary \x70x-4 \x70y-2 \x74ext-primary-foreground"}>
-    <div className={"\x63ontainer \x6dx-auto \x66lex \x69tems-center \x6austify-center \x67ap-4 \x74ext-center \x74ext-sm \x66ont-medium \x73m:\x74ext-base"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-megaphone \x68idden \x68-5 \x77-5 \x73m:\x62lock"}><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /><path d="M8 6v8" /></svg> <span>5% off everything this season Use code <strong className={"\x6dx-1 \x72ounded \x62g-white/\x320 \x70x-1.\x35 \x70y-0.\x35 \x66ont-black \x74racking-wider \x75ppercase"}>TESTPROMO</strong> for
-        5% off!</span> <a className={"\x6dl-2 \x75nderline \x68over:\x74ext-white/\x380"} href="/promotions">Details</a></div>
-    <button onClick={event => { event.preventDefault(); event.stopPropagation(); setActiveSlide2(index => (index + 1 + 4) % 4); }} className={"\x61bsolute \x74op-1/\x32 \x72ight-2 \x2dtranslate-y-1/\x32 \x72ounded-full \x70-1 \x68over:\x62g-white/\x310"}>
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-x \x68-4 \x77-4"}>
-        <path d="M18 6 6 18" />
-        <path d="m6 6 12 12" />
-      </svg>
-    </button>
+<Fragment key={0}>
+<div className={"\x6fverflow-hidden"}>
+  <div className={"\x66lex \x2dml-4" + " transition-transform duration-500 ease-out motion-reduce:transition-none"} style={{ transform: `translate3d(${-activeSlide0 * 100}%, 0px, 0px)` }}>
+    <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x77-full"} style={{ transform: "translate3d(0px, 0px, 0px)" }} key="ac4c1-2-4">
+      <div className={"\x72elative \x66lex \x61spect-video \x77-full \x69tems-center \x6fverflow-hidden \x62g-cover \x62g-left \x62g-no-repeat \x32xl:\x62g-center \x33xl:\x6dax-h-[\x350vh] \x33xl:\x62g-size-[\x385vw] \x34xl:\x6dax-h-[\x340vh] \x34xl:\x62g-size-[\x370vw] \x64ark:\x62rightness-70 \x64ark:\x63ontrast-105"} style={{ backgroundImage: "url(\"/site-assets/169ad6e79a7f5281.jpg\")" }}>
+        <div className={"\x61bsolute \x69nset-0 \x62g-black/\x330"} />
+        <div className={"\x72elative \x7a-20 \x63ontainer \x6dx-auto \x70x-4"}>
+          <div className={"\x61nimate-fade-up \x6dax-w-xl \x74ext-white"}>
+            <div className={"\x6db-6 \x69nline-block \x72ounded-full \x62g-white/\x320 \x70x-4 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-white \x62ackdrop-blur-xs"}>With blue light protection</div>
+            <h1 className={"\x6db-6 \x74ext-4xl \x6ceading-tight \x66ont-bold \x6dd:\x74ext-5xl \x6cg:\x74ext-6xl"}>Cihan Frames</h1>
+            <p className={"\x6db-8 \x6dax-w-md \x74ext-lg \x74ext-white/\x380"}>Protects your eye from harmful blue light rays in style</p>
+            <div className={"\x66lex \x66lex-wrap \x67ap-4"}>
+              <a className={"\x66lex \x69tems-center \x72ounded-full \x62g-white \x70x-6 \x70y-3 \x66ont-medium \x74ext-primary \x74ransition-all \x64uration-300 \x68over:\x73hadow-lg \x68over:\x73hadow-white/\x320 \x61ctive:\x73cale-95 \x64ark:\x62g-gray-700"} href="https://affordablesgh.com/shop">Shop Now <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x6dl-2"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+              <a className={"\x72ounded-full \x62order \x62order-white/\x350 \x70x-6 \x70y-3 \x74ext-white \x74ransition-colors \x64uration-300 \x68over:\x62order-white \x68over:\x62g-white/\x310"} href="/frequently-asked-questions">Find out more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x77-full"} key="bcce3-2-4">
+      <div className={"\x72elative \x66lex \x61spect-video \x77-full \x69tems-center \x6fverflow-hidden \x62g-cover \x62g-left \x62g-no-repeat \x32xl:\x62g-center \x33xl:\x6dax-h-[\x350vh] \x33xl:\x62g-size-[\x385vw] \x34xl:\x6dax-h-[\x340vh] \x34xl:\x62g-size-[\x370vw] \x64ark:\x62rightness-70 \x64ark:\x63ontrast-105"} style={{ backgroundImage: "url(\"/site-assets/25c799d1c7f14b6d.png\")" }}>
+        <div className={"\x61bsolute \x69nset-0 \x62g-black/\x330"} />
+        <div className={"\x72elative \x7a-20 \x63ontainer \x6dx-auto \x70x-4"}>
+          <div className={"\x61nimate-fade-up \x6dax-w-xl \x74ext-white"}>
+            <div className={"\x6db-6 \x69nline-block \x72ounded-full \x62g-white/\x320 \x70x-4 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-white \x62ackdrop-blur-xs"}>Test</div>
+            <h1 className={"\x6db-6 \x74ext-4xl \x6ceading-tight \x66ont-bold \x6dd:\x74ext-5xl \x6cg:\x74ext-6xl"}>Test Slide Large 1</h1>
+            <p className={"\x6db-8 \x6dax-w-md \x74ext-lg \x74ext-white/\x380"}>Seeded test slide.</p>
+            <div className={"\x66lex \x66lex-wrap \x67ap-4"}>
+              <a className={"\x66lex \x69tems-center \x72ounded-full \x62g-white \x70x-6 \x70y-3 \x66ont-medium \x74ext-primary \x74ransition-all \x64uration-300 \x68over:\x73hadow-lg \x68over:\x73hadow-white/\x320 \x61ctive:\x73cale-95 \x64ark:\x62g-gray-700"} href="/store">Shop now <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x6dl-2"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+              <a className={"\x72ounded-full \x62order \x62order-white/\x350 \x70x-6 \x70y-3 \x74ext-white \x74ransition-colors \x64uration-300 \x68over:\x62order-white \x68over:\x62g-white/\x310"} href="/frequently-asked-questions">Find out more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x77-full"} key="f78a4-2-4">
+      <div className={"\x72elative \x66lex \x61spect-video \x77-full \x69tems-center \x6fverflow-hidden \x62g-cover \x62g-left \x62g-no-repeat \x32xl:\x62g-center \x33xl:\x6dax-h-[\x350vh] \x33xl:\x62g-size-[\x385vw] \x34xl:\x6dax-h-[\x340vh] \x34xl:\x62g-size-[\x370vw] \x64ark:\x62rightness-70 \x64ark:\x63ontrast-105"} style={{ backgroundImage: "url(\"/site-assets/25c799d1c7f14b6d.png\")" }}>
+        <div className={"\x61bsolute \x69nset-0 \x62g-black/\x330"} />
+        <div className={"\x72elative \x7a-20 \x63ontainer \x6dx-auto \x70x-4"}>
+          <div className={"\x61nimate-fade-up \x6dax-w-xl \x74ext-white"}>
+            <div className={"\x6db-6 \x69nline-block \x72ounded-full \x62g-white/\x320 \x70x-4 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-white \x62ackdrop-blur-xs"}>Test</div>
+            <h1 className={"\x6db-6 \x74ext-4xl \x6ceading-tight \x66ont-bold \x6dd:\x74ext-5xl \x6cg:\x74ext-6xl"}>Test Slide Large 2</h1>
+            <p className={"\x6db-8 \x6dax-w-md \x74ext-lg \x74ext-white/\x380"}>Seeded test slide.</p>
+            <div className={"\x66lex \x66lex-wrap \x67ap-4"}>
+              <a className={"\x66lex \x69tems-center \x72ounded-full \x62g-white \x70x-6 \x70y-3 \x66ont-medium \x74ext-primary \x74ransition-all \x64uration-300 \x68over:\x73hadow-lg \x68over:\x73hadow-white/\x320 \x61ctive:\x73cale-95 \x64ark:\x62g-gray-700"} href="/store">Shop now <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x6dl-2"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+              <a className={"\x72ounded-full \x62order \x62order-white/\x350 \x70x-6 \x70y-3 \x74ext-white \x74ransition-colors \x64uration-300 \x68over:\x62order-white \x68over:\x62g-white/\x310"} href="/frequently-asked-questions">Find out more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x77-full"} key="ad4e5-2-4">
+      <div className={"\x72elative \x66lex \x61spect-video \x77-full \x69tems-center \x6fverflow-hidden \x62g-cover \x62g-left \x62g-no-repeat \x32xl:\x62g-center \x33xl:\x6dax-h-[\x350vh] \x33xl:\x62g-size-[\x385vw] \x34xl:\x6dax-h-[\x340vh] \x34xl:\x62g-size-[\x370vw] \x64ark:\x62rightness-70 \x64ark:\x63ontrast-105"} style={{ backgroundImage: "url(\"/site-assets/25c799d1c7f14b6d.png\")" }}>
+        <div className={"\x61bsolute \x69nset-0 \x62g-black/\x330"} />
+        <div className={"\x72elative \x7a-20 \x63ontainer \x6dx-auto \x70x-4"}>
+          <div className={"\x61nimate-fade-up \x6dax-w-xl \x74ext-white"}>
+            <div className={"\x6db-6 \x69nline-block \x72ounded-full \x62g-white/\x320 \x70x-4 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-white \x62ackdrop-blur-xs"}>Test</div>
+            <h1 className={"\x6db-6 \x74ext-4xl \x6ceading-tight \x66ont-bold \x6dd:\x74ext-5xl \x6cg:\x74ext-6xl"}>Test Slide Large 3</h1>
+            <p className={"\x6db-8 \x6dax-w-md \x74ext-lg \x74ext-white/\x380"}>Seeded test slide.</p>
+            <div className={"\x66lex \x66lex-wrap \x67ap-4"}>
+              <a className={"\x66lex \x69tems-center \x72ounded-full \x62g-white \x70x-6 \x70y-3 \x66ont-medium \x74ext-primary \x74ransition-all \x64uration-300 \x68over:\x73hadow-lg \x68over:\x73hadow-white/\x320 \x61ctive:\x73cale-95 \x64ark:\x62g-gray-700"} href="/store">Shop now <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x6dl-2"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+              <a className={"\x72ounded-full \x62order \x62order-white/\x350 \x70x-6 \x70y-3 \x74ext-white \x74ransition-colors \x64uration-300 \x68over:\x62order-white \x68over:\x62g-white/\x310"} href="/frequently-asked-questions">Find out more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <header data-website-chrome="" className={"app-fixed-top \x66ixed \x74op-0 \x72ight-0 \x6ceft-0 \x7a-50 \x6din-h-20 \x74ransition-[\x68eight] \x64uration-300  \x62g-black/\x330 \x70y-5 \x74ext-white \x62ackdrop-blur-xs"} style={{ height: "80px" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":648},\"mobile\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":633}}"}>
-    <div className={"\x63ontainer \x6dx-auto \x66lex \x69tems-center \x6austify-between \x70x-4"}>
-      <a className={"\x66lex-none \x74ext-xl \x66ont-semibold \x66ocus:\x6fpacity-80 \x66ocus:\x6futline-hidden \x64ark:\x74ext-white \x7a-50"} href="/">
-        <picture>
-          <source type="image/avif" srcSet="/site-assets/7f38a3fb73c96b23.avif 450w" />
-          <source type="image/webp" srcSet="/site-assets/b74577a7185781b7.webp 450w" />
-          <img className={"\x68-10 \x77-auto"} alt="AffordablesGH Logo" width="450" height="149" src="/site-assets/abf5dda42406b644.png" />
-        </picture>
-      </a>
-      <nav className={"\x68idden \x69tems-center \x73pace-x-8 \x6dd:\x66lex"}><a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/">Home</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/store">Shop</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/virtual-try-on">Virtual try-on</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/resources">Resources</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/frequently-asked-questions">FAQ</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/about-us">About</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/contact-us">Contact</a></nav>
-      <div className={"\x68idden \x69tems-center \x73pace-x-4 \x6dd:\x66lex"}><button type="button" aria-label="Search" title="Search (Ctrl+K)" className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"}><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button> <a className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"} href="/auth" title="Sign in"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-user \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>{" "}<span className={"\x73r-only"}>Sign in</span></a>  <a className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x72elative \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"} href="/cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>{" "}</a> <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x73hadow-xs \x73ize-9 group \x62g-transparent [&\x5fsvg]:\x73ize-[\x31.\x33rem] \x72ounded-full \x70-2 \x74ext-white \x68over:\x62g-white/\x315 \x74ransition-colors"} type="button" id="bits-s1" aria-haspopup="dialog" aria-expanded="false" data-state="closed" aria-label="Appearance: Auto" title="Appearance: Auto" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"dark:bg-transparent\",\"dark:hover:bg-white/10\",\"text-primary\",\"hover:bg-black/10\"],\"removed\":[\"text-white\",\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"dark:bg-transparent\",\"dark:hover:bg-white/10\",\"text-primary\",\"hover:bg-black/10\"],\"removed\":[\"text-white\",\"hover:bg-white/15\"],\"threshold\":633}}"}>{" "}<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-sun \x68-[\x31.\x32rem] \x77-[\x31.\x32rem] \x73cale-100 \x72otate-0 \x73troke-white \x67roup-hover:\x73troke-white \x73troke-2 \x74ransition-all \x64ark:\x73cale-0 \x64ark:\x2drotate-90"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":633}}"}><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>{" "}<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-moon \x61bsolute \x68-[\x31.\x32rem] \x77-[\x31.\x32rem] \x73cale-0 \x72otate-90 \x73troke-white \x67roup-hover:\x73troke-white \x74ransition-all \x64ark:\x73cale-100 \x64ark:\x72otate-0"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":633}}"}><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button> </div>
-      <button className={"\x7a-50 \x72ounded-full \x70-2 \x6dd:\x68idden \x68over:\x62g-white/\x315 \x74ransition-colors"} aria-label="Open menu" aria-expanded="false" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-gray-800/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-gray-800/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-menu \x74ext-white"}>
-          <path d="M4 5h16" />
-          <path d="M4 12h16" />
-          <path d="M4 19h16" />
-        </svg>
-      </button>
-    </div>
-  </header>
-  <main data-app-page-main="" className={"\x67row"}>
-    <div className={"\x68idden"}>[object Object]
-      </div>
-    <div className={"\x63ontainer \x6dx-auto \x6dax-w-4xl \x70x-4 \x70y-8"}>
-      <section className={"\x6db-8 \x72ounded-lg \x62g-gray-50 \x70-6"}>
-        <div className={"\x67rid \x67ap-6 \x6dd:\x67rid-cols-2"}>
-          <div className={"\x66lex \x66lex-col \x69tems-center \x6austify-center \x74ext-center"}>
-            <div className={"\x66lex \x66lex-col \x67ap-6 \x72ounded-lg \x62g-gray-50 \x70-6"}>
-              <div className={"\x66lex \x66lex-col \x69tems-center \x67ap-2 \x74ext-center \x73m:\x69tems-start \x73m:\x74ext-left"}>
-                <div className={"\x74ext-3xl \x66ont-bold"}>4.0</div>
-                <div className={"\x66lex \x67ap-0.\x35"}>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-transparent \x74ext-gray-300"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                </div>
-                <div className={"\x74ext-sm \x74ext-gray-500"}>1
-        review</div>
-              </div>
-              <div className={"\x66lex-1"}>
-                <h4 className={"\x6db-3 \x74ext-sm \x66ont-medium"}>Rating Distribution</h4>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>5 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>4 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "100%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>1</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>3 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>2 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>1 star</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div className={"\x66lex \x66lex-col \x67ap-2 "}>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 5 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>5 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 4 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>4 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "100%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>1</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(100%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 3 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>3 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 2 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>2 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 1 star"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>1 star</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className={"\x6db-6 \x66lex \x69tems-center \x6austify-between"}>
-        <h2 className={"\x74ext-xl \x66ont-semibold"}>Customer Reviews</h2>
-        <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x72ounded-md \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-primary \x74ext-primary-foreground \x73hadow-xs \x68over:\x62g-primary/\x390 \x68-9 \x70x-4 \x70y-2 \x68as-[>\x73vg]:\x70x-3"} type="button"> Write a Review</button>
-      </div>
-      <div className={"\x6db-6 \x66lex \x66lex-wrap \x69tems-center \x67ap-4"}>
-        <div className={"\x66lex \x69tems-center \x67ap-2"}>
-          <label className={"\x66ont-medium \x70eer-disabled:\x63ursor-not-allowed \x70eer-disabled:\x6fpacity-70 \x74ext-sm \x74ext-gray-500"} id="bits-c10">Sort by:</label>
-          <div className={"bb-custom-select-container bb-customSelect"}>
-            <span className={"bb-custom-select-opener"} role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-XRbMg-panel" aria-activedescendant="bb-customSelect-XRbMg-selectedOption" tabIndex={0}>
-              <span>Newest First</span>
-            </span>
-            <select className={"\x72ounded-md \x62order \x62order-gray-300 \x70x-3 \x70y-1.\x35 \x74ext-sm"} tabIndex={-1} defaultValue="newest">
-              <option value="newest">Newest First</option>
-              <option value="highest_rated">Highest Rated</option>
-              <option value="most_helpful">Most Helpful</option>
-            </select>
-            <div id="bb-customSelect-XRbMg-panel" className={"bb-custom-select-panel"} role="listbox">
-              <div className={"bb-custom-select-option bb-is-selected bb-has-focus"} role="option" id="bb-customSelect-XRbMg-selectedOption">Newest First</div>
-              <div className={"bb-custom-select-option"} role="option">Highest Rated</div>
-              <div className={"bb-custom-select-option"} role="option">Most Helpful</div>
-            </div>
-          </div>
-        </div>
-        <form className={"\x66lex \x69tems-center \x67ap-2"}>
-          <input className={"\x66lex \x68-10 \x72ounded-md \x62order \x62order-input \x62g-background \x70x-3 \x70y-2 \x74ext-base \x72ing-offset-background \x66ile:\x62order-0 \x66ile:\x62g-transparent \x66ile:\x74ext-sm \x66ile:\x66ont-medium \x70laceholder:\x74ext-muted-foreground \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed \x64isabled:\x6fpacity-50 \x6dd:\x74ext-sm \x77-48"} type="search" placeholder="Search reviews..." {...({ enterkeyhint: "search" } as any)} />
-          <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-background \x73hadow-xs \x68over:\x62g-accent \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x68-8 \x67ap-1.\x35 \x72ounded-md \x70x-3 \x68as-[>\x73vg]:\x70x-2.\x35"} type="submit"> Search</button>
-        </form>
-      </div>
-      <div className={"\x68idden"}>[object Object]
-      [object Object]</div>
-      <div className={"\x73pace-y-4"}>
-        <article className={"\x62order-b \x70b-6"}>
-          <div className={"\x6db-3 \x66lex \x69tems-start \x6austify-between"}>
-            <div>
-              <div className={"\x6db-1 \x66lex \x69tems-center \x67ap-2"}>
-                <div className={"\x66lex \x67ap-0.\x35"}>
-                  <button onClick={event => { event.preventDefault(); event.stopPropagation(); setActiveSlide2(index => (index + -1 + 4) % 4); }} type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-transparent \x74ext-gray-300"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                </div>
-                <span className={"\x66ont-medium"}>Easy to order from</span>
-              </div>
-              <div className={"\x66lex \x69tems-center \x67ap-2 \x74ext-sm \x74ext-gray-500"}>
-                <span>Test C.</span>
-              </div>
-            </div>
-            <div className={"\x66lex \x69tems-center \x67ap-2"}>
-              <span className={"\x74ext-sm \x74ext-gray-500"}>Oct 12, 2026</span>
-            </div>
-          </div>
-          <div className={"\x6db-3"}>
-            <p className={"\x77hitespace-pre-wrap"}>Ordering was simple and the delivery updates were helpful.</p>
-          </div>
-          <div className={"\x66lex \x69tems-center \x6austify-between \x67ap-2"}>
-            <div role="group" aria-label="Helpfulness voting" className={"\x66lex \x69tems-center \x67ap-4"}><span className={"\x74ext-sm \x74ext-gray-500"}>Was this review helpful?</span> <button type="button" aria-label="Mark as helpful" className={"\x69nline-flex \x6din-h-[\x344px] \x6din-w-[\x344px] \x69tems-center \x67ap-1 \x72ounded-md \x70x-2 \x70y-1 \x74ext-sm \x66ont-semibold \x74ransition-transform \x64uration-200 \x68over:\x73cale-110 \x6dd:\x6din-h-0 \x6dd:\x6din-w-0 \x74ext-gray-500 \x68over:\x74ext-[\x76ar(\x2d-primary)]"} aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-thumbs-up \x68-4 \x77-4"}><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></svg>{" "}<span aria-live="polite">0</span></button> <button type="button" aria-label="Mark as not helpful" className={"\x69nline-flex \x6din-h-[\x344px] \x6din-w-[\x344px] \x69tems-center \x67ap-1 \x72ounded-md \x70x-2 \x70y-1 \x74ext-sm \x66ont-semibold \x74ransition-transform \x64uration-200 \x68over:\x73cale-110 \x6dd:\x6din-h-0 \x6dd:\x6din-w-0 \x74ext-gray-500 \x68over:\x74ext-[\x76ar(\x2d-primary)]"} aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-thumbs-down \x68-4 \x77-4"}><path d="M17 14V2" /><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" /></svg>{" "}<span aria-live="polite">0</span></button></div>
-            <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x77hitespace-nowrap \x74ext-sm \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x75nderline-offset-4 \x68over:\x75nderline \x67ap-1.\x35 \x72ounded-md \x68as-[>\x73vg]:\x70x-2.\x35 \x68-auto \x70x-0 \x70y-0 \x66ont-normal \x74ext-muted-foreground"} type="button"> Report</button>
-          </div>
-        </article>
-      </div>
-      <div className={"\x6dt-8"} />
-    </div>
-  </main>
-  <footer data-website-chrome="" className={"\x62g-primary \x74ext-white \x64ark:\x62g-stone-950 \x64ark:\x74ext-gray-400"}>
-    <div className={"\x63ontainer \x6dx-auto \x70x-4 \x70y-12"}>
-      <div className={"\x67rid \x67rid-cols-1 \x67ap-8 \x6dd:\x67rid-cols-4"}>
-        <div className={"\x73pace-y-4"}>
-          <a className={"\x66lex-none \x74ext-xl \x66ont-semibold \x66ocus:\x6fpacity-80 \x66ocus:\x6futline-hidden \x64ark:\x74ext-white "} href="/">
-            <picture>
-              <source srcSet="/site-assets/7f38a3fb73c96b23.avif 450w" type="image/avif" />
-              <source srcSet="/site-assets/b74577a7185781b7.webp 450w" type="image/webp" />
-              <img className={"\x68-10 \x77-auto"} src="/site-assets/abf5dda42406b644.png" alt="AffordablesGH Logo" width="450" height="149" />
-            </picture>
-          </a>
-          <p className={"\x6dt-4 \x74ext-sm \x74ext-gray-400"}>Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions.</p>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Shop</h3>
-          <ul className={"\x73pace-y-2"}>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store">All Products</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=frames">Frames</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=lenses">Lenses</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/prescriptions">Prescriptions</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=accessories">Accessories</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/virtual-try-on">Virtual Try-On</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Company</h3>
-          <ul className={"\x73pace-y-2"}>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/about-us">About Us</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/contact-us">Contact</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/frequently-asked-questions">FAQ</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/resources">Resources</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/guides/using-your-account">Using your account</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/help">Support &amp; Help</a>
-            </li>
-            <li>
-              <button type="button" className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"}>Install the app</button>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/returns-policy">Returns Policy</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/warranty">Warranty Information</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/terms">Terms of Service</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/privacy-policy">Privacy Policy</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/cookie-settings">Cookie settings</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/order-tracking">Order Tracking</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="#">Customer Reviews</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Contact Us</h3>
-          <ul className={"\x73pace-y-3"}>
-            <li className={"\x66lex \x69tems-center \x73pace-x-3"}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-phone \x73hrink-0 \x74ext-gray-400"}>
-                <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
-              </svg>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="tel:+233300000001">+233 30 000 0001</a>
-            </li>
-            <li className={"\x66lex \x69tems-center \x73pace-x-3"}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-mail \x73hrink-0 \x74ext-gray-400"}>
-                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-              </svg>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="mailto:hello@affordablesgh.com">hello@affordablesgh.com</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className={"\x6dt-12 \x62order-t \x62order-gray-700 \x70t-6 \x74ext-center \x74ext-sm \x74ext-gray-400"}>
-        <p>© 2026 Affordables. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
 </div>
-<div style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }} className={"help-chat-launcher \x66ixed \x72ight-4 \x62ottom-4 \x7a-30 \x66lex \x66lex-col \x69tems-end \x67ap-2  svelte-69p2m9"}>
-  <button aria-expanded={openMenu0 === "observed-1"} onClick={event => { event.preventDefault(); event.stopPropagation(); setOpenMenu0(open => open === "observed-1" ? null : "observed-1"); }} type="button" aria-haspopup="menu" className={"\x72elative \x69nline-flex \x6din-h-12 \x69tems-center \x67ap-2 \x72ounded-full \x62g-primary \x70x-4 \x70y-2 \x74ext-sm \x66ont-medium \x74ext-primary-foreground \x73hadow-lg \x68over:\x6fpacity-90"} aria-label="Help and chat" aria-controls="site-import-popup-1">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-circle-question-mark \x73ize-5"} aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-      <path d="M12 17h.01" />
+<div className={"\x72elative \x63ontainer \x6dx-auto \x70x-4"}>
+  <button onClick={event => { event.preventDefault(); event.stopPropagation(); setActiveSlide0(index => (index + -1 + 4) % 4); }} data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x73hadow-xs \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x73ize-8 \x74ouch-manipulation \x72ounded-full \x61bsolute \x74op-1/\x32 \x6ceft-4 \x68-12 \x77-12 \x2dtranslate-y-1/\x32 \x62order-0 \x62g-white/\x320 \x74ext-white \x62ackdrop-blur-xs \x68over:\x62g-white/\x340"} type="button">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-left \x73ize-4"}>
+      <path d="m12 19-7-7 7-7" />
+      <path d="M19 12H5" />
     </svg>
-    <span className={"\x68idden \x73m:\x69nline"}>Help &amp; chat</span>
+    <span className={"\x73r-only"}>Previous slide</span>
   </button>
-  <div hidden={openMenu0 === "observed-1" ? undefined : (true)} style={openMenu0 === "observed-1" ? {} : ({ display: "none" })} role="menu" tabIndex={-1} aria-label="Help and chat" className={"\x77-64 \x6dax-w-[\x63alc(\x3100vw-2rem)] \x72ounded-xl \x62order \x62g-popover \x70-1 \x74ext-popover-foreground \x73hadow-xl"} data-site-import-observed-popup="" id="site-import-popup-1"><button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-message-circle \x73ize-4"} aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>{" "}<span>Chat with us</span>{" "}</button> <button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search \x73ize-4"} aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>{" "}<span>Search help and FAQ</span></button> <button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-book-open \x73ize-4"} aria-hidden="true"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>{" "}<span>Guide for this page</span></button> </div>
-</div>
-<div id="svelte-announcer" aria-live="assertive" aria-atomic="true" style={{ position: "absolute", left: "0px", top: "0px", clip: "rect(0px, 0px, 0px, 0px)", clipPath: "inset(50%)", overflow: "hidden", whiteSpace: "nowrap", width: "1px", height: "1px" } as CSSProperties}>Customer Reviews — Affordables</div>
-</Fragment>}
-{activeSlide2 === 1 && <Fragment key={1}>
-<section aria-label="Notifications alt+T" tabIndex={-1} aria-live="polite" aria-relevant="additions text" aria-atomic="false" className={"svelte-nbs0zk"} />
-<div className={"\x66lex \x6din-h-screen \x66lex-col \x62g-white \x64ark:\x62g-stone-950"}>
-  <header data-website-chrome="" className={"app-fixed-top \x66ixed \x74op-0 \x72ight-0 \x6ceft-0 \x7a-50 \x6din-h-20 \x74ransition-[\x68eight] \x64uration-300  \x62g-black/\x330 \x70y-5 \x74ext-white \x62ackdrop-blur-xs"} style={{ height: "80px" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":648},\"mobile\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":633}}"}>
-    <div className={"\x63ontainer \x6dx-auto \x66lex \x69tems-center \x6austify-between \x70x-4"}>
-      <a className={"\x66lex-none \x74ext-xl \x66ont-semibold \x66ocus:\x6fpacity-80 \x66ocus:\x6futline-hidden \x64ark:\x74ext-white \x7a-50"} href="/">
-        <picture>
-          <source type="image/avif" srcSet="/site-assets/7f38a3fb73c96b23.avif 450w" />
-          <source type="image/webp" srcSet="/site-assets/b74577a7185781b7.webp 450w" />
-          <img className={"\x68-10 \x77-auto"} alt="AffordablesGH Logo" width="450" height="149" src="/site-assets/abf5dda42406b644.png" />
-        </picture>
-      </a>
-      <nav className={"\x68idden \x69tems-center \x73pace-x-8 \x6dd:\x66lex"}><a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/">Home</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/store">Shop</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/virtual-try-on">Virtual try-on</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/resources">Resources</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/frequently-asked-questions">FAQ</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/about-us">About</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/contact-us">Contact</a></nav>
-      <div className={"\x68idden \x69tems-center \x73pace-x-4 \x6dd:\x66lex"}><button type="button" aria-label="Search" title="Search (Ctrl+K)" className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"}><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button> <a className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"} href="/auth" title="Sign in"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-user \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>{" "}<span className={"\x73r-only"}>Sign in</span></a>  <a className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x72elative \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"} href="/cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>{" "}</a> <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x73hadow-xs \x73ize-9 group \x62g-transparent [&\x5fsvg]:\x73ize-[\x31.\x33rem] \x72ounded-full \x70-2 \x74ext-white \x68over:\x62g-white/\x315 \x74ransition-colors"} type="button" id="bits-s1" aria-haspopup="dialog" aria-expanded="false" data-state="closed" aria-label="Appearance: Auto" title="Appearance: Auto" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"dark:bg-transparent\",\"dark:hover:bg-white/10\",\"text-primary\",\"hover:bg-black/10\"],\"removed\":[\"text-white\",\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"dark:bg-transparent\",\"dark:hover:bg-white/10\",\"text-primary\",\"hover:bg-black/10\"],\"removed\":[\"text-white\",\"hover:bg-white/15\"],\"threshold\":633}}"}>{" "}<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-sun \x68-[\x31.\x32rem] \x77-[\x31.\x32rem] \x73cale-100 \x72otate-0 \x73troke-white \x67roup-hover:\x73troke-white \x73troke-2 \x74ransition-all \x64ark:\x73cale-0 \x64ark:\x2drotate-90"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":633}}"}><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>{" "}<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-moon \x61bsolute \x68-[\x31.\x32rem] \x77-[\x31.\x32rem] \x73cale-0 \x72otate-90 \x73troke-white \x67roup-hover:\x73troke-white \x74ransition-all \x64ark:\x73cale-100 \x64ark:\x72otate-0"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":633}}"}><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button> </div>
-      <button className={"\x7a-50 \x72ounded-full \x70-2 \x6dd:\x68idden \x68over:\x62g-white/\x315 \x74ransition-colors"} aria-label="Open menu" aria-expanded="false" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-gray-800/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-gray-800/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-menu \x74ext-white"}>
-          <path d="M4 5h16" />
-          <path d="M4 12h16" />
-          <path d="M4 19h16" />
-        </svg>
-      </button>
-    </div>
-  </header>
-  <main data-app-page-main="" className={"\x67row"}>
-    <div className={"\x68idden"}>[object Object]
-      </div>
-    <div className={"\x63ontainer \x6dx-auto \x6dax-w-4xl \x70x-4 \x70y-8"}>
-      <section className={"\x6db-8 \x72ounded-lg \x62g-gray-50 \x70-6"}>
-        <div className={"\x67rid \x67ap-6 \x6dd:\x67rid-cols-2"}>
-          <div className={"\x66lex \x66lex-col \x69tems-center \x6austify-center \x74ext-center"}>
-            <div className={"\x66lex \x66lex-col \x67ap-6 \x72ounded-lg \x62g-gray-50 \x70-6"}>
-              <div className={"\x66lex \x66lex-col \x69tems-center \x67ap-2 \x74ext-center \x73m:\x69tems-start \x73m:\x74ext-left"}>
-                <div className={"\x74ext-3xl \x66ont-bold"}>4.0</div>
-                <div className={"\x66lex \x67ap-0.\x35"}>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-transparent \x74ext-gray-300"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                </div>
-                <div className={"\x74ext-sm \x74ext-gray-500"}>1
-        review</div>
-              </div>
-              <div className={"\x66lex-1"}>
-                <h4 className={"\x6db-3 \x74ext-sm \x66ont-medium"}>Rating Distribution</h4>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>5 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>4 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "100%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>1</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>3 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>2 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>1 star</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div className={"\x66lex \x66lex-col \x67ap-2 "}>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 5 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>5 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 4 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>4 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "100%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>1</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(100%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 3 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>3 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 2 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>2 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 1 star"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>1 star</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className={"\x6db-6 \x66lex \x69tems-center \x6austify-between"}>
-        <h2 className={"\x74ext-xl \x66ont-semibold"}>Customer Reviews</h2>
-        <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x72ounded-md \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-primary \x74ext-primary-foreground \x73hadow-xs \x68over:\x62g-primary/\x390 \x68-9 \x70x-4 \x70y-2 \x68as-[>\x73vg]:\x70x-3"} type="button"> Write a Review</button>
-      </div>
-      <div className={"\x6db-6 \x66lex \x66lex-wrap \x69tems-center \x67ap-4"}>
-        <div className={"\x66lex \x69tems-center \x67ap-2"}>
-          <label className={"\x66ont-medium \x70eer-disabled:\x63ursor-not-allowed \x70eer-disabled:\x6fpacity-70 \x74ext-sm \x74ext-gray-500"} id="bits-c10">Sort by:</label>
-          <div className={"bb-custom-select-container bb-customSelect"}>
-            <span className={"bb-custom-select-opener"} role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-XRbMg-panel" aria-activedescendant="bb-customSelect-XRbMg-selectedOption" tabIndex={0}>
-              <span>Newest First</span>
-            </span>
-            <select className={"\x72ounded-md \x62order \x62order-gray-300 \x70x-3 \x70y-1.\x35 \x74ext-sm"} tabIndex={-1} defaultValue="newest">
-              <option value="newest">Newest First</option>
-              <option value="highest_rated">Highest Rated</option>
-              <option value="most_helpful">Most Helpful</option>
-            </select>
-            <div id="bb-customSelect-XRbMg-panel" className={"bb-custom-select-panel"} role="listbox">
-              <div className={"bb-custom-select-option bb-is-selected bb-has-focus"} role="option" id="bb-customSelect-XRbMg-selectedOption">Newest First</div>
-              <div className={"bb-custom-select-option"} role="option">Highest Rated</div>
-              <div className={"bb-custom-select-option"} role="option">Most Helpful</div>
-            </div>
-          </div>
-        </div>
-        <form className={"\x66lex \x69tems-center \x67ap-2"}>
-          <input className={"\x66lex \x68-10 \x72ounded-md \x62order \x62order-input \x62g-background \x70x-3 \x70y-2 \x74ext-base \x72ing-offset-background \x66ile:\x62order-0 \x66ile:\x62g-transparent \x66ile:\x74ext-sm \x66ile:\x66ont-medium \x70laceholder:\x74ext-muted-foreground \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed \x64isabled:\x6fpacity-50 \x6dd:\x74ext-sm \x77-48"} type="search" placeholder="Search reviews..." {...({ enterkeyhint: "search" } as any)} />
-          <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-background \x73hadow-xs \x68over:\x62g-accent \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x68-8 \x67ap-1.\x35 \x72ounded-md \x70x-3 \x68as-[>\x73vg]:\x70x-2.\x35"} type="submit"> Search</button>
-        </form>
-      </div>
-      <div className={"\x68idden"}>[object Object]
-      [object Object]</div>
-      <div className={"\x73pace-y-4"}>
-        <article className={"\x62order-b \x70b-6"}>
-          <div className={"\x6db-3 \x66lex \x69tems-start \x6austify-between"}>
-            <div>
-              <div className={"\x6db-1 \x66lex \x69tems-center \x67ap-2"}>
-                <div className={"\x66lex \x67ap-0.\x35"}>
-                  <button onClick={event => { event.preventDefault(); event.stopPropagation(); setActiveSlide2(index => (index + -1 + 4) % 4); }} type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-transparent \x74ext-gray-300"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                </div>
-                <span className={"\x66ont-medium"}>Easy to order from</span>
-              </div>
-              <div className={"\x66lex \x69tems-center \x67ap-2 \x74ext-sm \x74ext-gray-500"}>
-                <span>Test C.</span>
-              </div>
-            </div>
-            <div className={"\x66lex \x69tems-center \x67ap-2"}>
-              <span className={"\x74ext-sm \x74ext-gray-500"}>Oct 12, 2026</span>
-            </div>
-          </div>
-          <div className={"\x6db-3"}>
-            <p className={"\x77hitespace-pre-wrap"}>Ordering was simple and the delivery updates were helpful.</p>
-          </div>
-          <div className={"\x66lex \x69tems-center \x6austify-between \x67ap-2"}>
-            <div role="group" aria-label="Helpfulness voting" className={"\x66lex \x69tems-center \x67ap-4"} data-site-import-carousel-root="1"><span className={"\x74ext-sm \x74ext-gray-500"}>Was this review helpful?</span> <button type="button" aria-label="Mark as helpful" className={"\x69nline-flex \x6din-h-[\x344px] \x6din-w-[\x344px] \x69tems-center \x67ap-1 \x72ounded-md \x70x-2 \x70y-1 \x74ext-sm \x66ont-semibold \x74ransition-transform \x64uration-200 \x68over:\x73cale-110 \x6dd:\x6din-h-0 \x6dd:\x6din-w-0 \x74ext-gray-500 \x68over:\x74ext-[\x76ar(\x2d-primary)]"} aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-thumbs-up \x68-4 \x77-4"}><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></svg>{" "}<span aria-live="polite">0</span></button> <button type="button" aria-label="Mark as not helpful" className={"\x69nline-flex \x6din-h-[\x344px] \x6din-w-[\x344px] \x69tems-center \x67ap-1 \x72ounded-md \x70x-2 \x70y-1 \x74ext-sm \x66ont-semibold \x74ransition-transform \x64uration-200 \x68over:\x73cale-110 \x6dd:\x6din-h-0 \x6dd:\x6din-w-0 \x74ext-gray-500 \x68over:\x74ext-[\x76ar(\x2d-primary)]"} aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-thumbs-down \x68-4 \x77-4"}><path d="M17 14V2" /><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" /></svg>{" "}<span aria-live="polite">0</span></button></div>
-            <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x77hitespace-nowrap \x74ext-sm \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x75nderline-offset-4 \x68over:\x75nderline \x67ap-1.\x35 \x72ounded-md \x68as-[>\x73vg]:\x70x-2.\x35 \x68-auto \x70x-0 \x70y-0 \x66ont-normal \x74ext-muted-foreground"} type="button"> Report</button>
-          </div>
-        </article>
-      </div>
-      <div className={"\x6dt-8"} />
-    </div>
-  </main>
-  <footer data-website-chrome="" className={"\x62g-primary \x74ext-white \x64ark:\x62g-stone-950 \x64ark:\x74ext-gray-400"}>
-    <div className={"\x63ontainer \x6dx-auto \x70x-4 \x70y-12"}>
-      <div className={"\x67rid \x67rid-cols-1 \x67ap-8 \x6dd:\x67rid-cols-4"}>
-        <div className={"\x73pace-y-4"}>
-          <a className={"\x66lex-none \x74ext-xl \x66ont-semibold \x66ocus:\x6fpacity-80 \x66ocus:\x6futline-hidden \x64ark:\x74ext-white "} href="/">
-            <picture>
-              <source srcSet="/site-assets/7f38a3fb73c96b23.avif 450w" type="image/avif" />
-              <source srcSet="/site-assets/b74577a7185781b7.webp 450w" type="image/webp" />
-              <img className={"\x68-10 \x77-auto"} src="/site-assets/abf5dda42406b644.png" alt="AffordablesGH Logo" width="450" height="149" />
-            </picture>
-          </a>
-          <p className={"\x6dt-4 \x74ext-sm \x74ext-gray-400"}>Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions.</p>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Shop</h3>
-          <ul className={"\x73pace-y-2"}>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store">All Products</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=frames">Frames</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=lenses">Lenses</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/prescriptions">Prescriptions</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=accessories">Accessories</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/virtual-try-on">Virtual Try-On</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Company</h3>
-          <ul className={"\x73pace-y-2"}>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/about-us">About Us</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/contact-us">Contact</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/frequently-asked-questions">FAQ</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/resources">Resources</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/guides/using-your-account">Using your account</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/help">Support &amp; Help</a>
-            </li>
-            <li>
-              <button type="button" className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"}>Install the app</button>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/returns-policy">Returns Policy</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/warranty">Warranty Information</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/terms">Terms of Service</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/privacy-policy">Privacy Policy</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/cookie-settings">Cookie settings</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/order-tracking">Order Tracking</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="#">Customer Reviews</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Contact Us</h3>
-          <ul className={"\x73pace-y-3"}>
-            <li className={"\x66lex \x69tems-center \x73pace-x-3"}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-phone \x73hrink-0 \x74ext-gray-400"}>
-                <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
-              </svg>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="tel:+233300000001">+233 30 000 0001</a>
-            </li>
-            <li className={"\x66lex \x69tems-center \x73pace-x-3"}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-mail \x73hrink-0 \x74ext-gray-400"}>
-                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-              </svg>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="mailto:hello@affordablesgh.com">hello@affordablesgh.com</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className={"\x6dt-12 \x62order-t \x62order-gray-700 \x70t-6 \x74ext-center \x74ext-sm \x74ext-gray-400"}>
-        <p>© 2026 Affordables. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-</div>
-<div style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }} className={"help-chat-launcher \x66ixed \x72ight-4 \x62ottom-4 \x7a-30 \x66lex \x66lex-col \x69tems-end \x67ap-2  svelte-69p2m9"}>
-  <button aria-expanded={openMenu0 === "observed-1"} onClick={event => { event.preventDefault(); event.stopPropagation(); setOpenMenu0(open => open === "observed-1" ? null : "observed-1"); }} type="button" aria-haspopup="menu" className={"\x72elative \x69nline-flex \x6din-h-12 \x69tems-center \x67ap-2 \x72ounded-full \x62g-primary \x70x-4 \x70y-2 \x74ext-sm \x66ont-medium \x74ext-primary-foreground \x73hadow-lg \x68over:\x6fpacity-90"} aria-label="Help and chat" aria-controls="site-import-popup-1">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-circle-question-mark \x73ize-5"} aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-      <path d="M12 17h.01" />
+  <button onClick={event => { event.preventDefault(); event.stopPropagation(); setActiveSlide0(index => (index + 1 + 4) % 4); }} data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x73hadow-xs \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x73ize-8 \x74ouch-manipulation \x72ounded-full \x61bsolute \x74op-1/\x32 \x72ight-4 \x68-12 \x77-12 \x2dtranslate-y-1/\x32 \x62order-0 \x62g-white/\x320 \x74ext-white \x62ackdrop-blur-xs \x68over:\x62g-white/\x340"} type="button">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x73ize-4"}>
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
     </svg>
-    <span className={"\x68idden \x73m:\x69nline"}>Help &amp; chat</span>
+    <span className={"\x73r-only"}>Next slide</span>
   </button>
-  <div hidden={openMenu0 === "observed-1" ? undefined : (true)} ref={node => { menuRoot0.current = node; }} style={openMenu0 === "observed-1" ? {} : ({ display: "none" })} role="menu" tabIndex={-1} aria-label="Help and chat" className={"\x77-64 \x6dax-w-[\x63alc(\x3100vw-2rem)] \x72ounded-xl \x62order \x62g-popover \x70-1 \x74ext-popover-foreground \x73hadow-xl"} data-site-import-observed-popup="" id="site-import-popup-1"><button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-message-circle \x73ize-4"} aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>{" "}<span>Chat with us</span>{" "}</button> <button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search \x73ize-4"} aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>{" "}<span>Search help and FAQ</span></button> <button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-book-open \x73ize-4"} aria-hidden="true"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>{" "}<span>Guide for this page</span></button> </div>
 </div>
-<div id="svelte-announcer" aria-live="assertive" aria-atomic="true" style={{ position: "absolute", left: "0px", top: "0px", clip: "rect(0px, 0px, 0px, 0px)", clipPath: "inset(50%)", overflow: "hidden", whiteSpace: "nowrap", width: "1px", height: "1px" } as CSSProperties}>Customer Reviews — Affordables</div>
-</Fragment>}
-{activeSlide2 === 2 && <Fragment key={2}>
-<section aria-label="Notifications alt+T" tabIndex={-1} aria-live="polite" aria-relevant="additions text" aria-atomic="false" className={"svelte-nbs0zk"}>
-  <ol tabIndex={-1} dir="ltr" className={"toaster group svelte-nbs0zk"} data-sonner-toaster="true" data-sonner-theme="light" data-y-position="top" data-x-position="right" style={{ "--front-toast-height": "53.5px", "--width": "356px", "--gap": "14px", "--offset-top": "24px", "--offset-right": "24px", "--offset-bottom": "24px", "--offset-left": "24px", "--mobile-offset-top": "16px", "--mobile-offset-right": "16px", "--mobile-offset-bottom": "16px", "--mobile-offset-left": "16px" } as CSSProperties}>
-    <li data-sonner-toast="" tabIndex={0} className={"group toast \x67roup-[.\x74oaster]:\x62g-background \x67roup-[.\x74oaster]:\x74ext-foreground \x67roup-[.\x74oaster]:\x62order-border \x67roup-[.\x74oaster]:\x73hadow-lg"} data-rich-colors="true" data-styled="true" data-mounted="true" data-y-position="top" data-x-position="right" data-front="true" data-swiping="false" data-type="error" data-swipe-out="false" data-expanded="false" style={{ "--index": "0", "--toasts-before": "0", "--z-index": "2", "--offset": "0px", "--initial-height": "53.5px" } as CSSProperties}>
-      <button data-close-button="" aria-label="Close toast" data-disabled="false">
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-      <div data-icon="">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" height="20" width="20">
-          <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
-        </svg>
-      </div>
-      <div data-content="">
-        <div data-title="">
-          <div>Failed to record vote. Please try again.</div>
-        </div>
-      </div>
-    </li>
-    <li data-sonner-toast="" tabIndex={0} className={"group toast \x67roup-[.\x74oaster]:\x62g-background \x67roup-[.\x74oaster]:\x74ext-foreground \x67roup-[.\x74oaster]:\x62order-border \x67roup-[.\x74oaster]:\x73hadow-lg"} data-rich-colors="true" data-styled="true" data-mounted="true" data-y-position="top" data-x-position="right" data-front="false" data-swiping="false" data-type="error" data-swipe-out="false" data-expanded="false" style={{ "--index": "1", "--toasts-before": "1", "--z-index": "1", "--offset": "68px", "--initial-height": "54px" } as CSSProperties}>
-      <button data-close-button="" aria-label="Close toast" data-disabled="false">
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-      <div data-icon="">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" height="20" width="20">
-          <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
-        </svg>
-      </div>
-      <div data-content="">
-        <div data-title="">
-          <div>Failed to record vote. Please try again.</div>
-        </div>
-      </div>
-    </li>
-  </ol>
-</section>
-<div className={"\x66lex \x6din-h-screen \x66lex-col \x62g-white \x64ark:\x62g-stone-950"}>
-  <header data-website-chrome="" className={"app-fixed-top \x66ixed \x74op-0 \x72ight-0 \x6ceft-0 \x7a-50 \x6din-h-20 \x74ransition-[\x68eight] \x64uration-300  \x62g-black/\x330 \x70y-5 \x74ext-white \x62ackdrop-blur-xs"} style={{ height: "80px" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":648},\"mobile\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":633}}"}>
-    <div className={"\x63ontainer \x6dx-auto \x66lex \x69tems-center \x6austify-between \x70x-4"}>
-      <a className={"\x66lex-none \x74ext-xl \x66ont-semibold \x66ocus:\x6fpacity-80 \x66ocus:\x6futline-hidden \x64ark:\x74ext-white \x7a-50"} href="/">
-        <picture>
-          <source type="image/avif" srcSet="/site-assets/7f38a3fb73c96b23.avif 450w" />
-          <source type="image/webp" srcSet="/site-assets/b74577a7185781b7.webp 450w" />
-          <img className={"\x68-10 \x77-auto"} alt="AffordablesGH Logo" width="450" height="149" src="/site-assets/abf5dda42406b644.png" />
-        </picture>
-      </a>
-      <nav className={"\x68idden \x69tems-center \x73pace-x-8 \x6dd:\x66lex"}><a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/">Home</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/store">Shop</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/virtual-try-on">Virtual try-on</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/resources">Resources</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/frequently-asked-questions">FAQ</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/about-us">About</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/contact-us">Contact</a></nav>
-      <div className={"\x68idden \x69tems-center \x73pace-x-4 \x6dd:\x66lex"}><button type="button" aria-label="Search" title="Search (Ctrl+K)" className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"}><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button> <a className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"} href="/auth" title="Sign in"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-user \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>{" "}<span className={"\x73r-only"}>Sign in</span></a>  <a className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x72elative \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"} href="/cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>{" "}</a> <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x73hadow-xs \x73ize-9 group \x62g-transparent [&\x5fsvg]:\x73ize-[\x31.\x33rem] \x72ounded-full \x70-2 \x74ext-white \x68over:\x62g-white/\x315 \x74ransition-colors"} type="button" id="bits-s1" aria-haspopup="dialog" aria-expanded="false" data-state="closed" aria-label="Appearance: Auto" title="Appearance: Auto" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"dark:bg-transparent\",\"dark:hover:bg-white/10\",\"text-primary\",\"hover:bg-black/10\"],\"removed\":[\"text-white\",\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"dark:bg-transparent\",\"dark:hover:bg-white/10\",\"text-primary\",\"hover:bg-black/10\"],\"removed\":[\"text-white\",\"hover:bg-white/15\"],\"threshold\":633}}"}>{" "}<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-sun \x68-[\x31.\x32rem] \x77-[\x31.\x32rem] \x73cale-100 \x72otate-0 \x73troke-white \x67roup-hover:\x73troke-white \x73troke-2 \x74ransition-all \x64ark:\x73cale-0 \x64ark:\x2drotate-90"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":633}}"}><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>{" "}<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-moon \x61bsolute \x68-[\x31.\x32rem] \x77-[\x31.\x32rem] \x73cale-0 \x72otate-90 \x73troke-white \x67roup-hover:\x73troke-white \x74ransition-all \x64ark:\x73cale-100 \x64ark:\x72otate-0"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":633}}"}><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button> </div>
-      <button className={"\x7a-50 \x72ounded-full \x70-2 \x6dd:\x68idden \x68over:\x62g-white/\x315 \x74ransition-colors"} aria-label="Open menu" aria-expanded="false" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-gray-800/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-gray-800/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-menu \x74ext-white"}>
-          <path d="M4 5h16" />
-          <path d="M4 12h16" />
-          <path d="M4 19h16" />
-        </svg>
-      </button>
-    </div>
-  </header>
-  <main data-app-page-main="" className={"\x67row"}>
-    <div className={"\x68idden"}>[object Object]
-      </div>
-    <div className={"\x63ontainer \x6dx-auto \x6dax-w-4xl \x70x-4 \x70y-8"}>
-      <section className={"\x6db-8 \x72ounded-lg \x62g-gray-50 \x70-6"}>
-        <div className={"\x67rid \x67ap-6 \x6dd:\x67rid-cols-2"}>
-          <div className={"\x66lex \x66lex-col \x69tems-center \x6austify-center \x74ext-center"}>
-            <div className={"\x66lex \x66lex-col \x67ap-6 \x72ounded-lg \x62g-gray-50 \x70-6"}>
-              <div className={"\x66lex \x66lex-col \x69tems-center \x67ap-2 \x74ext-center \x73m:\x69tems-start \x73m:\x74ext-left"}>
-                <div className={"\x74ext-3xl \x66ont-bold"}>4.0</div>
-                <div className={"\x66lex \x67ap-0.\x35"}>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-transparent \x74ext-gray-300"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                </div>
-                <div className={"\x74ext-sm \x74ext-gray-500"}>1
-        review</div>
-              </div>
-              <div className={"\x66lex-1"}>
-                <h4 className={"\x6db-3 \x74ext-sm \x66ont-medium"}>Rating Distribution</h4>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>5 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>4 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "100%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>1</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>3 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>2 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>1 star</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div className={"\x66lex \x66lex-col \x67ap-2 "}>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 5 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>5 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 4 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>4 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "100%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>1</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(100%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 3 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>3 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 2 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>2 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 1 star"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>1 star</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className={"\x6db-6 \x66lex \x69tems-center \x6austify-between"}>
-        <h2 className={"\x74ext-xl \x66ont-semibold"}>Customer Reviews</h2>
-        <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x72ounded-md \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-primary \x74ext-primary-foreground \x73hadow-xs \x68over:\x62g-primary/\x390 \x68-9 \x70x-4 \x70y-2 \x68as-[>\x73vg]:\x70x-3"} type="button"> Write a Review</button>
-      </div>
-      <div className={"\x6db-6 \x66lex \x66lex-wrap \x69tems-center \x67ap-4"}>
-        <div className={"\x66lex \x69tems-center \x67ap-2"}>
-          <label className={"\x66ont-medium \x70eer-disabled:\x63ursor-not-allowed \x70eer-disabled:\x6fpacity-70 \x74ext-sm \x74ext-gray-500"} id="bits-c10">Sort by:</label>
-          <div className={"bb-custom-select-container bb-customSelect"}>
-            <span className={"bb-custom-select-opener"} role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-XRbMg-panel" aria-activedescendant="bb-customSelect-XRbMg-selectedOption" tabIndex={0}>
-              <span>Newest First</span>
-            </span>
-            <select className={"\x72ounded-md \x62order \x62order-gray-300 \x70x-3 \x70y-1.\x35 \x74ext-sm"} tabIndex={-1} defaultValue="newest">
-              <option value="newest">Newest First</option>
-              <option value="highest_rated">Highest Rated</option>
-              <option value="most_helpful">Most Helpful</option>
-            </select>
-            <div id="bb-customSelect-XRbMg-panel" className={"bb-custom-select-panel"} role="listbox">
-              <div className={"bb-custom-select-option bb-is-selected bb-has-focus"} role="option" id="bb-customSelect-XRbMg-selectedOption">Newest First</div>
-              <div className={"bb-custom-select-option"} role="option">Highest Rated</div>
-              <div className={"bb-custom-select-option"} role="option">Most Helpful</div>
-            </div>
-          </div>
-        </div>
-        <form className={"\x66lex \x69tems-center \x67ap-2"}>
-          <input className={"\x66lex \x68-10 \x72ounded-md \x62order \x62order-input \x62g-background \x70x-3 \x70y-2 \x74ext-base \x72ing-offset-background \x66ile:\x62order-0 \x66ile:\x62g-transparent \x66ile:\x74ext-sm \x66ile:\x66ont-medium \x70laceholder:\x74ext-muted-foreground \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed \x64isabled:\x6fpacity-50 \x6dd:\x74ext-sm \x77-48"} type="search" placeholder="Search reviews..." {...({ enterkeyhint: "search" } as any)} />
-          <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-background \x73hadow-xs \x68over:\x62g-accent \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x68-8 \x67ap-1.\x35 \x72ounded-md \x70x-3 \x68as-[>\x73vg]:\x70x-2.\x35"} type="submit"> Search</button>
-        </form>
-      </div>
-      <div className={"\x68idden"}>[object Object]
-      [object Object]</div>
-      <div className={"\x73pace-y-4"}>
-        <article className={"\x62order-b \x70b-6"}>
-          <div className={"\x6db-3 \x66lex \x69tems-start \x6austify-between"}>
-            <div>
-              <div className={"\x6db-1 \x66lex \x69tems-center \x67ap-2"}>
-                <div className={"\x66lex \x67ap-0.\x35"}>
-                  <button onClick={event => { event.preventDefault(); event.stopPropagation(); setActiveSlide2(index => (index + -1 + 4) % 4); }} type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-transparent \x74ext-gray-300"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                </div>
-                <span className={"\x66ont-medium"}>Easy to order from</span>
-              </div>
-              <div className={"\x66lex \x69tems-center \x67ap-2 \x74ext-sm \x74ext-gray-500"}>
-                <span>Test C.</span>
-              </div>
-            </div>
-            <div className={"\x66lex \x69tems-center \x67ap-2"}>
-              <span className={"\x74ext-sm \x74ext-gray-500"}>Oct 12, 2026</span>
-            </div>
-          </div>
-          <div className={"\x6db-3"}>
-            <p className={"\x77hitespace-pre-wrap"}>Ordering was simple and the delivery updates were helpful.</p>
-          </div>
-          <div className={"\x66lex \x69tems-center \x6austify-between \x67ap-2"}>
-            <div role="group" aria-label="Helpfulness voting" className={"\x66lex \x69tems-center \x67ap-4"} data-site-import-carousel-root="1"><span className={"\x74ext-sm \x74ext-gray-500"}>Was this review helpful?</span> <button type="button" aria-label="Mark as helpful" className={"\x69nline-flex \x6din-h-[\x344px] \x6din-w-[\x344px] \x69tems-center \x67ap-1 \x72ounded-md \x70x-2 \x70y-1 \x74ext-sm \x66ont-semibold \x74ransition-transform \x64uration-200 \x68over:\x73cale-110 \x6dd:\x6din-h-0 \x6dd:\x6din-w-0 \x74ext-gray-500 \x68over:\x74ext-[\x76ar(\x2d-primary)]"} aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-thumbs-up \x68-4 \x77-4"}><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></svg>{" "}<span aria-live="polite">0</span></button> <button type="button" aria-label="Mark as not helpful" className={"\x69nline-flex \x6din-h-[\x344px] \x6din-w-[\x344px] \x69tems-center \x67ap-1 \x72ounded-md \x70x-2 \x70y-1 \x74ext-sm \x66ont-semibold \x74ransition-transform \x64uration-200 \x68over:\x73cale-110 \x6dd:\x6din-h-0 \x6dd:\x6din-w-0 \x74ext-gray-500 \x68over:\x74ext-[\x76ar(\x2d-primary)]"} aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-thumbs-down \x68-4 \x77-4"}><path d="M17 14V2" /><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" /></svg>{" "}<span aria-live="polite">0</span></button></div>
-            <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x77hitespace-nowrap \x74ext-sm \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x75nderline-offset-4 \x68over:\x75nderline \x67ap-1.\x35 \x72ounded-md \x68as-[>\x73vg]:\x70x-2.\x35 \x68-auto \x70x-0 \x70y-0 \x66ont-normal \x74ext-muted-foreground"} type="button"> Report</button>
-          </div>
-        </article>
-      </div>
-      <div className={"\x6dt-8"} />
-    </div>
-  </main>
-  <footer data-website-chrome="" className={"\x62g-primary \x74ext-white \x64ark:\x62g-stone-950 \x64ark:\x74ext-gray-400"}>
-    <div className={"\x63ontainer \x6dx-auto \x70x-4 \x70y-12"}>
-      <div className={"\x67rid \x67rid-cols-1 \x67ap-8 \x6dd:\x67rid-cols-4"}>
-        <div className={"\x73pace-y-4"}>
-          <a className={"\x66lex-none \x74ext-xl \x66ont-semibold \x66ocus:\x6fpacity-80 \x66ocus:\x6futline-hidden \x64ark:\x74ext-white "} href="/">
-            <picture>
-              <source srcSet="/site-assets/7f38a3fb73c96b23.avif 450w" type="image/avif" />
-              <source srcSet="/site-assets/b74577a7185781b7.webp 450w" type="image/webp" />
-              <img className={"\x68-10 \x77-auto"} src="/site-assets/abf5dda42406b644.png" alt="AffordablesGH Logo" width="450" height="149" />
-            </picture>
-          </a>
-          <p className={"\x6dt-4 \x74ext-sm \x74ext-gray-400"}>Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions.</p>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Shop</h3>
-          <ul className={"\x73pace-y-2"}>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store">All Products</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=frames">Frames</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=lenses">Lenses</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/prescriptions">Prescriptions</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=accessories">Accessories</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/virtual-try-on">Virtual Try-On</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Company</h3>
-          <ul className={"\x73pace-y-2"}>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/about-us">About Us</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/contact-us">Contact</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/frequently-asked-questions">FAQ</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/resources">Resources</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/guides/using-your-account">Using your account</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/help">Support &amp; Help</a>
-            </li>
-            <li>
-              <button type="button" className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"}>Install the app</button>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/returns-policy">Returns Policy</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/warranty">Warranty Information</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/terms">Terms of Service</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/privacy-policy">Privacy Policy</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/cookie-settings">Cookie settings</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/order-tracking">Order Tracking</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="#">Customer Reviews</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Contact Us</h3>
-          <ul className={"\x73pace-y-3"}>
-            <li className={"\x66lex \x69tems-center \x73pace-x-3"}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-phone \x73hrink-0 \x74ext-gray-400"}>
-                <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
-              </svg>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="tel:+233300000001">+233 30 000 0001</a>
-            </li>
-            <li className={"\x66lex \x69tems-center \x73pace-x-3"}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-mail \x73hrink-0 \x74ext-gray-400"}>
-                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-              </svg>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="mailto:hello@affordablesgh.com">hello@affordablesgh.com</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className={"\x6dt-12 \x62order-t \x62order-gray-700 \x70t-6 \x74ext-center \x74ext-sm \x74ext-gray-400"}>
-        <p>© 2026 Affordables. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-</div>
-<div style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }} className={"help-chat-launcher \x66ixed \x72ight-4 \x62ottom-4 \x7a-30 \x66lex \x66lex-col \x69tems-end \x67ap-2  svelte-69p2m9"}>
-  <button aria-expanded={openMenu0 === "observed-1"} onClick={event => { event.preventDefault(); event.stopPropagation(); setOpenMenu0(open => open === "observed-1" ? null : "observed-1"); }} type="button" aria-haspopup="menu" className={"\x72elative \x69nline-flex \x6din-h-12 \x69tems-center \x67ap-2 \x72ounded-full \x62g-primary \x70x-4 \x70y-2 \x74ext-sm \x66ont-medium \x74ext-primary-foreground \x73hadow-lg \x68over:\x6fpacity-90"} aria-label="Help and chat" aria-controls="site-import-popup-1">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-circle-question-mark \x73ize-5"} aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-      <path d="M12 17h.01" />
-    </svg>
-    <span className={"\x68idden \x73m:\x69nline"}>Help &amp; chat</span>
-  </button>
-  <div hidden={openMenu0 === "observed-1" ? undefined : (true)} style={openMenu0 === "observed-1" ? {} : ({ display: "none" })} role="menu" tabIndex={-1} aria-label="Help and chat" className={"\x77-64 \x6dax-w-[\x63alc(\x3100vw-2rem)] \x72ounded-xl \x62order \x62g-popover \x70-1 \x74ext-popover-foreground \x73hadow-xl"} data-site-import-observed-popup="" id="site-import-popup-1"><button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-message-circle \x73ize-4"} aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>{" "}<span>Chat with us</span>{" "}</button> <button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search \x73ize-4"} aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>{" "}<span>Search help and FAQ</span></button> <button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-book-open \x73ize-4"} aria-hidden="true"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>{" "}<span>Guide for this page</span></button> </div>
-</div>
-<div id="svelte-announcer" aria-live="assertive" aria-atomic="true" style={{ position: "absolute", left: "0px", top: "0px", clip: "rect(0px, 0px, 0px, 0px)", clipPath: "inset(50%)", overflow: "hidden", whiteSpace: "nowrap", width: "1px", height: "1px" } as CSSProperties}>Customer Reviews — Affordables</div>
-</Fragment>}
-{activeSlide2 === 3 && <Fragment key={3}>
-<section aria-label="Notifications alt+T" tabIndex={-1} aria-live="polite" aria-relevant="additions text" aria-atomic="false" className={"svelte-nbs0zk"}>
-  <ol tabIndex={-1} dir="ltr" className={"toaster group svelte-nbs0zk"} data-sonner-toaster="true" data-sonner-theme="light" data-y-position="top" data-x-position="right" style={{ "--front-toast-height": "54px", "--width": "356px", "--gap": "14px", "--offset-top": "24px", "--offset-right": "24px", "--offset-bottom": "24px", "--offset-left": "24px", "--mobile-offset-top": "16px", "--mobile-offset-right": "16px", "--mobile-offset-bottom": "16px", "--mobile-offset-left": "16px" } as CSSProperties}>
-    <li data-sonner-toast="" tabIndex={0} className={"group toast \x67roup-[.\x74oaster]:\x62g-background \x67roup-[.\x74oaster]:\x74ext-foreground \x67roup-[.\x74oaster]:\x62order-border \x67roup-[.\x74oaster]:\x73hadow-lg"} data-rich-colors="true" data-styled="true" data-mounted="true" data-y-position="top" data-x-position="right" data-front="true" data-swiping="false" data-type="error" data-swipe-out="false" data-expanded="false" style={{ "--index": "0", "--toasts-before": "0", "--z-index": "2", "--offset": "0px", "--initial-height": "54px" } as CSSProperties}>
-      <button data-close-button="" aria-label="Close toast" data-disabled="false">
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-      <div data-icon="">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" height="20" width="20">
-          <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
-        </svg>
-      </div>
-      <div data-content="">
-        <div data-title="">
-          <div>Failed to record vote. Please try again.</div>
-        </div>
-      </div>
-    </li>
-    <li data-sonner-toast="" tabIndex={0} className={"group toast \x67roup-[.\x74oaster]:\x62g-background \x67roup-[.\x74oaster]:\x74ext-foreground \x67roup-[.\x74oaster]:\x62order-border \x67roup-[.\x74oaster]:\x73hadow-lg"} data-rich-colors="true" data-styled="true" data-mounted="true" data-y-position="top" data-x-position="right" data-front="false" data-swiping="false" data-type="error" data-swipe-out="false" data-expanded="false" style={{ "--index": "1", "--toasts-before": "1", "--z-index": "1", "--offset": "68px", "--initial-height": "54px" } as CSSProperties}>
-      <button data-close-button="" aria-label="Close toast" data-disabled="false">
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-      <div data-icon="">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" height="20" width="20">
-          <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
-        </svg>
-      </div>
-      <div data-content="">
-        <div data-title="">
-          <div>Failed to record vote. Please try again.</div>
-        </div>
-      </div>
-    </li>
-  </ol>
-</section>
-<div className={"\x66lex \x6din-h-screen \x66lex-col \x62g-white \x64ark:\x62g-stone-950"}>
-  <header data-website-chrome="" className={"app-fixed-top \x66ixed \x74op-0 \x72ight-0 \x6ceft-0 \x7a-50 \x6din-h-20 \x74ransition-[\x68eight] \x64uration-300  \x62g-black/\x330 \x70y-5 \x74ext-white \x62ackdrop-blur-xs"} style={{ height: "80px" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":648},\"mobile\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":633}}"}>
-    <div className={"\x63ontainer \x6dx-auto \x66lex \x69tems-center \x6austify-between \x70x-4"}>
-      <a className={"\x66lex-none \x74ext-xl \x66ont-semibold \x66ocus:\x6fpacity-80 \x66ocus:\x6futline-hidden \x64ark:\x74ext-white \x7a-50"} href="/">
-        <picture>
-          <source type="image/avif" srcSet="/site-assets/7f38a3fb73c96b23.avif 450w" />
-          <source type="image/webp" srcSet="/site-assets/b74577a7185781b7.webp 450w" />
-          <img className={"\x68-10 \x77-auto"} alt="AffordablesGH Logo" width="450" height="149" src="/site-assets/abf5dda42406b644.png" />
-        </picture>
-      </a>
-      <nav className={"\x68idden \x69tems-center \x73pace-x-8 \x6dd:\x66lex"}><a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/">Home</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/store">Shop</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/virtual-try-on">Virtual try-on</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/resources">Resources</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/frequently-asked-questions">FAQ</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/about-us">About</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/contact-us">Contact</a></nav>
-      <div className={"\x68idden \x69tems-center \x73pace-x-4 \x6dd:\x66lex"}><button type="button" aria-label="Search" title="Search (Ctrl+K)" className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"}><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button> <a className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"} href="/auth" title="Sign in"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-user \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>{" "}<span className={"\x73r-only"}>Sign in</span></a>  <a className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x72elative \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"} href="/cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>{" "}</a> <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x73hadow-xs \x73ize-9 group \x62g-transparent [&\x5fsvg]:\x73ize-[\x31.\x33rem] \x72ounded-full \x70-2 \x74ext-white \x68over:\x62g-white/\x315 \x74ransition-colors"} type="button" id="bits-s1" aria-haspopup="dialog" aria-expanded="false" data-state="closed" aria-label="Appearance: Auto" title="Appearance: Auto" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"dark:bg-transparent\",\"dark:hover:bg-white/10\",\"text-primary\",\"hover:bg-black/10\"],\"removed\":[\"text-white\",\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"dark:bg-transparent\",\"dark:hover:bg-white/10\",\"text-primary\",\"hover:bg-black/10\"],\"removed\":[\"text-white\",\"hover:bg-white/15\"],\"threshold\":633}}"}>{" "}<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-sun \x68-[\x31.\x32rem] \x77-[\x31.\x32rem] \x73cale-100 \x72otate-0 \x73troke-white \x67roup-hover:\x73troke-white \x73troke-2 \x74ransition-all \x64ark:\x73cale-0 \x64ark:\x2drotate-90"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":633}}"}><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>{" "}<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-moon \x61bsolute \x68-[\x31.\x32rem] \x77-[\x31.\x32rem] \x73cale-0 \x72otate-90 \x73troke-white \x67roup-hover:\x73troke-white \x74ransition-all \x64ark:\x73cale-100 \x64ark:\x72otate-0"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"stroke-brand\"],\"removed\":[\"stroke-white\",\"group-hover:stroke-white\"],\"threshold\":633}}"}><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button> </div>
-      <button className={"\x7a-50 \x72ounded-full \x70-2 \x6dd:\x68idden \x68over:\x62g-white/\x315 \x74ransition-colors"} aria-label="Open menu" aria-expanded="false" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-gray-800/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-gray-800/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-menu \x74ext-white"}>
-          <path d="M4 5h16" />
-          <path d="M4 12h16" />
-          <path d="M4 19h16" />
-        </svg>
-      </button>
-    </div>
-  </header>
-  <main data-app-page-main="" className={"\x67row"}>
-    <div className={"\x68idden"}>[object Object]
-      </div>
-    <div className={"\x63ontainer \x6dx-auto \x6dax-w-4xl \x70x-4 \x70y-8"}>
-      <section className={"\x6db-8 \x72ounded-lg \x62g-gray-50 \x70-6"}>
-        <div className={"\x67rid \x67ap-6 \x6dd:\x67rid-cols-2"}>
-          <div className={"\x66lex \x66lex-col \x69tems-center \x6austify-center \x74ext-center"}>
-            <div className={"\x66lex \x66lex-col \x67ap-6 \x72ounded-lg \x62g-gray-50 \x70-6"}>
-              <div className={"\x66lex \x66lex-col \x69tems-center \x67ap-2 \x74ext-center \x73m:\x69tems-start \x73m:\x74ext-left"}>
-                <div className={"\x74ext-3xl \x66ont-bold"}>4.0</div>
-                <div className={"\x66lex \x67ap-0.\x35"}>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-5 \x77-5 \x66ill-transparent \x74ext-gray-300"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                </div>
-                <div className={"\x74ext-sm \x74ext-gray-500"}>1
-        review</div>
-              </div>
-              <div className={"\x66lex-1"}>
-                <h4 className={"\x6db-3 \x74ext-sm \x66ont-medium"}>Rating Distribution</h4>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>5 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>4 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "100%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>1</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>3 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>2 stars</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-                <button type="button" className={"\x6db-2 \x66lex \x77-full \x69tems-center \x74ext-left \x68over:\x6fpacity-80"}>
-                  <span className={"\x77-8 \x74ext-sm \x74ext-gray-500"}>1 star</span>
-                  <div className={"\x6dx-3 \x68-2 \x66lex-1 \x72ounded-full \x62g-gray-200"}>
-                    <div className={"\x68-2 \x72ounded-full \x62g-[\x76ar(\x2d-primary)] \x74ransition-all"} style={{ width: "0%" }} />
-                  </div>
-                  <span className={"\x77-8 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div className={"\x66lex \x66lex-col \x67ap-2 "}>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 5 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>5 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 4 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>4 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "100%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>1</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(100%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 3 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>3 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 2 stars"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>2 stars</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-              <button type="button" className={"\x66lex \x69tems-center \x67ap-3 \x74ext-left \x74ransition-opacity \x68over:\x6fpacity-80"} aria-label="Filter by 1 star"><span className={"\x77-12 \x74ext-sm \x66ont-medium \x74ext-gray-600"}>1 star</span>{" "}<div className={"\x68-2.\x35 \x66lex-1 \x72ounded-full \x62g-gray-200"}><div className={"\x68-2.\x35 \x72ounded-full \x62g-yellow-400 \x74ransition-all "} style={{ width: "0%" }} /></div>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-500"}>0</span>{" "}<span className={"\x77-10 \x74ext-right \x74ext-sm \x74ext-gray-400"}>(0%)</span></button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className={"\x6db-6 \x66lex \x69tems-center \x6austify-between"}>
-        <h2 className={"\x74ext-xl \x66ont-semibold"}>Customer Reviews</h2>
-        <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x72ounded-md \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-primary \x74ext-primary-foreground \x73hadow-xs \x68over:\x62g-primary/\x390 \x68-9 \x70x-4 \x70y-2 \x68as-[>\x73vg]:\x70x-3"} type="button"> Write a Review</button>
-      </div>
-      <div className={"\x6db-6 \x66lex \x66lex-wrap \x69tems-center \x67ap-4"}>
-        <div className={"\x66lex \x69tems-center \x67ap-2"}>
-          <label className={"\x66ont-medium \x70eer-disabled:\x63ursor-not-allowed \x70eer-disabled:\x6fpacity-70 \x74ext-sm \x74ext-gray-500"} id="bits-c10">Sort by:</label>
-          <div className={"bb-custom-select-container bb-customSelect"}>
-            <span className={"bb-custom-select-opener"} role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-XRbMg-panel" aria-activedescendant="bb-customSelect-XRbMg-selectedOption" tabIndex={0}>
-              <span>Newest First</span>
-            </span>
-            <select className={"\x72ounded-md \x62order \x62order-gray-300 \x70x-3 \x70y-1.\x35 \x74ext-sm"} tabIndex={-1} defaultValue="newest">
-              <option value="newest">Newest First</option>
-              <option value="highest_rated">Highest Rated</option>
-              <option value="most_helpful">Most Helpful</option>
-            </select>
-            <div id="bb-customSelect-XRbMg-panel" className={"bb-custom-select-panel"} role="listbox">
-              <div className={"bb-custom-select-option bb-is-selected bb-has-focus"} role="option" id="bb-customSelect-XRbMg-selectedOption">Newest First</div>
-              <div className={"bb-custom-select-option"} role="option">Highest Rated</div>
-              <div className={"bb-custom-select-option"} role="option">Most Helpful</div>
-            </div>
-          </div>
-        </div>
-        <form className={"\x66lex \x69tems-center \x67ap-2"}>
-          <input className={"\x66lex \x68-10 \x72ounded-md \x62order \x62order-input \x62g-background \x70x-3 \x70y-2 \x74ext-base \x72ing-offset-background \x66ile:\x62order-0 \x66ile:\x62g-transparent \x66ile:\x74ext-sm \x66ile:\x66ont-medium \x70laceholder:\x74ext-muted-foreground \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed \x64isabled:\x6fpacity-50 \x6dd:\x74ext-sm \x77-48"} type="search" placeholder="Search reviews..." {...({ enterkeyhint: "search" } as any)} />
-          <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-background \x73hadow-xs \x68over:\x62g-accent \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x68-8 \x67ap-1.\x35 \x72ounded-md \x70x-3 \x68as-[>\x73vg]:\x70x-2.\x35"} type="submit"> Search</button>
-        </form>
-      </div>
-      <div className={"\x68idden"}>[object Object]
-      [object Object]</div>
-      <div className={"\x73pace-y-4"}>
-        <article className={"\x62order-b \x70b-6"}>
-          <div className={"\x6db-3 \x66lex \x69tems-start \x6austify-between"}>
-            <div>
-              <div className={"\x6db-1 \x66lex \x69tems-center \x67ap-2"}>
-                <div className={"\x66lex \x67ap-0.\x35"}>
-                  <button onClick={event => { event.preventDefault(); event.stopPropagation(); setActiveSlide2(index => (index + -1 + 4) % 4); }} type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-[\x76ar(\x2d-primary)] \x74ext-[\x76ar(\x2d-primary)]"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                  <button type="button" disabled className={"\x72ounded \x66ocus:\x6futline-none \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-primary"}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x68-4 \x77-4 \x66ill-transparent \x74ext-gray-300"}>
-                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                    </svg>
-                  </button>
-                </div>
-                <span className={"\x66ont-medium"}>Easy to order from</span>
-              </div>
-              <div className={"\x66lex \x69tems-center \x67ap-2 \x74ext-sm \x74ext-gray-500"}>
-                <span>Test C.</span>
-              </div>
-            </div>
-            <div className={"\x66lex \x69tems-center \x67ap-2"}>
-              <span className={"\x74ext-sm \x74ext-gray-500"}>Oct 12, 2026</span>
-            </div>
-          </div>
-          <div className={"\x6db-3"}>
-            <p className={"\x77hitespace-pre-wrap"}>Ordering was simple and the delivery updates were helpful.</p>
-          </div>
-          <div className={"\x66lex \x69tems-center \x6austify-between \x67ap-2"}>
-            <div role="group" aria-label="Helpfulness voting" className={"\x66lex \x69tems-center \x67ap-4"} data-site-import-carousel-root="1"><span className={"\x74ext-sm \x74ext-gray-500"}>Was this review helpful?</span> <button type="button" aria-label="Mark as helpful" className={"\x69nline-flex \x6din-h-[\x344px] \x6din-w-[\x344px] \x69tems-center \x67ap-1 \x72ounded-md \x70x-2 \x70y-1 \x74ext-sm \x66ont-semibold \x74ransition-transform \x64uration-200 \x68over:\x73cale-110 \x6dd:\x6din-h-0 \x6dd:\x6din-w-0 \x74ext-gray-500 \x68over:\x74ext-[\x76ar(\x2d-primary)]"} aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-thumbs-up \x68-4 \x77-4"}><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></svg>{" "}<span aria-live="polite">0</span></button> <button type="button" aria-label="Mark as not helpful" className={"\x69nline-flex \x6din-h-[\x344px] \x6din-w-[\x344px] \x69tems-center \x67ap-1 \x72ounded-md \x70x-2 \x70y-1 \x74ext-sm \x66ont-semibold \x74ransition-transform \x64uration-200 \x68over:\x73cale-110 \x6dd:\x6din-h-0 \x6dd:\x6din-w-0 \x74ext-gray-500 \x68over:\x74ext-[\x76ar(\x2d-primary)]"} aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-thumbs-down \x68-4 \x77-4"}><path d="M17 14V2" /><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" /></svg>{" "}<span aria-live="polite">0</span></button></div>
-            <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x77hitespace-nowrap \x74ext-sm \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x75nderline-offset-4 \x68over:\x75nderline \x67ap-1.\x35 \x72ounded-md \x68as-[>\x73vg]:\x70x-2.\x35 \x68-auto \x70x-0 \x70y-0 \x66ont-normal \x74ext-muted-foreground"} type="button"> Report</button>
-          </div>
-        </article>
-      </div>
-      <div className={"\x6dt-8"} />
-    </div>
-  </main>
-  <footer data-website-chrome="" className={"\x62g-primary \x74ext-white \x64ark:\x62g-stone-950 \x64ark:\x74ext-gray-400"}>
-    <div className={"\x63ontainer \x6dx-auto \x70x-4 \x70y-12"}>
-      <div className={"\x67rid \x67rid-cols-1 \x67ap-8 \x6dd:\x67rid-cols-4"}>
-        <div className={"\x73pace-y-4"}>
-          <a className={"\x66lex-none \x74ext-xl \x66ont-semibold \x66ocus:\x6fpacity-80 \x66ocus:\x6futline-hidden \x64ark:\x74ext-white "} href="/">
-            <picture>
-              <source srcSet="/site-assets/7f38a3fb73c96b23.avif 450w" type="image/avif" />
-              <source srcSet="/site-assets/b74577a7185781b7.webp 450w" type="image/webp" />
-              <img className={"\x68-10 \x77-auto"} src="/site-assets/abf5dda42406b644.png" alt="AffordablesGH Logo" width="450" height="149" />
-            </picture>
-          </a>
-          <p className={"\x6dt-4 \x74ext-sm \x74ext-gray-400"}>Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions.</p>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Shop</h3>
-          <ul className={"\x73pace-y-2"}>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store">All Products</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=frames">Frames</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=lenses">Lenses</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/prescriptions">Prescriptions</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=accessories">Accessories</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/virtual-try-on">Virtual Try-On</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Company</h3>
-          <ul className={"\x73pace-y-2"}>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/about-us">About Us</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/contact-us">Contact</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/frequently-asked-questions">FAQ</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/resources">Resources</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/guides/using-your-account">Using your account</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/help">Support &amp; Help</a>
-            </li>
-            <li>
-              <button type="button" className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"}>Install the app</button>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/returns-policy">Returns Policy</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/warranty">Warranty Information</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/terms">Terms of Service</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/privacy-policy">Privacy Policy</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/cookie-settings">Cookie settings</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/order-tracking">Order Tracking</a>
-            </li>
-            <li>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="#">Customer Reviews</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Contact Us</h3>
-          <ul className={"\x73pace-y-3"}>
-            <li className={"\x66lex \x69tems-center \x73pace-x-3"}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-phone \x73hrink-0 \x74ext-gray-400"}>
-                <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
-              </svg>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="tel:+233300000001">+233 30 000 0001</a>
-            </li>
-            <li className={"\x66lex \x69tems-center \x73pace-x-3"}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-mail \x73hrink-0 \x74ext-gray-400"}>
-                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-              </svg>
-              <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="mailto:hello@affordablesgh.com">hello@affordablesgh.com</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className={"\x6dt-12 \x62order-t \x62order-gray-700 \x70t-6 \x74ext-center \x74ext-sm \x74ext-gray-400"}>
-        <p>© 2026 Affordables. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-</div>
-<div style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }} className={"help-chat-launcher \x66ixed \x72ight-4 \x62ottom-4 \x7a-30 \x66lex \x66lex-col \x69tems-end \x67ap-2  svelte-69p2m9"}>
-  <button aria-expanded={openMenu0 === "observed-1"} onClick={event => { event.preventDefault(); event.stopPropagation(); setOpenMenu0(open => open === "observed-1" ? null : "observed-1"); }} type="button" aria-haspopup="menu" className={"\x72elative \x69nline-flex \x6din-h-12 \x69tems-center \x67ap-2 \x72ounded-full \x62g-primary \x70x-4 \x70y-2 \x74ext-sm \x66ont-medium \x74ext-primary-foreground \x73hadow-lg \x68over:\x6fpacity-90"} aria-label="Help and chat" aria-controls="site-import-popup-1">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-circle-question-mark \x73ize-5"} aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-      <path d="M12 17h.01" />
-    </svg>
-    <span className={"\x68idden \x73m:\x69nline"}>Help &amp; chat</span>
-  </button>
-  <div hidden={openMenu0 === "observed-1" ? undefined : (true)} style={openMenu0 === "observed-1" ? {} : ({ display: "none" })} role="menu" tabIndex={-1} aria-label="Help and chat" className={"\x77-64 \x6dax-w-[\x63alc(\x3100vw-2rem)] \x72ounded-xl \x62order \x62g-popover \x70-1 \x74ext-popover-foreground \x73hadow-xl"} data-site-import-observed-popup="" id="site-import-popup-1"><button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-message-circle \x73ize-4"} aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>{" "}<span>Chat with us</span>{" "}</button> <button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search \x73ize-4"} aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>{" "}<span>Search help and FAQ</span></button> <button type="button" role="menuitem" className={"launcher-row svelte-69p2m9"}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-book-open \x73ize-4"} aria-hidden="true"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>{" "}<span>Guide for this page</span></button> </div>
-</div>
-<div id="svelte-announcer" aria-live="assertive" aria-atomic="true" style={{ position: "absolute", left: "0px", top: "0px", clip: "rect(0px, 0px, 0px, 0px)", clipPath: "inset(50%)", overflow: "hidden", whiteSpace: "nowrap", width: "1px", height: "1px" } as CSSProperties}>Customer Reviews — Affordables</div>
-</Fragment>}
+</Fragment>
 </>);
   return (
     <>
       <style>{capturedCSS}</style>
-      <div style={{ display: "contents" }} data-site-import-carousel-root="0">{carouselContent0}</div>
+      <div style={{ display: "contents" }} data-site-import-carousel-root="2">
+        <section aria-label="Notifications alt+T" tabIndex={-1} aria-live="polite" aria-relevant="additions text" aria-atomic="false" className={"svelte-nbs0zk"} />
+        <div className={"\x66lex \x6din-h-screen \x66lex-col \x62g-white \x64ark:\x62g-stone-950"}>
+          {promoOpen && <ImportedPromoBanner onClose={onPromoClose} />}
+          <ImportedHeader menuOpen={menuOpen} onMenuToggle={onMenuToggle} onSearch={onSearch} />
+          <main data-app-page-main="" className={"\x67row"}>
+            <div className={"\x68idden"}>[object Object]
+            </div>
+            <div className={"\x77-full"}>
+              <div className={"\x72elative \x77-full"} role="region" aria-roledescription="carousel" data-site-import-carousel-root="0" onTouchStart={event => { heroTouch.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={event => { const start = heroTouch.current; const end = event.changedTouches[0]?.clientX; heroTouch.current = null; if (start == null || end == null || Math.abs(end - start) < 40) return; setActiveSlide0(index => (index + (end < start ? 1 : -1) + 4) % 4); }}>{carouselContent0}</div>
+            </div>
+            <ImportedSection />
+            <ImportedSectionFeaturedProducts />
+            <ImportedSectionFlashSalesPriceDrops />
+            <ImportedSectionExploreOurCollections />
+            <ImportedSectionBestsellingProducts />
+            <ImportedSectionAffordablesGh />
+            <ImportedSectionWhyChooseUs />
+          </main>
+          <ImportedFooter />
+        </div>
+        <button type="button" aria-label="Help" aria-haspopup="dialog" onClick={onHelp} className={"help-button \x66ixed \x72ight-4 \x62ottom-4 \x7a-30 \x69nline-flex \x6din-h-11 \x69tems-center \x67ap-2 \x72ounded-full \x62order \x62g-background \x70x-4 \x70y-2 \x74ext-sm \x66ont-medium \x74ext-foreground \x73hadow-lg \x68over:\x62g-accent svelte-1n3oo9b"} style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-circle-question-mark \x73ize-5"} aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <path d="M12 17h.01" />
+          </svg>
+          <span>Help</span>
+        </button>
+        <ImportedDialogs overlay={overlay} onClose={closeOverlay} />
+        <div id="svelte-announcer" aria-live="assertive" aria-atomic="true" style={{ position: "absolute", left: "0px", top: "0px", clip: "rect(0px, 0px, 0px, 0px)", clipPath: "inset(50%)", overflow: "hidden", whiteSpace: "nowrap", width: "1px", height: "1px" } as CSSProperties}>AffordablesGH — Premium Eyewear in Ghana</div>
+      </div>
 
     </>
   );
 }
 
+function ImportedHeader({ menuOpen, onMenuToggle, onSearch }: { menuOpen: boolean; onMenuToggle: () => void; onSearch: (event: MouseEvent<HTMLElement>) => void }) {
+  return (
+    <header data-website-chrome="" className={"app-fixed-top \x66ixed \x74op-0 \x72ight-0 \x6ceft-0 \x7a-50 \x6din-h-20 \x74ransition-[\x68eight] \x64uration-300  \x62g-black/\x330 \x70y-5 \x74ext-white \x62ackdrop-blur-xs"} style={menuOpen ? { height: "560px", backgroundColor: "transparent" } : { height: "80px" }} data-import-menu-open={menuOpen ? "true" : undefined} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":648},\"mobile\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":633}}"}>
+      <div className={"\x63ontainer \x6dx-auto \x66lex \x69tems-center \x6austify-between \x70x-4"}>
+        <a className={"\x66lex-none \x74ext-xl \x66ont-semibold \x66ocus:\x6fpacity-80 \x66ocus:\x6futline-hidden \x64ark:\x74ext-white \x7a-50"} href="/">
+          <picture>
+            <source srcSet="/site-assets/7f38a3fb73c96b23.avif 450w" type="image/avif" />
+            <source srcSet="/site-assets/b74577a7185781b7.webp 450w" type="image/webp" />
+            <img className={"\x68-10 \x77-auto"} src="/site-assets/abf5dda42406b644.png" alt="AffordablesGH Logo" width="450" height="149" />
+          </picture>
+        </a>
+        <nav className={"\x68idden \x69tems-center \x73pace-x-8 \x6dd:\x66lex"}><a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/">Home</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/store">Shop</a>  <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/resources">Resources</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/frequently-asked-questions">FAQ</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/about-us">About</a> <a className={"nav-link \x61fter:\x62g-primary-foreground \x64ark:\x61fter:\x62g-primary \x68over:\x74ext-opacity-80 \x74ransition-colors"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":648},\"mobile\":{\"added\":[\"after:bg-primary\"],\"removed\":[\"after:bg-primary-foreground\",\"dark:after:bg-primary\"],\"threshold\":633}}"} href="/contact-us">Contact</a></nav>
+        <div className={"\x68idden \x69tems-center \x73pace-x-4 \x6dd:\x66lex"}><button type="button" aria-label="Search" aria-haspopup="dialog" onClick={onSearch} title="Search (Ctrl+K)" className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"}><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button> <a className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"} href="/auth" title="Sign in"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-user \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>{" "}<span className={"\x73r-only"}>Sign in</span></a>  <a className={"\x72ounded-full \x70-2 \x68over:\x62g-white/\x315 \x72elative \x74ransition-colors \x64ark:\x68over:\x62g-white/\x315"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-black/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"} href="/cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-white"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\"],\"removed\":[\"text-white\"],\"threshold\":633}}"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>{" "}</a> <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x73hadow-xs \x73ize-9 group \x62g-transparent \x64ark:\x62g-transparent \x64ark:\x68over:\x62g-white/\x310 [&\x5fsvg]:\x73ize-[\x31.\x33rem] \x72ounded-full \x70-2 \x74ext-white \x68over:\x62g-white/\x315 \x74ransition-colors"} type="button" id="bits-s1" aria-haspopup="dialog" aria-expanded="false" data-state="closed" aria-label="Appearance: Auto" title="Appearance: Auto" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-primary\",\"hover:bg-black/10\"],\"removed\":[\"text-white\",\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"text-primary\",\"hover:bg-black/10\"],\"removed\":[\"text-white\",\"hover:bg-white/15\"],\"threshold\":633}}"}>{" "}<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-sun \x68-[\x31.\x32rem] \x77-[\x31.\x32rem] \x73cale-100 \x72otate-0 \x73troke-brand \x73troke-2 \x74ransition-all \x64ark:\x73cale-0 \x64ark:\x2drotate-90"}><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>{" "}<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-moon \x61bsolute \x68-[\x31.\x32rem] \x77-[\x31.\x32rem] \x73cale-0 \x72otate-90 \x73troke-white \x67roup-hover:\x73troke-white \x74ransition-all \x64ark:\x73cale-100 \x64ark:\x72otate-0"}><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button> </div>
+        <button className={"\x7a-50 \x72ounded-full \x70-2 \x6dd:\x68idden \x68over:\x62g-white/\x315 \x74ransition-colors"} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={onMenuToggle} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"hover:bg-gray-800/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":648},\"mobile\":{\"added\":[\"hover:bg-gray-800/15\"],\"removed\":[\"hover:bg-white/15\"],\"threshold\":633}}"}>
+          {menuOpen ? (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-x text-primary"}>
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+          ) : (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-menu \x74ext-white"}>
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
+          </svg>
+          )}
+        </button>
+      </div>
+      {menuOpen && <ImportedMobileMenu onSearch={onSearch} />}
+    </header>
+  );
+}
+
+function ImportedSection() {
+  const carousel = useImportedCarousel(false);
+  return (
+    <section className={"\x62order-t \x62order-gray-100 \x70x-4 \x70y-12 \x64ark:\x62order-neutral-700"}>
+      <div className={"\x63ontainer \x6dx-auto"}>
+        <div className={"\x72elative \x77-full"} role="region" aria-roledescription="carousel" {...carousel.swipe}>
+          <div className={"\x6fverflow-hidden"}>
+            <div className={"\x66lex \x2dml-4" + " transition-transform duration-500 ease-out motion-reduce:transition-none"} style={carousel.trackStyle}>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33"} key="1">
+                <div className={"\x72ounded-lg \x62order \x74ext-card-foreground \x68-full \x62order-none \x73hadow-xs \x62g-emerald-50/\x350"}>
+                  <div className={"\x66lex \x68-48 \x66lex-col \x69tems-center \x6austify-center \x70-6 \x74ext-center"}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-truck \x6db-3 \x68-8 \x77-8 \x74ext-emerald-500 \x64ark:\x74ext-emerald-500/\x370"}>
+                      <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                      <path d="M15 18H9" />
+                      <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                      <circle cx="17" cy="18" r="2" />
+                      <circle cx="7" cy="18" r="2" />
+                    </svg>
+                    <h3 className={"\x74ext-xl \x66ont-bold \x74ext-gray-900"}>Delivery Nationwide</h3>
+                    <p className={"\x6dt-1 \x74ext-sm \x74ext-gray-600 \x64ark:\x74ext-neutral-800"}>Priced by your location</p>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33"} key="2">
+                <div className={"\x72ounded-lg \x62order \x74ext-card-foreground \x68-full \x62order-none \x73hadow-xs \x62g-amber-50/\x350"}>
+                  <div className={"\x66lex \x68-48 \x66lex-col \x69tems-center \x6austify-center \x70-6 \x74ext-center"}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-star \x6db-3 \x68-8 \x77-8 \x74ext-amber-400 \x64ark:\x74ext-amber-400/\x370"}>
+                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+                    </svg>
+                    <h3 className={"\x74ext-xl \x66ont-bold \x74ext-gray-900"}>150k+ 4.5 Reviews</h3>
+                    <p className={"\x6dt-1 \x74ext-sm \x74ext-gray-600 \x64ark:\x74ext-neutral-800"}>Trusted by customers</p>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33"} key="3">
+                <div className={"\x72ounded-lg \x62order \x74ext-card-foreground \x68-full \x62order-none \x73hadow-xs \x62g-indigo-50/\x350"}>
+                  <div className={"\x66lex \x68-48 \x66lex-col \x69tems-center \x6austify-center \x70-6 \x74ext-center"}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-truck \x6db-3 \x68-8 \x77-8 \x74ext-indigo-500 \x64ark:\x74ext-indigo-500/\x370"}>
+                      <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                      <path d="M15 18H9" />
+                      <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                      <circle cx="17" cy="18" r="2" />
+                      <circle cx="7" cy="18" r="2" />
+                    </svg>
+                    <h3 className={"\x74ext-xl \x66ont-bold \x74ext-gray-900"}>30-Day Returns</h3>
+                    <p className={"\x6dt-1 \x74ext-sm \x74ext-gray-600 \x64ark:\x74ext-neutral-800"}>Satisfaction guaranteed</p>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33"} key="4">
+                <div className={"\x72ounded-lg \x62order \x74ext-card-foreground \x68-full \x62order-none \x73hadow-xs \x62g-red-50/\x350"}>
+                  <div className={"\x66lex \x68-48 \x66lex-col \x69tems-center \x6austify-center \x70-6 \x74ext-center"}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-heart \x6db-3 \x68-8 \x77-8 \x74ext-red-500 \x64ark:\x74ext-red-500/\x370"}>
+                      <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                    </svg>
+                    <h3 className={"\x74ext-xl \x66ont-bold \x74ext-gray-900"}>Best Customer Service</h3>
+                    <p className={"\x6dt-1 \x74ext-sm \x74ext-gray-600 \x64ark:\x74ext-neutral-800"}>Here to help 24/7</p>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33"} key="5">
+                <div className={"\x72ounded-lg \x62order \x74ext-card-foreground \x68-full \x62order-none \x73hadow-xs \x62g-amber-50/\x350"}>
+                  <div className={"\x66lex \x68-48 \x66lex-col \x69tems-center \x6austify-center \x70-6 \x74ext-center"}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-trophy \x6db-3 \x68-8 \x77-8 \x74ext-amber-400 \x64ark:\x74ext-amber-400/\x370"}>
+                      <path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978" />
+                      <path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978" />
+                      <path d="M18 9h1.5a1 1 0 0 0 0-5H18" />
+                      <path d="M4 22h16" />
+                      <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+                      <path d="M6 9H4.5a1 1 0 0 1 0-5H6" />
+                    </svg>
+                    <h3 className={"\x74ext-xl \x66ont-bold \x74ext-gray-900"}>#1 Online Eyewear Retailer</h3>
+                    <p className={"\x6dt-1 \x74ext-sm \x74ext-gray-600 \x64ark:\x74ext-neutral-800"}>Industry leading quality</p>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33"} key="6">
+                <div className={"\x72ounded-lg \x62order \x74ext-card-foreground \x68-full \x62order-none \x73hadow-xs \x62g-blue-50/\x350"}>
+                  <div className={"\x66lex \x68-48 \x66lex-col \x69tems-center \x6austify-center \x70-6 \x74ext-center"}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-gift \x6db-3 \x68-8 \x77-8 \x74ext-blue-500 \x64ark:\x74ext-blue-500/\x370"}>
+                      <rect x="3" y="8" width="18" height="4" rx="1" />
+                      <path d="M12 8v13" />
+                      <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                      <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+                    </svg>
+                    <h3 className={"\x74ext-xl \x66ont-bold \x74ext-gray-900"}>Zenni Rewards</h3>
+                    <p className={"\x6dt-1 \x74ext-sm \x74ext-gray-600 \x64ark:\x74ext-neutral-800"}>Earn points with every purchase</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className={"\x6dt-4 \x66lex \x6austify-center"}>
+            <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-background \x73hadow-xs \x68over:\x62g-accent \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x73ize-8 \x74ouch-manipulation \x72ounded-full \x74op-1/\x32 \x72elative \x6ceft-auto \x6dr-2 \x74ranslate-y-0 \x64ark:\x74ext-neutral-400"} type="button" onClick={carousel.prev} disabled={carousel.prevDisabled}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-left \x73ize-4"}>
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+              <span className={"\x73r-only"}>Previous slide</span>
+            </button>
+            <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-background \x73hadow-xs \x68over:\x62g-accent \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x73ize-8 \x74ouch-manipulation \x72ounded-full \x74op-1/\x32 \x72elative \x72ight-auto \x6dl-2 \x74ranslate-y-0 \x64ark:\x74ext-neutral-400"} type="button" onClick={carousel.next} disabled={carousel.nextDisabled}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x73ize-4"}>
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+              <span className={"\x73r-only"}>Next slide</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionFeaturedProducts() {
+  return (
+    <section className={"section-padding \x64ark:\x62g-neutral-800/\x380"}>
+      <div className={"\x63ontainer \x6dx-auto"}>
+        <div className={"\x6db-12 \x66lex \x69tems-center \x6austify-between"}>
+          <div>
+            <h2 className={"section-heading"}>Featured Products</h2>
+            <p className={"section-description"}>Our most popular frames and lenses</p>
+          </div>
+          <a className={"\x68idden \x69tems-center \x66ont-medium \x74ext-primary \x68over:\x75nderline \x6dd:\x66lex \x64ark:\x74ext-brand-100/\x350"} href="/store">View All <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x6dl-1"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+        </div>
+        <div className={"\x67rid \x67rid-cols-1 \x67ap-6 \x73m:\x67rid-cols-2 \x6cg:\x67rid-cols-4 \x32xl:\x67rid-cols-5 \x32xl:\x67ap-4 \x33xl:\x67rid-cols-6"}>
+          <div className={"\x62order \x62g-card \x74ext-card-foreground \x73hadow-xs group \x61nimate-fade-in \x72elative \x6fverflow-hidden \x72ounded-xl \x74ransition-all \x64uration-300 \x68over:\x74ranslate-y-[\x2d5px] \x68over:\x62order \x68over:\x62order-gray-400/\x350 \x68over:\x73hadow-lg"}>
+            <div className={"\x72elative \x61spect-square \x6fverflow-hidden \x32xl:\x61spect-[\x34/\x33]"}>
+              <img referrerPolicy="no-referrer" className={"\x68-full \x77-full \x6fbject-cover \x74ext-xs \x74ransition-transform \x64uration-500 \x67roup-hover:\x73cale-110 \x64ark:\x62rightness-50 \x64ark:\x63ontrast-125"} src="/site-assets/1eb6aaf4b156cdd2.png" alt="test product featured" />
+              <div className={"\x61bsolute \x69nset-0 \x7a-10 \x62g-linear-to-b \x66rom-transparent \x74o-black/\x330 \x6fpacity-0 \x74ransition-opacity \x64uration-300 \x67roup-hover:\x6fpacity-100 \x6cg:\x70ointer-events-none"}>
+                <div className={"\x61bsolute \x72ight-0 \x62ottom-4 \x6ceft-0 \x66lex \x74ranslate-y-10 \x74ransform \x6austify-center \x73pace-x-2 \x74ransition-transform \x64uration-300 \x67roup-hover:\x74ranslate-y-0 \x6cg:\x70ointer-events-auto \x6cg:[&>*]:\x70ointer-events-auto"}>
+                  <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-background \x73hadow-xs \x68over:\x62g-accent \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x70x-4 \x70y-2 \x68as-[>\x73vg]:\x70x-3 \x73ize-10 \x63ursor-pointer \x72ounded-full"} type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-fullscreen \x73ize-5"}>
+                      <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                      <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                      <rect width="10" height="8" x="7" y="8" rx="1" />
+                    </svg>
+                  </button>
+                  <a className={"\x66lex \x69tems-center \x6austify-center \x72ounded-full \x62g-white \x70-3 \x73hadow-md \x74ransition-colors \x64uration-200 \x68over:\x62g-primary \x68over:\x74ext-white \x64ark:\x62g-secondary \x64ark:\x68over:\x62g-secondary/\x380"} href="/products/test-product-featured?sku=TEST-FEATURED-01">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-eye"}>
+                      <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </a>
+                  <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x72ounded-md \x74ext-sm \x66ont-medium \x6futline-none \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-secondary \x74ext-secondary-foreground \x73hadow-xs \x68over:\x62g-secondary/\x380 \x73ize-9 \x63ursor-pointer \x74ransition-all"} type="button" id="bits-c6" data-state="closed" tabIndex={0}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-heart \x68-4 \x77-4 "}>
+                      <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                    </svg>
+                    <span className={"\x73r-only"}>Add to wishlist</span>
+                  </button>
+                </div>
+              </div>
+              <span className={"\x66ocus:\x72ing-ring \x69nline-flex \x69tems-center \x72ounded-full \x62order \x74ext-xs \x74ransition-colors \x66ocus:\x6futline-hidden \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 \x68over:\x62g-primary/\x380 \x62order-transparent \x61bsolute \x74op-3 \x72ight-3 \x62g-primary \x70x-2.\x35 \x70y-1 \x66ont-medium \x74ext-white \x64ark:\x62g-secondary/\x380 \x64ark:\x74ext-brand-50/\x390"}>Frame</span>
+            </div>
+            <div className={"\x62order \x62order-border/\x350 \x62g-white \x70-4 \x62ackdrop-blur-sm \x6cg:\x62ackdrop-blur-none \x32xl:\x70-3 \x64ark:\x62g-neutral-900"}>
+              <div className={"\x66lex \x66lex-col \x67ap-1"}>
+                <div className={"\x66lex \x69tems-start \x6austify-between"}>
+                  <div>
+                    <a className={"\x74ransition-colors \x64uration-200 \x6cg:\x61fter:\x61bsolute \x6cg:\x61fter:\x69nset-0 \x6cg:\x61fter:\x63ontent-['']"} href="/products/test-product-featured?sku=TEST-FEATURED-01">
+                      <h3 className={"\x6cine-clamp-1 \x66ont-semibold \x74ext-gray-900 \x63apitalize \x68over:\x75nderline \x68over:\x75nderline-offset-4 \x32xl:\x6cine-clamp-2 \x32xl:\x6din-h-[\x32lh] \x32xl:\x74ext-sm \x64ark:\x62g-neutral-900 \x64ark:\x74ext-brand-100/\x370"}>test product featured</h3>
+                    </a>
+                    <h4 className={"\x74ext-sm \x74ext-muted-foreground"}>Frames Unisex</h4>
+                    <h5 className={"\x6db-2 \x74ext-xs \x66ont-bold"}>SKU: TEST-FEATURED-01</h5>
+                    <p className={"\x74ext-xs"}>Color: Black</p>
+                    <p className={"\x74ext-sm \x74ext-gray-500"}>Aspen</p>
+                  </div>
+                </div>
+                <div className={"\x6dt-2 \x66lex \x69tems-center \x6austify-between"}>
+                  <p className={"\x74ext-lg \x66ont-bold \x74ext-primary \x32xl:\x74ext-base \x64ark:\x74ext-brand-100/\x370"}>GH₵29.99</p>
+                  <button className={"\x72elative \x7a-10 \x72ounded-full \x70-2 \x68over:\x62g-gray-100 \x64ark:\x68over:\x62g-neutral-500/\x350"}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart"}>
+                      <circle cx="8" cy="21" r="1" />
+                      <circle cx="19" cy="21" r="1" />
+                      <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={"\x6dt-8 \x74ext-center \x6dd:\x68idden"}>
+          <a className={"btn-primary \x69nline-flex \x69tems-center"} href="/store">View All Products <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x6dl-1"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionFlashSalesPriceDrops() {
+  return (
+    <section className={"section-padding \x62g-secondary/\x330"}>
+      <div className={"\x63ontainer \x6dx-auto"}>
+        <div className={"\x6db-10 \x66lex \x69tems-end \x6austify-between"}>
+          <div className={"\x6dax-w-2xl"}>
+            <span className={"\x66ocus:\x72ing-ring \x69nline-flex \x69tems-center \x72ounded-full \x62order \x70x-2.\x35 \x70y-0.\x35 \x74ext-xs \x74ransition-colors \x66ocus:\x6futline-hidden \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 \x62g-primary \x74ext-primary-foreground \x68over:\x62g-primary/\x380 \x62order-transparent \x6db-4 \x66ont-bold \x74racking-wider \x75ppercase"}>Limited Time Deals</span>
+            <h2 className={"\x74ext-3xl \x66ont-extrabold \x6dd:\x74ext-4xl"}>Flash Sales &amp; Price Drops</h2>
+            <p className={"\x6dt-4 \x74ext-lg \x74ext-muted-foreground"}>Don't miss out on these exclusive discounts on your favorite health and wellness products.</p>
+          </div>
+          <a className={"\x68idden \x69tems-center \x67ap-2 \x66ont-bold \x74ext-primary \x68over:\x75nderline \x6dd:\x66lex"} href="/promotions">View All Offers <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x68-5 \x77-5"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+        </div>
+        <div className={"\x67rid \x67rid-cols-2 \x67ap-6 \x6dd:\x67rid-cols-3 \x6cg:\x67rid-cols-4 \x32xl:\x67rid-cols-5 \x32xl:\x67ap-4 \x33xl:\x67rid-cols-6"}>
+          <div>
+            <div className={"\x62order \x62g-card \x74ext-card-foreground \x73hadow-xs group \x61nimate-fade-in \x72elative \x6fverflow-hidden \x72ounded-xl \x74ransition-all \x64uration-300 \x68over:\x74ranslate-y-[\x2d5px] \x68over:\x62order \x68over:\x62order-gray-400/\x350 \x68over:\x73hadow-lg"}>
+              <div className={"\x72elative \x61spect-square \x6fverflow-hidden \x32xl:\x61spect-[\x34/\x33]"}>
+                <img referrerPolicy="no-referrer" className={"\x68-full \x77-full \x6fbject-cover \x74ext-xs \x74ransition-transform \x64uration-500 \x67roup-hover:\x73cale-110 \x64ark:\x62rightness-50 \x64ark:\x63ontrast-125"} src="/site-assets/1eb6aaf4b156cdd2.png" alt="test product discounted" />
+                <span className={"\x66ocus:\x72ing-ring \x69nline-flex \x69tems-center \x72ounded-full \x62order \x74ext-xs \x74ransition-colors \x66ocus:\x6futline-hidden \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 \x68over:\x62g-primary/\x380 \x62order-transparent \x61bsolute \x74op-3 \x72ight-3 \x62g-primary \x70x-2.\x35 \x70y-1 \x66ont-medium \x74ext-white \x64ark:\x62g-secondary/\x380 \x64ark:\x74ext-brand-50/\x390"}>Frame</span>
+              </div>
+              <div className={"\x62order \x62order-border/\x350 \x62g-white \x70-4 \x62ackdrop-blur-sm \x6cg:\x62ackdrop-blur-none \x32xl:\x70-3 \x64ark:\x62g-neutral-900"}>
+                <div className={"\x66lex \x66lex-col \x67ap-1"}>
+                  <div className={"\x66lex \x69tems-start \x6austify-between"}>
+                    <div>
+                      <a className={"\x74ransition-colors \x64uration-200 \x6cg:\x61fter:\x61bsolute \x6cg:\x61fter:\x69nset-0 \x6cg:\x61fter:\x63ontent-['']"} href="/products/test-product-discounted">
+                        <h3 className={"\x6cine-clamp-1 \x66ont-semibold \x74ext-gray-900 \x63apitalize \x68over:\x75nderline \x68over:\x75nderline-offset-4 \x32xl:\x6cine-clamp-2 \x32xl:\x6din-h-[\x32lh] \x32xl:\x74ext-sm \x64ark:\x62g-neutral-900 \x64ark:\x74ext-brand-100/\x370"}>test product discounted</h3>
+                      </a>
+                      <h4 className={"\x74ext-sm \x74ext-muted-foreground"}>Frames Unisex</h4>
+                      <h5 className={"\x6db-2 \x74ext-xs \x66ont-medium"}>Available in 1 different variants</h5>
+                      <p className={"\x74ext-xs"} />
+                    </div>
+                  </div>
+                  <div className={"\x6dt-2 \x66lex \x69tems-center \x6austify-between"}>
+                    <p className={"\x74ext-lg \x66ont-bold \x74ext-primary \x32xl:\x74ext-base \x64ark:\x74ext-brand-100/\x370"}><span className={"\x66ont-lighter \x74ext-sm"}>from</span> GH₵49.99</p>
+                    <a className={"\x72elative \x7a-10 \x66lex \x69tems-center \x6austify-center \x72ounded-full \x62order \x62g-white \x70-3 \x74ransition-colors \x64uration-200 \x68over:\x62g-primary \x68over:\x74ext-white \x64ark:\x62g-secondary \x64ark:\x68over:\x62g-secondary/\x380"} href="/products/test-product-discounted">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-eye"}>
+                        <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={"\x6dt-10 \x74ext-center \x6dd:\x68idden"}>
+          <a className={"\x69nline-flex \x69tems-center \x67ap-2 \x66ont-bold \x74ext-primary \x68over:\x75nderline"} href="/promotions">View All Offers <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x68-5 \x77-5"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionExploreOurCollections() {
+  const carousel = useImportedCarousel(true);
+  return (
+    <section className={"\x62g-gray-50 \x70x-4 \x70y-12 \x64ark:\x62g-zinc-900"}>
+      <div className={"\x63ontainer \x6dx-auto"}>
+        <h2 className={"section-heading \x6db-8"}>Explore Our Collections</h2>
+        <div className={"\x72elative \x77-full"} role="region" aria-roledescription="carousel" {...carousel.swipe}>
+          <div className={"\x6fverflow-hidden"}>
+            <div className={"\x66lex \x2dml-4" + " transition-transform duration-500 ease-out motion-reduce:transition-none"} style={carousel.trackStyle}>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33"} style={{ transform: "translate3d(0px, 0px, 0px)" }} key="e18c2-2-4">
+                <div className={"\x72ounded-lg \x62order \x62g-card \x74ext-card-foreground \x72elative \x68-full \x6fverflow-hidden \x62order-none \x73hadow-xs"}>
+                  <div className={"\x61bsolute \x69nset-0 \x68-full \x77-full"}>
+                    <img className={"\x68-full \x77-full \x6fbject-cover \x64ark:\x62rightness-60 \x64ark:\x63ontrast-125"} src="/site-assets/1baf19bb36d19250.jpg" alt="Kaeden Bc Frames" />
+                  </div>
+                  <div className={"\x61bsolute \x69nset-0 \x68-full \x77-full \x62g-linear-to-r \x66rom-black/\x385 \x66rom-0% \x74o-black/\x30 \x74o-100% \x64ark:\x66rom-black/\x380 \x64ark:\x66rom-40%"} style={{ background: "linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%)" }} />
+                  <div className={"\x72elative \x7a-10 \x66lex \x68-56 \x66lex-col \x69tems-start \x6austify-center \x70-6 \x74ext-left"}>
+                    <h3 className={"\x74ext-xl \x66ont-bold \x74ext-white \x64ark:\x74ext-gray-400"}>Kaeden Bc Frames</h3>
+                    <p className={"\x6dt-1 \x6db-4 \x6cine-clamp-2 \x74ext-sm \x74ext-white/\x380 \x64ark:\x74ext-gray-300/\x385"}>Double the protection</p>
+                    <div className={"\x6db-4"}>
+                      <div className={"\x66lex \x69tems-center \x67ap-2"}>
+                        <div className={"\x72ounded-full \x62g-white/\x320 \x70-1"}>
+                          <div className={"\x66lex \x68-4 \x77-4 \x69tems-center \x6austify-center \x72ounded-full \x62g-white \x64ark:\x62g-zinc-900"}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x68-2 \x77-2 \x74ext-black \x64ark:\x74ext-gray-400"}>
+                              <path d="M5 12h14" />
+                              <path d="m12 5 7 7-7 7" />
+                            </svg>
+                          </div>
+                        </div>
+                        <span className={"\x74ext-sm \x74ext-white \x64ark:\x74ext-gray-400"}>With both blue light and photochromic protection</span>
+                      </div>
+                    </div>
+                    <div className={"\x6dt-auto"}>
+                      <a className={"\x69nline-flex \x69tems-center \x67ap-2 \x72ounded-full \x62g-white \x70x-5 \x70y-2 \x74ext-sm \x66ont-medium \x74ext-black \x74ransition-all \x64uration-300 \x68over:\x62g-gray-100 \x64ark:\x62g-gray-700 \x64ark:\x74ext-gray-300 \x64ark:\x68over:\x62g-gray-800"} href="https://affordablesgh.com/shop">Shop Now <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x68-3 \x77-3"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33"} style={{ transform: "translate3d(0px, 0px, 0px)" }} key="97616-2-4">
+                <div className={"\x72ounded-lg \x62order \x62g-card \x74ext-card-foreground \x72elative \x68-full \x6fverflow-hidden \x62order-none \x73hadow-xs"}>
+                  <div className={"\x61bsolute \x69nset-0 \x68-full \x77-full"}>
+                    <img className={"\x68-full \x77-full \x6fbject-cover \x64ark:\x62rightness-60 \x64ark:\x63ontrast-125"} src="/site-assets/25c799d1c7f14b6d.png" alt="Test Slide Small 1" />
+                  </div>
+                  <div className={"\x61bsolute \x69nset-0 \x68-full \x77-full \x62g-linear-to-r \x66rom-black/\x385 \x66rom-0% \x74o-black/\x30 \x74o-100% \x64ark:\x66rom-black/\x380 \x64ark:\x66rom-40%"} style={{ background: "linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%)" }} />
+                  <div className={"\x72elative \x7a-10 \x66lex \x68-56 \x66lex-col \x69tems-start \x6austify-center \x70-6 \x74ext-left"}>
+                    <h3 className={"\x74ext-xl \x66ont-bold \x74ext-white \x64ark:\x74ext-gray-400"}>Test Slide Small 1</h3>
+                    <p className={"\x6dt-1 \x6db-4 \x6cine-clamp-2 \x74ext-sm \x74ext-white/\x380 \x64ark:\x74ext-gray-300/\x385"}>Seeded test slide.</p>
+                    <div className={"\x6db-4"}>
+                      <div className={"\x66lex \x69tems-center \x67ap-2"}>
+                        <div className={"\x72ounded-full \x62g-white/\x320 \x70-1"}>
+                          <div className={"\x66lex \x68-4 \x77-4 \x69tems-center \x6austify-center \x72ounded-full \x62g-white \x64ark:\x62g-zinc-900"}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x68-2 \x77-2 \x74ext-black \x64ark:\x74ext-gray-400"}>
+                              <path d="M5 12h14" />
+                              <path d="m12 5 7 7-7 7" />
+                            </svg>
+                          </div>
+                        </div>
+                        <span className={"\x74ext-sm \x74ext-white \x64ark:\x74ext-gray-400"}>Test</span>
+                      </div>
+                    </div>
+                    <div className={"\x6dt-auto"}>
+                      <a className={"\x69nline-flex \x69tems-center \x67ap-2 \x72ounded-full \x62g-white \x70x-5 \x70y-2 \x74ext-sm \x66ont-medium \x74ext-black \x74ransition-all \x64uration-300 \x68over:\x62g-gray-100 \x64ark:\x62g-gray-700 \x64ark:\x74ext-gray-300 \x64ark:\x68over:\x62g-gray-800"} href="/store">Shop now <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x68-3 \x77-3"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33"} style={{ transform: "translate3d(0px, 0px, 0px)" }} key="41f87-2-4">
+                <div className={"\x72ounded-lg \x62order \x62g-card \x74ext-card-foreground \x72elative \x68-full \x6fverflow-hidden \x62order-none \x73hadow-xs"}>
+                  <div className={"\x61bsolute \x69nset-0 \x68-full \x77-full"}>
+                    <img className={"\x68-full \x77-full \x6fbject-cover \x64ark:\x62rightness-60 \x64ark:\x63ontrast-125"} src="/site-assets/25c799d1c7f14b6d.png" alt="Test Slide Small 2" />
+                  </div>
+                  <div className={"\x61bsolute \x69nset-0 \x68-full \x77-full \x62g-linear-to-r \x66rom-black/\x385 \x66rom-0% \x74o-black/\x30 \x74o-100% \x64ark:\x66rom-black/\x380 \x64ark:\x66rom-40%"} style={{ background: "linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%)" }} />
+                  <div className={"\x72elative \x7a-10 \x66lex \x68-56 \x66lex-col \x69tems-start \x6austify-center \x70-6 \x74ext-left"}>
+                    <h3 className={"\x74ext-xl \x66ont-bold \x74ext-white \x64ark:\x74ext-gray-400"}>Test Slide Small 2</h3>
+                    <p className={"\x6dt-1 \x6db-4 \x6cine-clamp-2 \x74ext-sm \x74ext-white/\x380 \x64ark:\x74ext-gray-300/\x385"}>Seeded test slide.</p>
+                    <div className={"\x6db-4"}>
+                      <div className={"\x66lex \x69tems-center \x67ap-2"}>
+                        <div className={"\x72ounded-full \x62g-white/\x320 \x70-1"}>
+                          <div className={"\x66lex \x68-4 \x77-4 \x69tems-center \x6austify-center \x72ounded-full \x62g-white \x64ark:\x62g-zinc-900"}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x68-2 \x77-2 \x74ext-black \x64ark:\x74ext-gray-400"}>
+                              <path d="M5 12h14" />
+                              <path d="m12 5 7 7-7 7" />
+                            </svg>
+                          </div>
+                        </div>
+                        <span className={"\x74ext-sm \x74ext-white \x64ark:\x74ext-gray-400"}>Test</span>
+                      </div>
+                    </div>
+                    <div className={"\x6dt-auto"}>
+                      <a className={"\x69nline-flex \x69tems-center \x67ap-2 \x72ounded-full \x62g-white \x70x-5 \x70y-2 \x74ext-sm \x66ont-medium \x74ext-black \x74ransition-all \x64uration-300 \x68over:\x62g-gray-100 \x64ark:\x62g-gray-700 \x64ark:\x74ext-gray-300 \x64ark:\x68over:\x62g-gray-800"} href="/store">Shop now <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x68-3 \x77-3"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33"} key="0f9c8-2-4">
+                <div className={"\x72ounded-lg \x62order \x62g-card \x74ext-card-foreground \x72elative \x68-full \x6fverflow-hidden \x62order-none \x73hadow-xs"}>
+                  <div className={"\x61bsolute \x69nset-0 \x68-full \x77-full"}>
+                    <img className={"\x68-full \x77-full \x6fbject-cover \x64ark:\x62rightness-60 \x64ark:\x63ontrast-125"} src="/site-assets/25c799d1c7f14b6d.png" alt="Test Slide Small 3" />
+                  </div>
+                  <div className={"\x61bsolute \x69nset-0 \x68-full \x77-full \x62g-linear-to-r \x66rom-black/\x385 \x66rom-0% \x74o-black/\x30 \x74o-100% \x64ark:\x66rom-black/\x380 \x64ark:\x66rom-40%"} style={{ background: "linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%)" }} />
+                  <div className={"\x72elative \x7a-10 \x66lex \x68-56 \x66lex-col \x69tems-start \x6austify-center \x70-6 \x74ext-left"}>
+                    <h3 className={"\x74ext-xl \x66ont-bold \x74ext-white \x64ark:\x74ext-gray-400"}>Test Slide Small 3</h3>
+                    <p className={"\x6dt-1 \x6db-4 \x6cine-clamp-2 \x74ext-sm \x74ext-white/\x380 \x64ark:\x74ext-gray-300/\x385"}>Seeded test slide.</p>
+                    <div className={"\x6db-4"}>
+                      <div className={"\x66lex \x69tems-center \x67ap-2"}>
+                        <div className={"\x72ounded-full \x62g-white/\x320 \x70-1"}>
+                          <div className={"\x66lex \x68-4 \x77-4 \x69tems-center \x6austify-center \x72ounded-full \x62g-white \x64ark:\x62g-zinc-900"}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x68-2 \x77-2 \x74ext-black \x64ark:\x74ext-gray-400"}>
+                              <path d="M5 12h14" />
+                              <path d="m12 5 7 7-7 7" />
+                            </svg>
+                          </div>
+                        </div>
+                        <span className={"\x74ext-sm \x74ext-white \x64ark:\x74ext-gray-400"}>Test</span>
+                      </div>
+                    </div>
+                    <div className={"\x6dt-auto"}>
+                      <a className={"\x69nline-flex \x69tems-center \x67ap-2 \x72ounded-full \x62g-white \x70x-5 \x70y-2 \x74ext-sm \x66ont-medium \x74ext-black \x74ransition-all \x64uration-300 \x68over:\x62g-gray-100 \x64ark:\x62g-gray-700 \x64ark:\x74ext-gray-300 \x64ark:\x68over:\x62g-gray-800"} href="/store">Shop now <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x68-3 \x77-3"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className={"\x6dt-4 \x66lex \x6austify-center"}>
+            <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-background \x73hadow-xs \x68over:\x62g-accent \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x73ize-8 \x74ouch-manipulation \x72ounded-full \x74op-1/\x32 \x72elative \x6ceft-auto \x6dr-2 \x74ranslate-y-0"} type="button" onClick={carousel.prev} disabled={carousel.prevDisabled}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-left \x73ize-4"}>
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+              <span className={"\x73r-only"}>Previous slide</span>
+            </button>
+            <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x62g-background \x73hadow-xs \x68over:\x62g-accent \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x73ize-8 \x74ouch-manipulation \x72ounded-full \x74op-1/\x32 \x72elative \x72ight-auto \x6dl-2 \x74ranslate-y-0"} type="button" onClick={carousel.next} disabled={carousel.nextDisabled}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x73ize-4"}>
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+              <span className={"\x73r-only"}>Next slide</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionBestsellingProducts() {
+  const carousel = useImportedCarousel(true);
+  return (
+    <section className={"\x62g-linear-to-r \x66rom-primary \x66rom-0% \x74o-brand \x70y-20 \x74ext-white \x64ark:\x66rom-transparent \x64ark:\x74o-zinc-950"}>
+      <div className={"\x63ontainer \x6dx-auto \x70x-4"}>
+        <div className={"\x6db-12 \x66lex \x66lex-col \x69tems-start \x6austify-between \x6dd:\x66lex-row \x6dd:\x69tems-center"}>
+          <div className={"\x6db-6 \x66lex \x69tems-center \x67ap-3 \x6dd:\x6db-0"}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-award \x74ext-yellow-300 \x64ark:\x74ext-yellow-300/\x370"}>
+              <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+              <circle cx="12" cy="8" r="6" />
+            </svg>
+            <div>
+              <h2 className={"\x74ext-3xl \x66ont-bold \x74ext-gray-300 \x64ark:\x74ext-brand-100/\x370"}>Bestselling Products</h2>
+              <p className={"\x6dt-0 \x74ext-gray-400 \x64ark:\x74ext-brand-100/\x350"}>Our highest-rated frames loved by customers</p>
+            </div>
+          </div>
+          <a className={"\x66lex \x69tems-center \x67ap-2 \x72ounded-full \x62g-white/\x320 \x70x-5 \x70y-2.\x35 \x74ext-white \x62ackdrop-blur-xs \x74ransition-all \x64uration-300 \x68over:\x62g-white/\x330"} href="/store">View All <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+        </div>
+        <div className={"\x72elative \x77-full"} role="region" aria-roledescription="carousel" {...carousel.swipe} data-site-import-carousel-root="1">
+          <div className={"\x6fverflow-hidden"}>
+            <div className={"\x66lex \x2dml-4 \x32xl:\x2dml-3" + " transition-transform duration-500 ease-out motion-reduce:transition-none"} style={carousel.trackStyle}>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33 \x32xl:\x62asis-1/\x35 \x32xl:\x70l-3 \x33xl:\x62asis-1/\x36"} style={{ transform: "translate3d(0px, 0px, 0px)" }} key="f78a4-2-4">
+                <div className={"\x62order \x74ext-card-foreground \x73hadow-xs \x72elative \x68-full \x6fverflow-hidden \x72ounded-xl \x62order-none \x62g-white/\x310 \x62ackdrop-blur-md"}>
+                  <div className={"\x72elative \x61spect-4/\x33 \x6fverflow-hidden \x32xl:\x61spect-[\x33/\x32]"}>
+                    <img className={"\x68-full \x77-full \x6fbject-cover \x74ext-xs \x74ransition-transform \x64uration-700 \x68over:\x73cale-110 \x64ark:\x62rightness-70 \x64ark:\x63ontrast-115"} src="/site-assets/19274f1ecef70ea7.jpg" alt="gavyn-sunnies-602600" />
+                    <span className={"\x66ocus:\x72ing-ring \x69nline-flex \x69tems-center \x72ounded-full \x62order \x70x-2.\x35 \x70y-0.\x35 \x74ext-xs \x74ransition-colors \x66ocus:\x6futline-hidden \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 \x68over:\x62g-primary/\x380 \x62order-transparent \x61bsolute \x74op-3 \x72ight-3 \x62g-yellow-500 \x66ont-semibold \x74ext-black \x68over:\x74ext-white"}>Bestseller</span>
+                    <div className={"\x61bsolute \x72ight-3 \x62ottom-3 \x66lex \x67ap-2"}>
+                      <div className={"\x66lex \x69tems-center \x67ap-1 \x72ounded-full \x62g-white/\x380 \x70x-2.\x35 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-primary \x62ackdrop-blur-xs \x64ark:\x62g-stone-700/\x380"}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" fill="#FFD700" /></svg> 3.8</div>
+                    </div>
+                  </div>
+                  <div className={"\x70-5 \x32xl:\x70-3.\x35"}>
+                    <div className={"\x6db-3 \x66lex \x69tems-start \x6austify-between \x67ap-2"}>
+                      <div>
+                        <h3 className={"\x6cine-clamp-1 \x74ext-lg \x66ont-bold \x74ext-white \x63apitalize \x32xl:\x6cine-clamp-2 \x32xl:\x6din-h-[\x32lh] \x32xl:\x74ext-sm"}>gavyn sunnies</h3>
+                        <h5 className={"\x74ext-xs \x74ext-white"}>SUGAVY-2349-NIL</h5>
+                      </div>
+                      <p className={"\x74ext-lg \x66ont-bold \x74ext-yellow-300 \x32xl:\x74ext-base \x64ark:\x74ext-yellow-400/\x370"}>GH₵145.00</p>
+                    </div>
+                    <div className={"\x6dt-4 \x66lex \x67ap-2"}><a className={"\x66lex-1 \x72ounded-lg \x62g-white/\x320 \x70y-2 \x74ext-center \x74ext-white \x74ransition-colors \x64uration-300 \x68over:\x62g-white/\x330 \x6cg:\x61fter:\x61bsolute \x6cg:\x61fter:\x69nset-0 \x6cg:\x61fter:\x63ontent-[''] \x32xl:\x70y-1.\x35 \x32xl:\x74ext-sm"} href="/products/gavyn-sunnies-602600?sku=SUGAVY-2349-NIL">View Details</a> <button className={"\x72elative \x7a-10 \x72ounded-lg \x62g-white \x70x-4 \x70y-2 \x74ext-primary \x74ransition-colors \x64uration-300 \x68over:\x62g-primary-foreground \x64ark:\x62g-stone-700/\x380 \x64ark:\x68over:\x62g-stone-600/\x390"} aria-label="Add to cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-primary"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg></button></div>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33 \x32xl:\x62asis-1/\x35 \x32xl:\x70l-3 \x33xl:\x62asis-1/\x36"} style={{ transform: "translate3d(0px, 0px, 0px)" }} key="ad4e5-2-4">
+                <div className={"\x62order \x74ext-card-foreground \x73hadow-xs \x72elative \x68-full \x6fverflow-hidden \x72ounded-xl \x62order-none \x62g-white/\x310 \x62ackdrop-blur-md"}>
+                  <div className={"\x72elative \x61spect-4/\x33 \x6fverflow-hidden \x32xl:\x61spect-[\x33/\x32]"}>
+                    <img className={"\x68-full \x77-full \x6fbject-cover \x74ext-xs \x74ransition-transform \x64uration-700 \x68over:\x73cale-110 \x64ark:\x62rightness-70 \x64ark:\x63ontrast-115"} src="/site-assets/1eb6aaf4b156cdd2.png" alt="test-product-in-stock" />
+                    <span className={"\x66ocus:\x72ing-ring \x69nline-flex \x69tems-center \x72ounded-full \x62order \x70x-2.\x35 \x70y-0.\x35 \x74ext-xs \x74ransition-colors \x66ocus:\x6futline-hidden \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 \x68over:\x62g-primary/\x380 \x62order-transparent \x61bsolute \x74op-3 \x72ight-3 \x62g-yellow-500 \x66ont-semibold \x74ext-black \x68over:\x74ext-white"}>Bestseller</span>
+                    <div className={"\x61bsolute \x72ight-3 \x62ottom-3 \x66lex \x67ap-2"}>
+                      <div className={"\x66lex \x69tems-center \x67ap-1 \x72ounded-full \x62g-white/\x380 \x70x-2.\x35 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-primary \x62ackdrop-blur-xs \x64ark:\x62g-stone-700/\x380"}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" fill="#FFD700" /></svg> 4.1</div>
+                    </div>
+                  </div>
+                  <div className={"\x70-5 \x32xl:\x70-3.\x35"}>
+                    <div className={"\x6db-3 \x66lex \x69tems-start \x6austify-between \x67ap-2"}>
+                      <div>
+                        <h3 className={"\x6cine-clamp-1 \x74ext-lg \x66ont-bold \x74ext-white \x63apitalize \x32xl:\x6cine-clamp-2 \x32xl:\x6din-h-[\x32lh] \x32xl:\x74ext-sm"}>test product in stock</h3>
+                        <h5 className={"\x74ext-xs \x74ext-white"}>TEST-IN-STOCK-01</h5>
+                        <p className={"\x74ext-sm \x74ext-white/\x370"}>Aspen</p>
+                      </div>
+                      <p className={"\x74ext-lg \x66ont-bold \x74ext-yellow-300 \x32xl:\x74ext-base \x64ark:\x74ext-yellow-400/\x370"}>GH₵29.99</p>
+                    </div>
+                    <div className={"\x6dt-4 \x66lex \x67ap-2"}><a className={"\x66lex-1 \x72ounded-lg \x62g-white/\x320 \x70y-2 \x74ext-center \x74ext-white \x74ransition-colors \x64uration-300 \x68over:\x62g-white/\x330 \x6cg:\x61fter:\x61bsolute \x6cg:\x61fter:\x69nset-0 \x6cg:\x61fter:\x63ontent-[''] \x32xl:\x70y-1.\x35 \x32xl:\x74ext-sm"} href="/products/test-product-in-stock?sku=TEST-IN-STOCK-01">View Details</a> <button className={"\x72elative \x7a-10 \x72ounded-lg \x62g-white \x70x-4 \x70y-2 \x74ext-primary \x74ransition-colors \x64uration-300 \x68over:\x62g-primary-foreground \x64ark:\x62g-stone-700/\x380 \x64ark:\x68over:\x62g-stone-600/\x390"} aria-label="Add to cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-primary"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg></button></div>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33 \x32xl:\x62asis-1/\x35 \x32xl:\x70l-3 \x33xl:\x62asis-1/\x36"} style={{ transform: "translate3d(0px, 0px, 0px)" }} key="3baa41-2-4">
+                <div className={"\x62order \x74ext-card-foreground \x73hadow-xs \x72elative \x68-full \x6fverflow-hidden \x72ounded-xl \x62order-none \x62g-white/\x310 \x62ackdrop-blur-md"}>
+                  <div className={"\x72elative \x61spect-4/\x33 \x6fverflow-hidden \x32xl:\x61spect-[\x33/\x32]"}>
+                    <img className={"\x68-full \x77-full \x6fbject-cover \x74ext-xs \x74ransition-transform \x64uration-700 \x68over:\x73cale-110 \x64ark:\x62rightness-70 \x64ark:\x63ontrast-115"} src="/site-assets/1eb6aaf4b156cdd2.png" alt="test-product-discounted" />
+                    <span className={"\x66ocus:\x72ing-ring \x69nline-flex \x69tems-center \x72ounded-full \x62order \x70x-2.\x35 \x70y-0.\x35 \x74ext-xs \x74ransition-colors \x66ocus:\x6futline-hidden \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 \x68over:\x62g-primary/\x380 \x62order-transparent \x61bsolute \x74op-3 \x72ight-3 \x62g-yellow-500 \x66ont-semibold \x74ext-black \x68over:\x74ext-white"}>Bestseller</span>
+                    <div className={"\x61bsolute \x72ight-3 \x62ottom-3 \x66lex \x67ap-2"}>
+                      <div className={"\x66lex \x69tems-center \x67ap-1 \x72ounded-full \x62g-white/\x380 \x70x-2.\x35 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-primary \x62ackdrop-blur-xs \x64ark:\x62g-stone-700/\x380"}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" fill="#FFD700" /></svg> 3.8</div>
+                    </div>
+                  </div>
+                  <div className={"\x70-5 \x32xl:\x70-3.\x35"}>
+                    <div className={"\x6db-3 \x66lex \x69tems-start \x6austify-between \x67ap-2"}>
+                      <div>
+                        <h3 className={"\x6cine-clamp-1 \x74ext-lg \x66ont-bold \x74ext-white \x63apitalize \x32xl:\x6cine-clamp-2 \x32xl:\x6din-h-[\x32lh] \x32xl:\x74ext-sm"}>test product discounted</h3>
+                        <h5 className={"\x74ext-xs \x74ext-white"}>TEST-DISCOUNTED-01</h5>
+                        <p className={"\x74ext-sm \x74ext-white/\x370"}>Aspen</p>
+                      </div>
+                      <p className={"\x74ext-lg \x66ont-bold \x74ext-yellow-300 \x32xl:\x74ext-base \x64ark:\x74ext-yellow-400/\x370"}>GH₵49.99</p>
+                    </div>
+                    <div className={"\x6dt-4 \x66lex \x67ap-2"}><a className={"\x66lex-1 \x72ounded-lg \x62g-white/\x320 \x70y-2 \x74ext-center \x74ext-white \x74ransition-colors \x64uration-300 \x68over:\x62g-white/\x330 \x6cg:\x61fter:\x61bsolute \x6cg:\x61fter:\x69nset-0 \x6cg:\x61fter:\x63ontent-[''] \x32xl:\x70y-1.\x35 \x32xl:\x74ext-sm"} href="/products/test-product-discounted?sku=TEST-DISCOUNTED-01">View Details</a> <button className={"\x72elative \x7a-10 \x72ounded-lg \x62g-white \x70x-4 \x70y-2 \x74ext-primary \x74ransition-colors \x64uration-300 \x68over:\x62g-primary-foreground \x64ark:\x62g-stone-700/\x380 \x64ark:\x68over:\x62g-stone-600/\x390"} aria-label="Add to cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-primary"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg></button></div>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33 \x32xl:\x62asis-1/\x35 \x32xl:\x70l-3 \x33xl:\x62asis-1/\x36"} key="9d3d01-2-4">
+                <div className={"\x62order \x74ext-card-foreground \x73hadow-xs \x72elative \x68-full \x6fverflow-hidden \x72ounded-xl \x62order-none \x62g-white/\x310 \x62ackdrop-blur-md"}>
+                  <div className={"\x72elative \x61spect-4/\x33 \x6fverflow-hidden \x32xl:\x61spect-[\x33/\x32]"}>
+                    <img className={"\x68-full \x77-full \x6fbject-cover \x74ext-xs \x74ransition-transform \x64uration-700 \x68over:\x73cale-110 \x64ark:\x62rightness-70 \x64ark:\x63ontrast-115"} src="/site-assets/1eb6aaf4b156cdd2.png" alt="test-product-featured" />
+                    <span className={"\x66ocus:\x72ing-ring \x69nline-flex \x69tems-center \x72ounded-full \x62order \x70x-2.\x35 \x70y-0.\x35 \x74ext-xs \x74ransition-colors \x66ocus:\x6futline-hidden \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 \x68over:\x62g-primary/\x380 \x62order-transparent \x61bsolute \x74op-3 \x72ight-3 \x62g-yellow-500 \x66ont-semibold \x74ext-black \x68over:\x74ext-white"}>Bestseller</span>
+                    <div className={"\x61bsolute \x72ight-3 \x62ottom-3 \x66lex \x67ap-2"}>
+                      <div className={"\x66lex \x69tems-center \x67ap-1 \x72ounded-full \x62g-white/\x380 \x70x-2.\x35 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-primary \x62ackdrop-blur-xs \x64ark:\x62g-stone-700/\x380"}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" fill="#FFD700" /></svg> 4.1</div>
+                    </div>
+                  </div>
+                  <div className={"\x70-5 \x32xl:\x70-3.\x35"}>
+                    <div className={"\x6db-3 \x66lex \x69tems-start \x6austify-between \x67ap-2"}>
+                      <div>
+                        <h3 className={"\x6cine-clamp-1 \x74ext-lg \x66ont-bold \x74ext-white \x63apitalize \x32xl:\x6cine-clamp-2 \x32xl:\x6din-h-[\x32lh] \x32xl:\x74ext-sm"}>test product featured</h3>
+                        <h5 className={"\x74ext-xs \x74ext-white"}>TEST-FEATURED-01</h5>
+                        <p className={"\x74ext-sm \x74ext-white/\x370"}>Aspen</p>
+                      </div>
+                      <p className={"\x74ext-lg \x66ont-bold \x74ext-yellow-300 \x32xl:\x74ext-base \x64ark:\x74ext-yellow-400/\x370"}>GH₵29.99</p>
+                    </div>
+                    <div className={"\x6dt-4 \x66lex \x67ap-2"}><a className={"\x66lex-1 \x72ounded-lg \x62g-white/\x320 \x70y-2 \x74ext-center \x74ext-white \x74ransition-colors \x64uration-300 \x68over:\x62g-white/\x330 \x6cg:\x61fter:\x61bsolute \x6cg:\x61fter:\x69nset-0 \x6cg:\x61fter:\x63ontent-[''] \x32xl:\x70y-1.\x35 \x32xl:\x74ext-sm"} href="/products/test-product-featured?sku=TEST-FEATURED-01">View Details</a> <button className={"\x72elative \x7a-10 \x72ounded-lg \x62g-white \x70x-4 \x70y-2 \x74ext-primary \x74ransition-colors \x64uration-300 \x68over:\x62g-primary-foreground \x64ark:\x62g-stone-700/\x380 \x64ark:\x68over:\x62g-stone-600/\x390"} aria-label="Add to cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-primary"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg></button></div>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33 \x32xl:\x62asis-1/\x35 \x32xl:\x70l-3 \x33xl:\x62asis-1/\x36"} key="ac4c1-2-4">
+                <div className={"\x62order \x74ext-card-foreground \x73hadow-xs \x72elative \x68-full \x6fverflow-hidden \x72ounded-xl \x62order-none \x62g-white/\x310 \x62ackdrop-blur-md"}>
+                  <div className={"\x72elative \x61spect-4/\x33 \x6fverflow-hidden \x32xl:\x61spect-[\x33/\x32]"}>
+                    <img className={"\x68-full \x77-full \x6fbject-cover \x74ext-xs \x74ransition-transform \x64uration-700 \x68over:\x73cale-110 \x64ark:\x62rightness-70 \x64ark:\x63ontrast-115"} src="/site-assets/ed39e23d9e20c1e2.png" alt="test-product-alpha" srcSet="/site-assets/ed39e23d9e20c1e2.png 405w" sizes="400px" />
+                    <span className={"\x66ocus:\x72ing-ring \x69nline-flex \x69tems-center \x72ounded-full \x62order \x70x-2.\x35 \x70y-0.\x35 \x74ext-xs \x74ransition-colors \x66ocus:\x6futline-hidden \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 \x68over:\x62g-primary/\x380 \x62order-transparent \x61bsolute \x74op-3 \x72ight-3 \x62g-yellow-500 \x66ont-semibold \x74ext-black \x68over:\x74ext-white"}>Bestseller</span>
+                    <div className={"\x61bsolute \x72ight-3 \x62ottom-3 \x66lex \x67ap-2"}>
+                      <div className={"\x66lex \x69tems-center \x67ap-1 \x72ounded-full \x62g-white/\x380 \x70x-2.\x35 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-primary \x62ackdrop-blur-xs \x64ark:\x62g-stone-700/\x380"}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" fill="#FFD700" /></svg> 4.0</div>
+                    </div>
+                  </div>
+                  <div className={"\x70-5 \x32xl:\x70-3.\x35"}>
+                    <div className={"\x6db-3 \x66lex \x69tems-start \x6austify-between \x67ap-2"}>
+                      <div>
+                        <h3 className={"\x6cine-clamp-1 \x74ext-lg \x66ont-bold \x74ext-white \x63apitalize \x32xl:\x6cine-clamp-2 \x32xl:\x6din-h-[\x32lh] \x32xl:\x74ext-sm"}>Test Product Alpha</h3>
+                        <h5 className={"\x74ext-xs \x74ext-white"}>TEST-ALPHA-001</h5>
+                        <p className={"\x74ext-sm \x74ext-white/\x370"}>Test Brand</p>
+                      </div>
+                      <p className={"\x74ext-lg \x66ont-bold \x74ext-yellow-300 \x32xl:\x74ext-base \x64ark:\x74ext-yellow-400/\x370"}>GH₵29.99</p>
+                    </div>
+                    <div className={"\x6dt-4 \x66lex \x67ap-2"}><a className={"\x66lex-1 \x72ounded-lg \x62g-white/\x320 \x70y-2 \x74ext-center \x74ext-white \x74ransition-colors \x64uration-300 \x68over:\x62g-white/\x330 \x6cg:\x61fter:\x61bsolute \x6cg:\x61fter:\x69nset-0 \x6cg:\x61fter:\x63ontent-[''] \x32xl:\x70y-1.\x35 \x32xl:\x74ext-sm"} href="/products/test-product-alpha?sku=TEST-ALPHA-001">View Details</a> <button className={"\x72elative \x7a-10 \x72ounded-lg \x62g-white \x70x-4 \x70y-2 \x74ext-primary \x74ransition-colors \x64uration-300 \x68over:\x62g-primary-foreground \x64ark:\x62g-stone-700/\x380 \x64ark:\x68over:\x62g-stone-600/\x390"} aria-label="Add to cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-primary"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg></button></div>
+                  </div>
+                </div>
+              </div>
+              <div role="group" aria-roledescription="slide" className={"\x6din-w-0 \x73hrink-0 \x67row-0 \x62asis-full \x70l-4 \x6dd:\x62asis-1/\x32 \x6cg:\x62asis-1/\x33 \x32xl:\x62asis-1/\x35 \x32xl:\x70l-3 \x33xl:\x62asis-1/\x36"} key="bcce3-2-4">
+                <div className={"\x62order \x74ext-card-foreground \x73hadow-xs \x72elative \x68-full \x6fverflow-hidden \x72ounded-xl \x62order-none \x62g-white/\x310 \x62ackdrop-blur-md"}>
+                  <div className={"\x72elative \x61spect-4/\x33 \x6fverflow-hidden \x32xl:\x61spect-[\x33/\x32]"}>
+                    <img className={"\x68-full \x77-full \x6fbject-cover \x74ext-xs \x74ransition-transform \x64uration-700 \x68over:\x73cale-110 \x64ark:\x62rightness-70 \x64ark:\x63ontrast-115"} src="/site-assets/c68bdfc5b099cee4.jpg" alt="quavo-frames-824191" />
+                    <span className={"\x66ocus:\x72ing-ring \x69nline-flex \x69tems-center \x72ounded-full \x62order \x70x-2.\x35 \x70y-0.\x35 \x74ext-xs \x74ransition-colors \x66ocus:\x6futline-hidden \x66ocus:\x72ing-2 \x66ocus:\x72ing-offset-2 \x68over:\x62g-primary/\x380 \x62order-transparent \x61bsolute \x74op-3 \x72ight-3 \x62g-yellow-500 \x66ont-semibold \x74ext-black \x68over:\x74ext-white"}>Bestseller</span>
+                    <div className={"\x61bsolute \x72ight-3 \x62ottom-3 \x66lex \x67ap-2"}>
+                      <div className={"\x66lex \x69tems-center \x67ap-1 \x72ounded-full \x62g-white/\x380 \x70x-2.\x35 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-primary \x62ackdrop-blur-xs \x64ark:\x62g-stone-700/\x380"}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" fill="#FFD700" /></svg> 4.1</div>
+                    </div>
+                  </div>
+                  <div className={"\x70-5 \x32xl:\x70-3.\x35"}>
+                    <div className={"\x6db-3 \x66lex \x69tems-start \x6austify-between \x67ap-2"}>
+                      <div>
+                        <h3 className={"\x6cine-clamp-1 \x74ext-lg \x66ont-bold \x74ext-white \x63apitalize \x32xl:\x6cine-clamp-2 \x32xl:\x6din-h-[\x32lh] \x32xl:\x74ext-sm"}>quavo frames</h3>
+                        <h5 className={"\x74ext-xs \x74ext-white"}>TEQUAV-5234-NIL</h5>
+                      </div>
+                      <p className={"\x74ext-lg \x66ont-bold \x74ext-yellow-300 \x32xl:\x74ext-base \x64ark:\x74ext-yellow-400/\x370"}>GH₵185.00</p>
+                    </div>
+                    <div className={"\x6dt-4 \x66lex \x67ap-2"}><a className={"\x66lex-1 \x72ounded-lg \x62g-white/\x320 \x70y-2 \x74ext-center \x74ext-white \x74ransition-colors \x64uration-300 \x68over:\x62g-white/\x330 \x6cg:\x61fter:\x61bsolute \x6cg:\x61fter:\x69nset-0 \x6cg:\x61fter:\x63ontent-[''] \x32xl:\x70y-1.\x35 \x32xl:\x74ext-sm"} href="/products/quavo-frames-824191?sku=TEQUAV-5234-NIL">View Details</a> <button className={"\x72elative \x7a-10 \x72ounded-lg \x62g-white \x70x-4 \x70y-2 \x74ext-primary \x74ransition-colors \x64uration-300 \x68over:\x62g-primary-foreground \x64ark:\x62g-stone-700/\x380 \x64ark:\x68over:\x62g-stone-600/\x390"} aria-label="Add to cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart \x74ext-primary"}><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg></button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className={"\x6dt-8 \x68idden \x6austify-end \x67ap-2 \x6dd:\x66lex"}>
+            <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x73hadow-xs \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x73ize-8 \x74ouch-manipulation \x72ounded-full \x74op-1/\x32 \x2dtranslate-y-1/\x32 \x72elative \x72ight-auto \x2dleft-0 \x62order-none \x62g-white/\x320 \x74ext-white \x68over:\x62g-white/\x330"} type="button" onClick={carousel.prev} disabled={carousel.prevDisabled}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-left \x73ize-4"}>
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+              <span className={"\x73r-only"}>Previous slide</span>
+            </button>
+            <button data-slot="button" className={"\x66ocus-visible:\x62order-ring \x66ocus-visible:\x72ing-ring/\x350 \x61ria-invalid:\x72ing-destructive/\x320 \x64ark:\x61ria-invalid:\x72ing-destructive/\x340 \x61ria-invalid:\x62order-destructive \x69nline-flex \x73hrink-0 \x69tems-center \x6austify-center \x67ap-2 \x77hitespace-nowrap \x74ext-sm \x66ont-medium \x6futline-none \x74ransition-all \x66ocus-visible:\x72ing-[\x33px] \x64isabled:\x70ointer-events-none \x64isabled:\x6fpacity-50 \x61ria-disabled:\x70ointer-events-none \x61ria-disabled:\x6fpacity-50 [&\x5fsvg:\x6eot([\x63lass*='\x73ize-'])]:\x73ize-4 [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73hrink-0 \x73hadow-xs \x68over:\x74ext-accent-foreground \x64ark:\x62g-input/\x330 \x64ark:\x62order-input \x64ark:\x68over:\x62g-input/\x350 \x62order \x73ize-8 \x74ouch-manipulation \x72ounded-full \x74op-1/\x32 \x2dtranslate-y-1/\x32 \x72elative \x2dright-0 \x6ceft-auto \x62order-none \x62g-white/\x320 \x74ext-white \x68over:\x62g-white/\x330"} type="button" onClick={carousel.next} disabled={carousel.nextDisabled}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right \x73ize-4"}>
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+              <span className={"\x73r-only"}>Next slide</span>
+            </button>
+          </div>
+        </div>
+        <div className={"\x6dt-10 \x66lex \x6austify-center \x6dd:\x68idden"}>
+          <a className={"\x66lex \x69tems-center \x67ap-2 \x72ounded-full \x62g-white/\x320 \x70x-5 \x70y-2.\x35 \x74ext-white \x62ackdrop-blur-xs \x74ransition-all \x64uration-300 \x68over:\x62g-white/\x330"} href="/store">View All Products <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-arrow-right"}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionAffordablesGh() {
+  return (
+    <section className={"\x62order-t \x62order-gray-100 \x62g-gray-50 \x70x-4 \x70y-16 \x64ark:\x62order-neutral-800 \x64ark:\x62g-neutral-800/\x380"}>
+      <div className={"\x63ontainer \x6dx-auto"}>
+        <div className={"\x67rid \x67rid-cols-1 \x69tems-center \x67ap-10 \x6dd:\x67rid-cols-2"}>
+          <div className={"\x73pace-y-6"}>
+            <h2 className={"section-heading \x74ext-4xl"}>@affordables__gh</h2>
+            <p className={"section-description"}>Follow us on social for the latest trends and tag #affordables__gh in your new eyewear!</p>
+            <a className={"\x69nline-block \x72ounded-full \x62order-2 \x62order-primary \x70x-8 \x70y-3 \x66ont-medium \x74ext-primary \x74ransition-colors \x68over:\x62g-primary \x68over:\x74ext-white \x64ark:\x62order-gray-700 \x64ark:\x74ext-gray-400 \x64ark:\x68over:\x62g-gray-800 \x64ark:\x68over:\x74ext-white"} href="/store">Shop the look</a>
+          </div>
+          <div className={"\x67rid \x68-[\x3600px] \x67rid-cols-3 \x67ap-3"}>
+            <div className={"group \x72elative \x63ol-span-2 \x72ow-span-2 \x6fverflow-hidden \x72ounded-lg"}>
+              <img src="/site-assets/e5be2e4611ce693f.avif" alt="Customer wearing glasses" className={"\x68-full \x77-full \x6fbject-cover \x64ark:\x62rightness-80 \x64ark:\x63ontrast-105"} />
+              <div className={"\x61bsolute \x72ight-0 \x62ottom-0 \x6ceft-0 \x74ranslate-y-full \x74ransform \x62g-white/\x380 \x70-3 \x62ackdrop-blur-xs \x74ransition-transform \x64uration-300 \x67roup-hover:\x74ranslate-y-0 \x64ark:\x62g-black/\x350"}>
+                <p className={"\x74ext-center \x66ont-medium"}>Lowen</p>
+              </div>
+              <div className={"\x61bsolute \x72ight-4 \x62ottom-4"}>
+                <p className={"\x72ounded-full \x62g-black/\x350 \x70x-2 \x70y-1 \x74ext-sm \x66ont-medium \x74ext-white \x62ackdrop-blur-xs"}>@affordables__gh</p>
+              </div>
+            </div>
+            <div className={"group \x72elative \x6fverflow-hidden \x72ounded-lg"}>
+              <img src="/site-assets/ed09a853ba0bb993.avif" alt="Customer Michael wearing Leo Square Frames" className={"\x68-full \x77-full \x6fbject-cover \x64ark:\x62rightness-80 \x64ark:\x63ontrast-105"} />
+              <div className={"\x61bsolute \x69nset-0 \x62g-black/\x320 \x6fpacity-0 \x74ransition-opacity \x64uration-300 \x67roup-hover:\x6fpacity-100"} />
+            </div>
+            <div className={"group \x72elative \x6fverflow-hidden \x72ounded-lg"}>
+              <img src="/site-assets/19577ae2207c4772.avif" alt="Customer Emma wearing Kira Round Frames" className={"\x68-full \x77-full \x6fbject-cover \x64ark:\x62rightness-80 \x64ark:\x63ontrast-105"} />
+              <div className={"\x61bsolute \x69nset-0 \x62g-black/\x320 \x6fpacity-0 \x74ransition-opacity \x64uration-300 \x67roup-hover:\x6fpacity-100"} />
+            </div>
+            <div className={"group \x72elative \x6fverflow-hidden \x72ounded-lg"}>
+              <img src="/site-assets/88a6b7b99ef7199e.avif" alt="Customer Sarah wearing Asena Designer Frames" className={"\x68-full \x77-full \x6fbject-cover \x64ark:\x62rightness-80 \x64ark:\x63ontrast-105"} />
+              <div className={"\x61bsolute \x69nset-0 \x62g-black/\x320 \x6fpacity-0 \x74ransition-opacity \x64uration-300 \x67roup-hover:\x6fpacity-100"} />
+            </div>
+            <div className={"group \x72elative \x6fverflow-hidden \x72ounded-lg"}>
+              <img src="/site-assets/0831f9675d898ffb.avif" alt="Customer David wearing Claire Blue Light Glasses" className={"\x68-full \x77-full \x6fbject-cover \x64ark:\x62rightness-80 \x64ark:\x63ontrast-105"} />
+              <div className={"\x61bsolute \x69nset-0 \x62g-black/\x320 \x6fpacity-0 \x74ransition-opacity \x64uration-300 \x67roup-hover:\x6fpacity-100"} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionWhyChooseUs() {
+  return (
+    <section className={"section-padding \x62g-linear-to-t \x66rom-primary \x66rom-40% \x74o-gray-200 \x74o-40% \x70y-20 \x74ext-white \x64ark:\x66rom-stone-950 \x64ark:\x74o-zinc-900 \x64ark:\x70t-10"}>
+      <div className={"\x63ontainer \x6dx-auto"}>
+        <div className={"\x6db-12 \x74ext-center"}>
+          <h2 className={"section-heading"}>Why Choose Us</h2>
+          <p className={"section-description"}>We are committed to providing the best eyewear experience with premium products and exceptional service</p>
+        </div>
+        <div className={"\x67rid \x67rid-cols-1 \x67ap-8 \x6dd:\x67rid-cols-2 \x6cg:\x67rid-cols-4"}>
+          <div className={"\x72ounded-xl \x62order \x62order-gray-100 \x62g-white \x70-6 \x73hadow-xs \x74ransition-shadow \x64uration-300 \x68over:\x73hadow-xl \x64ark:\x62order-zinc-700 \x64ark:\x62g-zinc-800"}>
+            <div className={"\x6db-4"}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-circle-check-big \x77-12 \x68-12 \x74ext-primary \x64ark:\x74ext-gray-400"}>
+                <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+                <path d="m9 11 3 3L22 4" />
+              </svg>
+            </div>
+            <h3 className={"\x6db-2 \x74ext-xl \x66ont-semibold \x74ext-gray-900 \x64ark:\x74ext-gray-200"}>Quality Guaranteed</h3>
+            <p className={"\x74ext-gray-600 \x64ark:\x74ext-gray-400"}>All our products are made with premium materials and undergo rigorous quality checks.</p>
+          </div>
+          <div className={"\x72ounded-xl \x62order \x62order-gray-100 \x62g-white \x70-6 \x73hadow-xs \x74ransition-shadow \x64uration-300 \x68over:\x73hadow-xl \x64ark:\x62order-zinc-700 \x64ark:\x62g-zinc-800"}>
+            <div className={"\x6db-4"}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-package \x77-12 \x68-12 \x74ext-primary \x64ark:\x74ext-gray-400"}>
+                <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+                <path d="M12 22V12" />
+                <polyline points="3.29 7 12 12 20.71 7" />
+                <path d="m7.5 4.27 9 5.15" />
+              </svg>
+            </div>
+            <h3 className={"\x6db-2 \x74ext-xl \x66ont-semibold \x74ext-gray-900 \x64ark:\x74ext-gray-200"}>Delivery to Your Door</h3>
+            <p className={"\x74ext-gray-600 \x64ark:\x74ext-gray-400"}>Delivery is priced by your location at checkout, and free with promo codes. Fast and secure.</p>
+          </div>
+          <div className={"\x72ounded-xl \x62order \x62order-gray-100 \x62g-white \x70-6 \x73hadow-xs \x74ransition-shadow \x64uration-300 \x68over:\x73hadow-xl \x64ark:\x62order-zinc-700 \x64ark:\x62g-zinc-800"}>
+            <div className={"\x6db-4"}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-heart \x77-12 \x68-12 \x74ext-primary \x64ark:\x74ext-gray-400"}>
+                <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+              </svg>
+            </div>
+            <h3 className={"\x6db-2 \x74ext-xl \x66ont-semibold \x74ext-gray-900 \x64ark:\x74ext-gray-200"}>Customer Satisfaction</h3>
+            <p className={"\x74ext-gray-600 \x64ark:\x74ext-gray-400"}>30-day return policy with 100% money-back guarantee if you're not satisfied.</p>
+          </div>
+          <div className={"\x72ounded-xl \x62order \x62order-gray-100 \x62g-white \x70-6 \x73hadow-xs \x74ransition-shadow \x64uration-300 \x68over:\x73hadow-xl \x64ark:\x62order-zinc-700 \x64ark:\x62g-zinc-800"}>
+            <div className={"\x6db-4"}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-clock \x77-12 \x68-12 \x74ext-primary \x64ark:\x74ext-gray-400"}>
+                <path d="M12 6v6l4 2" />
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+            </div>
+            <h3 className={"\x6db-2 \x74ext-xl \x66ont-semibold \x74ext-gray-900 \x64ark:\x74ext-gray-200"}>Fast Service</h3>
+            <p className={"\x74ext-gray-600 \x64ark:\x74ext-gray-400"}>Quick turnaround on prescriptions and adjustments with our expert technicians.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedFooter() {
+  return (
+    <footer data-website-chrome="" className={"\x62g-primary \x74ext-white \x64ark:\x62g-stone-950 \x64ark:\x74ext-gray-400"}>
+      <div className={"\x63ontainer \x6dx-auto \x70x-4 \x70y-12"}>
+        <div className={"\x67rid \x67rid-cols-1 \x67ap-8 \x6dd:\x67rid-cols-4"}>
+          <div className={"\x73pace-y-4"}>
+            <a className={"\x66lex-none \x74ext-xl \x66ont-semibold \x66ocus:\x6fpacity-80 \x66ocus:\x6futline-hidden \x64ark:\x74ext-white "} href="/">
+              <picture>
+                <source srcSet="/site-assets/7f38a3fb73c96b23.avif 450w" type="image/avif" />
+                <source srcSet="/site-assets/b74577a7185781b7.webp 450w" type="image/webp" />
+                <img className={"\x68-10 \x77-auto"} src="/site-assets/abf5dda42406b644.png" alt="AffordablesGH Logo" width="450" height="149" />
+              </picture>
+            </a>
+            <p className={"\x6dt-4 \x74ext-sm \x74ext-gray-400"}>Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions.</p>
+          </div>
+          <div>
+            <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Shop</h3>
+            <ul className={"\x73pace-y-2"}>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store">All Products</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=frames">Frames</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=lenses">Lenses</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/prescriptions">Prescriptions</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/store?category=accessories">Accessories</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Company</h3>
+            <ul className={"\x73pace-y-2"}>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/about-us">About Us</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/contact-us">Contact</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/frequently-asked-questions">FAQ</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/resources">Resources</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/guides/using-your-account">Using your account</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/help">Support &amp; Help</a>
+              </li>
+              <li>
+                <button type="button" className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"}>Install the app</button>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/returns-policy">Returns Policy</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/warranty">Warranty Information</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/terms">Terms of Service</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/privacy-policy">Privacy Policy</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/order-tracking">Order Tracking</a>
+              </li>
+              <li>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="/reviews">Customer Reviews</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className={"\x6db-4 \x74ext-lg \x66ont-semibold"}>Contact Us</h3>
+            <ul className={"\x73pace-y-3"}>
+              <li className={"\x66lex \x69tems-center \x73pace-x-3"}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-phone \x73hrink-0 \x74ext-gray-400"}>
+                  <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+                </svg>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="tel:+233300000001">+233 30 000 0001</a>
+              </li>
+              <li className={"\x66lex \x69tems-center \x73pace-x-3"}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-mail \x73hrink-0 \x74ext-gray-400"}>
+                  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                </svg>
+                <a className={"\x74ext-sm \x74ext-gray-400 \x74ransition-colors \x68over:\x74ext-white"} href="mailto:hello@affordablesgh.com">hello@affordablesgh.com</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className={"\x6dt-12 \x62order-t \x62order-gray-700 \x70t-6 \x74ext-center \x74ext-sm \x74ext-gray-400"}>
+          <p>© 2026 Affordables. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+
+type ImportedOverlay = "search" | "help" | null;
+
+// Dark-theme token values observed on the source site, scoped to the rebuilt popups.
+const importedDialogTokens = {
+  "--background": "oklch(16% .012 255)",
+  "--foreground": "oklch(96% .005 255)",
+  "--card": "oklch(20% .013 255)",
+  "--popover": "oklch(21% .014 255)",
+  "--primary": "oklch(92% .01 255)",
+  "--primary-foreground": "oklch(21% .014 255)",
+  "--muted": "oklch(26% .016 255)",
+  "--muted-foreground": "oklch(70% .02 255)",
+  "--accent": "oklch(28% .02 255)",
+  "--accent-foreground": "oklch(96% .005 255)",
+  "--border": "oklch(100% 0 0/.09)",
+  "--input": "oklch(100% 0 0/.13)",
+  "--ring": "oklch(55% .04 255)",
+} as CSSProperties;
+
+function useImportedChrome() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [promoOpen, setPromoOpen] = useState(true);
+  const [overlay, setOverlay] = useState<ImportedOverlay>(null);
+  const overlayTrigger = useRef<HTMLElement | null>(null);
+  const openOverlay = (kind: ImportedOverlay) => (event: MouseEvent<HTMLElement>) => {
+    overlayTrigger.current = event.currentTarget;
+    setOverlay(kind);
+  };
+  const closeOverlay = () => {
+    setOverlay(null);
+    overlayTrigger.current?.focus();
+  };
+  useEffect(() => {
+    if (!overlay && !menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (overlay) {
+        setOverlay(null);
+        overlayTrigger.current?.focus();
+      } else setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [overlay, menuOpen]);
+  return {
+    menuOpen,
+    onMenuToggle: () => setMenuOpen((open) => !open),
+    onSearch: openOverlay("search"),
+    onHelp: openOverlay("help"),
+    overlay,
+    closeOverlay,
+    promoOpen,
+    onPromoClose: () => setPromoOpen(false),
+  };
+}
+
+function ImportedPromoBanner({ onClose }: { onClose: () => void }) {
+  return (
+    <div style={importedDialogTokens} data-website-chrome="" className={"relative! mt-20! -mb-15! bg-primary! px-4! py-2! text-primary-foreground!"}>
+      <div className={"container! mx-auto! flex! items-center! justify-center! gap-4! text-center! text-sm! font-medium! sm:text-base!"}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-megaphone hidden! h-5! w-5! sm:block!"}>
+          <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+          <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" />
+          <path d="M8 6v8" />
+        </svg>
+        {" "}
+        <span>
+          {"5% off everything this season Use code "}
+          <strong className={"mx-1! rounded! bg-white/20! px-1.5! py-0.5! font-black! tracking-wider! uppercase!"}>
+            {"TESTPROMO"}
+          </strong>
+          {" for 5% off!"}
+        </span>
+        {" "}
+        <a href="/promotions" className={"ml-2! underline! hover:text-white/80!"}>
+          {"Details"}
+        </a>
+      </div>
+      {" "}
+      <button type="button" aria-label="Dismiss" onClick={onClose} className={"absolute! top-1/2! right-2! -translate-y-1/2! rounded-full! p-1! hover:bg-white/10!"}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-x h-4! w-4!"}>
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
+function ImportedMobileMenu({ onSearch }: { onSearch: (event: MouseEvent<HTMLElement>) => void }) {
+  return (
+      <div className={"fixed! inset-0! z-40! h-fit! bg-gray-100/70! pt-20! text-gray-700! md:hidden! dark:bg-neutral-900/70! dark:text-neutral-200!"}>
+        <div className={"container! mx-auto! flex! flex-col! space-y-6! px-4! py-8!"}>
+          <a href="/" className={"text-lg! font-medium! hover:text-primary!"}>
+            {"Home"}
+          </a>
+          {" "}
+          <a href="/store" className={"text-lg! font-medium! hover:text-primary!"}>
+            {"Shop"}
+          </a>
+          {" "}
+          <a href="/resources" className={"text-lg! font-medium! hover:text-primary!"}>
+            {"Resources"}
+          </a>
+          {" "}
+          <a href="/frequently-asked-questions" className={"text-lg! font-medium! hover:text-primary!"}>
+            {"FAQ"}
+          </a>
+          {" "}
+          <a href="/about-us" className={"text-lg! font-medium! hover:text-primary!"}>
+            {"About"}
+          </a>
+          {" "}
+          <a href="/contact-us" className={"text-lg! font-medium! hover:text-primary!"}>
+            {"Contact"}
+          </a>
+          {" "}
+          <a href="/auth" className={"text-lg! font-medium! hover:text-primary!"}>
+            {"Login / Register"}
+          </a>
+          {" "}
+          <div className={"flex! items-center! space-x-4! pt-4!"}>
+            <button type="button" aria-label="Search" data-testid="navbar-search-mobile" aria-haspopup="dialog" onClick={onSearch} className={"rounded-full! p-2! transition-colors! hover:bg-gray-100!"}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search text-primary! dark:text-neutral-400!"}>
+                <path d="m21 21-4.34-4.34" />
+                <circle cx="11" cy="11" r="8" />
+              </svg>
+            </button>
+            {" "}
+            <a href="/cart" className={"relative! rounded-full! p-2! transition-colors! hover:bg-gray-100!"}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-shopping-cart text-primary! dark:text-neutral-400!"}>
+                <circle cx="8" cy="21" r="1" />
+                <circle cx="19" cy="21" r="1" />
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+              </svg>
+              {" "}
+            </a>
+            {" "}
+            <button data-slot="button" className={"focus-visible:border-ring! focus-visible:ring-ring/50! aria-invalid:ring-destructive/20! dark:aria-invalid:ring-destructive/40! aria-invalid:border-destructive! inline-flex! shrink-0! items-center! justify-center! gap-2! whitespace-nowrap! text-sm! font-medium! outline-none! focus-visible:ring-[3px]! disabled:pointer-events-none! disabled:opacity-50! aria-disabled:pointer-events-none! aria-disabled:opacity-50! [&_svg:not([class*='size-'])]:size-4! [&_svg]:pointer-events-none! [&_svg]:shrink-0! shadow-xs! hover:bg-primary/90! size-9! group bg-transparent! [&_svg]:size-[1.3rem]! rounded-full! p-2! text-primary! transition-colors! dark:text-neutral-400! [&_svg]:stroke-primary! dark:[&_svg]:stroke-neutral-400!"} type="button" id="imported-menu-c8" aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-popover-trigger="" aria-label="Appearance: Auto" title="Appearance: Auto">
+              {" "}
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-sun h-[1.2rem]! w-[1.2rem]! scale-100! rotate-0! stroke-white! group-hover:stroke-white! stroke-2! transition-all! dark:scale-0! dark:-rotate-90!"}>
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+              {" "}
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-moon absolute! h-[1.2rem]! w-[1.2rem]! scale-0! rotate-90! stroke-white! group-hover:stroke-white! transition-all! dark:scale-100! dark:rotate-0!"}>
+                <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+              </svg>
+            </button>
+            {" "}
+          </div>
+        </div>
+      </div>
+  );
+}
+
+function ImportedDialogs({ overlay, onClose }: { overlay: ImportedOverlay; onClose: () => void }) {
+  if (!overlay) return null;
+  return (
+    <div style={importedDialogTokens}>
+      <div className="fixed! inset-0! z-[60]! bg-black/50!" data-dialog-overlay="" onClick={onClose} />
+      {overlay === "search" ? (
+      <div data-testid="search-palette" data-palette-mode="dialog" aria-label="Search" className={"fixed! top-[12vh]! left-1/2! z-[70]! flex! max-h-[70vh]! w-[calc(100%-2rem)]! max-w-xl! -translate-x-1/2! flex-col! overflow-hidden! rounded-xl! border! bg-background! text-foreground! shadow-lg!"} id="imported-dialog-c3" role="dialog" aria-modal="true" data-dialog-content="" tabIndex={-1} data-state="open" aria-describedby="imported-dialog-c9" aria-labelledby="imported-dialog-c8">
+        <div className={"sr-only!"} id="imported-dialog-c8" role="heading" aria-level={2} data-dialog-title="" data-state="open">
+          {"Search"}
+        </div>
+        {" "}
+        <div className={"sr-only!"} id="imported-dialog-c9" data-dialog-description="" data-state="open">
+          {"Type to find products, pages, answers and guides. Use the arrow keys to move and Enter to open."}
+        </div>
+        {" "}
+        <div className={"flex! items-center! gap-2! border-b! px-3! py-2!"}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search size-5! shrink-0! text-muted-foreground!"} aria-hidden="true">
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+          {" "}
+          <input type="search" inputMode="search" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={100} role="combobox" aria-expanded="true" aria-controls="palette-list" aria-label="Search the shop" placeholder="Search products, pages, help…" data-testid="search-input" autoFocus className={"h-11! min-w-0! flex-1! bg-transparent! text-base! outline-none! placeholder:text-muted-foreground!"} aria-activedescendant="palette-option-0" />
+          {" "}
+          <kbd className={"hidden! rounded! border! px-1.5! py-0.5! text-xs! text-muted-foreground! sm:inline!"}>
+            {"Esc"}
+          </kbd>
+        </div>
+        {" "}
+        <div id="palette-list" role="listbox" aria-label="Search results" className={"min-h-0! flex-1! overflow-y-auto! overscroll-contain! p-2!"}>
+          <div role="group" aria-label="Suggested" data-testid="search-group-suggested">
+            <p className={"px-2! pt-2! pb-1! text-xs! font-semibold! tracking-wide! text-muted-foreground! uppercase!"}>
+              {"Suggested"}
+            </p>
+            {" "}
+            <a role="option" data-testid="search-result" className={"flex! min-h-11! flex-col! justify-center! rounded-md! px-3! py-1.5! data-[active=true]:bg-accent! data-[active=true]:text-accent-foreground!"} id="palette-option-0" href="/store" aria-selected="true" data-active="true">
+              <span className={"truncate! text-sm! font-medium!"}>
+                {"Shop"}
+              </span>
+              {" "}
+              <span className={"truncate! text-xs! text-muted-foreground!"}>
+                {"Website"}
+              </span>
+            </a>
+            <a role="option" data-testid="search-result" className={"flex! min-h-11! flex-col! justify-center! rounded-md! px-3! py-1.5! data-[active=true]:bg-accent! data-[active=true]:text-accent-foreground!"} id="palette-option-1" href="/order-tracking" aria-selected="false" data-active="false">
+              <span className={"truncate! text-sm! font-medium!"}>
+                {"Track an order"}
+              </span>
+              {" "}
+              <span className={"truncate! text-xs! text-muted-foreground!"}>
+                {"Website"}
+              </span>
+            </a>
+            <a role="option" data-testid="search-result" className={"flex! min-h-11! flex-col! justify-center! rounded-md! px-3! py-1.5! data-[active=true]:bg-accent! data-[active=true]:text-accent-foreground!"} id="palette-option-2" href="/frequently-asked-questions" aria-selected="false" data-active="false">
+              <span className={"truncate! text-sm! font-medium!"}>
+                {"Frequently asked questions"}
+              </span>
+              {" "}
+              <span className={"truncate! text-xs! text-muted-foreground!"}>
+                {"Website"}
+              </span>
+            </a>
+            <a role="option" data-testid="search-result" className={"flex! min-h-11! flex-col! justify-center! rounded-md! px-3! py-1.5! data-[active=true]:bg-accent! data-[active=true]:text-accent-foreground!"} id="palette-option-3" href="/contact-us" aria-selected="false" data-active="false">
+              <span className={"truncate! text-sm! font-medium!"}>
+                {"Contact us"}
+              </span>
+              {" "}
+              <span className={"truncate! text-xs! text-muted-foreground!"}>
+                {"Website"}
+              </span>
+            </a>
+          </div>
+          {" "}
+        </div>
+        {" "}
+      </div>
+      ) : (
+      <div data-testid="help-panel" data-help-mode="dialog" aria-label="Help" className={"fixed! top-[8vh]! left-1/2! z-[70]! flex! max-h-[84vh]! w-[calc(100%-2rem)]! max-w-xl! -translate-x-1/2! flex-col! overflow-hidden! rounded-xl! border! bg-background! text-foreground! shadow-lg!"} id="imported-dialog-c5" role="dialog" aria-modal="true" data-dialog-content="" tabIndex={-1} data-state="open" aria-describedby="imported-dialog-c11" aria-labelledby="imported-dialog-c10">
+        <div className={"sr-only!"} id="imported-dialog-c10" role="heading" aria-level={2} data-dialog-title="" data-state="open">
+          {"Help"}
+        </div>
+        {" "}
+        <div className={"sr-only!"} id="imported-dialog-c11" data-dialog-description="" data-state="open">
+          {"Ask a question to find answers, guides and ways to contact us."}
+        </div>
+        {" "}
+        <div className={"flex! items-center! gap-2! border-b! px-3! py-2!"}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-search size-5! shrink-0! text-muted-foreground!"} aria-hidden="true">
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+          {" "}
+          <input type="search" inputMode="search" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label="Ask a question" placeholder="How can we help? e.g. delivery, returns" data-testid="help-input" autoFocus className={"h-11! min-w-0! flex-1! bg-transparent! text-base! outline-none! placeholder:text-muted-foreground!"} maxLength={200} />
+          {" "}
+          <button className={"rounded-md! px-2! py-2! text-sm! font-medium! text-primary!"} data-testid="help-close" type="button" onClick={onClose} id="imported-dialog-c12" data-dialog-close="" tabIndex={0} data-state="open">
+            {"Close"}
+          </button>
+        </div>
+        {" "}
+        <div className={"min-h-0! flex-1! space-y-4! overflow-y-auto! overscroll-contain! p-3!"} data-testid="help-results">
+          {" "}
+          <div role="group" data-testid="help-faqs" aria-label="Popular questions">
+            <p className={"pb-1! text-xs! font-semibold! tracking-wide! text-muted-foreground! uppercase!"}>
+              {"Popular questions"}
+            </p>
+            {" "}
+            <ul className={"space-y-2!"}>
+              <li>
+                <a href="/frequently-asked-questions" data-testid="help-faq" className={"block! rounded-md! border! p-3! hover:bg-accent!"}>
+                  <span className={"block! text-sm! font-medium!"}>
+                    {"What are the different types of prescription lenses available?"}
+                  </span>
+                  {" "}
+                  <span className={"mt-1! block! text-xs! text-muted-foreground!"}>
+                    {"We offer several types of prescription lenses to suit different vision needs: single vision lenses (for one visual distance), bifocal lenses (with two distinct viewing areas for near and far vision),…"}
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/frequently-asked-questions" data-testid="help-faq" className={"block! rounded-md! border! p-3! hover:bg-accent!"}>
+                  <span className={"block! text-sm! font-medium!"}>
+                    {"What's the difference between progressive and bifocal lenses?"}
+                  </span>
+                  {" "}
+                  <span className={"mt-1! block! text-xs! text-muted-foreground!"}>
+                    {"Bifocal lenses have two distinct areas with a visible line separating them - typically the upper portion for distance viewing and the lower portion for near vision. Progressive lenses provide correct…"}
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/frequently-asked-questions" data-testid="help-faq" className={"block! rounded-md! border! p-3! hover:bg-accent!"}>
+                  <span className={"block! text-sm! font-medium!"}>
+                    {"How do I understand eyeglass frame measurements?"}
+                  </span>
+                  {" "}
+                  <span className={"mt-1! block! text-xs! text-muted-foreground!"}>
+                    {"Frame measurements are typically represented by three numbers, such as 52-18-140. The first number (52) represents the lens width in millimeters. The second number (18) indicates the bridge width, or…"}
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          {" "}
+          <a href="/help" data-testid="help-open-support" className={"flex! min-h-11! items-center! justify-center! rounded-md! border! px-3! text-sm! font-medium! text-primary! hover:bg-accent!"}>
+            {"Open Support & Help"}
+          </a>
+          {" "}
+          <section data-testid="help-contact" aria-label="Contact us" className={"rounded-xl! border! bg-muted/40! p-3! text-sm!"}>
+            <h3 className={"mb-2! font-semibold!"}>
+              {"Still need help? Talk to us"}
+            </h3>
+            {" "}
+            <ul className={"space-y-1!"}>
+              <li>
+                <a data-testid="help-contact-email" className={"flex! min-h-11! items-center! gap-2! rounded-md! px-2! hover:bg-accent!"} href="mailto:hello@affordablesgh.com">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-mail size-4! shrink-0!"} aria-hidden="true">
+                    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                  </svg>
+                  {" "}
+                  <span className={"truncate!"}>
+                    {"hello@affordablesgh.com"}
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a data-testid="help-contact-phone" className={"flex! min-h-11! items-center! gap-2! rounded-md! px-2! hover:bg-accent!"} href="tel:+233300000001">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={"lucide-icon lucide lucide-phone size-4! shrink-0!"} aria-hidden="true">
+                    <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+                  </svg>
+                  {"+233 30 000 0001"}
+                </a>
+              </li>
+            </ul>
+            {" "}
+            <a data-testid="help-contact-page" className={"mt-2! flex! min-h-11! items-center! rounded-md! px-2! font-medium! text-primary! hover:underline!"} href="/contact-us">
+              {"Open the Contact page"}
+            </a>
+          </section>
+        </div>
+      </div>
+      )}
+    </div>
+  );
+}
+
+function useImportedCarousel(loop: boolean) {
+  const [state, setState] = useState({ index: 0, step: 0, max: Number.POSITIVE_INFINITY });
+  const touchX = useRef<number | null>(null);
+  const shift = (region: Element | null, direction: number) => {
+    const slides = region ? Array.from(region.querySelectorAll<HTMLElement>('[aria-roledescription="slide"]')) : [];
+    const first = slides[0];
+    const track = first?.parentElement;
+    if (!first || !track || first.offsetWidth === 0) return;
+    const perView = Math.max(1, Math.round(track.offsetWidth / first.offsetWidth));
+    const max = Math.max(0, slides.length - perView);
+    setState((prev) => {
+      let index = prev.index + direction;
+      if (index > max) index = loop ? 0 : max;
+      if (index < 0) index = loop ? max : 0;
+      return { index, step: 100 / perView, max };
+    });
+  };
+  const move = (direction: number) => (event: MouseEvent<HTMLElement>) =>
+    shift(event.currentTarget.closest('[aria-roledescription="carousel"]'), direction);
+  const swipe = {
+    onTouchStart: (event: TouchEvent<HTMLElement>) => {
+      touchX.current = event.touches[0]?.clientX ?? null;
+    },
+    onTouchEnd: (event: TouchEvent<HTMLElement>) => {
+      const start = touchX.current;
+      const end = event.changedTouches[0]?.clientX;
+      touchX.current = null;
+      if (start == null || end == null || Math.abs(end - start) < 40) return;
+      shift(event.currentTarget, end < start ? 1 : -1);
+    },
+  };
+  return {
+    swipe,
+    prev: move(-1),
+    next: move(1),
+    prevDisabled: !loop && state.index === 0,
+    nextDisabled: !loop && state.index >= state.max,
+    trackStyle: { transform: `translate3d(${-state.index * state.step}%, 0px, 0px)` } as CSSProperties,
+  };
+}
 
 function useImportedLayout() {
   useEffect(() => {
