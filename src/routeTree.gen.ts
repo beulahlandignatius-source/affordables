@@ -27,6 +27,7 @@ import { Route as StoreRouteImport } from './routes/store'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VirtualTryOnRouteImport } from './routes/virtual-try-on'
 import { Route as WarrantyRouteImport } from './routes/warranty'
+import { Route as GuidesMailSetupOnYourDeviceRouteImport } from './routes/guides_.mail-setup-on-your-device'
 import { Route as GuidesUsingYourAccountRouteImport } from './routes/guides_.using-your-account'
 import { Route as ProductsGavynSunnies602600RouteImport } from './routes/products_.gavyn-sunnies-602600'
 import { Route as ProductsQuavoFrames824191RouteImport } from './routes/products_.quavo-frames-824191'
@@ -140,6 +141,12 @@ const WarrantyRoute = WarrantyRouteImport.update({
   path: '/warranty',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesMailSetupOnYourDeviceRoute =
+  GuidesMailSetupOnYourDeviceRouteImport.update({
+    id: '/guides_/mail-setup-on-your-device',
+    path: '/guides/mail-setup-on-your-device',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesUsingYourAccountRoute = GuidesUsingYourAccountRouteImport.update({
   id: '/guides_/using-your-account',
   path: '/guides/using-your-account',
@@ -284,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/guides/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
   '/guides/using-your-account': typeof GuidesUsingYourAccountRoute
   '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
@@ -325,6 +333,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/guides/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
   '/guides/using-your-account': typeof GuidesUsingYourAccountRoute
   '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
@@ -367,6 +376,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/guides_/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
   '/guides_/using-your-account': typeof GuidesUsingYourAccountRoute
   '/products_/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products_/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
@@ -410,6 +420,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-try-on'
     | '/warranty'
+    | '/guides/mail-setup-on-your-device'
     | '/guides/using-your-account'
     | '/products/gavyn-sunnies-602600'
     | '/products/quavo-frames-824191'
@@ -451,6 +462,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-try-on'
     | '/warranty'
+    | '/guides/mail-setup-on-your-device'
     | '/guides/using-your-account'
     | '/products/gavyn-sunnies-602600'
     | '/products/quavo-frames-824191'
@@ -492,6 +504,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-try-on'
     | '/warranty'
+    | '/guides_/mail-setup-on-your-device'
     | '/guides_/using-your-account'
     | '/products_/gavyn-sunnies-602600'
     | '/products_/quavo-frames-824191'
@@ -534,6 +547,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   VirtualTryOnRoute: typeof VirtualTryOnRoute
   WarrantyRoute: typeof WarrantyRoute
+  GuidesMailSetupOnYourDeviceRoute: typeof GuidesMailSetupOnYourDeviceRoute
   GuidesUsingYourAccountRoute: typeof GuidesUsingYourAccountRoute
   ProductsGavynSunnies602600Route: typeof ProductsGavynSunnies602600Route
   ProductsQuavoFrames824191Route: typeof ProductsQuavoFrames824191Route
@@ -683,6 +697,13 @@ declare module '@tanstack/react-router' {
       path: '/warranty'
       fullPath: '/warranty'
       preLoaderRoute: typeof WarrantyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/mail-setup-on-your-device': {
+      id: '/guides_/mail-setup-on-your-device'
+      path: '/guides/mail-setup-on-your-device'
+      fullPath: '/guides/mail-setup-on-your-device'
+      preLoaderRoute: typeof GuidesMailSetupOnYourDeviceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides_/using-your-account': {
@@ -854,6 +875,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   VirtualTryOnRoute: VirtualTryOnRoute,
   WarrantyRoute: WarrantyRoute,
+  GuidesMailSetupOnYourDeviceRoute: GuidesMailSetupOnYourDeviceRoute,
   GuidesUsingYourAccountRoute: GuidesUsingYourAccountRoute,
   ProductsGavynSunnies602600Route: ProductsGavynSunnies602600Route,
   ProductsQuavoFrames824191Route: ProductsQuavoFrames824191Route,
