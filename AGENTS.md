@@ -37,3 +37,5 @@ use the editor.
 - Rebuilt popups and banners take their colours from the `importedDialogTokens` style object in the route file. Why: the root theme tokens in `src/styles.css` are approximations of the source theme.
 - Links between imported pages stay plain `<a href>` with the source path. Why: unimported pages must keep their source path on the preview origin.
 - Observations and the control ledger for the import are in `.site-import/observations/`. Why: repairs are replayed against them.
+
+- Completed capture records may be archived losslessly as `capture.json.gz`; decompress before re-importing that page. Why: preserving full records in compressed form keeps large imports within the artifact size limit.
