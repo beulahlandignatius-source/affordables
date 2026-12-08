@@ -16,8 +16,10 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as FrequentlyAskedQuestionsRouteImport } from './routes/frequently-asked-questions'
 import { Route as HelpRouteImport } from './routes/help'
+import { Route as OrderTrackingRouteImport } from './routes/order-tracking'
 import { Route as PrescriptionsRouteImport } from './routes/prescriptions'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as PromotionsRouteImport } from './routes/promotions'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReturnsPolicyRouteImport } from './routes/returns-policy'
 import { Route as StoreRouteImport } from './routes/store'
@@ -79,6 +81,11 @@ const HelpRoute = HelpRouteImport.update({
   path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OrderTrackingRoute = OrderTrackingRouteImport.update({
+  id: '/order-tracking',
+  path: '/order-tracking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrescriptionsRoute = PrescriptionsRouteImport.update({
   id: '/prescriptions',
   path: '/prescriptions',
@@ -87,6 +94,11 @@ const PrescriptionsRoute = PrescriptionsRouteImport.update({
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromotionsRoute = PromotionsRouteImport.update({
+  id: '/promotions',
+  path: '/promotions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResourcesRoute = ResourcesRouteImport.update({
@@ -236,8 +248,10 @@ export interface FileRoutesByFullPath {
   '/contact-us': typeof ContactUsRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
   '/help': typeof HelpRoute
+  '/order-tracking': typeof OrderTrackingRoute
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/promotions': typeof PromotionsRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
   '/store': typeof StoreRoute
@@ -271,8 +285,10 @@ export interface FileRoutesByTo {
   '/contact-us': typeof ContactUsRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
   '/help': typeof HelpRoute
+  '/order-tracking': typeof OrderTrackingRoute
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/promotions': typeof PromotionsRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
   '/store': typeof StoreRoute
@@ -307,8 +323,10 @@ export interface FileRoutesById {
   '/contact-us': typeof ContactUsRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
   '/help': typeof HelpRoute
+  '/order-tracking': typeof OrderTrackingRoute
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/promotions': typeof PromotionsRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
   '/store': typeof StoreRoute
@@ -344,8 +362,10 @@ export interface FileRouteTypes {
     | '/contact-us'
     | '/frequently-asked-questions'
     | '/help'
+    | '/order-tracking'
     | '/prescriptions'
     | '/privacy-policy'
+    | '/promotions'
     | '/resources'
     | '/returns-policy'
     | '/store'
@@ -379,8 +399,10 @@ export interface FileRouteTypes {
     | '/contact-us'
     | '/frequently-asked-questions'
     | '/help'
+    | '/order-tracking'
     | '/prescriptions'
     | '/privacy-policy'
+    | '/promotions'
     | '/resources'
     | '/returns-policy'
     | '/store'
@@ -414,8 +436,10 @@ export interface FileRouteTypes {
     | '/contact-us'
     | '/frequently-asked-questions'
     | '/help'
+    | '/order-tracking'
     | '/prescriptions'
     | '/privacy-policy'
+    | '/promotions'
     | '/resources'
     | '/returns-policy'
     | '/store'
@@ -450,8 +474,10 @@ export interface RootRouteChildren {
   ContactUsRoute: typeof ContactUsRoute
   FrequentlyAskedQuestionsRoute: typeof FrequentlyAskedQuestionsRoute
   HelpRoute: typeof HelpRoute
+  OrderTrackingRoute: typeof OrderTrackingRoute
   PrescriptionsRoute: typeof PrescriptionsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  PromotionsRoute: typeof PromotionsRoute
   ResourcesRoute: typeof ResourcesRoute
   ReturnsPolicyRoute: typeof ReturnsPolicyRoute
   StoreRoute: typeof StoreRoute
@@ -529,6 +555,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/order-tracking': {
+      id: '/order-tracking'
+      path: '/order-tracking'
+      fullPath: '/order-tracking'
+      preLoaderRoute: typeof OrderTrackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/prescriptions': {
       id: '/prescriptions'
       path: '/prescriptions'
@@ -541,6 +574,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy-policy'
       fullPath: '/privacy-policy'
       preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/promotions': {
+      id: '/promotions'
+      path: '/promotions'
+      fullPath: '/promotions'
+      preLoaderRoute: typeof PromotionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -722,8 +762,10 @@ const rootRouteChildren: RootRouteChildren = {
   ContactUsRoute: ContactUsRoute,
   FrequentlyAskedQuestionsRoute: FrequentlyAskedQuestionsRoute,
   HelpRoute: HelpRoute,
+  OrderTrackingRoute: OrderTrackingRoute,
   PrescriptionsRoute: PrescriptionsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  PromotionsRoute: PromotionsRoute,
   ResourcesRoute: ResourcesRoute,
   ReturnsPolicyRoute: ReturnsPolicyRoute,
   StoreRoute: StoreRoute,
