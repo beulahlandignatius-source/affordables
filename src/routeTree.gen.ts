@@ -14,6 +14,8 @@ import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as CookieSettingsRouteImport } from './routes/cookie-settings'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FrequentlyAskedQuestionsRouteImport } from './routes/frequently-asked-questions'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as HelpRouteImport } from './routes/help'
@@ -74,6 +76,16 @@ const CartRoute = CartRouteImport.update({
 const ContactUsRoute = ContactUsRouteImport.update({
   id: '/contact-us',
   path: '/contact-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookieSettingsRoute = CookieSettingsRouteImport.update({
+  id: '/cookie-settings',
+  path: '/cookie-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FrequentlyAskedQuestionsRoute =
@@ -284,6 +296,8 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact-us': typeof ContactUsRoute
+  '/cookie-settings': typeof CookieSettingsRoute
+  '/faq': typeof FaqRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
   '/guides': typeof GuidesRoute
   '/help': typeof HelpRoute
@@ -327,6 +341,8 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact-us': typeof ContactUsRoute
+  '/cookie-settings': typeof CookieSettingsRoute
+  '/faq': typeof FaqRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
   '/guides': typeof GuidesRoute
   '/help': typeof HelpRoute
@@ -371,6 +387,8 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact-us': typeof ContactUsRoute
+  '/cookie-settings': typeof CookieSettingsRoute
+  '/faq': typeof FaqRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
   '/guides': typeof GuidesRoute
   '/help': typeof HelpRoute
@@ -416,6 +434,8 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact-us'
+    | '/cookie-settings'
+    | '/faq'
     | '/frequently-asked-questions'
     | '/guides'
     | '/help'
@@ -459,6 +479,8 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact-us'
+    | '/cookie-settings'
+    | '/faq'
     | '/frequently-asked-questions'
     | '/guides'
     | '/help'
@@ -502,6 +524,8 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact-us'
+    | '/cookie-settings'
+    | '/faq'
     | '/frequently-asked-questions'
     | '/guides'
     | '/help'
@@ -546,6 +570,8 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
   ContactUsRoute: typeof ContactUsRoute
+  CookieSettingsRoute: typeof CookieSettingsRoute
+  FaqRoute: typeof FaqRoute
   FrequentlyAskedQuestionsRoute: typeof FrequentlyAskedQuestionsRoute
   GuidesRoute: typeof GuidesRoute
   HelpRoute: typeof HelpRoute
@@ -619,6 +645,20 @@ declare module '@tanstack/react-router' {
       path: '/contact-us'
       fullPath: '/contact-us'
       preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookie-settings': {
+      id: '/cookie-settings'
+      path: '/cookie-settings'
+      fullPath: '/cookie-settings'
+      preLoaderRoute: typeof CookieSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/frequently-asked-questions': {
@@ -882,6 +922,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,
   ContactUsRoute: ContactUsRoute,
+  CookieSettingsRoute: CookieSettingsRoute,
+  FaqRoute: FaqRoute,
   FrequentlyAskedQuestionsRoute: FrequentlyAskedQuestionsRoute,
   GuidesRoute: GuidesRoute,
   HelpRoute: HelpRoute,
