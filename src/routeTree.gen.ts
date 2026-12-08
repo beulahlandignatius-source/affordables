@@ -23,6 +23,7 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PromotionsRouteImport } from './routes/promotions'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReturnsPolicyRouteImport } from './routes/returns-policy'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as StoreRouteImport } from './routes/store'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VirtualTryOnRouteImport } from './routes/virtual-try-on'
@@ -119,6 +120,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
 const ReturnsPolicyRoute = ReturnsPolicyRouteImport.update({
   id: '/returns-policy',
   path: '/returns-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoreRoute = StoreRouteImport.update({
@@ -287,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/promotions': typeof PromotionsRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
+  '/reviews': typeof ReviewsRoute
   '/store': typeof StoreRoute
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
@@ -329,6 +336,7 @@ export interface FileRoutesByTo {
   '/promotions': typeof PromotionsRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
+  '/reviews': typeof ReviewsRoute
   '/store': typeof StoreRoute
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
@@ -372,6 +380,7 @@ export interface FileRoutesById {
   '/promotions': typeof PromotionsRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
+  '/reviews': typeof ReviewsRoute
   '/store': typeof StoreRoute
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
@@ -416,6 +425,7 @@ export interface FileRouteTypes {
     | '/promotions'
     | '/resources'
     | '/returns-policy'
+    | '/reviews'
     | '/store'
     | '/terms'
     | '/virtual-try-on'
@@ -458,6 +468,7 @@ export interface FileRouteTypes {
     | '/promotions'
     | '/resources'
     | '/returns-policy'
+    | '/reviews'
     | '/store'
     | '/terms'
     | '/virtual-try-on'
@@ -500,6 +511,7 @@ export interface FileRouteTypes {
     | '/promotions'
     | '/resources'
     | '/returns-policy'
+    | '/reviews'
     | '/store'
     | '/terms'
     | '/virtual-try-on'
@@ -543,6 +555,7 @@ export interface RootRouteChildren {
   PromotionsRoute: typeof PromotionsRoute
   ResourcesRoute: typeof ResourcesRoute
   ReturnsPolicyRoute: typeof ReturnsPolicyRoute
+  ReviewsRoute: typeof ReviewsRoute
   StoreRoute: typeof StoreRoute
   TermsRoute: typeof TermsRoute
   VirtualTryOnRoute: typeof VirtualTryOnRoute
@@ -669,6 +682,13 @@ declare module '@tanstack/react-router' {
       path: '/returns-policy'
       fullPath: '/returns-policy'
       preLoaderRoute: typeof ReturnsPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/store': {
@@ -871,6 +891,7 @@ const rootRouteChildren: RootRouteChildren = {
   PromotionsRoute: PromotionsRoute,
   ResourcesRoute: ResourcesRoute,
   ReturnsPolicyRoute: ReturnsPolicyRoute,
+  ReviewsRoute: ReviewsRoute,
   StoreRoute: StoreRoute,
   TermsRoute: TermsRoute,
   VirtualTryOnRoute: VirtualTryOnRoute,
