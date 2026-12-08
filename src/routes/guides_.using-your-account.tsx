@@ -45,7 +45,7 @@ function Index() {
               </svg>
             </button>
           </div>
-          <ImportedHeader />
+          <ImportedHeader menuOpen={menuOpen} onMenuToggle={onMenuToggle} onSearch={onSearch} />
           <main className="grow" data-app-page-main="">
             <div className="mx-auto w-full max-w-6xl px-4 pt-28 pb-8">
               <nav className="mb-4 flex flex-wrap items-center gap-1 text-sm text-muted-foreground" aria-label="Breadcrumb"><a className="hover:text-foreground" href="/guides">Guides</a> <svg className="lucide-icon lucide size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg> <span>For everyone</span> <svg className="lucide-icon lucide size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg> <span className="min-w-0 text-foreground" aria-current="page">Using your account</span></nav>
@@ -61,7 +61,7 @@ function Index() {
               </div>
             </div>
           </main>
-          <ImportedFooter />
+          <ImportedFooter onInstall={() => setInstallOpen(true)} />
         </div>
         <div className="help-chat-launcher fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 svelte-69p2m9" style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}>
           <button className={"relative inline-flex min-h-12 items-center gap-2 rounded-full \x62g-primary px-4 py-2 text-sm font-medium text-primary-foreground \x73hadow-lg hover:opacity-90"} aria-expanded={openMenu0 === "observed-1"} onClick={event => { event.preventDefault(); event.stopPropagation(); setOpenMenu0(open => open === "observed-1" ? null : "observed-1"); }} type="button" aria-haspopup="menu" aria-label="Help and chat" aria-controls="site-import-popup-1">
@@ -94,7 +94,7 @@ function Index() {
   );
 }
 
-function ImportedHeader() {
+function ImportedHeader({ menuOpen, onMenuToggle, onSearch }: Pick<ReturnType<typeof useImportedChrome>, "menuOpen" | "onMenuToggle" | "onSearch">) {
   return (
     <header className={"app-fixed-top fixed top-0 right-0 left-0 z-50 min-h-20 transition-[height] duration-300  \x62g-black/\x330 py-5 text-white \x62ackdrop-blur-xs"} style={menuOpen ? { height: "560px", backgroundColor: "transparent" } : { height: "80px" }} data-import-menu-open={menuOpen ? "true" : undefined} data-website-chrome="" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":648},\"mobile\":{\"added\":[\"bg-white/90\",\"py-3\",\"text-primary\",\"shadow-xs\",\"backdrop-blur-md\",\"dark:bg-neutral-900/80\"],\"removed\":[\"bg-black/30\",\"py-5\",\"text-white\",\"backdrop-blur-xs\"],\"threshold\":633}}"}>
       <div className={"\x63ontainer mx-auto flex items-center justify-between px-4"}>
@@ -763,7 +763,7 @@ function ImportedAside() {
   );
 }
 
-function ImportedFooter() {
+function ImportedFooter({ onInstall }: { onInstall: () => void }) {
   return (
     <footer className={"\x62g-primary text-white \x64ark:\x62g-stone-950 \x64ark:\x74ext-gray-400"} data-website-chrome="">
       <div className={"\x63ontainer mx-auto px-4 py-12"}>
@@ -823,7 +823,7 @@ function ImportedFooter() {
                 <a className="text-sm text-gray-400 transition-colors hover:text-white" href="/help">Support &amp; Help</a>
               </li>
               <li>
-                <button onClick={() => setInstallOpen(true)} className="text-sm text-gray-400 transition-colors hover:text-white" type="button">Install the app</button>
+                <button onClick={onInstall} className="text-sm text-gray-400 transition-colors hover:text-white" type="button">Install the app</button>
               </li>
               <li>
                 <a className="text-sm text-gray-400 transition-colors hover:text-white" href="/returns-policy">Returns Policy</a>
