@@ -1,0 +1,2743 @@
+[
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/guides/mail-setup-on-your-device",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Guides\nFor everyone\nSet up your shop e-mail on your device\nSet up your shop e-mail on your device\n\nHow to add your shop e-mail account to Android, iPhone and iPad, Outlook, Apple Mail, Thunderbird, or use it in a browser.\n\nContents\nBefore y",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 6301.03125
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual Try-On\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 6690,
+      "scroll": 6690,
+      "height": 7534
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/guides/mail-setup-on-your-device",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Guides\nFor everyone\nSet up your shop e-mail on your device\nSet up your shop e-mail on your device\n\nHow to add your shop e-mail account to Android, iPhone and iPad, Outlook, Apple Mail, Thunderbird, or use it in a browser.\n\nBefore you start\n",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 4162.34375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 3063,
+      "scroll": 3063,
+      "height": 4863
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/promotions",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Offers & Promotions\n\nSave more on your healthcare needs with our latest deals.",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1159
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 159,
+      "scroll": 159,
+      "height": 1959
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/promotions",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Offers & Promotions\n\nSave more on your healthcare needs with our latest deals.",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 1864
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual Try-On\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 1644,
+      "scroll": 1644,
+      "height": 2488
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/order-tracking",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Track Your Order\n\nSee where your order is, from being prepared to being delivered or collected\n\nTrack Your Order\n\nEnter the order number from your receipt or WhatsApp message and the email address the order was placed with.\n\nOrder number\nEm",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1159
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 25,
+      "scroll": 25,
+      "height": 1825
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/order-tracking",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Track Your Order\n\nSee where your order is, from being prepared to being delivered or collected\n\nTrack Your Order\n\nEnter the order number from your receipt or WhatsApp message and the email address the order was placed with.\n\nOrder number\nEm",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 1380
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual Try-On\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 1769,
+      "scroll": 1769,
+      "height": 2613
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/reviews",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "4.0\n1 review\nRating Distribution\n5 stars\n0\n4 stars\n1\n3 stars\n0\n2 stars\n0\n1 star\n0\n5 stars\n0\n(0%)\n4 stars\n1\n(100%)\n3 stars\n0\n(0%)\n2 stars\n0\n(0%)\n1 star\n0\n(0%)\nCustomer Reviews\nWrite a Review\nSort by:\nNewest First\nHighest Rated\nMost Helpful\nS",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 1099
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 1800
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/reviews",
+    "viewport": "phone",
+    "status": 200,
+    "main": "4.0\n1 review\nRating Distribution\n5 stars\n0\n4 stars\n1\n3 stars\n0\n2 stars\n0\n1 star\n0\n5 stars\n0\n(0%)\n4 stars\n1\n(100%)\n3 stars\n0\n(0%)\n2 stars\n0\n(0%)\n1 star\n0\n(0%)\nCustomer Reviews\nWrite a Review\nSort by:\nNewest First\nHighest Rated\nMost Helpful\nS",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 1131
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual Try-On\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 1520,
+      "scroll": 1520,
+      "height": 2364
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/guides",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Guides\n\nStep-by-step help, shown according to your account. You only see the guides you may open.\n\nFor everyone\nUsing your account\nEverything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1159
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 1800
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/guides",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Guides\n\nStep-by-step help, shown according to your account. You only see the guides you may open.\n\nFor everyone\nUsing your account\nEverything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 656
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual Try-On\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 1045,
+      "scroll": 1045,
+      "height": 1889
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/guides/using-your-account",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Guides\nFor everyone\nUsing your account\nUsing your account\n\nEverything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses, your wishlist and closing your account.\n\nCreate an account or check ou",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 18118.5
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 17020,
+      "scroll": 17020,
+      "height": 18820
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/guides/using-your-account",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Guides\nFor everyone\nUsing your account\nUsing your account\n\nEverything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses, your wishlist and closing your account.\n\nContents\nCreate an account or",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 32656.765625
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual Try-On\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 21000,
+      "scroll": 21000,
+      "height": 33890
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/virtual-try-on",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Virtual Try-On\n\nUpload your photo or use your camera, and try on our frames virtually to find your perfect match.\n\nUpload Photo\nUse Camera\nUpload a front-facing photo\n\nFor best results, use a well-lit photo where your face is clearly visibl",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1252
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 153,
+      "scroll": 153,
+      "height": 1953
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/virtual-try-on",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Virtual Try-On\n\nUpload your photo or use your camera, and try on our frames virtually to find your perfect match.\n\nUpload Photo\nUse Camera\nUpload a front-facing photo\n\nFor best results, use a well-lit photo where your face is clearly visibl",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 1760
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual Try-On\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 2149,
+      "scroll": 2149,
+      "height": 2993
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/auth/forgot-password/request",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Login\nWelcome to Affordables\n\nEnter your email below to request a password reset link.\n\nEmail\nRequest password Reset",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1800
+    },
+    "errors": [],
+    "controls": [],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 1800
+    }
+  },
+  {
+    "origin": "https://v0.affordablesgh.com",
+    "route": "/auth/forgot-password/request",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Login\nWelcome to Affordables\n\nEnter your email below to request a password reset link.\n\nEmail\nRequest password Reset",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "controls": [],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 844
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/about-us",
+    "viewport": "phone",
+    "status": 200,
+    "main": "About AffordablesGH\n\nAffordablesGH sells eyewear in Ghana.\n\nThe full About us story will be added here once the owner has approved it.\n\nBrowse Our Collections\nQuestions?\n\nBrowse our collections or contact us with any question.\n\nBrowse Colle",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 1114
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 1471,
+      "scroll": 1471,
+      "height": 2315
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/about-us",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "About AffordablesGH\n\nAffordablesGH sells eyewear in Ghana.\n\nThe full About us story will be added here once the owner has approved it.\n\nBrowse Our Collections\nQuestions?\n\nBrowse our collections or contact us with any question.\n\nBrowse Colle",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 972
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 1800
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/auth",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Login\nWelcome to Affordables\n\nEnter your email below to login or register to create a new account\n\nLogin\nRegister\nEmail\nPassword\nForgot password?\nRemember me for 30 days\nSign In\nor\nSign in with a passkey\n\nBy clicking continue, you agree to ",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1800
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 1800
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/auth",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Login\nWelcome to Affordables\n\nEnter your email below to login or register to create a new account\n\nLogin\nRegister\nEmail\nPassword\nForgot password?\nRemember me for 30 days\nSign In\nor\nSign in with a passkey\n\nBy clicking continue, you agree to ",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 844
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/cart",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Your cart is empty\n\nLooks like you haven't added anything to your cart yet. Start exploring our collection!\n\nContinue Shopping",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 1099
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 1800
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/cart",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Your cart is empty\n\nLooks like you haven't added anything to your cart yet. Start exploring our collection!\n\nContinue Shopping",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 564
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 921,
+      "scroll": 921,
+      "height": 1765
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/contact-us",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Contact Us\n\nHave a question about an order, a product or our services? Send us a message or reach us using the details below.\n\nEmail Us\n\nOur friendly team is here to help.\n\nhello@affordablesgh.com\nCall Us\n\nSpeak to our team directly.\n\n+233 ",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 1422
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 323,
+      "scroll": 323,
+      "height": 2123
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/contact-us",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Contact Us\n\nHave a question about an order, a product or our services? Send us a message or reach us using the details below.\n\nEmail Us\n\nOur friendly team is here to help.\n\nhello@affordablesgh.com\nCall Us\n\nSpeak to our team directly.\n\n+233 ",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 2088
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 2445,
+      "scroll": 2445,
+      "height": 3289
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/frequently-asked-questions",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Frequently Asked Questions\n\nFind quick answers to common questions about our products, services, and eyecare.\n\nAll\nGeneral\nPrescription\nLenses\nFrames\nOrdering\nShipping\nCare\nWarranty\nWhat are the different types of prescription lenses availa",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 1156
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 57,
+      "scroll": 57,
+      "height": 1857
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/frequently-asked-questions",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Frequently Asked Questions\n\nFind quick answers to common questions about our products, services, and eyecare.\n\nAll\nGeneral\nPrescription\nLenses\nFrames\nOrdering\nShipping\nCare\nWarranty\nWhat are the different types of prescription lenses availa",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 2176
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 2533,
+      "scroll": 2533,
+      "height": 3377
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/help",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Support & Help\n\nSearch our answers and guides, or reach us below.\n\nBrowse by topic\nYour account\nUsing your account\nCommon questions\n\nWhat are the different types of prescription lenses available?\n\nWe offer several types of prescription lens",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 1430
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 331,
+      "scroll": 331,
+      "height": 2131
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/help",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Support & Help\n\nSearch our answers and guides, or reach us below.\n\nBrowse by topic\nYour account\nUsing your account\nCommon questions\n\nWhat are the different types of prescription lenses available?\n\nWe offer several types of prescription lens",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 1622
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 1979,
+      "scroll": 1979,
+      "height": 2823
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "With blue light protection\nCihan Frames\n\nProtects your eye from harmful blue light rays in style\n\nShop Now\nFind out more\nTest\nTest Slide Large 1\n\nSeeded test slide.\n\nShop now\nFind out more\nTest\nTest Slide Large 2\n\nSeeded test slide.\n\nShop n",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 4955.984375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 3857,
+      "scroll": 3857,
+      "height": 5657
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/",
+    "viewport": "phone",
+    "status": 200,
+    "main": "With blue light protection\nCihan Frames\n\nProtects your eye from harmful blue light rays in style\n\nShop Now\nFind out more\nTest\nTest Slide Large 1\n\nSeeded test slide.\n\nShop now\nFind out more\nTest\nTest Slide Large 2\n\nSeeded test slide.\n\nShop n",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 5714.875
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 6072,
+      "scroll": 6072,
+      "height": 6916
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/prescriptions",
+    "viewport": "desktop",
+    "error": "Locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Help\", exact=True).first\n    - locator resolved to <button type=\"button\" aria-label=\"Help\" data-tsd-source=\"/src/routes/prescriptions.tsx:25:9\" class=\"help-button fixed right-4 bottom-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm font-medium text-foreground shadow-lg hover:bg-accent svelte-1n3oo9b\">\u2026</button>\n  - attempting click action\n    2 \u00d7 waitin"
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/prescriptions",
+    "viewport": "phone",
+    "error": "Locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Help\", exact=True).first\n    - locator resolved to <button type=\"button\" aria-label=\"Help\" data-tsd-source=\"/src/routes/prescriptions.tsx:25:9\" class=\"help-button fixed right-4 bottom-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm font-medium text-foreground shadow-lg hover:bg-accent svelte-1n3oo9b\">\u2026</button>\n  - attempting click action\n    2 \u00d7 waitin"
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/privacy-policy",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Privacy Policy\nWho we are\n\nAffordables (AffordablesGH) sells eyewear online and in our Ghana store. Our contact details are on the Contact Us page.\n\nWhat we collect\nAccount details: your name, email address, phone number and password. Your ",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 1798
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 699,
+      "scroll": 699,
+      "height": 2499
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/privacy-policy",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Privacy Policy\nWho we are\n\nAffordables (AffordablesGH) sells eyewear online and in our Ghana store. Our contact details are on the Contact Us page.\n\nWhat we collect\nAccount details: your name, email address, phone number and password. Your ",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 2792
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 3149,
+      "scroll": 3149,
+      "height": 3993
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/gavyn-sunnies-602600",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nGavyn Sunnies\nGavyn Sunnies\n\nCategory: sunglasses (eyewear)\n\nSleek black sunglasses\n\nColour\nBlack\nGender\nUnisex\nMaterial\nPc\nLens Width\n56\nBridge Width\n19\nTemple Length\n147\nPrescription Compatible\nYes\nSelected variant:\n\nSKU: SUGAV",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 1882
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 783,
+      "scroll": 783,
+      "height": 2583
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/gavyn-sunnies-602600",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nGavyn Sunnies\nGavyn Sunnies\n\nCategory: sunglasses (eyewear)\n\nSleek black sunglasses\n\nColour\nBlack\nGender\nUnisex\nMaterial\nPc\nLens Width\n56\nBridge Width\n19\nTemple Length\n147\nPrescription Compatible\nYes\nSelected variant:\n\nSKU: SUGAV",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 2578
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 2935,
+      "scroll": 2935,
+      "height": 3779
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/quavo-frames-824191",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nQuavo Frames\nQuavo Frames\n\nCategory: Test Category (Test Group)\n\nLightweight blue light protection frame\n\nColour\nBlue\nGender\nUnisex\nMaterial\nPc\nLens Width\n55\nFrame Shape\nRound\nBridge Width\n17\nTemple Length\n138\nPrescription Compat",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2366
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1267,
+      "scroll": 1267,
+      "height": 3067
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/quavo-frames-824191",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nQuavo Frames\nQuavo Frames\n\nCategory: Test Category (Test Group)\n\nLightweight blue light protection frame\n\nColour\nBlue\nGender\nUnisex\nMaterial\nPc\nLens Width\n55\nFrame Shape\nRound\nBridge Width\n17\nTemple Length\n138\nPrescription Compat",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 3144
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 3501,
+      "scroll": 3501,
+      "height": 4345
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-alpha",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Alpha\nTest Product Alpha\n\nCategory: Test Category (Test Group)\n\nBrand: Test Brand\n\nTest product for automated testing\n\nSelected variant:\n\nSKU: TEST-ALPHA-001\n\nUnit Price: GH\u20b529.99\n\nQuantity\n-\n1\n+\nTotal Payable:\n\nGH\u20b52",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2119
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1020,
+      "scroll": 1020,
+      "height": 2820
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-alpha",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Alpha\nTest Product Alpha\n\nCategory: Test Category (Test Group)\n\nBrand: Test Brand\n\nTest product for automated testing\n\nSelected variant:\n\nSKU: TEST-ALPHA-001\n\nUnit Price: GH\u20b529.99\n\nQuantity\n-\n1\n+\nTotal Payable:\n\nGH\u20b52",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 2760
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 3117,
+      "scroll": 3117,
+      "height": 3961
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-beta",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Beta\nTest Product Beta\n\nCategory: Test Category (Test Group)\n\nBrand: Test Brand\n\nSecond test product\n\nSelected variant:\n\nSKU: TEST-BETA-001\n\nUnit Price: GH\u20b549.99\n\nQuantity\n-\n1\n+\nTotal Payable:\n\nGH\u20b549.99\n\nAdd to Cart\n",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2119
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1020,
+      "scroll": 1020,
+      "height": 2820
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-beta",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Beta\nTest Product Beta\n\nCategory: Test Category (Test Group)\n\nBrand: Test Brand\n\nSecond test product\n\nSelected variant:\n\nSKU: TEST-BETA-001\n\nUnit Price: GH\u20b549.99\n\nQuantity\n-\n1\n+\nTotal Payable:\n\nGH\u20b549.99\n\nAdd to Cart\n",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 2760
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 3117,
+      "scroll": 3117,
+      "height": 3961
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-discounted",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Discounted\nTest Product Discounted\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nSeeded test product for checking the store pages.\n\nColor\nBlack\nSelected variant:\n\nSKU: TEST-DISCOUNTED-01\n\nUnit Price: GH\u20b539.99\n\nQuan",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2210
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1111,
+      "scroll": 1111,
+      "height": 2911
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-discounted",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Discounted\nTest Product Discounted\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nSeeded test product for checking the store pages.\n\nColor\nBlack\nSelected variant:\n\nSKU: TEST-DISCOUNTED-01\n\nUnit Price: GH\u20b539.99\n\nQuan",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 3200
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 3557,
+      "scroll": 3557,
+      "height": 4401
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-featured",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Featured\nPopular\nTest Product Featured\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nSeeded test product for checking the store pages.\n\nColor\nBlack\nSelected variant:\n\nSKU: TEST-FEATURED-01\n\nUnit Price: GH\u20b529.99\n\nQu",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2502
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1403,
+      "scroll": 1403,
+      "height": 3203
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-featured",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Featured\nPopular\nTest Product Featured\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nSeeded test product for checking the store pages.\n\nColor\nBlack\nSelected variant:\n\nSKU: TEST-FEATURED-01\n\nUnit Price: GH\u20b529.99\n\nQu",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 3973
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 4330,
+      "scroll": 4330,
+      "height": 5174
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-in-stock",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nTest Product In Stock\nTest Product In Stock\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nSeeded test product for checking the store pages.\n\nColor\nBlack\nSelected variant:\n\nSKU: TEST-IN-STOCK-01\n\nUnit Price: GH\u20b529.99\n\nQuantity\n-",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2470
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1371,
+      "scroll": 1371,
+      "height": 3171
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-in-stock",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nTest Product In Stock\nTest Product In Stock\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nSeeded test product for checking the store pages.\n\nColor\nBlack\nSelected variant:\n\nSKU: TEST-IN-STOCK-01\n\nUnit Price: GH\u20b529.99\n\nQuantity\n-",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 3921
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 4278,
+      "scroll": 4278,
+      "height": 5122
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-long-text",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Long Text\nTest Product Long Text\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nLightweight blue light frames with flexible hinges, adjustable nose pads and anti-glare lenses for long screen days. Ships with a hard ",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2734
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1635,
+      "scroll": 1635,
+      "height": 3435
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-long-text",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Long Text\nTest Product Long Text\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nLightweight blue light frames with flexible hinges, adjustable nose pads and anti-glare lenses for long screen days. Ships with a hard ",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 5032
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 5389,
+      "scroll": 5389,
+      "height": 6233
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-low-stock",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Low Stock\nTest Product Low Stock\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nSeeded test product for checking the store pages.\n\nColor\nBlack\nSelected variant:\n\nSKU: TEST-LOW-STOCK-01\n\nUnit Price: GH\u20b529.99\n\nQuantit",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2210
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1111,
+      "scroll": 1111,
+      "height": 2911
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-low-stock",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Low Stock\nTest Product Low Stock\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nSeeded test product for checking the store pages.\n\nColor\nBlack\nSelected variant:\n\nSKU: TEST-LOW-STOCK-01\n\nUnit Price: GH\u20b529.99\n\nQuantit",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 3200
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 3557,
+      "scroll": 3557,
+      "height": 4401
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-no-image",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nTest Product No Image\nNo product image available\nTest Product No Image\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nSeeded test product for checking the store pages.\n\nColor\nBlack\nSelected variant:\n\nSKU: TEST-NO-IMAGE-01\n\nUnit ",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2210
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1111,
+      "scroll": 1111,
+      "height": 2911
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-no-image",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nTest Product No Image\nNo product image available\nTest Product No Image\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nSeeded test product for checking the store pages.\n\nColor\nBlack\nSelected variant:\n\nSKU: TEST-NO-IMAGE-01\n\nUnit ",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 3024
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 3381,
+      "scroll": 3381,
+      "height": 4225
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-variants",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Variants\nTest Product Variants\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nVariants Available: 3 variants\n\nSeeded test product for checking the store pages.\n\nSize\n42 18 155\n47 19 135\nColor\nBlue\nLeopard\nBlack\nMatc",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 2312
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 1153,
+      "scroll": 1153,
+      "height": 2953
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/products/test-product-variants",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Home\nStore\nTest Product Variants\nTest Product Variants\n\nCategory: Frames Unisex (Frame)\n\nBrand: Aspen\n\nVariants Available: 3 variants\n\nSeeded test product for checking the store pages.\n\nSize\n42 18 155\n47 19 135\nColor\nBlue\nLeopard\nBlack\nMatc",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 3248
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "false",
+        "nav": ""
+      }
+    ],
+    "bottom": {
+      "window": 3529,
+      "scroll": 3529,
+      "height": 4373
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Eyewear Resources\n\nExpert guides, tips, and information to help you make informed decisions about your eyewear and eye health.\n\nVirtual Try-On Now Available!\n\nUpload a photo and see how our frames look on your face before you buy.\n\nTry Fram",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2240.625
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1142,
+      "scroll": 1142,
+      "height": 2942
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Eyewear Resources\n\nExpert guides, tips, and information to help you make informed decisions about your eyewear and eye health.\n\nVirtual Try-On Now Available!\n\nUpload a photo and see how our frames look on your face before you buy.\n\nTry Fram",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 4456
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 4813,
+      "scroll": 4813,
+      "height": 5657
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-caretips",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Caretips\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nCare & Maintenance\nTest Article Caretips\nTest Article Caretips\n\nThis is seeded test content.\n\nFirst point\nSecond point\nWhatsApp\n",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1508.96875
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 350,
+      "scroll": 350,
+      "height": 2150
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-caretips",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Caretips\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nCare & Maintenance\nTest Article Caretips\nTest Article Caretips\n\nThis is seeded test content.\n\nFirst point\nSecond point\nWhatsApp\n",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 1256.34375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "false",
+        "nav": ""
+      }
+    ],
+    "bottom": {
+      "window": 1537,
+      "scroll": 1537,
+      "height": 2381
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-eyehealth",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Eyehealth\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nEye Health\nTest Article Eyehealth\nTest Blue Light\nTest Screen Time\nTest Article Eyehealth\n\nThis is seeded test content.\n\nFirst ",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 995.34375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "false",
+        "nav": ""
+      }
+    ],
+    "bottom": {
+      "window": 1276,
+      "scroll": 1276,
+      "height": 2120
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-eyehealth",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Eyehealth\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nEye Health\nTest Article Eyehealth\nTest Blue Light\nTest Screen Time\nTest Article Eyehealth\n\nThis is seeded test content.\n\nFirst ",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1247.96875
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 89,
+      "scroll": 89,
+      "height": 1889
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-faceshape",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Faceshape\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nFace Shape Guides\nTest Article Faceshape\nTest Article Faceshape\n\nThis is seeded test content.\n\nFirst point\nSecond point\nWhatsAp",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 949.34375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "false",
+        "nav": ""
+      }
+    ],
+    "bottom": {
+      "window": 1230,
+      "scroll": 1230,
+      "height": 2074
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-faceshape",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Faceshape\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nFace Shape Guides\nTest Article Faceshape\nTest Article Faceshape\n\nThis is seeded test content.\n\nFirst point\nSecond point\nWhatsAp",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1201.96875
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 43,
+      "scroll": 43,
+      "height": 1843
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-fitguide",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Fitguide\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nFit Guides\nTest Article Fitguide\nTest Article Fitguide\n\nThis is seeded test content.\n\nFirst point\nSecond point\nWhatsApp\nCopy Lin",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 949.34375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "false",
+        "nav": ""
+      }
+    ],
+    "bottom": {
+      "window": 1230,
+      "scroll": 1230,
+      "height": 2074
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-fitguide",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Fitguide\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nFit Guides\nTest Article Fitguide\nTest Article Fitguide\n\nThis is seeded test content.\n\nFirst point\nSecond point\nWhatsApp\nCopy Lin",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1201.96875
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 43,
+      "scroll": 43,
+      "height": 1843
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-framematerial",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Framematerial\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nFrame Materials\nTest Article Framematerial\nTest Article Framematerial\n\nThis is seeded test content.\n\nFirst point\nSecond poi",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 943.953125
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "false",
+        "nav": ""
+      }
+    ],
+    "bottom": {
+      "window": 1225,
+      "scroll": 1225,
+      "height": 2069
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-framematerial",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Framematerial\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nFrame Materials\nTest Article Framematerial\nTest Article Framematerial\n\nThis is seeded test content.\n\nFirst point\nSecond poi",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1159
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 1800
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-framesize",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Framesize\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nFrame Size Information\nTest Article Framesize\nTest Article Framesize\n\nThis is seeded test content.\n\nFirst point\nSecond point\nWh",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1201.96875
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 43,
+      "scroll": 43,
+      "height": 1843
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-framesize",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Framesize\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nFrame Size Information\nTest Article Framesize\nTest Article Framesize\n\nThis is seeded test content.\n\nFirst point\nSecond point\nWh",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 949.34375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "false",
+        "nav": ""
+      }
+    ],
+    "bottom": {
+      "window": 1230,
+      "scroll": 1230,
+      "height": 2074
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-lensguide",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Lensguide\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nLens Guides\nTest Article Lensguide\nTest Blue Light\nTest Article Lensguide\n\nThis is seeded test content.\n\nFirst point\nSecond poi",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1247.96875
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 89,
+      "scroll": 89,
+      "height": 1889
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-lensguide",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Test Article Lensguide\nOctober 12, 2026\n1 min read\nBy Affordables Test Team\nLens Guides\nTest Article Lensguide\nTest Blue Light\nTest Article Lensguide\n\nThis is seeded test content.\n\nFirst point\nSecond poi",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 995.34375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "false",
+        "nav": ""
+      }
+    ],
+    "bottom": {
+      "window": 1276,
+      "scroll": 1276,
+      "height": 2120
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-search-laravel",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Laravel Search Test Article\nOctober 14, 2026\n1 min read\nBy Affordables Test Team\nCare & Maintenance\nLaravel Search Test Article\nLaravel Search Test Article\n\nThis seeded article mentions Laravel so a sear",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1388.984375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 230,
+      "scroll": 230,
+      "height": 2030
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/resources/test-article-search-laravel",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Back to Resources\nHome > Resources > Laravel Search Test Article\nOctober 14, 2026\n1 min read\nBy Affordables Test Team\nCare & Maintenance\nLaravel Search Test Article\nLaravel Search Test Article\n\nThis seeded article mentions Laravel so a sear",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 1244.34375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 1525,
+      "scroll": 1525,
+      "height": 2369
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/returns-policy",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Shipping & Returns Policy\n\nHave questions about our shipping and returns? feel free to reach out to our dedicated support team.\n\nShipping Information\nShipping Times\n\nWe strive to process and ship all orders within 1-2 business days.\n\nStanda",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1776
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 617,
+      "scroll": 617,
+      "height": 2417
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/returns-policy",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Shipping & Returns Policy\n\nHave questions about our shipping and returns? feel free to reach out to our dedicated support team.\n\nShipping Information\nShipping Times\n\nWe strive to process and ship all orders within 1-2 business days.\n\nStanda",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 2300
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 2581,
+      "scroll": 2581,
+      "height": 3425
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/store",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "PREMIUM EYEWEAR\nWelcome to Our Shop\n\nDiscover your perfect style from our curated collection of premium eyewear\n\n14+\nProducts\n3+\nCategories\n1\nOn Sale\nFeatured Product\n\nTest Product Featured\n\nColor: Black\n\nBlack colored Seeded test product f",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 2586.5
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 1488,
+      "scroll": 1488,
+      "height": 3288
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/store",
+    "viewport": "phone",
+    "status": 200,
+    "main": "PREMIUM EYEWEAR\nWelcome to Our Shop\n\nDiscover your perfect style from our curated collection of premium eyewear\n\n14+\nProducts\n3+\nCategories\n1\nOn Sale\nFeatured Product\n\nTest Product Featured\n\nColor: Black\n\nBlack colored Seeded test product f",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 3810
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Filters\nCategories\nFrames Unisex\nsunglasses\nTest Category\nBridge Width\n17\n19\nColor\nBlack\nBlue\nLeopard\nColour\nBlack\nBlue\nFrame Shape\nRound\nGender\nUnisex\nLens Width\n55\n56\nMaterial\nPc\nPrescription Compatible\nYes\nPrescription Compatible\nYes\nSize\n42 18 15"
+      },
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 4167,
+      "scroll": 4167,
+      "height": 5011
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/terms",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Terms of Service\nYour account\nKeep your login details private. You are responsible for what happens under your account.\nGive us accurate details when you register and keep them up to date.\nOrders and prices\nPrices are in Ghana cedis (GHS) a",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1220
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      }
+    ],
+    "bottom": {
+      "window": 61,
+      "scroll": 61,
+      "height": 1861
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/terms",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Terms of Service\nYour account\nKeep your login details private. You are responsible for what happens under your account.\nGive us accurate details when you register and keep them up to date.\nOrders and prices\nPrices are in Ghana cedis (GHS) a",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 1636
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "false",
+        "nav": ""
+      }
+    ],
+    "bottom": {
+      "window": 1917,
+      "scroll": 1917,
+      "height": 2761
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/warranty",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Warranty Information\n\nHave questions about our warranty coverage? We're here to help you find the perfect eyewear solution.\n\nOur Commitment to Quality\n\nAt AffordablesGH, we stand behind the quality of our products. All of our frames and len",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1896
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      },
+      {
+        "control": "Help",
+        "opened": true,
+        "text": "Help\nAsk a question to find answers, guides and ways to contact us.\nClose\n\nPOPULAR QUESTIONS\n\nWhat are the different types of prescription lenses available?\nWe offer several types of prescription lenses to suit different vision needs: single vision l"
+      }
+    ],
+    "bottom": {
+      "window": 737,
+      "scroll": 737,
+      "height": 2537
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/warranty",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Warranty Information\n\nHave questions about our warranty coverage? We're here to help you find the perfect eyewear solution.\n\nOur Commitment to Quality\n\nAt AffordablesGH, we stand behind the quality of our products. All of our frames and len",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 2484
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Help",
+        "opened": false,
+        "text": ""
+      },
+      {
+        "control": "phone menu",
+        "expanded": "false",
+        "nav": ""
+      }
+    ],
+    "bottom": {
+      "window": 2765,
+      "scroll": 2765,
+      "height": 3609
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/order-tracking",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Track Your Order\n\nSee where your order is, from being prepared to being delivered or collected\n\nTrack Your Order\n\nEnter the order number from your receipt or WhatsApp message and the email address the order was placed with.\n\nOrder number\nEm",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 1380
+    },
+    "errors": [],
+    "controls": [],
+    "bottom": {
+      "window": 1725,
+      "scroll": 1725,
+      "height": 2569
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/order-tracking",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Track Your Order\n\nSee where your order is, from being prepared to being delivered or collected\n\nTrack Your Order\n\nEnter the order number from your receipt or WhatsApp message and the email address the order was placed with.\n\nOrder number\nEm",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1127
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 1800
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/promotions",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Offers & Promotions\n\nSave more on your healthcare needs with our latest deals.\n\nPromo Codes\n5% OFF\n5% off everything this season\nTESTPROMO\n\nValid store-wide.\n\nExpires: 10/12/2027\nFlash Sales & Deals\nLimited Time Only\nFrame\nTest Product Disc",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1258
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 131,
+      "scroll": 131,
+      "height": 1931
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/promotions",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Offers & Promotions\n\nSave more on your healthcare needs with our latest deals.\n\nPromo Codes\n5% OFF\n5% off everything this season\nTESTPROMO\n\nValid store-wide.\n\nExpires: 10/12/2027\nFlash Sales & Deals\nLimited Time Only\nFrame\nTest Product Disc",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 1255
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual try-on\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 1600,
+      "scroll": 1600,
+      "height": 2444
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/auth/forgot-password/request",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Login\nWelcome to Affordables\n\nEnter your email below to request a password reset link.\n\nEmail\nRequest password Reset",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "controls": [],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 844
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/auth/forgot-password/request",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Login\nWelcome to Affordables\n\nEnter your email below to request a password reset link.\n\nEmail\nRequest password Reset\nHelp & chat",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1800
+    },
+    "errors": [],
+    "controls": [],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 1800
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/guides",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Guides\n\nStep-by-step help, shown according to your account. You only see the guides you may open.\n\nFor everyone\nUsing your account\nEverything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1127
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 0,
+      "scroll": 0,
+      "height": 1800
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/guides",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Guides\n\nStep-by-step help, shown according to your account. You only see the guides you may open.\n\nFor everyone\nUsing your account\nEverything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 656
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual try-on\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 1001,
+      "scroll": 1001,
+      "height": 1845
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/guides/using-your-account",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Guides\nFor everyone\nUsing your account\nUsing your account\n\nEverything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses, your wishlist and closing your account.\n\nContents\nCreate an account or",
+    "mainbox": {
+      "x": 0,
+      "y": 76,
+      "width": 390,
+      "height": 32656.765625
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual try-on\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 21000,
+      "scroll": 21000,
+      "height": 33922
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/guides/using-your-account",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Guides\nFor everyone\nUsing your account\nUsing your account\n\nEverything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses, your wishlist and closing your account.\n\nCreate an account or check ou",
+    "mainbox": {
+      "x": 0,
+      "y": 60,
+      "width": 1280,
+      "height": 18118.5
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 17052,
+      "scroll": 17052,
+      "height": 18852
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/virtual-try-on",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Virtual Try-On\n\nUpload your photo or use your camera, and try on our frames virtually to find your perfect match.\n\nUpload Photo\nUse Camera\nUpload a front-facing photo\n\nFor best results, use a well-lit photo where your face is clearly visibl",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1252
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 125,
+      "scroll": 125,
+      "height": 1925
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/virtual-try-on",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Virtual Try-On\n\nUpload your photo or use your camera, and try on our frames virtually to find your perfect match.\n\nUpload Photo\nUse Camera\nUpload a front-facing photo\n\nFor best results, use a well-lit photo where your face is clearly visibl",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 1760
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 2105,
+      "scroll": 2105,
+      "height": 2949
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/guides/mail-setup-on-your-device",
+    "viewport": "desktop",
+    "status": 200,
+    "main": "Guides\nFor everyone\nSet up your shop e-mail on your device\nSet up your shop e-mail on your device\n\nHow to add your shop e-mail account to Android, iPhone and iPad, Outlook, Apple Mail, Thunderbird, or use it in a browser.\n\nBefore you start\n",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 4162.34375
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "Search",
+        "opened": true,
+        "text": "Search\nType to find products, pages, answers and guides. Use the arrow keys to move and Enter to open.\nEsc\n\nSUGGESTED\n\nShop\nWebsite\nTrack an order\nWebsite\nFrequently asked questions\nWebsite\nContact us\nWebsite"
+      }
+    ],
+    "bottom": {
+      "window": 3035,
+      "scroll": 3035,
+      "height": 4835
+    }
+  },
+  {
+    "origin": "http://localhost:8080",
+    "route": "/guides/mail-setup-on-your-device",
+    "viewport": "phone",
+    "status": 200,
+    "main": "Guides\nFor everyone\nSet up your shop e-mail on your device\nSet up your shop e-mail on your device\n\nHow to add your shop e-mail account to Android, iPhone and iPad, Outlook, Apple Mail, Thunderbird, or use it in a browser.\n\nContents\nBefore y",
+    "mainbox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 6301.03125
+    },
+    "errors": [],
+    "controls": [
+      {
+        "control": "phone menu",
+        "expanded": "true",
+        "nav": "Home\nShop\nVirtual try-on\nResources\nFAQ\nAbout\nContact\nLogin / Register"
+      }
+    ],
+    "bottom": {
+      "window": 6646,
+      "scroll": 6646,
+      "height": 7490
+    }
+  }
+]

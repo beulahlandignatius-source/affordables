@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/prescriptions.css?raw";
 
 export const Route = createFileRoute("/prescriptions")({
-  head: () => ({ meta: [{ title: "" }] }),
+  head: () => ({ meta: [{"title": "Prescriptions unavailable — AffordablesGH"}, {"name": "description", "content": "The original AffordablesGH prescriptions page is currently unavailable."}, {"property": "og:title", "content": "Prescriptions unavailable — AffordablesGH"}, {"property": "og:description", "content": "The original AffordablesGH prescriptions page is currently unavailable."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-source-popup": "open", "data-sveltekit-preload-data": "hover", "style": { pointerEvents: "none", overflow: "hidden" } } } },
   component: Index,
 });

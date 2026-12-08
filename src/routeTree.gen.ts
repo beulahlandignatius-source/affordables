@@ -14,15 +14,24 @@ import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as CookieSettingsRouteImport } from './routes/cookie-settings'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FrequentlyAskedQuestionsRouteImport } from './routes/frequently-asked-questions'
+import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as HelpRouteImport } from './routes/help'
+import { Route as OrderTrackingRouteImport } from './routes/order-tracking'
 import { Route as PrescriptionsRouteImport } from './routes/prescriptions'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as PromotionsRouteImport } from './routes/promotions'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReturnsPolicyRouteImport } from './routes/returns-policy'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as StoreRouteImport } from './routes/store'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VirtualTryOnRouteImport } from './routes/virtual-try-on'
 import { Route as WarrantyRouteImport } from './routes/warranty'
+import { Route as GuidesMailSetupOnYourDeviceRouteImport } from './routes/guides_.mail-setup-on-your-device'
+import { Route as GuidesUsingYourAccountRouteImport } from './routes/guides_.using-your-account'
 import { Route as ProductsGavynSunnies602600RouteImport } from './routes/products_.gavyn-sunnies-602600'
 import { Route as ProductsQuavoFrames824191RouteImport } from './routes/products_.quavo-frames-824191'
 import { Route as ProductsTestProductAlphaRouteImport } from './routes/products_.test-product-alpha'
@@ -42,6 +51,7 @@ import { Route as ResourcesTestArticleFramematerialRouteImport } from './routes/
 import { Route as ResourcesTestArticleFramesizeRouteImport } from './routes/resources_.test-article-framesize'
 import { Route as ResourcesTestArticleLensguideRouteImport } from './routes/resources_.test-article-lensguide'
 import { Route as ResourcesTestArticleSearchLaravelRouteImport } from './routes/resources_.test-article-search-laravel'
+import { Route as AuthForgotPasswordRequestRouteImport } from './routes/auth_.forgot-password_.request'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -68,15 +78,35 @@ const ContactUsRoute = ContactUsRouteImport.update({
   path: '/contact-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CookieSettingsRoute = CookieSettingsRouteImport.update({
+  id: '/cookie-settings',
+  path: '/cookie-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FrequentlyAskedQuestionsRoute =
   FrequentlyAskedQuestionsRouteImport.update({
     id: '/frequently-asked-questions',
     path: '/frequently-asked-questions',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GuidesRoute = GuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HelpRoute = HelpRouteImport.update({
   id: '/help',
   path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderTrackingRoute = OrderTrackingRouteImport.update({
+  id: '/order-tracking',
+  path: '/order-tracking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrescriptionsRoute = PrescriptionsRouteImport.update({
@@ -89,6 +119,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PromotionsRoute = PromotionsRouteImport.update({
+  id: '/promotions',
+  path: '/promotions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
@@ -97,6 +132,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
 const ReturnsPolicyRoute = ReturnsPolicyRouteImport.update({
   id: '/returns-policy',
   path: '/returns-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoreRoute = StoreRouteImport.update({
@@ -109,9 +149,25 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VirtualTryOnRoute = VirtualTryOnRouteImport.update({
+  id: '/virtual-try-on',
+  path: '/virtual-try-on',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WarrantyRoute = WarrantyRouteImport.update({
   id: '/warranty',
   path: '/warranty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesMailSetupOnYourDeviceRoute =
+  GuidesMailSetupOnYourDeviceRouteImport.update({
+    id: '/guides_/mail-setup-on-your-device',
+    path: '/guides/mail-setup-on-your-device',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesUsingYourAccountRoute = GuidesUsingYourAccountRouteImport.update({
+  id: '/guides_/using-your-account',
+  path: '/guides/using-your-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsGavynSunnies602600Route =
@@ -227,6 +283,12 @@ const ResourcesTestArticleSearchLaravelRoute =
     path: '/resources/test-article-search-laravel',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthForgotPasswordRequestRoute =
+  AuthForgotPasswordRequestRouteImport.update({
+    id: '/auth_/forgot-password_/request',
+    path: '/auth/forgot-password/request',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -234,15 +296,24 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact-us': typeof ContactUsRoute
+  '/cookie-settings': typeof CookieSettingsRoute
+  '/faq': typeof FaqRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
+  '/guides': typeof GuidesRoute
   '/help': typeof HelpRoute
+  '/order-tracking': typeof OrderTrackingRoute
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/promotions': typeof PromotionsRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
+  '/reviews': typeof ReviewsRoute
   '/store': typeof StoreRoute
   '/terms': typeof TermsRoute
+  '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/guides/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
+  '/guides/using-your-account': typeof GuidesUsingYourAccountRoute
   '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
   '/products/test-product-alpha': typeof ProductsTestProductAlphaRoute
@@ -262,6 +333,7 @@ export interface FileRoutesByFullPath {
   '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/auth/forgot-password/request': typeof AuthForgotPasswordRequestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -269,15 +341,24 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact-us': typeof ContactUsRoute
+  '/cookie-settings': typeof CookieSettingsRoute
+  '/faq': typeof FaqRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
+  '/guides': typeof GuidesRoute
   '/help': typeof HelpRoute
+  '/order-tracking': typeof OrderTrackingRoute
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/promotions': typeof PromotionsRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
+  '/reviews': typeof ReviewsRoute
   '/store': typeof StoreRoute
   '/terms': typeof TermsRoute
+  '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/guides/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
+  '/guides/using-your-account': typeof GuidesUsingYourAccountRoute
   '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
   '/products/test-product-alpha': typeof ProductsTestProductAlphaRoute
@@ -297,6 +378,7 @@ export interface FileRoutesByTo {
   '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/auth/forgot-password/request': typeof AuthForgotPasswordRequestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -305,15 +387,24 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact-us': typeof ContactUsRoute
+  '/cookie-settings': typeof CookieSettingsRoute
+  '/faq': typeof FaqRoute
   '/frequently-asked-questions': typeof FrequentlyAskedQuestionsRoute
+  '/guides': typeof GuidesRoute
   '/help': typeof HelpRoute
+  '/order-tracking': typeof OrderTrackingRoute
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/promotions': typeof PromotionsRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
+  '/reviews': typeof ReviewsRoute
   '/store': typeof StoreRoute
   '/terms': typeof TermsRoute
+  '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/guides_/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
+  '/guides_/using-your-account': typeof GuidesUsingYourAccountRoute
   '/products_/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products_/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
   '/products_/test-product-alpha': typeof ProductsTestProductAlphaRoute
@@ -333,6 +424,7 @@ export interface FileRoutesById {
   '/resources_/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources_/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources_/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/auth_/forgot-password_/request': typeof AuthForgotPasswordRequestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -342,15 +434,24 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact-us'
+    | '/cookie-settings'
+    | '/faq'
     | '/frequently-asked-questions'
+    | '/guides'
     | '/help'
+    | '/order-tracking'
     | '/prescriptions'
     | '/privacy-policy'
+    | '/promotions'
     | '/resources'
     | '/returns-policy'
+    | '/reviews'
     | '/store'
     | '/terms'
+    | '/virtual-try-on'
     | '/warranty'
+    | '/guides/mail-setup-on-your-device'
+    | '/guides/using-your-account'
     | '/products/gavyn-sunnies-602600'
     | '/products/quavo-frames-824191'
     | '/products/test-product-alpha'
@@ -370,6 +471,7 @@ export interface FileRouteTypes {
     | '/resources/test-article-framesize'
     | '/resources/test-article-lensguide'
     | '/resources/test-article-search-laravel'
+    | '/auth/forgot-password/request'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -377,15 +479,24 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact-us'
+    | '/cookie-settings'
+    | '/faq'
     | '/frequently-asked-questions'
+    | '/guides'
     | '/help'
+    | '/order-tracking'
     | '/prescriptions'
     | '/privacy-policy'
+    | '/promotions'
     | '/resources'
     | '/returns-policy'
+    | '/reviews'
     | '/store'
     | '/terms'
+    | '/virtual-try-on'
     | '/warranty'
+    | '/guides/mail-setup-on-your-device'
+    | '/guides/using-your-account'
     | '/products/gavyn-sunnies-602600'
     | '/products/quavo-frames-824191'
     | '/products/test-product-alpha'
@@ -405,6 +516,7 @@ export interface FileRouteTypes {
     | '/resources/test-article-framesize'
     | '/resources/test-article-lensguide'
     | '/resources/test-article-search-laravel'
+    | '/auth/forgot-password/request'
   id:
     | '__root__'
     | '/'
@@ -412,15 +524,24 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact-us'
+    | '/cookie-settings'
+    | '/faq'
     | '/frequently-asked-questions'
+    | '/guides'
     | '/help'
+    | '/order-tracking'
     | '/prescriptions'
     | '/privacy-policy'
+    | '/promotions'
     | '/resources'
     | '/returns-policy'
+    | '/reviews'
     | '/store'
     | '/terms'
+    | '/virtual-try-on'
     | '/warranty'
+    | '/guides_/mail-setup-on-your-device'
+    | '/guides_/using-your-account'
     | '/products_/gavyn-sunnies-602600'
     | '/products_/quavo-frames-824191'
     | '/products_/test-product-alpha'
@@ -440,6 +561,7 @@ export interface FileRouteTypes {
     | '/resources_/test-article-framesize'
     | '/resources_/test-article-lensguide'
     | '/resources_/test-article-search-laravel'
+    | '/auth_/forgot-password_/request'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -448,15 +570,24 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
   ContactUsRoute: typeof ContactUsRoute
+  CookieSettingsRoute: typeof CookieSettingsRoute
+  FaqRoute: typeof FaqRoute
   FrequentlyAskedQuestionsRoute: typeof FrequentlyAskedQuestionsRoute
+  GuidesRoute: typeof GuidesRoute
   HelpRoute: typeof HelpRoute
+  OrderTrackingRoute: typeof OrderTrackingRoute
   PrescriptionsRoute: typeof PrescriptionsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  PromotionsRoute: typeof PromotionsRoute
   ResourcesRoute: typeof ResourcesRoute
   ReturnsPolicyRoute: typeof ReturnsPolicyRoute
+  ReviewsRoute: typeof ReviewsRoute
   StoreRoute: typeof StoreRoute
   TermsRoute: typeof TermsRoute
+  VirtualTryOnRoute: typeof VirtualTryOnRoute
   WarrantyRoute: typeof WarrantyRoute
+  GuidesMailSetupOnYourDeviceRoute: typeof GuidesMailSetupOnYourDeviceRoute
+  GuidesUsingYourAccountRoute: typeof GuidesUsingYourAccountRoute
   ProductsGavynSunnies602600Route: typeof ProductsGavynSunnies602600Route
   ProductsQuavoFrames824191Route: typeof ProductsQuavoFrames824191Route
   ProductsTestProductAlphaRoute: typeof ProductsTestProductAlphaRoute
@@ -476,6 +607,7 @@ export interface RootRouteChildren {
   ResourcesTestArticleFramesizeRoute: typeof ResourcesTestArticleFramesizeRoute
   ResourcesTestArticleLensguideRoute: typeof ResourcesTestArticleLensguideRoute
   ResourcesTestArticleSearchLaravelRoute: typeof ResourcesTestArticleSearchLaravelRoute
+  AuthForgotPasswordRequestRoute: typeof AuthForgotPasswordRequestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -515,6 +647,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cookie-settings': {
+      id: '/cookie-settings'
+      path: '/cookie-settings'
+      fullPath: '/cookie-settings'
+      preLoaderRoute: typeof CookieSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/frequently-asked-questions': {
       id: '/frequently-asked-questions'
       path: '/frequently-asked-questions'
@@ -522,11 +668,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrequentlyAskedQuestionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides': {
+      id: '/guides'
+      path: '/guides'
+      fullPath: '/guides'
+      preLoaderRoute: typeof GuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/help': {
       id: '/help'
       path: '/help'
       fullPath: '/help'
       preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-tracking': {
+      id: '/order-tracking'
+      path: '/order-tracking'
+      fullPath: '/order-tracking'
+      preLoaderRoute: typeof OrderTrackingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prescriptions': {
@@ -543,6 +703,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/promotions': {
+      id: '/promotions'
+      path: '/promotions'
+      fullPath: '/promotions'
+      preLoaderRoute: typeof PromotionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources': {
       id: '/resources'
       path: '/resources'
@@ -555,6 +722,13 @@ declare module '@tanstack/react-router' {
       path: '/returns-policy'
       fullPath: '/returns-policy'
       preLoaderRoute: typeof ReturnsPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/store': {
@@ -571,11 +745,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/virtual-try-on': {
+      id: '/virtual-try-on'
+      path: '/virtual-try-on'
+      fullPath: '/virtual-try-on'
+      preLoaderRoute: typeof VirtualTryOnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/warranty': {
       id: '/warranty'
       path: '/warranty'
       fullPath: '/warranty'
       preLoaderRoute: typeof WarrantyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/mail-setup-on-your-device': {
+      id: '/guides_/mail-setup-on-your-device'
+      path: '/guides/mail-setup-on-your-device'
+      fullPath: '/guides/mail-setup-on-your-device'
+      preLoaderRoute: typeof GuidesMailSetupOnYourDeviceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/using-your-account': {
+      id: '/guides_/using-your-account'
+      path: '/guides/using-your-account'
+      fullPath: '/guides/using-your-account'
+      preLoaderRoute: typeof GuidesUsingYourAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products_/gavyn-sunnies-602600': {
@@ -711,6 +906,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesTestArticleSearchLaravelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth_/forgot-password_/request': {
+      id: '/auth_/forgot-password_/request'
+      path: '/auth/forgot-password/request'
+      fullPath: '/auth/forgot-password/request'
+      preLoaderRoute: typeof AuthForgotPasswordRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -720,15 +922,24 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,
   ContactUsRoute: ContactUsRoute,
+  CookieSettingsRoute: CookieSettingsRoute,
+  FaqRoute: FaqRoute,
   FrequentlyAskedQuestionsRoute: FrequentlyAskedQuestionsRoute,
+  GuidesRoute: GuidesRoute,
   HelpRoute: HelpRoute,
+  OrderTrackingRoute: OrderTrackingRoute,
   PrescriptionsRoute: PrescriptionsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  PromotionsRoute: PromotionsRoute,
   ResourcesRoute: ResourcesRoute,
   ReturnsPolicyRoute: ReturnsPolicyRoute,
+  ReviewsRoute: ReviewsRoute,
   StoreRoute: StoreRoute,
   TermsRoute: TermsRoute,
+  VirtualTryOnRoute: VirtualTryOnRoute,
   WarrantyRoute: WarrantyRoute,
+  GuidesMailSetupOnYourDeviceRoute: GuidesMailSetupOnYourDeviceRoute,
+  GuidesUsingYourAccountRoute: GuidesUsingYourAccountRoute,
   ProductsGavynSunnies602600Route: ProductsGavynSunnies602600Route,
   ProductsQuavoFrames824191Route: ProductsQuavoFrames824191Route,
   ProductsTestProductAlphaRoute: ProductsTestProductAlphaRoute,
@@ -750,6 +961,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesTestArticleLensguideRoute: ResourcesTestArticleLensguideRoute,
   ResourcesTestArticleSearchLaravelRoute:
     ResourcesTestArticleSearchLaravelRoute,
+  AuthForgotPasswordRequestRoute: AuthForgotPasswordRequestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

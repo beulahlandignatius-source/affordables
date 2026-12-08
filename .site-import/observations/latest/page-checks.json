@@ -1,0 +1,202 @@
+[
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Loading http://localhost:8080/",
+    "heading": "Cihan Frames",
+    "search": true
+  },
+  {
+    "route": "/reviews",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Customer Reviews \u2014 Affordables",
+    "heading": "Customer Reviews",
+    "search": true
+  },
+  {
+    "route": "/promotions",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Promotions & Deals \u2014 Affordables",
+    "heading": "Offers & Promotions",
+    "search": true
+  },
+  {
+    "route": "/order-tracking",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Track Your Order \u2014 Affordables",
+    "heading": "Track Your Order",
+    "search": true
+  },
+  {
+    "route": "/guides",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Guides \u2014 AffordablesGH",
+    "heading": "Guides",
+    "search": true
+  },
+  {
+    "route": "/guides/using-your-account",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Using your account | Guides \u2014 AffordablesGH",
+    "heading": "Using your account",
+    "search": true
+  },
+  {
+    "route": "/guides/mail-setup-on-your-device",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Set up your shop e-mail on your device | Guides \u2014 AffordablesGH",
+    "heading": "Set up your shop e-mail on your device",
+    "search": true
+  },
+  {
+    "route": "/virtual-try-on",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Virtual Try-On \u2014 Affordables",
+    "heading": "Virtual Try-On",
+    "search": true
+  },
+  {
+    "route": "/cookie-settings",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Cookie settings \u2014 Affordables",
+    "heading": "Cookie settings",
+    "search": true
+  },
+  {
+    "route": "/auth",
+    "viewport": "desktop",
+    "error": "Locator.fill: Error: strict mode violation: get_by_label(\"Email\", exact=True) resolved to 2 elements:\n    1) <input required=\"\" type=\"email\" name=\"email\" id=\"formsnap-1\" autocorrect=\"off\" enterkeyhint=\"next\" autocomplete=\"email\" aria-required=\"true\" autocapitalize=\"none\" placeholder=\"you@example.com\" data-tsd-source=\"/src/routes/auth.tsx:29:3\" class=\"flex h-10 w-full rounded-md border border-input"
+  },
+  {
+    "route": "/auth/forgot-password/request",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Forgot Password \u2014 Affordables",
+    "heading": "Welcome to Affordables"
+  },
+  {
+    "route": "/terms",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Terms of Service \u2014 Affordables",
+    "heading": "Terms of Service",
+    "search": true
+  },
+  {
+    "route": "/resources/test-article-eyehealth",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Test Article Eyehealth \u2014 AffordablesGH",
+    "heading": "Test Article Eyehealth",
+    "search": true
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "status": 200,
+    "title": "AffordablesGH \u2014 Premium Eyewear in Ghana",
+    "heading": "Cihan Frames",
+    "menu": true
+  },
+  {
+    "route": "/reviews",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Customer Reviews \u2014 Affordables",
+    "heading": "Customer Reviews",
+    "menu": true
+  },
+  {
+    "route": "/promotions",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Promotions & Deals \u2014 Affordables",
+    "heading": "Offers & Promotions",
+    "menu": true
+  },
+  {
+    "route": "/order-tracking",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Track Your Order \u2014 Affordables",
+    "heading": "Track Your Order",
+    "menu": true
+  },
+  {
+    "route": "/guides",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Guides \u2014 AffordablesGH",
+    "heading": "Guides",
+    "menu": true
+  },
+  {
+    "route": "/guides/using-your-account",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Using your account | Guides \u2014 AffordablesGH",
+    "heading": "Using your account",
+    "menu": true
+  },
+  {
+    "route": "/guides/mail-setup-on-your-device",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Set up your shop e-mail on your device | Guides \u2014 AffordablesGH",
+    "heading": "Set up your shop e-mail on your device",
+    "menu": true
+  },
+  {
+    "route": "/virtual-try-on",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Virtual Try-On \u2014 Affordables",
+    "heading": "Virtual Try-On",
+    "menu": true
+  },
+  {
+    "route": "/cookie-settings",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Cookie settings \u2014 Affordables",
+    "heading": "Cookie settings",
+    "menu": true
+  },
+  {
+    "route": "/auth",
+    "viewport": "phone",
+    "error": "Locator.fill: Error: strict mode violation: get_by_label(\"Email\", exact=True) resolved to 2 elements:\n    1) <input required=\"\" type=\"email\" name=\"email\" id=\"formsnap-1\" autocorrect=\"off\" enterkeyhint=\"next\" autocomplete=\"email\" aria-required=\"true\" autocapitalize=\"none\" placeholder=\"you@example.com\" data-tsd-source=\"/src/routes/auth.tsx:29:3\" class=\"flex h-10 w-full rounded-md border border-input"
+  },
+  {
+    "route": "/auth/forgot-password/request",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Forgot Password \u2014 Affordables",
+    "heading": "Welcome to Affordables"
+  },
+  {
+    "route": "/terms",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Terms of Service \u2014 Affordables",
+    "heading": "Terms of Service",
+    "menu": true
+  },
+  {
+    "route": "/resources/test-article-eyehealth",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Test Article Eyehealth \u2014 AffordablesGH",
+    "heading": "Test Article Eyehealth",
+    "menu": true
+  }
+]

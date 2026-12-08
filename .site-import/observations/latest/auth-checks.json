@@ -1,0 +1,20 @@
+[
+  {
+    "route": "/auth",
+    "viewport": "desktop",
+    "status": 200,
+    "title": "Sign In \u2014 Affordables",
+    "heading": "Welcome to Affordables",
+    "register": true,
+    "show_password": true
+  },
+  {
+    "route": "/auth",
+    "viewport": "phone",
+    "status": 200,
+    "title": "Sign In \u2014 Affordables",
+    "heading": "Welcome to Affordables",
+    "register": true,
+    "show_password": true
+  }
+]
