@@ -34,9 +34,9 @@ function Reviews() {
     event.preventDefault();
     setQuery(draft.trim().toLowerCase());
   };
-  const reviews = SITE_REVIEWS
+  const reviews = [...SITE_REVIEWS]
     .filter((review) => (stars === null || review.rating === stars) && (query === "" || `${review.title} ${review.text}`.toLowerCase().includes(query)))
-    .toSorted((a, b) => (sort === "Highest Rated" ? b.rating - a.rating : sort === "Most Helpful" ? b.helpful - a.helpful : 0));
+    .sort((a, b) => (sort === "Highest Rated" ? b.rating - a.rating : sort === "Most Helpful" ? b.helpful - a.helpful : 0));
 
   return (
     <Page>
