@@ -6,6 +6,7 @@ import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, searchSite, typ
 import { Button } from "@/components/ui/button";
 import { FEATURED_PRODUCT } from "@/lib/catalog";
 import { CartDrawer, CartLink } from "@/components/site/cart";
+import { useSession } from "@/lib/auth-session";
 
 /*
  * Every utility here carries the important flag (`!`): imported pages still load their captured
@@ -131,6 +132,7 @@ function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (op
 }
 
 function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean; onOpenChange: (open: boolean) => void; pathname: string; onSearch: () => void }) {
+  const signedIn = useSession().user !== null;
   const close = () => onOpenChange(false);
   const primaryIcons = [Home, Glasses, ScanFace, BookOpen, CircleHelp, Info, Mail];
   const secondaryIcons = [Flame, PackageSearch, MessageCircle, CircleHelp];
@@ -188,7 +190,7 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
             </nav>
           </div>
           <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-border px-4 py-3">
-            <Button asChild variant="outline" className="h-12 rounded-lg border-border bg-card"><Link to="/auth" onClick={close}><User aria-hidden /> Sign in</Link></Button>
+            <Button asChild variant="outline" className="h-12 rounded-lg border-border bg-card"><Link to={signedIn ? "/account" : "/auth"} onClick={close}><User aria-hidden /> {signedIn ? "My account" : "Sign in"}</Link></Button>
             <Button asChild className="h-12 rounded-lg bg-gold text-panel hover:bg-gold/90"><Link to="/cart" onClick={close}><ShoppingBag aria-hidden /> Cart<ArrowRight className="ml-auto" aria-hidden /></Link></Button>
           </div>
         </Dialog.Content>
@@ -208,6 +210,7 @@ const homeLink = "group/link relative inline-flex h-10 items-center whitespace-n
 const homeIcon = "relative grid size-10 shrink-0 place-items-center rounded-full text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
 function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; stuck: boolean }) {
+  const signedIn = useSession().user !== null;
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hint, setHint] = useState(0);
@@ -246,7 +249,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
               <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className="grid size-10 shrink-0 place-items-center rounded-full text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring xl:flex xl:w-auto xl:gap-2 xl:border xl:border-foreground/10 xl:bg-foreground/5 xl:px-3.5 xl:text-sm xl:text-muted-foreground">
                 <Search className="size-[1.125rem]" aria-hidden /><span className="hidden xl:block">Search</span>
               </button>
-              <Link to="/auth" aria-label="Sign in" className={`${homeIcon} hidden sm:grid`}><User className="size-[1.125rem]" aria-hidden /></Link>
+              <Link to={signedIn ? "/account" : "/auth"} aria-label={signedIn ? "My account" : "Sign in"} className={`${homeIcon} hidden sm:grid`}><User className="size-[1.125rem]" aria-hidden /></Link>
               <CartLink className={homeIcon}><ShoppingBag className="size-[1.125rem]" aria-hidden /></CartLink>
               <Link to="/store" className="group/shop ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-5 text-sm font-semibold text-panel transition-transform hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
                 Shop now <ArrowRight className="size-4 transition-transform group-hover/shop:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
@@ -292,7 +295,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
             <Link to="/order-tracking" aria-label="Track order" className={`${headerAction} hidden lg:grid`}>
               <PackageSearch className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Track order</span>
             </Link>
-            <Link to="/auth" aria-label="Account" className={`${headerAction} hidden sm:grid`}>
+            <Link to={signedIn ? "/account" : "/auth"} aria-label={signedIn ? "My account" : "Sign in"} className={`${headerAction} hidden sm:grid`}>
               <User className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Account</span>
             </Link>
             <CartLink className={headerAction}>

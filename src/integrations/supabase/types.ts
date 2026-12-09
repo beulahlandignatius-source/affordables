@@ -14,6 +14,55 @@ export type Database = {
   }
   public: {
     Tables: {
+      addresses: {
+        Row: {
+          area: string
+          created_at: string
+          gps_code: string
+          id: string
+          is_default: boolean
+          label: string
+          landmark: string | null
+          phone: string
+          recipient: string
+          region: string
+          street: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          area: string
+          created_at?: string
+          gps_code: string
+          id?: string
+          is_default?: boolean
+          label?: string
+          landmark?: string | null
+          phone: string
+          recipient: string
+          region: string
+          street?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          area?: string
+          created_at?: string
+          gps_code?: string
+          id?: string
+          is_default?: boolean
+          label?: string
+          landmark?: string | null
+          phone?: string
+          recipient?: string
+          region?: string
+          street?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       order_status_events: {
         Row: {
           created_at: string
@@ -65,6 +114,7 @@ export type Database = {
           subtotal: number | null
           total: number | null
           updated_at: string
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -87,6 +137,7 @@ export type Database = {
           subtotal?: number | null
           total?: number | null
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           created_at?: string
@@ -108,6 +159,63 @@ export type Database = {
           subtotal?: number | null
           total?: number | null
           updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          full_name: string | null
+          id: string
+          notify_email: boolean
+          notify_sms: boolean
+          notify_whatsapp: boolean
+          phone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          full_name?: string | null
+          id: string
+          notify_email?: boolean
+          notify_sms?: boolean
+          notify_whatsapp?: boolean
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          notify_email?: boolean
+          notify_sms?: boolean
+          notify_whatsapp?: boolean
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wishlist_items: {
+        Row: {
+          created_at: string
+          product_key: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          product_key: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          product_key?: string
+          user_id?: string
         }
         Relationships: []
       }

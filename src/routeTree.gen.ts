@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
@@ -24,6 +25,7 @@ import { Route as OrderTrackingRouteImport } from './routes/order-tracking'
 import { Route as PrescriptionsRouteImport } from './routes/prescriptions'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PromotionsRouteImport } from './routes/promotions'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReturnsPolicyRouteImport } from './routes/returns-policy'
 import { Route as ReviewsRouteImport } from './routes/reviews'
@@ -32,6 +34,7 @@ import { Route as StoreRouteImport } from './routes/store'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VirtualTryOnRouteImport } from './routes/virtual-try-on'
 import { Route as WarrantyRouteImport } from './routes/warranty'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as GuidesMailSetupOnYourDeviceRouteImport } from './routes/guides_.mail-setup-on-your-device'
 import { Route as GuidesUsingYourAccountRouteImport } from './routes/guides_.using-your-account'
 import { Route as OrderConfirmedReferenceRouteImport } from './routes/order-confirmed.$reference'
@@ -54,11 +57,21 @@ import { Route as ResourcesTestArticleFramematerialRouteImport } from './routes/
 import { Route as ResourcesTestArticleFramesizeRouteImport } from './routes/resources_.test-article-framesize'
 import { Route as ResourcesTestArticleLensguideRouteImport } from './routes/resources_.test-article-lensguide'
 import { Route as ResourcesTestArticleSearchLaravelRouteImport } from './routes/resources_.test-article-search-laravel'
+import { Route as AuthenticatedAccountIndexRouteImport } from './routes/_authenticated/account.index'
+import { Route as AuthenticatedAccountAddressesRouteImport } from './routes/_authenticated/account.addresses'
+import { Route as AuthenticatedAccountNotificationsRouteImport } from './routes/_authenticated/account.notifications'
+import { Route as AuthenticatedAccountOrdersRouteImport } from './routes/_authenticated/account.orders'
+import { Route as AuthenticatedAccountSettingsRouteImport } from './routes/_authenticated/account.settings'
+import { Route as AuthenticatedAccountWishlistRouteImport } from './routes/_authenticated/account.wishlist'
 import { Route as AuthForgotPasswordRequestRouteImport } from './routes/auth_.forgot-password_.request'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutUsRoute = AboutUsRouteImport.update({
@@ -132,6 +145,11 @@ const PromotionsRoute = PromotionsRouteImport.update({
   path: '/promotions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
@@ -171,6 +189,11 @@ const WarrantyRoute = WarrantyRouteImport.update({
   id: '/warranty',
   path: '/warranty',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const GuidesMailSetupOnYourDeviceRoute =
   GuidesMailSetupOnYourDeviceRouteImport.update({
@@ -301,6 +324,42 @@ const ResourcesTestArticleSearchLaravelRoute =
     path: '/resources/test-article-search-laravel',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedAccountIndexRoute =
+  AuthenticatedAccountIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
+const AuthenticatedAccountAddressesRoute =
+  AuthenticatedAccountAddressesRouteImport.update({
+    id: '/addresses',
+    path: '/addresses',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
+const AuthenticatedAccountNotificationsRoute =
+  AuthenticatedAccountNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
+const AuthenticatedAccountOrdersRoute =
+  AuthenticatedAccountOrdersRouteImport.update({
+    id: '/orders',
+    path: '/orders',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
+const AuthenticatedAccountSettingsRoute =
+  AuthenticatedAccountSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
+const AuthenticatedAccountWishlistRoute =
+  AuthenticatedAccountWishlistRouteImport.update({
+    id: '/wishlist',
+    path: '/wishlist',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
 const AuthForgotPasswordRequestRoute =
   AuthForgotPasswordRequestRouteImport.update({
     id: '/auth_/forgot-password_/request',
@@ -324,6 +383,7 @@ export interface FileRoutesByFullPath {
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/promotions': typeof PromotionsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
   '/reviews': typeof ReviewsRoute
@@ -332,6 +392,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/account': typeof AuthenticatedAccountRouteWithChildren
   '/guides/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
   '/guides/using-your-account': typeof GuidesUsingYourAccountRoute
   '/order-confirmed/$reference': typeof OrderConfirmedReferenceRoute
@@ -354,7 +415,13 @@ export interface FileRoutesByFullPath {
   '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/account/addresses': typeof AuthenticatedAccountAddressesRoute
+  '/account/notifications': typeof AuthenticatedAccountNotificationsRoute
+  '/account/orders': typeof AuthenticatedAccountOrdersRoute
+  '/account/settings': typeof AuthenticatedAccountSettingsRoute
+  '/account/wishlist': typeof AuthenticatedAccountWishlistRoute
   '/auth/forgot-password/request': typeof AuthForgotPasswordRequestRoute
+  '/account/': typeof AuthenticatedAccountIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -372,6 +439,7 @@ export interface FileRoutesByTo {
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/promotions': typeof PromotionsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
   '/reviews': typeof ReviewsRoute
@@ -402,11 +470,18 @@ export interface FileRoutesByTo {
   '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/account/addresses': typeof AuthenticatedAccountAddressesRoute
+  '/account/notifications': typeof AuthenticatedAccountNotificationsRoute
+  '/account/orders': typeof AuthenticatedAccountOrdersRoute
+  '/account/settings': typeof AuthenticatedAccountSettingsRoute
+  '/account/wishlist': typeof AuthenticatedAccountWishlistRoute
   '/auth/forgot-password/request': typeof AuthForgotPasswordRequestRoute
+  '/account': typeof AuthenticatedAccountIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about-us': typeof AboutUsRoute
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
@@ -421,6 +496,7 @@ export interface FileRoutesById {
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/promotions': typeof PromotionsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
   '/reviews': typeof ReviewsRoute
@@ -429,6 +505,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRouteWithChildren
   '/guides_/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
   '/guides_/using-your-account': typeof GuidesUsingYourAccountRoute
   '/order-confirmed/$reference': typeof OrderConfirmedReferenceRoute
@@ -451,7 +528,13 @@ export interface FileRoutesById {
   '/resources_/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources_/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources_/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/_authenticated/account/addresses': typeof AuthenticatedAccountAddressesRoute
+  '/_authenticated/account/notifications': typeof AuthenticatedAccountNotificationsRoute
+  '/_authenticated/account/orders': typeof AuthenticatedAccountOrdersRoute
+  '/_authenticated/account/settings': typeof AuthenticatedAccountSettingsRoute
+  '/_authenticated/account/wishlist': typeof AuthenticatedAccountWishlistRoute
   '/auth_/forgot-password_/request': typeof AuthForgotPasswordRequestRoute
+  '/_authenticated/account/': typeof AuthenticatedAccountIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -471,6 +554,7 @@ export interface FileRouteTypes {
     | '/prescriptions'
     | '/privacy-policy'
     | '/promotions'
+    | '/reset-password'
     | '/resources'
     | '/returns-policy'
     | '/reviews'
@@ -479,6 +563,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-try-on'
     | '/warranty'
+    | '/account'
     | '/guides/mail-setup-on-your-device'
     | '/guides/using-your-account'
     | '/order-confirmed/$reference'
@@ -501,7 +586,13 @@ export interface FileRouteTypes {
     | '/resources/test-article-framesize'
     | '/resources/test-article-lensguide'
     | '/resources/test-article-search-laravel'
+    | '/account/addresses'
+    | '/account/notifications'
+    | '/account/orders'
+    | '/account/settings'
+    | '/account/wishlist'
     | '/auth/forgot-password/request'
+    | '/account/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -519,6 +610,7 @@ export interface FileRouteTypes {
     | '/prescriptions'
     | '/privacy-policy'
     | '/promotions'
+    | '/reset-password'
     | '/resources'
     | '/returns-policy'
     | '/reviews'
@@ -549,10 +641,17 @@ export interface FileRouteTypes {
     | '/resources/test-article-framesize'
     | '/resources/test-article-lensguide'
     | '/resources/test-article-search-laravel'
+    | '/account/addresses'
+    | '/account/notifications'
+    | '/account/orders'
+    | '/account/settings'
+    | '/account/wishlist'
     | '/auth/forgot-password/request'
+    | '/account'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about-us'
     | '/auth'
     | '/cart'
@@ -567,6 +666,7 @@ export interface FileRouteTypes {
     | '/prescriptions'
     | '/privacy-policy'
     | '/promotions'
+    | '/reset-password'
     | '/resources'
     | '/returns-policy'
     | '/reviews'
@@ -575,6 +675,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-try-on'
     | '/warranty'
+    | '/_authenticated/account'
     | '/guides_/mail-setup-on-your-device'
     | '/guides_/using-your-account'
     | '/order-confirmed/$reference'
@@ -597,11 +698,18 @@ export interface FileRouteTypes {
     | '/resources_/test-article-framesize'
     | '/resources_/test-article-lensguide'
     | '/resources_/test-article-search-laravel'
+    | '/_authenticated/account/addresses'
+    | '/_authenticated/account/notifications'
+    | '/_authenticated/account/orders'
+    | '/_authenticated/account/settings'
+    | '/_authenticated/account/wishlist'
     | '/auth_/forgot-password_/request'
+    | '/_authenticated/account/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutUsRoute: typeof AboutUsRoute
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
@@ -616,6 +724,7 @@ export interface RootRouteChildren {
   PrescriptionsRoute: typeof PrescriptionsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   PromotionsRoute: typeof PromotionsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
   ReturnsPolicyRoute: typeof ReturnsPolicyRoute
   ReviewsRoute: typeof ReviewsRoute
@@ -656,6 +765,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about-us': {
@@ -756,6 +872,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PromotionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources': {
       id: '/resources'
       path: '/resources'
@@ -811,6 +934,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/warranty'
       preLoaderRoute: typeof WarrantyRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/guides_/mail-setup-on-your-device': {
       id: '/guides_/mail-setup-on-your-device'
@@ -966,6 +1096,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesTestArticleSearchLaravelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account/': {
+      id: '/_authenticated/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AuthenticatedAccountIndexRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
+    '/_authenticated/account/addresses': {
+      id: '/_authenticated/account/addresses'
+      path: '/addresses'
+      fullPath: '/account/addresses'
+      preLoaderRoute: typeof AuthenticatedAccountAddressesRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
+    '/_authenticated/account/notifications': {
+      id: '/_authenticated/account/notifications'
+      path: '/notifications'
+      fullPath: '/account/notifications'
+      preLoaderRoute: typeof AuthenticatedAccountNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
+    '/_authenticated/account/orders': {
+      id: '/_authenticated/account/orders'
+      path: '/orders'
+      fullPath: '/account/orders'
+      preLoaderRoute: typeof AuthenticatedAccountOrdersRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
+    '/_authenticated/account/settings': {
+      id: '/_authenticated/account/settings'
+      path: '/settings'
+      fullPath: '/account/settings'
+      preLoaderRoute: typeof AuthenticatedAccountSettingsRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
+    '/_authenticated/account/wishlist': {
+      id: '/_authenticated/account/wishlist'
+      path: '/wishlist'
+      fullPath: '/account/wishlist'
+      preLoaderRoute: typeof AuthenticatedAccountWishlistRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
     '/auth_/forgot-password_/request': {
       id: '/auth_/forgot-password_/request'
       path: '/auth/forgot-password/request'
@@ -976,8 +1148,42 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAccountRouteChildren {
+  AuthenticatedAccountAddressesRoute: typeof AuthenticatedAccountAddressesRoute
+  AuthenticatedAccountNotificationsRoute: typeof AuthenticatedAccountNotificationsRoute
+  AuthenticatedAccountOrdersRoute: typeof AuthenticatedAccountOrdersRoute
+  AuthenticatedAccountSettingsRoute: typeof AuthenticatedAccountSettingsRoute
+  AuthenticatedAccountWishlistRoute: typeof AuthenticatedAccountWishlistRoute
+  AuthenticatedAccountIndexRoute: typeof AuthenticatedAccountIndexRoute
+}
+
+const AuthenticatedAccountRouteChildren: AuthenticatedAccountRouteChildren = {
+  AuthenticatedAccountAddressesRoute: AuthenticatedAccountAddressesRoute,
+  AuthenticatedAccountNotificationsRoute:
+    AuthenticatedAccountNotificationsRoute,
+  AuthenticatedAccountOrdersRoute: AuthenticatedAccountOrdersRoute,
+  AuthenticatedAccountSettingsRoute: AuthenticatedAccountSettingsRoute,
+  AuthenticatedAccountWishlistRoute: AuthenticatedAccountWishlistRoute,
+  AuthenticatedAccountIndexRoute: AuthenticatedAccountIndexRoute,
+}
+
+const AuthenticatedAccountRouteWithChildren =
+  AuthenticatedAccountRoute._addFileChildren(AuthenticatedAccountRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutUsRoute: AboutUsRoute,
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,
@@ -992,6 +1198,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrescriptionsRoute: PrescriptionsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   PromotionsRoute: PromotionsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
   ReturnsPolicyRoute: ReturnsPolicyRoute,
   ReviewsRoute: ReviewsRoute,

@@ -108,5 +108,5 @@ export function searchSite(query: string): SearchEntry[] {
 
 /** Pages with their own full-screen layout: the shared menu and footer stay out. */
 export function isBarePath(pathname: string): boolean {
-  return pathname === "/auth" || pathname.startsWith("/auth/");
+  return pathname === "/auth" || pathname.startsWith("/auth/") || pathname === "/reset-password";
 }
