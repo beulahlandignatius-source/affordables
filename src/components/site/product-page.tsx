@@ -10,7 +10,7 @@ import { recordView } from "@/lib/shopper";
 import { frameMeasures, type LensChoice } from "@/lib/lenses";
 import { COLOUR_LABELS, SWATCHES, choosePick, discountPercent, formatPrice, getProduct, matchingVariants, startingPrice, type Product, type ProductReview } from "@/lib/catalog";
 
-const container = "mx-auto w-full max-w-7xl px-4 md:px-8";
+const container = "mx-auto w-full max-w-7xl min-[1700px]:max-w-[90rem] px-4 md:px-8";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const primaryButton = `inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 active:scale-[0.97] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 ${focus}`;
 const ghostButton = `inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border px-6 text-sm font-semibold text-foreground transition-colors hover:bg-muted ${focus}`;

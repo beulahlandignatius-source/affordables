@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const container = "mx-auto w-full max-w-6xl px-4 md:px-8";
+const container = "mx-auto w-full max-w-6xl min-[1700px]:max-w-7xl px-4 md:px-8";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const lift = "transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none";
 

@@ -38,14 +38,14 @@ function Cart() {
         <p className={eyebrow}>Cart</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-5xl">Your cart <span className="text-muted-foreground">({count})</span></h1>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start lg:gap-8">
-          <div className="grid min-w-0 gap-4">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start lg:gap-8">
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
             <CartDelivery />
             <div className={`${card} p-5 md:p-7`}><CartLines /></div>
             <Link to="/store" className="justify-self-start text-sm font-semibold text-tint underline-offset-4 hover:underline">Continue shopping</Link>
           </div>
 
-          <aside className={`${card} grid gap-5 p-5 md:p-7 lg:sticky lg:top-36`} aria-label="Order summary">
+          <aside className={`${card} grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 p-5 md:p-7 lg:sticky lg:top-36`} aria-label="Order summary">
             <h2 className="text-lg font-semibold tracking-tight text-foreground">Order summary</h2>
             <CartPromo />
             <CartTotals />

@@ -109,3 +109,8 @@
 - [ ] Not built from the brief: 360-degree views, 3D models, product hotspots, lens tint / finish choices (the shop has no such pictures or options), stock levels (products carry no stock numbers).
 - [ ] Try-on was checked with a test camera feed in the sandbox, not on a real phone.
 
+
+# Screen sizes and header polish (2026-12-09)
+- [x] Saved heart with live count in the header from tablet width up.
+- [x] Fixed sideways scrolling on `/store` and `/cart` at 320-375px; prices in summaries stay on one line; tablet banner perks no longer overlap.
+- [x] Wider page containers from 1700px; checked Home, Shop, Product, Cart, Checkout, Tracking and Account at 320-1920px.

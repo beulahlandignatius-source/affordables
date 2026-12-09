@@ -187,7 +187,7 @@ export function CampaignFilm() {
         </div>
       </div>
 
-      <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-col px-4 pb-10 pt-[19.5rem] sm:pt-[24rem] md:px-8 lg:h-[min(86svh,42rem)] lg:justify-center lg:pb-16 lg:pt-28">
+      <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl min-[1700px]:max-w-7xl flex-col px-4 pb-10 pt-[19.5rem] sm:pt-[24rem] md:px-8 lg:h-[min(86svh,42rem)] lg:justify-center lg:pb-16 lg:pt-28">
         <div className="pointer-events-auto max-w-xl lg:max-w-[27rem]">
           <div className={`transition-[opacity,translate] duration-700 ${ease} ${close ? "lg:-translate-x-6 lg:opacity-0" : ""}`}>
             <p key={beat} className="anim-swap flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold">

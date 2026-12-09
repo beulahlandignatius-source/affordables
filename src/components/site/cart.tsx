@@ -47,13 +47,13 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
         const picks = pickText(item);
         const linkProps = onNavigate ? { onClick: onNavigate } : {};
         return (
-          <li key={item.key} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 py-4 first:pt-0 last:pb-0">
-            <Link to={item.product.to} {...linkProps} tabIndex={-1} aria-hidden className="block size-20 overflow-hidden rounded-2xl border border-border bg-muted sm:size-24">
+          <li key={item.key} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 py-4 min-[360px]:gap-4 first:pt-0 last:pb-0">
+            <Link to={item.product.to} {...linkProps} tabIndex={-1} aria-hidden className="block size-16 overflow-hidden rounded-2xl border border-border bg-muted min-[360px]:size-20 sm:size-24">
               {image && <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" className="size-full object-cover" />}
             </Link>
             <div className="min-w-0">
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-                <Link to={item.product.to} {...linkProps} className={`truncate text-sm font-semibold text-foreground hover:underline ${focus}`}>{item.product.name}</Link>
+                <Link to={item.product.to} {...linkProps} className={`line-clamp-2 text-sm font-semibold text-foreground hover:underline ${focus}`}>{item.product.name}</Link>
                 <p className="text-sm font-bold tabular-nums text-foreground">{formatPrice(item.total)}</p>
               </div>
               <p className="mt-0.5 truncate text-xs text-muted-foreground">{picks || item.product.group}</p>
@@ -139,10 +139,10 @@ export function CartTotals() {
   const { subtotal, discount, promo, total, freeDelivery } = useCart();
   return (
     <dl className="grid gap-2 text-sm">
-      <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Subtotal</dt><dd className="font-medium tabular-nums text-foreground">{formatPrice(subtotal)}</dd></div>
-      {promo && <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Discount ({promo})</dt><dd className="font-medium tabular-nums text-gold">-{formatPrice(discount)}</dd></div>}
+      <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Subtotal</dt><dd className="font-medium shrink-0 whitespace-nowrap tabular-nums text-foreground">{formatPrice(subtotal)}</dd></div>
+      {promo && <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Discount ({promo})</dt><dd className="font-medium shrink-0 whitespace-nowrap tabular-nums text-gold">-{formatPrice(discount)}</dd></div>}
       <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Delivery</dt><dd className="font-medium text-foreground">{freeDelivery ? "Free" : "Priced by your location"}</dd></div>
-      <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-border pt-3"><dt className="text-base font-semibold text-foreground">Total</dt><dd className="text-2xl font-bold tracking-tight tabular-nums text-foreground" data-testid="cart-total">{formatPrice(total)}</dd></div>
+      <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-border pt-3"><dt className="text-base font-semibold text-foreground">Total</dt><dd className="text-2xl font-bold tracking-tight shrink-0 whitespace-nowrap tabular-nums text-foreground" data-testid="cart-total">{formatPrice(total)}</dd></div>
     </dl>
   );
 }
