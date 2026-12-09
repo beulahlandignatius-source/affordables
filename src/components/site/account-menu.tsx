@@ -70,7 +70,7 @@ export function AppTabs({ pathname, cartCount, icons }: { pathname: string; cart
         {signedIn
           ? <Link to="/account/wishlist" aria-current={current(pathname === "/account/wishlist")} className={tab}>{icons.saved}Saved</Link>
           : <Link to="/auth" search={{ next: "/account/wishlist" }} className={tab}>{icons.saved}Saved</Link>}
-        <Link to="/cart" aria-current={current(pathname === "/cart" || pathname === "/checkout")} className={tab}>
+        <Link to="/cart" data-cart-target aria-current={current(pathname === "/cart" || pathname === "/checkout")} className={tab}>
           <span className="relative">{icons.cart}{cartCount > 0 && <span className="absolute -right-2.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-panel">{cartCount}</span>}</span>Cart
         </Link>
         {signedIn
