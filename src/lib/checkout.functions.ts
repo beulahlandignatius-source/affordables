@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { buildOrder, checkoutSchema, makeReference, type PlacedOrder } from "./checkout";
 
 /**
- * Places a guest order. Public on purpose (shoppers have no accounts): every field is validated,
+ * Places an order. Public on purpose (shoppers can buy without an account): every field is validated,
  * prices and fees are worked out here from the catalog, and the saved order can afterwards only
  * be looked up with its number and email. No payment is taken; the order is saved as unpaid.
  */
@@ -10,6 +10,10 @@ export const placeOrder = createServerFn({ method: "POST" })
   .inputValidator((data) => checkoutSchema.parse(data))
   .handler(async ({ data }): Promise<{ order: PlacedOrder | null }> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    // A signed-in shopper's order is linked to their account so it shows under "My orders".
+    const { getRequestHeader } = await import("@tanstack/react-start/server");
+    const bearer = getRequestHeader("authorization")?.replace(/^Bearer\s+/i, "");
+    const userId = bearer ? ((await supabaseAdmin.auth.getUser(bearer)).data.user?.id ?? null) : null;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const order = buildOrder(data, makeReference(crypto.getRandomValues(new Uint8Array(6))), new Date().toISOString());
       if (!order) return { order: null };
@@ -28,6 +32,7 @@ export const placeOrder = createServerFn({ method: "POST" })
         discount: order.discount,
         delivery_fee: order.deliveryFee,
         total: order.total,
+        user_id: userId,
       });
       if (!error) return { order };
       // 23505: the order number is already taken; draw another.

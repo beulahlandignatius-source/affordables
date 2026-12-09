@@ -1,6 +1,6 @@
-import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, createFileRoute, useHydrated, useNavigate } from "@tanstack/react-router";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Banknote, CreditCard, Landmark, Loader2, Lock, MapPin, ShoppingBag, Smartphone, Store, Truck } from "lucide-react";
 import { DARK_DOCUMENT, Page, card, container, eyebrow, field, pageHead, primaryButton } from "@/components/site/page-kit";
@@ -8,6 +8,8 @@ import { cart, useCart } from "@/lib/cart";
 import { formatPrice, productPhoto } from "@/lib/catalog";
 import { BRANCHES, MOMO_NETWORKS, PAYMENT_METHODS, REGIONS, checkoutErrors, deliveryFee, rememberPlacedOrder, type PaymentMethod, type Region } from "@/lib/checkout";
 import { placeOrder } from "@/lib/checkout.functions";
+import { addressesQuery, profileQuery, type SavedAddress } from "@/lib/account-data";
+import { useSession } from "@/lib/auth-session";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({ meta: [...pageHead("Checkout — Affordables", "Choose delivery or branch pickup and how you would like to pay.").meta, { name: "robots", content: "noindex" }] }),
@@ -58,6 +60,26 @@ function Checkout() {
   const [momoNumber, setMomoNumber] = useState("");
   const [tried, setTried] = useState(false);
   const [leaving, setLeaving] = useState(false);
+
+  // Signed-in shoppers get their details filled in and can pick a saved address.
+  const { user } = useSession();
+  const profile = useQuery({ ...profileQuery, enabled: user !== null }).data;
+  const saved = useQuery({ ...addressesQuery, enabled: user !== null }).data ?? [];
+  const [filled, setFilled] = useState(false);
+  const useAddress = (address: SavedAddress) => {
+    setMode("delivery");
+    setRegion(address.region);
+    setGps(address.gps);
+    setTown(address.area);
+    setLandmark(address.landmark);
+  };
+  useEffect(() => {
+    if (!profile || filled) return;
+    setFilled(true);
+    setName((current) => current || profile.fullName);
+    setEmail((current) => current || profile.email);
+    setPhone((current) => current || profile.phone);
+  }, [profile, filled]);
 
   const place = useServerFn(placeOrder);
   const order = useMutation({
@@ -144,6 +166,18 @@ function Checkout() {
                 </div>
               </fieldset>
 
+              {mode === "delivery" && saved.length > 0 && (
+                <div className="mt-5">
+                  <p className="mb-2 text-sm font-medium text-foreground">Use a saved address</p>
+                  <div className="flex flex-wrap gap-2">
+                    {saved.map((address) => (
+                      <button key={address.id} type="button" onClick={() => useAddress(address)} aria-pressed={gps === address.gps && town === address.area} className="inline-flex h-10 max-w-full items-center gap-2 rounded-full border border-border px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+                        <MapPin className="size-4 shrink-0" aria-hidden /><span className="min-w-0 truncate">{address.label} · {address.area}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               {mode === "delivery" ? (
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   <Field label="Region" error={errors["fulfilment.region"]}>{(props) => (

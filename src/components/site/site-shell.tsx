@@ -132,6 +132,7 @@ function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (op
 }
 
 function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean; onOpenChange: (open: boolean) => void; pathname: string; onSearch: () => void }) {
+  const signedIn = useSession().user !== null;
   const close = () => onOpenChange(false);
   const primaryIcons = [Home, Glasses, ScanFace, BookOpen, CircleHelp, Info, Mail];
   const secondaryIcons = [Flame, PackageSearch, MessageCircle, CircleHelp];
@@ -209,6 +210,7 @@ const homeLink = "group/link relative inline-flex h-10 items-center whitespace-n
 const homeIcon = "relative grid size-10 shrink-0 place-items-center rounded-full text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
 function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; stuck: boolean }) {
+  const signedIn = useSession().user !== null;
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hint, setHint] = useState(0);

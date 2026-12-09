@@ -58,7 +58,11 @@ import { Route as ResourcesTestArticleFramesizeRouteImport } from './routes/reso
 import { Route as ResourcesTestArticleLensguideRouteImport } from './routes/resources_.test-article-lensguide'
 import { Route as ResourcesTestArticleSearchLaravelRouteImport } from './routes/resources_.test-article-search-laravel'
 import { Route as AuthenticatedAccountIndexRouteImport } from './routes/_authenticated/account.index'
+import { Route as AuthenticatedAccountAddressesRouteImport } from './routes/_authenticated/account.addresses'
+import { Route as AuthenticatedAccountNotificationsRouteImport } from './routes/_authenticated/account.notifications'
 import { Route as AuthenticatedAccountOrdersRouteImport } from './routes/_authenticated/account.orders'
+import { Route as AuthenticatedAccountSettingsRouteImport } from './routes/_authenticated/account.settings'
+import { Route as AuthenticatedAccountWishlistRouteImport } from './routes/_authenticated/account.wishlist'
 import { Route as AuthForgotPasswordRequestRouteImport } from './routes/auth_.forgot-password_.request'
 
 const IndexRoute = IndexRouteImport.update({
@@ -326,10 +330,34 @@ const AuthenticatedAccountIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedAccountRoute,
   } as any)
+const AuthenticatedAccountAddressesRoute =
+  AuthenticatedAccountAddressesRouteImport.update({
+    id: '/addresses',
+    path: '/addresses',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
+const AuthenticatedAccountNotificationsRoute =
+  AuthenticatedAccountNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
 const AuthenticatedAccountOrdersRoute =
   AuthenticatedAccountOrdersRouteImport.update({
     id: '/orders',
     path: '/orders',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
+const AuthenticatedAccountSettingsRoute =
+  AuthenticatedAccountSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
+const AuthenticatedAccountWishlistRoute =
+  AuthenticatedAccountWishlistRouteImport.update({
+    id: '/wishlist',
+    path: '/wishlist',
     getParentRoute: () => AuthenticatedAccountRoute,
   } as any)
 const AuthForgotPasswordRequestRoute =
@@ -387,7 +415,11 @@ export interface FileRoutesByFullPath {
   '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/account/addresses': typeof AuthenticatedAccountAddressesRoute
+  '/account/notifications': typeof AuthenticatedAccountNotificationsRoute
   '/account/orders': typeof AuthenticatedAccountOrdersRoute
+  '/account/settings': typeof AuthenticatedAccountSettingsRoute
+  '/account/wishlist': typeof AuthenticatedAccountWishlistRoute
   '/auth/forgot-password/request': typeof AuthForgotPasswordRequestRoute
   '/account/': typeof AuthenticatedAccountIndexRoute
 }
@@ -438,7 +470,11 @@ export interface FileRoutesByTo {
   '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/account/addresses': typeof AuthenticatedAccountAddressesRoute
+  '/account/notifications': typeof AuthenticatedAccountNotificationsRoute
   '/account/orders': typeof AuthenticatedAccountOrdersRoute
+  '/account/settings': typeof AuthenticatedAccountSettingsRoute
+  '/account/wishlist': typeof AuthenticatedAccountWishlistRoute
   '/auth/forgot-password/request': typeof AuthForgotPasswordRequestRoute
   '/account': typeof AuthenticatedAccountIndexRoute
 }
@@ -492,7 +528,11 @@ export interface FileRoutesById {
   '/resources_/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources_/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources_/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/_authenticated/account/addresses': typeof AuthenticatedAccountAddressesRoute
+  '/_authenticated/account/notifications': typeof AuthenticatedAccountNotificationsRoute
   '/_authenticated/account/orders': typeof AuthenticatedAccountOrdersRoute
+  '/_authenticated/account/settings': typeof AuthenticatedAccountSettingsRoute
+  '/_authenticated/account/wishlist': typeof AuthenticatedAccountWishlistRoute
   '/auth_/forgot-password_/request': typeof AuthForgotPasswordRequestRoute
   '/_authenticated/account/': typeof AuthenticatedAccountIndexRoute
 }
@@ -546,7 +586,11 @@ export interface FileRouteTypes {
     | '/resources/test-article-framesize'
     | '/resources/test-article-lensguide'
     | '/resources/test-article-search-laravel'
+    | '/account/addresses'
+    | '/account/notifications'
     | '/account/orders'
+    | '/account/settings'
+    | '/account/wishlist'
     | '/auth/forgot-password/request'
     | '/account/'
   fileRoutesByTo: FileRoutesByTo
@@ -597,7 +641,11 @@ export interface FileRouteTypes {
     | '/resources/test-article-framesize'
     | '/resources/test-article-lensguide'
     | '/resources/test-article-search-laravel'
+    | '/account/addresses'
+    | '/account/notifications'
     | '/account/orders'
+    | '/account/settings'
+    | '/account/wishlist'
     | '/auth/forgot-password/request'
     | '/account'
   id:
@@ -650,7 +698,11 @@ export interface FileRouteTypes {
     | '/resources_/test-article-framesize'
     | '/resources_/test-article-lensguide'
     | '/resources_/test-article-search-laravel'
+    | '/_authenticated/account/addresses'
+    | '/_authenticated/account/notifications'
     | '/_authenticated/account/orders'
+    | '/_authenticated/account/settings'
+    | '/_authenticated/account/wishlist'
     | '/auth_/forgot-password_/request'
     | '/_authenticated/account/'
   fileRoutesById: FileRoutesById
@@ -1051,11 +1103,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountIndexRouteImport
       parentRoute: typeof AuthenticatedAccountRoute
     }
+    '/_authenticated/account/addresses': {
+      id: '/_authenticated/account/addresses'
+      path: '/addresses'
+      fullPath: '/account/addresses'
+      preLoaderRoute: typeof AuthenticatedAccountAddressesRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
+    '/_authenticated/account/notifications': {
+      id: '/_authenticated/account/notifications'
+      path: '/notifications'
+      fullPath: '/account/notifications'
+      preLoaderRoute: typeof AuthenticatedAccountNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
     '/_authenticated/account/orders': {
       id: '/_authenticated/account/orders'
       path: '/orders'
       fullPath: '/account/orders'
       preLoaderRoute: typeof AuthenticatedAccountOrdersRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
+    '/_authenticated/account/settings': {
+      id: '/_authenticated/account/settings'
+      path: '/settings'
+      fullPath: '/account/settings'
+      preLoaderRoute: typeof AuthenticatedAccountSettingsRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
+    '/_authenticated/account/wishlist': {
+      id: '/_authenticated/account/wishlist'
+      path: '/wishlist'
+      fullPath: '/account/wishlist'
+      preLoaderRoute: typeof AuthenticatedAccountWishlistRouteImport
       parentRoute: typeof AuthenticatedAccountRoute
     }
     '/auth_/forgot-password_/request': {
@@ -1069,12 +1149,21 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAccountRouteChildren {
+  AuthenticatedAccountAddressesRoute: typeof AuthenticatedAccountAddressesRoute
+  AuthenticatedAccountNotificationsRoute: typeof AuthenticatedAccountNotificationsRoute
   AuthenticatedAccountOrdersRoute: typeof AuthenticatedAccountOrdersRoute
+  AuthenticatedAccountSettingsRoute: typeof AuthenticatedAccountSettingsRoute
+  AuthenticatedAccountWishlistRoute: typeof AuthenticatedAccountWishlistRoute
   AuthenticatedAccountIndexRoute: typeof AuthenticatedAccountIndexRoute
 }
 
 const AuthenticatedAccountRouteChildren: AuthenticatedAccountRouteChildren = {
+  AuthenticatedAccountAddressesRoute: AuthenticatedAccountAddressesRoute,
+  AuthenticatedAccountNotificationsRoute:
+    AuthenticatedAccountNotificationsRoute,
   AuthenticatedAccountOrdersRoute: AuthenticatedAccountOrdersRoute,
+  AuthenticatedAccountSettingsRoute: AuthenticatedAccountSettingsRoute,
+  AuthenticatedAccountWishlistRoute: AuthenticatedAccountWishlistRoute,
   AuthenticatedAccountIndexRoute: AuthenticatedAccountIndexRoute,
 }
 
