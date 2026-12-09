@@ -16,6 +16,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GH", { dateStyle: "long", timeSty
 
 function OrderConfirmed() {
   const { reference } = Route.useParams();
+  const signedIn = useSession().user !== null;
   // The full order is kept on the device it was placed from; `null` means it is not on this one.
   const [order, setOrder] = useState<PlacedOrder | null>();
   useEffect(() => { setOrder(readPlacedOrders().find((item) => item.reference === reference.toUpperCase()) ?? null); }, [reference]);

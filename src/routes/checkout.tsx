@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, createFileRoute, useHydrated, useNavigate } from "@tanstack/react-router";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Banknote, CreditCard, Landmark, Loader2, Lock, MapPin, ShoppingBag, Smartphone, Store, Truck } from "lucide-react";
 import { DARK_DOCUMENT, Page, card, container, eyebrow, field, pageHead, primaryButton } from "@/components/site/page-kit";
@@ -45,6 +45,7 @@ function Step({ number, title, children }: { number: number; title: string; chil
 function Checkout() {
   const hydrated = useHydrated();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const summary = useCart();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
