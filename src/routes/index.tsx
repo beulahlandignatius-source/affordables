@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Award, Gift, Headphones, RotateCcw, ShieldCheck, Star, Truck, Zap } from "lucide-react";
 import { BESTSELLERS, FEATURED_PRODUCT, SALE_PRODUCT, type CatalogProduct } from "@/lib/catalog";
@@ -93,46 +93,97 @@ function ProductCard({ product, badge }: { product: CatalogProduct; badge?: stri
   );
 }
 
+const HERO_STATS = [["4.5", "Average rating"], ["150k+", "Customer reviews"], ["30 days", "Easy returns"]] as const;
+
+/** Counts a figure such as "150k+" up from zero once the page is live. */
+function CountUp({ value }: { value: string }) {
+  const match = /^([\d.]+)(.*)$/.exec(value);
+  const end = match ? Number(match[1]) : 0;
+  const decimals = match?.[1]?.split(".")[1]?.length ?? 0;
+  const [shown, setShown] = useState(end);
+  useEffect(() => {
+    if (!match || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const started = performance.now();
+    let frame = requestAnimationFrame(function tick(now) {
+      const progress = Math.min(1, (now - started) / 1600);
+      setShown(end * (1 - (1 - progress) ** 3));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [end]);
+  if (!match) return <>{value}</>;
+  return <>{shown.toFixed(decimals)}{match[2]}</>;
+}
+
+/** Headline words that rise in one after another. */
+function RiseWords({ text, start = 0 }: { text: string; start?: number }) {
+  return (
+    <>
+      {text.split(" ").map((word, index) => (
+        <span key={`${word}-${index}`} style={{ "--i": start + index } as CSSProperties} className="anim-rise inline-block">
+          {word}{" "}
+        </span>
+      )).flatMap((node, index) => (index === 0 ? [node] : [" ", node]))}
+    </>
+  );
+}
+
+function HeroChip({ icon: Icon, label, title, tilt, order, gold = false, className }: { icon: typeof Star; label: string; title: string; tilt: string; order: number; gold?: boolean; className: string }) {
+  return (
+    <div aria-hidden style={{ "--tilt": tilt, "--i": order } as CSSProperties} className={`anim-float pointer-events-none absolute z-20 ${className}`}>
+      <div className={`flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 shadow-float backdrop-blur-xl ${gold ? "bg-gold text-panel" : "border border-foreground/15 bg-background/80 text-foreground"}`}>
+        <span className={`grid size-9 shrink-0 place-items-center rounded-full ${gold ? "bg-panel/15" : "bg-muted text-tint"}`}><Icon className="size-4" /></span>
+        <span className="flex flex-col leading-tight">
+          <span className={`text-[11px] font-semibold ${gold ? "text-panel/70" : "text-muted-foreground"}`}>{label}</span>
+          <span className="whitespace-nowrap text-sm font-bold">{title}</span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function Hero() {
   return (
-    <section className="pt-24 md:pt-28 lg:pt-36">
-      <div className={`${container} grid items-end gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14`}>
-        <div className="min-w-0 pb-2 duration-700 animate-in fade-in slide-in-from-bottom-4 motion-reduce:animate-none lg:pb-10">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium text-foreground">
-            <span className="size-1.5 rounded-full bg-gold" aria-hidden /> New in · With blue light protection
-          </p>
-          <h1 className="mt-6 text-5xl font-semibold leading-[0.98] tracking-tighter text-foreground sm:text-6xl lg:text-7xl">
-            Premium eyewear for <span className="text-tint">every style.</span>
+    <section className="relative overflow-hidden bg-card">
+      <div aria-hidden className="hero-dots absolute inset-0 opacity-70" />
+      <div className={`${container} relative grid items-end gap-6 pt-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-40`}>
+        <div className="min-w-0 pb-6 lg:pb-28">
+          <p className="anim-rise text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">New in · With blue light protection</p>
+          <h1 className="mt-5 text-5xl font-semibold leading-[0.98] tracking-tighter text-foreground sm:text-6xl lg:text-7xl">
+            <RiseWords text="Premium eyewear for" start={1} /> <span className="text-tint"><RiseWords text="every style." start={4} /></span>
           </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">Quality lenses, fashionable frames, and expert prescriptions.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p style={{ "--i": 8 } as CSSProperties} className="anim-rise mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">Quality lenses, fashionable frames, and expert prescriptions.</p>
+          <div style={{ "--i": 9 } as CSSProperties} className="anim-rise mt-8 flex flex-wrap gap-3">
             <Link to="/store" className={primaryButton}>Shop now <ArrowRight className="size-4" aria-hidden /></Link>
             <Link to="/virtual-try-on" className={ghostButton}>Try on virtually</Link>
           </div>
-          <dl className="mt-12 grid max-w-md grid-cols-3 gap-4 border-t border-border pt-6">
-            {[["4.5", "Average rating"], ["150k+", "Customer reviews"], ["30 days", "Easy returns"]].map(([value, label]) => (
+          <dl style={{ "--i": 10 } as CSSProperties} className="anim-rise mt-10 grid max-w-lg grid-cols-3 gap-4">
+            {HERO_STATS.map(([value, label]) => (
               <div key={label} className="min-w-0">
                 <dt className="sr-only">{label}</dt>
-                <dd className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">{value}</dd>
-                <dd className="mt-1 text-xs text-muted-foreground">{label}</dd>
+                <dd className="text-2xl font-bold tracking-tight text-gold tabular-nums md:text-[1.75rem]"><CountUp value={value} /></dd>
+                <dd className="mt-1 text-[13px] font-medium text-muted-foreground">{label}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="relative min-w-0 duration-1000 animate-in fade-in motion-reduce:animate-none">
-          <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-card sm:aspect-[5/4] lg:aspect-[4/5]">
-            <img src="/site-assets/169ad6e79a7f5281.jpg" alt="Woman wearing clear Cihan frames" width={1536} height={864} fetchPriority="high" decoding="async" className="size-full object-cover object-[36%_50%]" />
-          </div>
-          <Link to="/store" className="group absolute inset-x-4 bottom-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-panel-foreground/15 bg-panel/70 p-4 text-panel-foreground backdrop-blur-xl md:inset-x-5 md:bottom-5 md:p-5">
-            <span className="min-w-0">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">Featured frame</span>
-              <span className="mt-1 block text-xl font-semibold tracking-tight">Cihan Frames</span>
-              <span className="mt-1 block text-sm text-panel-foreground/75">Protects your eye from harmful blue light rays in style</span>
-            </span>
-            <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-panel-foreground text-panel transition-transform group-hover:rotate-45"><ArrowUpRight className="size-4" /></span>
+
+        {/* The portrait sits in the glow and overlaps the rounded edge below */}
+        <div style={{ "--i": 3 } as CSSProperties} className="anim-rise relative z-10 mx-auto -mb-10 h-[380px] w-full max-w-[520px] sm:h-[500px] lg:-mb-14 lg:h-[640px] lg:max-w-none">
+          <div aria-hidden className="hero-glow absolute left-1/2 top-[4%] aspect-square w-[112%] -translate-x-1/2 rounded-full" />
+          <div aria-hidden className="absolute left-1/2 top-[10%] aspect-square w-[80%] -translate-x-1/2 rounded-full border border-foreground/15" />
+          <Link to="/store" aria-label="Shop Cihan Frames" className="absolute inset-x-[12%] bottom-0 top-[8%] overflow-hidden rounded-t-full bg-muted shadow-float focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+            <img src="/site-assets/169ad6e79a7f5281.jpg" alt="Woman wearing clear Cihan frames" width={1536} height={864} fetchPriority="high" decoding="async" className="size-full object-cover object-[38%_50%] transition-transform duration-700 ease-out hover:scale-105 motion-reduce:transition-none" />
           </Link>
+          <HeroChip icon={Star} label="Featured frame" title="Cihan Frames" tilt="-5deg" order={0} className="left-0 top-[8%]" />
+          <HeroChip icon={ShieldCheck} label="Lenses" title="Blue light protection" tilt="4deg" order={1} gold className="right-0 top-[20%] lg:-right-[3%]" />
+          <HeroChip icon={Truck} label="Delivery" title="Nationwide" tilt="3deg" order={2} className="bottom-[12%] left-0 lg:-left-[3%]" />
+          <HeroChip icon={RotateCcw} label="Easy returns" title="30 days" tilt="-3deg" order={3} className="bottom-[6%] right-0 hidden sm:block" />
         </div>
       </div>
+      {/* Rounded edge that the portrait overlaps */}
+      <div aria-hidden className="relative h-10 rounded-t-[40px] bg-background lg:h-14 lg:rounded-t-[64px]" />
     </section>
   );
 }

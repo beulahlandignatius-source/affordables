@@ -122,6 +122,14 @@ function Store() {
   const sale = PRODUCTS.find((product) => startingPrice(product).was !== undefined);
   const saleImage = sale?.cardImage ?? sale?.images[0];
   const salePrice = sale ? startingPrice(sale) : { price: 0 };
+  const collections = STORE_GROUPS.map((id) => {
+    const members = PRODUCTS.filter((product) => product.group === id);
+    return {
+      group: { id, label: id, count: members.length },
+      image: members.find((product) => product.cardImage)?.cardImage,
+      from: Math.min(...members.map((product) => startingPrice(product).price)),
+    };
+  });
   const showcase = [featured, ...hot.filter((product) => product.slug !== featured.slug)]
     .flatMap((product) => (product.cardImage ? [product.cardImage] : []))
     .slice(0, 3)
@@ -293,6 +301,31 @@ function Store() {
         </div>
       </section>
 
+      {/* Shop by collection */}
+      <section aria-labelledby="collections-title" className={`${container} mt-8`}>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
+          <h2 id="collections-title" className="text-xl font-semibold tracking-tight md:text-2xl">Shop by Collection</h2>
+          <button type="button" onClick={() => { update({ group: "all" }); showProducts(); }} className={`inline-flex h-10 items-center gap-1 rounded-full px-2 text-sm font-medium text-tint hover:underline ${focus}`}>See all <ArrowRight className="size-4" aria-hidden /></button>
+        </div>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {collections.map(({ group, image, from }, index) => (
+            <li key={group.id} style={{ "--i": index } as CSSProperties} className="anim-rise">
+              <button type="button" onClick={() => { update({ group: group.id }); showProducts(); }} className={`group relative block aspect-[16/9] w-full overflow-hidden rounded-3xl border border-border bg-muted text-left sm:aspect-[4/5] lg:aspect-[4/3] ${focus}`}>
+                {image && <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none" />}
+                <span aria-hidden className="absolute inset-0 bg-linear-to-t from-panel via-panel/40 to-transparent" />
+                <span className="absolute inset-x-4 bottom-4 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 text-panel-foreground">
+                  <span className="min-w-0">
+                    <span className="block truncate text-lg font-semibold tracking-tight md:text-xl">{group.label}</span>
+                    <span className="mt-0.5 block text-xs text-panel-foreground/75">{group.count} {group.count === 1 ? "item" : "items"} · from {formatPrice(from)}</span>
+                  </span>
+                  <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"><ArrowRight className="size-4" /></span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Hot selling */}
       <section aria-labelledby="hot-title" className={`${container} mt-4`}>
         <div className="rounded-3xl border border-border bg-card p-4 md:p-6">
@@ -322,6 +355,27 @@ function Store() {
             })}
           </ol>
         </div>
+      </section>
+
+      {/* Try-on and reviews */}
+      <section className={`${container} mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]`}>
+        <Link to="/virtual-try-on" className={`shop-banner group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 overflow-hidden rounded-3xl p-5 md:p-7 ${focus}`}>
+          <span aria-hidden className="anim-shine pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-linear-to-r from-transparent via-brand-foreground/15 to-transparent" />
+          <span className="min-w-0">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-foreground/75">Virtual Try-On</span>
+            <span className="mt-2 block text-2xl font-semibold tracking-tight md:text-3xl">See frames on your face</span>
+            <span className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-brand-foreground px-4 text-sm font-semibold text-background transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none">Try it now <ArrowRight className="size-4" aria-hidden /></span>
+          </span>
+          <span aria-hidden className="anim-float grid size-20 shrink-0 place-items-center rounded-full border border-brand-foreground/25 bg-brand-foreground/10 md:size-28"><ScanFace className="size-10 md:size-14" /></span>
+        </Link>
+        <Link to="/reviews" className={`group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-border bg-card p-5 transition-colors hover:border-tint/50 md:p-7 ${focus}`}>
+          <span className="min-w-0">
+            <span className="flex gap-0.5 text-gold" aria-hidden>{[0, 1, 2, 3, 4].map((star) => <Star key={star} className="size-4 fill-gold" />)}</span>
+            <span className="mt-3 block text-2xl font-semibold tracking-tight">Customer Reviews</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Our highest-rated frames loved by customers</span>
+          </span>
+          <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full border border-border transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"><ArrowRight className="size-4" /></span>
+        </Link>
       </section>
 
       {/* All products */}
@@ -412,7 +466,7 @@ function Store() {
             <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {items.map((item, index) => (
                 <div key={item.key} style={{ "--i": Math.min(index, 9) } as CSSProperties} className="anim-rise flex min-w-0 rounded-2xl transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-float motion-reduce:transition-none">
-                  <ProductCard item={item} />
+                  <ProductCard item={item} market />
                 </div>
               ))}
             </div>
