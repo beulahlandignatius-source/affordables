@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Check, ChevronDown, Package, Store, Truck } from "lucide-react";
 import { EmptyState, ItemThumb, StatusBadge, panel } from "@/components/site/account-kit";
-import { DARK_DOCUMENT, chip, chipOff, chipOn, primaryButton } from "@/components/site/page-kit";
+import { DARK_DOCUMENT, pageHead, chip, chipOff, chipOn, primaryButton } from "@/components/site/page-kit";
 import { ORDER_FILTERS, PAYMENT_LABELS, STATUS_LABELS, destinationLines, formatWhen, orderMatches, type OrderFilter } from "@/lib/account";
 import { ordersQuery, type AccountOrder } from "@/lib/account-data";
 import { formatPrice } from "@/lib/catalog";
@@ -10,7 +10,7 @@ import { BRANCHES } from "@/lib/checkout";
 import { ORDER_STATUSES, stageIndex, stageTimes } from "@/lib/order-status";
 
 export const Route = createFileRoute("/_authenticated/account/orders")({
-  head: () => ({ meta: [{ title: "My Orders — Affordables" }, { name: "description", content: "Your Affordables order history and delivery progress." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...pageHead("My Orders — Affordables", "Your Affordables order history and delivery progress.").meta, { name: "robots", content: "noindex" }] }),
   staticData: DARK_DOCUMENT,
   validateSearch: (search: Record<string, unknown>): { show?: string } => {
     const show = search["show"];

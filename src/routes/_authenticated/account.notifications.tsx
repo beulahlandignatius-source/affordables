@@ -2,14 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Bell } from "lucide-react";
 import { EmptyState, panel, problemBox } from "@/components/site/account-kit";
-import { DARK_DOCUMENT } from "@/components/site/page-kit";
+import { DARK_DOCUMENT, pageHead } from "@/components/site/page-kit";
 import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { STATUS_LABELS, formatWhen } from "@/lib/account";
 import { ordersQuery, profileQuery, type AccountProfile } from "@/lib/account-data";
 
 export const Route = createFileRoute("/_authenticated/account/notifications")({
-  head: () => ({ meta: [{ title: "Notifications — Affordables" }, { name: "description", content: "Order updates and how you want to receive them." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...pageHead("Notifications — Affordables", "Order updates and how you want to receive them.").meta, { name: "robots", content: "noindex" }] }),
   staticData: DARK_DOCUMENT,
   component: Notifications,
 });

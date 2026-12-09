@@ -34,7 +34,7 @@
 - [x] Step 4b: shop filter panel behind one Filter button (sort, price, colour, frame shape, gender, material) — the user chose this on 2026-12-09, replacing the earlier "no filters" decision.
 - [ ] Filter choices are thin (one shape, one gender, one material) because few products list those details. Waiting on the user: shape, gender and material for the other frames.
 - [ ] Branch stock on the code lookup: left out until the user answers (sample numbers or none).
-- [ ] Step 5: account area (orders, addresses, wishlist).
+- [x] Step 5: account area with Google/Lovable/email sign-in, profile, owned orders, addresses, wishlist and notification preferences.
 
 # Visual refinement (2026-12-09)
 - [x] Liquid glass on menus, panels, pop-ups and small controls; blue line-pattern banner and dot pattern removed; star and sparkle icons removed site-wide.
@@ -44,3 +44,9 @@
 # App on phones (2026-12-09)
 - [x] Installable web app: app name, icons, home-screen install card, offline support on the published site.
 - [ ] Android / iOS store apps (Capacitor wrapper): cannot be built inside this project; the installable web app covers the home-screen icon for now.
+
+# Customer accounts (2026-12-09)
+- [x] Add Google sign-in in a Lovable-inspired dark sign-in screen, with existing email sign-in connected and confirmation/reset flows.
+- [x] Account overview, order progress/details, saved addresses, wishlist, profile, preferences and sign-out.
+- [x] Signed-in checkout links orders to the verified customer and offers saved-address selection.
+- [ ] Full uploaded account brief: standalone order detail/invoice pages with VAT/QR, avatar uploads, live message delivery and full personal-data purge are not implemented; VAT/retention rules and messaging provider details are not supplied.

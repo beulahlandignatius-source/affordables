@@ -4,7 +4,7 @@ import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-q
 import { useServerFn } from "@tanstack/react-start";
 import * as Dialog from "@radix-ui/react-dialog";
 import { okBox, panel, problemBox } from "@/components/site/account-kit";
-import { DARK_DOCUMENT, field, ghostButton, label, primaryButton } from "@/components/site/page-kit";
+import { DARK_DOCUMENT, pageHead, field, ghostButton, label, primaryButton } from "@/components/site/page-kit";
 import { supabase } from "@/integrations/supabase/client";
 import { passwordProblem } from "@/lib/account";
 import { profileQuery } from "@/lib/account-data";
@@ -12,7 +12,7 @@ import { deleteAccount } from "@/lib/account.functions";
 import { normalisePhone } from "@/lib/checkout";
 
 export const Route = createFileRoute("/_authenticated/account/settings")({
-  head: () => ({ meta: [{ title: "Account Settings — Affordables" }, { name: "description", content: "Your Affordables profile, password and privacy choices." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...pageHead("Account Settings — Affordables", "Your Affordables profile, password and privacy choices.").meta, { name: "robots", content: "noindex" }] }),
   staticData: DARK_DOCUMENT,
   component: Settings,
 });
