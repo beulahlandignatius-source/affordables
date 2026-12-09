@@ -37,7 +37,7 @@ function isActive(pathname: string, to: string) {
 
 function AnnouncementBar({ onClose }: { onClose: () => void }) {
   return (
-    <div data-site-shell="" className="site-shell relative! z-40! flex! h-10! items-center! justify-center! gap-6! bg-panel! px-12! text-xs! text-panel-foreground!">
+    <div data-site-shell="" className="site-shell relative! z-40! flex! print:hidden! h-10! items-center! justify-center! gap-6! bg-panel! px-12! text-xs! text-panel-foreground!">
       <span className="hidden! items-center! gap-1.5! text-panel-foreground/70! lg:flex!"><Truck className="size-3.5!" aria-hidden /> Delivery nationwide</span>
       <p className="truncate! tracking-wide!">
         5% off everything this season <span className="mx-1.5! text-panel-foreground/50!">·</span> Use code{" "}
