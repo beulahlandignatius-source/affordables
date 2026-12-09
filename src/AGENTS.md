@@ -41,3 +41,6 @@
 - About, Resources, Promotions and Find by code share the editorial pieces in `src/components/site/editorial.tsx` (`Accent`, `Kicker`, `SectionIntro`, `Pin`, `SocialCards`); social links come from `SOCIALS` / `WHATSAPP` in `site-content.ts`; brand photos are in `src/assets/brand/`. Why: one editorial look and one source for social links.
 - Social links render only through `SocialLinks` (`src/components/site/social-links.tsx`): outlined tiles with the brand icon (`react-icons/si`), handle and a lifting arrow; `deep` for navy surfaces. Why: one social style, taken from the user's Enski project.
 - Every guide in `GUIDES` carries an `image` and `alt`, shown on the guides list, the guide page and the home Guides box (one box: picture, "Guides", short intro, See more). Why: the user found text-only guides too basic.
+- The shop front opens with one banner card (group photo, heavy uppercase two-line `h1` with the second line in `text-tint`, pill button with a round arrow, three perks), then search beside `ShowcaseSlider`. Why: the user's reference banner; perks state only promises the shop already makes.
+- In the light theme `--card` and `--popover` are pure white (never off-white) on the sky-blue page; form fields use `bg-card`. Why: the user rejected "milk white".
+

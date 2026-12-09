@@ -158,7 +158,7 @@ function Store() {
           <div className="flex min-w-0 flex-col justify-center p-6 md:p-10">
             <h1 id="shop-title" className="text-[2.6rem] font-black uppercase leading-[0.92] tracking-[-0.045em] sm:text-6xl lg:text-[4.25rem]">
               <span className="anim-rise block">Frames for</span>
-              <span style={{ "--i": 1 } as CSSProperties} className="anim-rise block text-primary">bolder days</span>
+              <span style={{ "--i": 1 } as CSSProperties} className="anim-rise block text-tint">bolder days</span>
             </h1>
             <p style={{ "--i": 2 } as CSSProperties} className="anim-rise mt-4 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">Discover your perfect style from our curated collection of premium eyewear.</p>
             <button type="button" onClick={showProducts} style={{ "--i": 3 } as CSSProperties} className={`anim-rise group mt-6 inline-flex h-13 w-fit items-center gap-4 rounded-full bg-foreground py-1.5 pl-6 pr-1.5 text-sm font-semibold text-background transition-[scale] active:scale-[0.97] ${focus}`}>

@@ -76,3 +76,10 @@
 - [x] Light theme: sky blue with deep navy; contrast checked on 13 pages in both themes.
 - [x] Social links restyled after the Enski community site (the name "Enski Dreamers Trybe" matched no project; "Enski Community" holds the Dreamers Trybe pages).
 - [ ] Five guide pictures (prescription, PD ruler, care kit, account, e-mail) are generated still-lifes without people; the rest are the shop's Instagram photos. Waiting on the user: real photos if preferred.
+
+# White boxes, account guide, shop banner (2026-12-09)
+- [x] Light theme: boxes, panels and fields pure white on the sky-blue page (user confirmed).
+- [x] "Using your account" guide rewritten short, covering only what the account does on this site.
+- [x] Shop front: banner after the uploaded reference (group photo, bold two-line headline, Shop Now pill, three perks).
+- [ ] The banner photo is one of the user's uploaded screenshots (another brand's picture, low resolution). Waiting on the user: their own group photo.
+
