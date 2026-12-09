@@ -50,7 +50,7 @@ export function ProductCard({ item, eager = false, market = false }: { item: Sto
           {product.badge && <span className="glass-chip rounded-full px-2 py-0.5 text-[11px] font-semibold">{product.badge}</span>}
         </div>
         {market && (
-          <span aria-hidden className="glass-chip absolute inset-x-2 bottom-2 z-10 hidden h-10 translate-y-3 items-center justify-center gap-1.5 rounded-full text-xs font-semibold opacity-0 transition-[translate,opacity] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none md:flex">
+          <span aria-hidden className="glass-chip pointer-events-none absolute inset-x-2 bottom-2 z-10 hidden h-10 translate-y-3 items-center justify-center gap-1.5 rounded-full text-xs font-semibold opacity-0 transition-[translate,opacity] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none md:flex">
             <Eye className="size-3.5" /> Quick look
           </span>
         )}
