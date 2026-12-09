@@ -69,3 +69,9 @@
 - [x] Order journey animated further (turning ring and changing icon for the current step, streaks behind the truck, connecting line that fills, arrival pin).
 - [x] Promotions page redesigned after the second uploaded reference, brand colours and font kept.
 - [x] Find by product code page restyled in the same manner.
+
+# Hero motion, guides pictures, sky-blue light theme, socials (2026-12-09)
+- [ ] Hero: remove the Crafted/Cased/Worn bar and numbered line; short 2–3 word label; headline then zoom + product panel sliding up (after the uploaded video); drop the first Worn photo.
+- [ ] Guides: pictures on the guides list and each guide; home Guides becomes one box (picture, "Guides", short intro, See more).
+- [ ] Light theme: sky blue over deep navy, with a contrast check in both themes.
+- [ ] Social links restyled after the "Enski Dreamers Trybe" project.
