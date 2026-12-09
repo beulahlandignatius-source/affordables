@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Clock, ScanFace, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock, MessageCircle, ScanFace, Search } from "lucide-react";
 import { z } from "zod";
 import portraitQuavo from "@/assets/brand/portrait-quavo.webp.asset.json";
 import { Accent, Kicker, Pin, SectionIntro, SocialCards, displayTitle } from "@/components/site/editorial";
 import { Reveal } from "@/components/site/motion";
 import { Band, DARK_DOCUMENT, Page, card, chip, chipOff, chipOn, container, field, ghostButton, pageHead, primaryButton } from "@/components/site/page-kit";
-import { ARTICLES, ARTICLE_CATEGORIES, GUIDES, articleCategoryLabel, filterArticles, type Article } from "@/lib/site-content";
+import { ARTICLES, ARTICLE_CATEGORIES, GUIDES, WHATSAPP, articleCategoryLabel, filterArticles, type Article } from "@/lib/site-content";
 
 const DEFAULTS = { q: "", category: "all" };
 const resourceSearch = z.object({
@@ -109,6 +109,18 @@ function Resources() {
         ) : (
           <div className="mt-10 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {articles.map((article, index) => <ArticleCard key={article.slug} article={article} index={index} />)}
+            {browsing && (
+              <Reveal delay={80} className="flex sm:max-lg:col-span-1 lg:col-span-2">
+                <div className="flex w-full flex-col justify-between rounded-[1.75rem] bg-panel p-7 text-panel-foreground md:p-10">
+                  <MessageCircle className="size-8" aria-hidden />
+                  <div className="mt-10">
+                    <p className="max-w-md text-balance text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Have a question we haven&rsquo;t answered?</p>
+                    <p className="mt-3 max-w-md text-sm leading-relaxed text-panel-foreground/70">Send it to us on WhatsApp, {WHATSAPP.number}. A photo of your prescription or your current frame helps.</p>
+                    <a href={WHATSAPP.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-panel-foreground px-5 text-sm font-semibold text-panel transition-transform hover:-translate-y-0.5">Chat with us <ArrowUpRight className="size-4" aria-hidden /></a>
+                  </div>
+                </div>
+              </Reveal>
+            )}
           </div>
         )}
       </section>
