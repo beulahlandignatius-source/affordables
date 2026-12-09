@@ -3,7 +3,7 @@ import { Heart, ImageOff, ShoppingCart, Trash2 } from "lucide-react";
 import { EmptyState, problemBox } from "@/components/site/account-kit";
 import { DARK_DOCUMENT, pageHead, ghostButton, primaryButton } from "@/components/site/page-kit";
 import { useWishlist } from "@/hooks/use-wishlist";
-import { cart } from "@/lib/cart";
+import { addToCart } from "@/lib/fly";
 import { PRODUCTS, discountPercent, formatPrice, startingPrice } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/account/wishlist")({
@@ -39,7 +39,7 @@ function Wishlist() {
                 <p className="mt-1 flex items-baseline gap-2"><span className="text-lg font-bold tracking-tight text-foreground">{formatPrice(price)}</span>{was !== undefined && <span className="text-xs text-muted-foreground line-through">{formatPrice(was)}</span>}</p>
                 <div className="mt-auto grid gap-2 pt-3">
                   {first && !product.prescription ? (
-                    <button type="button" onClick={() => { cart.add({ slug: product.slug, sku: first.sku, quantity: 1 }); wishlist.toggle(product.slug, false); }} className={`${primaryButton} h-11 w-full`}><ShoppingCart className="size-4" aria-hidden /> Move to cart</button>
+                    <button type="button" onClick={(event) => { addToCart({ slug: product.slug, sku: first.sku, quantity: 1 }, event.currentTarget.closest("li")?.querySelector("img"), event.currentTarget); wishlist.toggle(product.slug, false); }} className={`${primaryButton} h-11 w-full`}><ShoppingCart className="size-4" aria-hidden /> Move to cart</button>
                   ) : (
                     <Link to={product.to} className={`${primaryButton} h-11 w-full`}>{product.prescription ? "Choose lenses" : "Choose options"}</Link>
                   )}

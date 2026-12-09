@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Check, Glasses, Minus, Plus, ShoppingBag, Tag, Trash2, Truck, X } from "lucide-react";
@@ -19,7 +19,7 @@ export function CartLink({ className, children }: { className: string; children:
     cart.setOpen(true);
   };
   return (
-    <Link to="/cart" onClick={open} aria-label={count > 0 ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"} className={className}>
+    <Link to="/cart" onClick={open} data-cart-target aria-label={count > 0 ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"} className={className}>
       {children}
       {count > 0 && (
         <span key={count} aria-hidden className="cart-bump absolute right-0 top-0 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-gold px-1 text-[10px] font-bold leading-none tabular-nums text-panel">
@@ -144,6 +144,47 @@ export function CartTotals() {
       <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Delivery</dt><dd className="font-medium text-foreground">{freeDelivery ? "Free" : "Priced by your location"}</dd></div>
       <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-border pt-3"><dt className="text-base font-semibold text-foreground">Total</dt><dd className="text-2xl font-bold tracking-tight tabular-nums text-foreground" data-testid="cart-total">{formatPrice(total)}</dd></div>
     </dl>
+  );
+}
+
+/** Small notice after something is added: the exact pair, its options, quantity and price, with the next steps. It goes away by itself. */
+export function CartAdded() {
+  const { added, items, count, total } = useCart();
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    if (!added || held) return;
+    const timer = window.setTimeout(cart.dismissAdded, 6500);
+    return () => window.clearTimeout(timer);
+  }, [added, held]);
+  const item = added ? items.find((entry) => entry.key === added.key) : undefined;
+  const photo = item ? productPhoto(item.product, item.variant.picks) : undefined;
+  const picks = item ? pickText(item) : "";
+  return (
+    <div aria-live="polite" className="site-shell pointer-events-none fixed inset-x-3 top-[4.25rem] z-[69] flex justify-end bg-transparent lg:inset-x-6 lg:top-[7.5rem] print:hidden" data-no-print>
+      {added && item && (
+        <section key={added.id} aria-label="Added to cart" data-testid="cart-added" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)} className="added-drop pointer-events-auto w-full max-w-sm rounded-3xl border border-border bg-card p-3.5 text-foreground shadow-float">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3">
+            <span className="size-16 overflow-hidden rounded-2xl bg-muted">{photo && <img src={photo.src} alt="" width={photo.width} height={photo.height} className="size-full object-cover" />}</span>
+            <div className="min-w-0">
+              <p className="flex items-center gap-1.5 text-xs font-semibold text-tint">
+                <Check className="anim-pop size-3.5" aria-hidden /> {added.quantity > 0 ? "Added to cart" : `Already at the most (${MAX_QUANTITY}) for one order`}
+              </p>
+              <p className="mt-0.5 truncate text-sm font-semibold">{item.product.name}</p>
+              {picks && <p className="truncate text-xs text-muted-foreground">{picks}</p>}
+              {item.line.lens && <p className="truncate text-xs text-muted-foreground">{lensInfo(item.line.lens.type)?.name}</p>}
+              <p className="mt-1 text-sm tabular-nums"><span className="text-muted-foreground">Qty {added.quantity > 0 ? added.quantity : item.line.quantity} ·</span> <span className="font-semibold">{formatPrice(item.unit * (added.quantity > 0 ? added.quantity : item.line.quantity))}</span></p>
+            </div>
+            <button type="button" onClick={cart.dismissAdded} aria-label="Dismiss" className={`grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${focus}`}><X className="size-4" aria-hidden /></button>
+          </div>
+          <p className="mt-3 border-t border-border pt-2.5 text-xs text-muted-foreground">In your cart: <span className="font-semibold tabular-nums text-foreground">{count} {count === 1 ? "item" : "items"} · {formatPrice(total)}</span></p>
+          <div className="mt-2.5 grid grid-cols-3 gap-2 text-xs font-semibold">
+            <button type="button" onClick={cart.dismissAdded} className={`h-10 rounded-full border border-border transition-colors hover:bg-muted ${focus}`}>Keep shopping</button>
+            <button type="button" onClick={() => cart.setOpen(true)} className={`h-10 rounded-full border border-border transition-colors hover:bg-muted ${focus}`}>View cart</button>
+            <Link to="/checkout" onClick={cart.dismissAdded} className={`grid h-10 place-items-center rounded-full bg-primary text-primary-foreground ${focus}`}>Checkout</Link>
+          </div>
+        </section>
+      )}
+    </div>
   );
 }
 

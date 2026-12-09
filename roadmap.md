@@ -98,3 +98,14 @@
 - [x] The frame-making and case film moved from the home top section to the order journey (tracking page and each order in the account); home keeps the worn close-up and the portraits.
 - [x] Drawn animations for the other steps: order slip, carton packed and sealed, dispatch rider on the road, parcel at the door; finished steps can be replayed.
 - [ ] The doorstep (delivered) picture was not seen in a check: no delivered order exists to open.
+
+# Four signature features (2026-12-09)
+- [x] Flying add-to-cart on shop tiles, quick preview, product page, try-on, find-by-code and saved frames, with an "added" notice (pair, colour, quantity, price, keep shopping / view cart / checkout).
+- [x] Scroll story on the home page: three chapters with layered movement and wipe transitions.
+- [x] Camera try-on with face tracking, photo mode, worn-photo fallback, frame and colour switching, add to cart.
+- [x] Product options: colour changes photo, price and the cart row (already in place; re-checked).
+- [ ] Try-on covers the seven Aspen frames only; Aura, Lumen, Quavo and Gavyn have no see-through front drawing. Waiting on the user: front-view pictures of those frames on a transparent background.
+- [ ] Try-on frames are drawings and other colours are painted onto them; real per-colour frame pictures or 3D models would look truer. Waiting on the user: those files.
+- [ ] Not built from the brief: 360-degree views, 3D models, product hotspots, lens tint / finish choices (the shop has no such pictures or options), stock levels (products carry no stock numbers).
+- [ ] Try-on was checked with a test camera feed in the sandbox, not on a real phone.
+

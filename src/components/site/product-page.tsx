@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Flag, Heart, ImageOff, Link2, Minus, Plus, RotateCcw, ShieldCheck, ShoppingCart, ThumbsDown, ThumbsUp, Truck } from "lucide-react";
 import { ProductCard } from "@/components/site/product-card";
 import { FrameSize, LensPicker } from "@/components/site/lens-picker";
-import { MAX_QUANTITY, cart } from "@/lib/cart";
+import { MAX_QUANTITY } from "@/lib/cart";
+import { addToCart as flyToCart } from "@/lib/fly";
 import { useWishlist } from "@/hooks/use-wishlist";
 import { recordView } from "@/lib/shopper";
 import { frameMeasures, type LensChoice } from "@/lib/lenses";
@@ -45,7 +46,7 @@ function Gallery({ product, show }: { product: Product; show?: string }) {
   const arrow = `glass-chip absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full transition-[background-color,scale] hover:bg-muted active:scale-90 ${focus}`;
   return (
     <div className="min-w-0 lg:sticky lg:top-36 lg:self-start">
-      <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} className="group/gallery relative aspect-square touch-pan-y overflow-hidden rounded-[2rem] border border-border bg-muted">
+      <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} data-fly-source className="group/gallery relative aspect-square touch-pan-y overflow-hidden rounded-[2rem] border border-border bg-muted">
         {image ? (
           <img key={image.src} src={image.src} alt={product.name} width={image.width} height={image.height} fetchPriority="high" decoding="async" className="anim-swap size-full object-cover transition-transform duration-[900ms] ease-out group-hover/gallery:scale-[1.05] motion-reduce:transition-none" />
         ) : (
@@ -261,11 +262,11 @@ export function ProductPage({ slug }: { slug: string }) {
   const colourPhoto = pickedColour === undefined ? undefined : product.colourPhotos?.[pickedColour];
   const change = (label: string, value: string) => { setPicks(choosePick(product, picks, label, value)); setAdded(false); };
 
-  const addToCart = () => {
+  const addToCart = (event: MouseEvent<HTMLButtonElement>) => {
     if (!selected || !lens.ready) return;
     const line = { slug: product.slug, sku: selected.sku, quantity };
-    cart.add(lens.choice ? { ...line, lens: lens.choice } : line);
-    setAdded(true);
+    // The chosen colour's photo flies from the gallery, or from the button when the gallery is out of view.
+    if (flyToCart(lens.choice ? { ...line, lens: lens.choice } : line, document.querySelector("[data-fly-source]"), event.currentTarget)) setAdded(true);
   };
 
   const cartButton = (className: string) => (

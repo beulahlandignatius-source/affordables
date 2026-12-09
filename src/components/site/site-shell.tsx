@@ -5,7 +5,7 @@ import { useEffect, useState, type CSSProperties, type KeyboardEvent, type React
 import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, searchSite, type SearchEntry } from "@/lib/site-nav";
 import { Button } from "@/components/ui/button";
 import { FEATURED_PRODUCT } from "@/lib/catalog";
-import { CartDrawer, CartLink } from "@/components/site/cart";
+import { CartAdded, CartDrawer, CartLink } from "@/components/site/cart";
 import { AccountMenu, AppTabs } from "@/components/site/account-menu";
 import { useCart } from "@/lib/cart";
 import { useSession } from "@/lib/auth-session";
@@ -413,6 +413,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <SiteFooter />
       <AppTabs pathname={pathname} cartCount={cartCount} icons={{ home: <Home className="size-5" aria-hidden />, shop: <Glasses className="size-5" aria-hidden />, saved: <Heart className="size-5" aria-hidden />, cart: <ShoppingBag className="size-5" aria-hidden />, me: <User className="size-5" aria-hidden /> }} />
       <CartDrawer />
+      <CartAdded />
     </>
   );
 }

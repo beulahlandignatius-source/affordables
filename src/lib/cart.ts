@@ -42,6 +42,14 @@ export function addLine(state: CartState, line: CartLine): CartState {
   return withLines(state, state.lines.map((item) => (item === existing ? { ...item, quantity: clamp(item.quantity + line.quantity) } : item)));
 }
 
+/** How many of `line.quantity` still fit before the row reaches the most one order may hold; 0 for an unknown product. */
+export function roomFor(state: CartState, line: CartLine): number {
+  if (!findVariant(line.slug, line.sku)) return 0;
+  const key = lineKey(line);
+  const have = state.lines.find((item) => lineKey(item) === key)?.quantity ?? 0;
+  return Math.max(0, Math.min(clamp(line.quantity), MAX_QUANTITY - have));
+}
+
 /** Sets a row's quantity; zero or less removes the row. */
 export function setLineQuantity(state: CartState, key: string, quantity: number): CartState {
   if (quantity <= 0) return removeLine(state, key);
@@ -129,7 +137,9 @@ export function parseCart(raw: string | null): CartState {
 /* ---------- Browser store: one cart per device, shared by every page ---------- */
 
 const STORAGE_KEY = "affordables-cart";
-type Snapshot = { cart: CartState; open: boolean };
+/** The latest "added to cart" notice: which row, and how many pieces went in (0 when the row was already full). */
+export type AddedNotice = { key: string; quantity: number; id: number };
+type Snapshot = { cart: CartState; open: boolean; added?: AddedNotice };
 const SERVER_SNAPSHOT: Snapshot = { cart: EMPTY_CART, open: false };
 
 let snapshot = SERVER_SNAPSHOT;
@@ -161,7 +171,8 @@ function update(change: (cart: CartState) => CartState, open = snapshot.open) {
       /* storage blocked */
     }
   }
-  publish({ cart, open });
+  // Opening the cart panel replaces the small "added" notice.
+  publish(snapshot.added && !open ? { cart, open, added: snapshot.added } : { cart, open });
 }
 
 function subscribe(listener: () => void) {
@@ -184,6 +195,16 @@ function getSnapshot() {
 export const cart = {
   /** Adds to the cart and slides the cart panel open. */
   add: (line: CartLine) => update((state) => addLine(state, line), true),
+  /** Adds without opening the panel; returns how many pieces went in. The caller shows the notice with `announce`. */
+  addQuietly: (line: CartLine): number => {
+    load();
+    const room = roomFor(snapshot.cart, line);
+    if (room > 0) update((state) => addLine(state, { ...line, quantity: room }));
+    return room;
+  },
+  /** Shows the small "added to cart" notice for a row. */
+  announce: (key: string, quantity: number) => publish({ cart: snapshot.cart, open: false, added: { key, quantity, id: Date.now() } }),
+  dismissAdded: () => { if (snapshot.added) publish({ cart: snapshot.cart, open: snapshot.open }); },
   setQuantity: (key: string, quantity: number) => update((state) => setLineQuantity(state, key, quantity)),
   remove: (key: string) => update((state) => removeLine(state, key)),
   /** Applies a code; false when the code is not valid. */
@@ -200,8 +221,8 @@ export const cart = {
 };
 
 /** Live cart for components; empty on the server and until the saved cart is read. */
-export function useCart(): CartSummary & { open: boolean } {
+export function useCart(): CartSummary & { open: boolean; added?: AddedNotice } {
   const current = useSyncExternalStore(subscribe, getSnapshot, () => SERVER_SNAPSHOT);
   const summary = useMemo(() => summarise(current.cart), [current.cart]);
-  return { ...summary, open: current.open };
+  return current.added ? { ...summary, open: current.open, added: current.added } : { ...summary, open: current.open };
 }

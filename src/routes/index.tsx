@@ -20,6 +20,7 @@ import tryOnFace from "@/assets/home/tryon-model.webp.asset.json";
 import { CampaignFilm } from "@/components/site/campaign-film";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider, usePeek } from "@/components/site/product-peek";
+import { Story } from "@/components/site/story";
 import { Reveal, useMidnightCountdown } from "@/components/site/motion";
 import { BESTSELLERS, PRODUCTS, startingPrice, storeItems } from "@/lib/catalog";
 import { GUIDES } from "@/lib/site-content";
@@ -83,8 +84,8 @@ const NEW_ARRIVALS = [...EVERY_PRODUCT].reverse().slice(0, 6);
 
 /** The three try-on steps, worded as on the Virtual Try-On page. */
 const TRY_STEPS = [
-  { title: "Upload your photo", text: "Or switch on your camera. A front-facing photo in good light works best." },
-  { title: "Select frames", text: "Tap any frame to see how it looks on you." },
+  { title: "Turn on your camera", text: "Or use a photo. Face the camera in good light." },
+  { title: "Pick a frame and colour", text: "It follows your face as you move." },
   { title: "Find your match", text: "View the details and add your favourite to the cart." },
 ];
 
@@ -212,7 +213,7 @@ function TryOn() {
         <div className="min-w-0 p-6 md:p-10 lg:self-center">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Virtual Try-On</p>
           <h2 id="tryon-title" className="mt-3 text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl">See them on you first.</h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">Upload your photo or use your camera, and try on our frames virtually to find your perfect match.</p>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">Turn on your camera and the frame follows your face as you move. Nothing leaves your phone.</p>
           <ol className="mt-6 divide-y divide-border border-y border-border">
             {TRY_STEPS.map(({ title, text }, index) => (
               <li key={title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2 py-3.5">
@@ -428,6 +429,7 @@ function Index() {
       <div className="mt-2 md:mt-8"><PerkStrip items={PERKS} label="Why shop with us" /></div>
       <Collections />
       <NewArrivals />
+      <Story />
       <Featured />
       <Campaign />
       <TryOn />

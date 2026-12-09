@@ -6,7 +6,7 @@ import { Accent, Kicker, Pin, SectionIntro, displayTitle } from "@/components/si
 import { Reveal } from "@/components/site/motion";
 import framesTrio from "@/assets/brand/frames-trio.webp.asset.json";
 import { Crumbs, DARK_DOCUMENT, Page, card, container, eyebrow, ghostButton, pageHead, primaryButton, sectionTitle } from "@/components/site/page-kit";
-import { cart } from "@/lib/cart";
+import { addToCart } from "@/lib/fly";
 import { COLOUR_LABELS, discountPercent, formatPrice, lookupSku, type SkuMatch } from "@/lib/catalog";
 import { BRANCHES } from "@/lib/checkout";
 import { frameMeasures } from "@/lib/lenses";
@@ -173,7 +173,7 @@ function Found({ match }: { match: SkuMatch }) {
           {product.prescription ? (
             <Link to={product.to} className={primaryButton}>Choose lenses <ArrowRight className="size-4" aria-hidden /></Link>
           ) : (
-            <button type="button" onClick={() => cart.add({ slug: product.slug, sku: variant.sku, quantity: 1 })} className={primaryButton}><ShoppingCart className="size-4" aria-hidden /> Add to cart</button>
+            <button type="button" onClick={(event) => addToCart({ slug: product.slug, sku: variant.sku, quantity: 1 }, event.currentTarget)} className={primaryButton}><ShoppingCart className="size-4" aria-hidden /> Add to cart</button>
           )}
           <Link to={product.to} className={ghostButton}>View product</Link>
         </div>
