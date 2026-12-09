@@ -173,7 +173,7 @@ function Found({ match }: { match: SkuMatch }) {
           {product.prescription ? (
             <Link to={product.to} className={primaryButton}>Choose lenses <ArrowRight className="size-4" aria-hidden /></Link>
           ) : (
-            <button type="button" onClick={() => cart.add({ slug: product.slug, sku: variant.sku, quantity: 1 })} className={primaryButton}><ShoppingCart className="size-4" aria-hidden /> Add to cart</button>
+            <button type="button" onClick={(event) => addToCart({ slug: product.slug, sku: variant.sku, quantity: 1 }, event.currentTarget)} className={primaryButton}><ShoppingCart className="size-4" aria-hidden /> Add to cart</button>
           )}
           <Link to={product.to} className={ghostButton}>View product</Link>
         </div>

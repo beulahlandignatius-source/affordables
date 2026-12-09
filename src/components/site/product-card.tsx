@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { useRef, useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Eye, ImageOff, ShoppingBag } from "lucide-react";
-import { usePeek } from "@/components/site/product-peek";
+import { usePeek, usePeekOpen } from "@/components/site/product-peek";
+import { addToCart } from "@/lib/fly";
 import { SaveButton } from "@/components/site/save-button";
-import { SWATCHES, colourOption, discountPercent, formatPrice, productPhoto, type StoreItem } from "@/lib/catalog";
+import { SWATCHES, colourOption, discountPercent, formatPrice, matchingVariants, productPhoto, type StoreItem } from "@/lib/catalog";
 
 /** How many colour swatches a tile shows before "+n". */
 const SWATCH_LIMIT = 4;
@@ -22,9 +23,22 @@ export function ProductCard({ item, eager = false, market = false }: { item: Sto
   const second = !tinted && !variant && image ? product.images.slice(1).find((entry) => entry.src !== image.src) : undefined;
   const picks = variant ? Object.values(variant.picks).join(" · ") : "";
   const peek = usePeek(product);
+  const openPeek = usePeekOpen();
+  const navigate = useNavigate();
+  const photoBox = useRef<HTMLDivElement>(null);
+  /** The one version this tile stands for: the listed variant, or the colour on show when colour is the only choice. */
+  const palette = colourOption(product);
+  const shade = colour ?? palette?.values[0];
+  const versions = variant ? [variant] : matchingVariants(product, palette && shade !== undefined ? { [palette.label]: shade } : {});
+  const ready = versions.length === 1 ? versions[0] : undefined;
+  const quickAdd = () => {
+    if (ready) addToCart({ slug: product.slug, sku: ready.sku, quantity: 1 }, photoBox.current);
+    else if (openPeek) openPeek(product);
+    else void navigate({ to: product.to });
+  };
   return (
     <article className="group relative flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors duration-300 hover:border-foreground/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
-      <div className="relative m-1.5 aspect-square overflow-hidden rounded-[1.15rem] bg-muted">
+      <div ref={photoBox} className="relative m-1.5 aspect-square overflow-hidden rounded-[1.15rem] bg-muted">
         {image ? (
           <>
             <img
@@ -90,9 +104,9 @@ export function ProductCard({ item, eager = false, market = false }: { item: Sto
             <span className="block truncate text-base font-bold tracking-tight text-foreground sm:text-lg">{formatPrice(price)}</span>
             {was !== undefined && <span className="block text-xs text-muted-foreground line-through">{formatPrice(was)}</span>}
           </p>
-          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-muted sm:size-10 text-foreground transition-[background-color,color,scale] duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-active:scale-90">
-            <ShoppingBag className="size-4" />
-          </span>
+          <button type="button" onClick={quickAdd} aria-label={ready ? `Add ${product.name} to cart` : `Choose options for ${product.name}`} className="relative z-2 grid size-10 shrink-0 place-items-center rounded-full bg-muted text-foreground transition-[background-color,color,scale] duration-300 hover:bg-primary hover:text-primary-foreground active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-11">
+            <ShoppingBag className="size-4" aria-hidden />
+          </button>
         </div>
       </div>
     </article>

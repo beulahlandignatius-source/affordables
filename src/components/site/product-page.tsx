@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Flag, Heart, ImageOff, Link2, Minus, Plus, RotateCcw, ShieldCheck, ShoppingCart, ThumbsDown, ThumbsUp, Truck } from "lucide-react";
 import { ProductCard } from "@/components/site/product-card";
 import { FrameSize, LensPicker } from "@/components/site/lens-picker";
-import { MAX_QUANTITY, cart } from "@/lib/cart";
+import { MAX_QUANTITY } from "@/lib/cart";
+import { addToCart as flyToCart } from "@/lib/fly";
 import { useWishlist } from "@/hooks/use-wishlist";
 import { recordView } from "@/lib/shopper";
 import { frameMeasures, type LensChoice } from "@/lib/lenses";

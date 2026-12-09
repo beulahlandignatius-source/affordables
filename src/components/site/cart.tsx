@@ -171,7 +171,7 @@ export function CartAdded() {
               </p>
               <p className="mt-0.5 truncate text-sm font-semibold">{item.product.name}</p>
               {picks && <p className="truncate text-xs text-muted-foreground">{picks}</p>}
-              {item.line.lens && <p className="truncate text-xs text-muted-foreground">{lensInfo(item.line.lens.type).name}</p>}
+              {item.line.lens && <p className="truncate text-xs text-muted-foreground">{lensInfo(item.line.lens.type)?.name}</p>}
               <p className="mt-1 text-sm tabular-nums"><span className="text-muted-foreground">Qty {added.quantity > 0 ? added.quantity : item.line.quantity} ·</span> <span className="font-semibold">{formatPrice(item.unit * (added.quantity > 0 ? added.quantity : item.line.quantity))}</span></p>
             </div>
             <button type="button" onClick={cart.dismissAdded} aria-label="Dismiss" className={`grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${focus}`}><X className="size-4" aria-hidden /></button>

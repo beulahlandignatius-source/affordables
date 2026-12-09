@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useState, type MouseEvent, type
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ShoppingCart, X } from "lucide-react";
-import { cart } from "@/lib/cart";
+import { addToCart } from "@/lib/fly";
 import { SWATCHES, colourOption, discountPercent, formatPrice, matchingVariants, startingPrice, type Product } from "@/lib/catalog";
 
 const PeekContext = createContext<((product: Product) => void) | undefined>(undefined);
@@ -11,6 +11,11 @@ const PeekContext = createContext<((product: Product) => void) | undefined>(unde
  * Click handler for a product link: inside a `PeekProvider` a plain tap opens the half-screen
  * preview instead of leaving the page; anywhere else (or with a modifier key) the link works as usual.
  */
+/** Opens the preview for a product, or undefined outside a `PeekProvider`. */
+export function usePeekOpen() {
+  return useContext(PeekContext);
+}
+
 export function usePeek(product: Product | undefined) {
   const show = useContext(PeekContext);
   return (event: MouseEvent) => {
@@ -46,7 +51,7 @@ export function PeekProvider({ children, scope = "" }: { children: ReactNode; sc
           >
             <span aria-hidden className="absolute left-1/2 top-3 h-1 w-10 -translate-x-1/2 rounded-full bg-foreground/25" />
             <div aria-hidden className="peek-pop pointer-events-none absolute inset-x-0 -top-24 mx-auto size-48">
-              <div className="peek-sway size-full overflow-hidden rounded-[2rem] border border-foreground/20 bg-muted shadow-float">
+              <div data-peek-photo className="peek-sway size-full overflow-hidden rounded-[2rem] border border-foreground/20 bg-muted shadow-float">
                 {image && <img key={image.src} src={image.src} alt="" width={image.width} height={image.height} decoding="async" className="anim-swap size-full object-cover" />}
               </div>
             </div>
@@ -75,7 +80,7 @@ export function PeekProvider({ children, scope = "" }: { children: ReactNode; sc
                 )}
                 <div className="mt-auto grid grid-cols-[auto_minmax(0,1fr)] gap-3 pt-6">
                   {only ? (
-                    <button type="button" onClick={() => { setOpen(false); cart.add({ slug: product.slug, sku: only.sku, quantity: 1 }); }} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"><ShoppingCart className="size-4" aria-hidden /> Add to cart</button>
+                    <button type="button" onClick={(event) => { if (addToCart({ slug: product.slug, sku: only.sku, quantity: 1 }, document.querySelector("[data-peek-photo]"), event.currentTarget)) setOpen(false); }} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"><ShoppingCart className="size-4" aria-hidden /> Add to cart</button>
                   ) : (
                     <Dialog.Close className="h-12 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">Keep looking</Dialog.Close>
                   )}
