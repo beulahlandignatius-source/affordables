@@ -8,7 +8,7 @@ import capturedCSS from "../styles/pages/auth.forgot-password.request.css?raw";
 
 export const Route = createFileRoute("/auth_/forgot-password_/request")({
   head: () => ({ meta: [{"title": "Forgot Password — Affordables"}, {"name": "description", "content": "Request a password reset link for your AffordablesGH account."}, {"property": "og:title", "content": "Forgot Password — Affordables"}, {"property": "og:description", "content": "Request a password reset link for your AffordablesGH account."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "limit", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "limit", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

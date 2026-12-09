@@ -8,7 +8,7 @@ import capturedCSS from "../styles/pages/guides.using-your-account.css?raw";
 
 export const Route = createFileRoute("/guides_/using-your-account")({
   head: () => ({ meta: [{"title": "Using your account | Guides — AffordablesGH"}, {"name": "description", "content": "Everything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses, your wishlist and closing your account."}, {"property": "og:title", "content": "Using your account | Guides — AffordablesGH"}, {"property": "og:description", "content": "Everything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses, your wishlist and closing your account."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

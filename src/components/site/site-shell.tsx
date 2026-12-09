@@ -34,15 +34,15 @@ function isActive(pathname: string, to: string) {
 
 function AnnouncementBar({ onClose }: { onClose: () => void }) {
   return (
-    <div data-site-shell="" className="site-shell relative! z-40! flex! h-10! items-center! justify-center! gap-6! bg-primary! px-12! text-xs! text-primary-foreground!">
-      <span className="hidden! items-center! gap-1.5! text-primary-foreground/70! lg:flex!"><Truck className="size-3.5!" aria-hidden /> Delivery nationwide</span>
+    <div data-site-shell="" className="site-shell relative! z-40! flex! h-10! items-center! justify-center! gap-6! bg-panel! px-12! text-xs! text-panel-foreground!">
+      <span className="hidden! items-center! gap-1.5! text-panel-foreground/70! lg:flex!"><Truck className="size-3.5!" aria-hidden /> Delivery nationwide</span>
       <p className="truncate! tracking-wide!">
-        5% off everything this season <span className="mx-1.5! text-primary-foreground/50!">·</span> Use code{" "}
-        <span className="rounded-full! bg-primary-foreground/15! px-2! py-0.5! font-semibold! tracking-widest!">TESTPROMO</span>
-        <Link to="/promotions" className="ml-3! font-medium! text-primary-foreground! underline! underline-offset-4! hover:text-gold!">Details</Link>
+        5% off everything this season <span className="mx-1.5! text-panel-foreground/50!">·</span> Use code{" "}
+        <span className="rounded-full! bg-panel-foreground/15! px-2! py-0.5! font-semibold! tracking-widest!">TESTPROMO</span>
+        <Link to="/promotions" className="ml-3! font-medium! text-panel-foreground! underline! underline-offset-4! hover:text-gold!">Details</Link>
       </p>
-      <span className="hidden! items-center! gap-1.5! text-primary-foreground/70! lg:flex!"><RotateCcw className="size-3.5!" aria-hidden /> 30-day returns</span>
-      <button type="button" onClick={onClose} aria-label="Dismiss announcement" className="absolute! right-3! top-1/2! grid! size-7! -translate-y-1/2! place-items-center! rounded-full! text-primary-foreground/70! transition-colors! hover:bg-primary-foreground/15! hover:text-primary-foreground!">
+      <span className="hidden! items-center! gap-1.5! text-panel-foreground/70! lg:flex!"><RotateCcw className="size-3.5!" aria-hidden /> 30-day returns</span>
+      <button type="button" onClick={onClose} aria-label="Dismiss announcement" className="absolute! right-3! top-1/2! grid! size-7! -translate-y-1/2! place-items-center! rounded-full! text-panel-foreground/70! transition-colors! hover:bg-panel-foreground/15! hover:text-panel-foreground!">
         <X className="size-3.5!" aria-hidden />
       </button>
     </div>
@@ -83,7 +83,7 @@ function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (op
   return (
     <Dialog.Root open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <Dialog.Portal>
-        <Dialog.Overlay className="site-shell fixed! inset-0! z-[60]! bg-primary/40! backdrop-blur-sm!" />
+        <Dialog.Overlay className="site-shell fixed! inset-0! z-[60]! bg-panel/70! backdrop-blur-sm!" />
         <Dialog.Content aria-describedby={undefined} className="site-shell fixed! left-1/2! top-20! z-[61]! w-[calc(100%-1.5rem)]! max-w-xl! -translate-x-1/2! overflow-hidden! rounded-3xl! border! border-border! bg-background! text-foreground! shadow-float! outline-hidden!">
           <Dialog.Title className="sr-only!">Search AffordablesGH</Dialog.Title>
           <div className="flex! items-center! gap-3! border-b! border-border! px-5!">
@@ -132,7 +132,7 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="site-shell fixed! inset-0! z-[60]! bg-primary/40! backdrop-blur-sm! lg:hidden!" />
+        <Dialog.Overlay className="site-shell fixed! inset-0! z-[60]! bg-panel/70! backdrop-blur-sm! lg:hidden!" />
         <Dialog.Content aria-describedby={undefined} className="site-shell fixed! inset-x-3! top-3! z-[61]! flex! max-h-[calc(100dvh-1.5rem)]! flex-col! overflow-y-auto! rounded-[1.75rem]! border! border-border! bg-background! p-5! text-foreground! shadow-float! outline-hidden! lg:hidden!">
           <Dialog.Title className="sr-only!">Menu</Dialog.Title>
           <div className="flex! items-center! justify-between!">
@@ -145,7 +145,7 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
           <nav aria-label="Main" className="mt-4! flex! flex-col!">
             {PRIMARY_NAV.map((item) => (
               <Link key={item.to} to={item.to} onClick={close} aria-current={isActive(pathname, item.to) ? "page" : undefined}
-                className="flex! items-center! justify-between! border-b! border-border! py-3.5! text-2xl! font-semibold! tracking-tight! text-foreground! aria-[current=page]:text-accent!">
+                className="flex! items-center! justify-between! border-b! border-border! py-3.5! text-2xl! font-semibold! tracking-tight! text-foreground! aria-[current=page]:text-tint!">
                 {item.label}
                 <ArrowUpRight className="size-5! text-muted-foreground!" aria-hidden />
               </Link>
@@ -214,46 +214,46 @@ function SiteHeader({ top, pathname }: { top: number; pathname: string }) {
 
 function SiteFooter() {
   return (
-    <footer data-site-shell="" className="site-shell relative! overflow-hidden! bg-primary! text-primary-foreground!">
+    <footer data-site-shell="" className="site-shell relative! overflow-hidden! bg-panel! text-panel-foreground!">
       <div className="mx-auto! max-w-6xl! px-5! md:px-8!">
-        <div className="grid! gap-8! border-b! border-primary-foreground/15! py-14! md:grid-cols-[minmax(0,1fr)_auto]! md:items-end! md:py-20!">
+        <div className="grid! gap-8! border-b! border-panel-foreground/15! py-14! md:grid-cols-[minmax(0,1fr)_auto]! md:items-end! md:py-20!">
           <div>
             <p className="text-[11px]! font-semibold! uppercase! tracking-[0.22em]! text-gold!">AffordablesGH</p>
-            <h2 className="mt-4! max-w-2xl! text-4xl! font-semibold! leading-[1.05]! tracking-tight! text-primary-foreground! md:text-6xl!">Premium eyewear for every style.</h2>
-            <p className="mt-5! max-w-md! text-base! leading-relaxed! text-primary-foreground/70!">Quality lenses, fashionable frames, and expert prescriptions.</p>
+            <h2 className="mt-4! max-w-2xl! text-4xl! font-semibold! leading-[1.05]! tracking-tight! text-panel-foreground! md:text-6xl!">Premium eyewear for every style.</h2>
+            <p className="mt-5! max-w-md! text-base! leading-relaxed! text-panel-foreground/70!">Quality lenses, fashionable frames, and expert prescriptions.</p>
           </div>
           <div className="flex! flex-wrap! gap-3!">
-            <Link to="/store" className="inline-flex! h-12! items-center! gap-2! rounded-full! bg-primary-foreground! px-6! text-sm! font-semibold! text-primary! transition-transform! hover:-translate-y-0.5!">Shop the collection <ArrowRight className="size-4!" aria-hidden /></Link>
-            <Link to="/virtual-try-on" className="inline-flex! h-12! items-center! rounded-full! border! border-primary-foreground/30! px-6! text-sm! font-semibold! text-primary-foreground! transition-colors! hover:bg-primary-foreground/10!">Try on virtually</Link>
+            <Link to="/store" className="inline-flex! h-12! items-center! gap-2! rounded-full! bg-panel-foreground! px-6! text-sm! font-semibold! text-panel! transition-transform! hover:-translate-y-0.5!">Shop the collection <ArrowRight className="size-4!" aria-hidden /></Link>
+            <Link to="/virtual-try-on" className="inline-flex! h-12! items-center! rounded-full! border! border-panel-foreground/30! px-6! text-sm! font-semibold! text-panel-foreground! transition-colors! hover:bg-panel-foreground/10!">Try on virtually</Link>
           </div>
         </div>
 
         <div className="grid! grid-cols-2! gap-x-6! gap-y-10! py-14! md:grid-cols-[1.3fr_1fr_1fr_1fr]!">
           <div className="col-span-2! md:col-span-1!">
-            <p className="text-[11px]! font-semibold! uppercase! tracking-[0.18em]! text-primary-foreground/50!">Contact us</p>
+            <p className="text-[11px]! font-semibold! uppercase! tracking-[0.18em]! text-panel-foreground/50!">Contact us</p>
             <ul className="mt-5! flex! flex-col! gap-3! text-sm!">
-              <li><a href="tel:+233300000001" className="inline-flex! items-center! gap-2.5! text-primary-foreground/80! transition-colors! hover:text-primary-foreground!"><Phone className="size-4!" aria-hidden /> +233 30 000 0001</a></li>
-              <li><a href="mailto:hello@affordablesgh.com" className="inline-flex! items-center! gap-2.5! text-primary-foreground/80! transition-colors! hover:text-primary-foreground!"><Mail className="size-4!" aria-hidden /> hello@affordablesgh.com</a></li>
+              <li><a href="tel:+233300000001" className="inline-flex! items-center! gap-2.5! text-panel-foreground/80! transition-colors! hover:text-panel-foreground!"><Phone className="size-4!" aria-hidden /> +233 30 000 0001</a></li>
+              <li><a href="mailto:hello@affordablesgh.com" className="inline-flex! items-center! gap-2.5! text-panel-foreground/80! transition-colors! hover:text-panel-foreground!"><Mail className="size-4!" aria-hidden /> hello@affordablesgh.com</a></li>
             </ul>
           </div>
           {FOOTER_COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <p className="text-[11px]! font-semibold! uppercase! tracking-[0.18em]! text-primary-foreground/50!">{column.title}</p>
+              <p className="text-[11px]! font-semibold! uppercase! tracking-[0.18em]! text-panel-foreground/50!">{column.title}</p>
               <ul className="mt-5! flex! flex-col! gap-3! text-sm!">
                 {column.links.map((link) => (
-                  <li key={link.to}><Link to={link.to} className="text-primary-foreground/80! transition-colors! hover:text-primary-foreground!">{link.label}</Link></li>
+                  <li key={link.to}><Link to={link.to} className="text-panel-foreground/80! transition-colors! hover:text-panel-foreground!">{link.label}</Link></li>
                 ))}
               </ul>
             </nav>
           ))}
         </div>
 
-        <div className="flex! flex-col! gap-2! border-t! border-primary-foreground/15! py-6! text-xs! text-primary-foreground/60! sm:flex-row! sm:items-center! sm:justify-between!">
+        <div className="flex! flex-col! gap-2! border-t! border-panel-foreground/15! py-6! text-xs! text-panel-foreground/60! sm:flex-row! sm:items-center! sm:justify-between!">
           <p>© 2026 Affordables. All rights reserved.</p>
           <p>Delivery nationwide · 30-day returns</p>
         </div>
       </div>
-      <div aria-hidden className="pointer-events-none! mx-auto! h-16! max-w-6xl! overflow-hidden! px-5! text-primary-foreground/10! sm:h-28! md:h-40! md:px-8!">
+      <div aria-hidden className="pointer-events-none! mx-auto! h-16! max-w-6xl! overflow-hidden! px-5! text-panel-foreground/10! sm:h-28! md:h-40! md:px-8!">
         <span style={LOGO_MASK} className="block! aspect-[450/149]! w-full! bg-current!" />
       </div>
     </footer>

@@ -9,7 +9,7 @@ import capturedCSS from "../styles/pages/reviews.css?raw";
 
 export const Route = createFileRoute("/reviews")({
   head: () => ({ meta: [{"title": "Customer Reviews — Affordables"}, {"name": "description", "content": "Ordering was simple and the delivery updates were helpful."}, {"property": "og:title", "content": "Customer Reviews — Affordables"}, {"property": "og:description", "content": "Ordering was simple and the delivery updates were helpful."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

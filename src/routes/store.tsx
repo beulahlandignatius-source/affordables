@@ -7,7 +7,7 @@ import capturedCSS from "../styles/pages/store.css?raw";
 
 export const Route = createFileRoute("/store")({
   head: () => ({ meta: [{ title: "Shop Eyewear — Affordables" }, { name: "description", content: "Shop frames, lenses and eyewear accessories from AffordablesGH." }, { property: "og:title", content: "Shop Eyewear — Affordables" }, { property: "og:description", content: "Shop frames, lenses and eyewear accessories from AffordablesGH." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

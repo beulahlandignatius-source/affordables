@@ -9,7 +9,7 @@ import capturedCSS from "../styles/pages/warranty.css?raw";
 
 export const Route = createFileRoute("/warranty")({
   head: () => ({ meta: [{"title": "Warranty Information — Affordables"}, {"name": "description", "content": "Have questions about our warranty coverage? We're here to help you find the perfect eyewear solution."}, {"property": "og:title", "content": "Warranty Information — Affordables"}, {"property": "og:description", "content": "Have questions about our warranty coverage? We're here to help you find the perfect eyewear solution."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  staticData: { importedDocument: { html: { lang: "en", style: { colorScheme: "light" } as CSSProperties }, body: { style: { backgroundColor: "white" } as CSSProperties } } },
+  staticData: { importedDocument: { html: { className: "dark", lang: "en", style: { colorScheme: "dark" } as CSSProperties } } },
   component: Index,
 });
 
@@ -46,7 +46,7 @@ const COMMUNITY = [
 ];
 
 const container = "mx-auto w-full max-w-6xl px-5 md:px-8";
-const eyebrow = "text-[11px] font-semibold uppercase tracking-[0.22em] text-accent";
+const eyebrow = "text-[11px] font-semibold uppercase tracking-[0.22em] text-tint";
 const heading = "text-3xl font-semibold leading-[1.05] tracking-tight text-foreground md:text-5xl";
 const primaryButton = "inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const ghostButton = "inline-flex h-12 items-center gap-2 rounded-full border border-border px-6 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -71,7 +71,7 @@ function ProductCard({ product, badge }: { product: CatalogProduct; badge?: stri
         <img src={product.image} alt={product.name} loading="lazy" decoding="async" width={860} height={645} className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none" />
         {badge && <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground backdrop-blur-sm">{badge}</span>}
         {product.rating && (
-          <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground">
+          <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-panel px-2.5 py-1 text-xs font-semibold text-panel-foreground">
             <Star className="size-3 fill-gold text-gold" aria-hidden /> {product.rating}
           </span>
         )}
@@ -102,7 +102,7 @@ function Hero() {
             <span className="size-1.5 rounded-full bg-gold" aria-hidden /> New in · With blue light protection
           </p>
           <h1 className="mt-6 text-5xl font-semibold leading-[0.98] tracking-tighter text-foreground sm:text-6xl lg:text-7xl">
-            Premium eyewear for <span className="text-accent">every style.</span>
+            Premium eyewear for <span className="text-tint">every style.</span>
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">Quality lenses, fashionable frames, and expert prescriptions.</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -120,16 +120,16 @@ function Hero() {
           </dl>
         </div>
         <div className="relative min-w-0 duration-1000 animate-in fade-in motion-reduce:animate-none">
-          <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-primary sm:aspect-[5/4] lg:aspect-[4/5]">
+          <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-card sm:aspect-[5/4] lg:aspect-[4/5]">
             <img src="/site-assets/169ad6e79a7f5281.jpg" alt="Woman wearing clear Cihan frames" width={1536} height={864} fetchPriority="high" decoding="async" className="size-full object-cover object-[36%_50%]" />
           </div>
-          <Link to="/store" className="group absolute inset-x-4 bottom-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-primary-foreground/20 bg-primary/70 p-4 text-primary-foreground backdrop-blur-xl md:inset-x-5 md:bottom-5 md:p-5">
+          <Link to="/store" className="group absolute inset-x-4 bottom-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-panel-foreground/15 bg-panel/70 p-4 text-panel-foreground backdrop-blur-xl md:inset-x-5 md:bottom-5 md:p-5">
             <span className="min-w-0">
               <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">Featured frame</span>
               <span className="mt-1 block text-xl font-semibold tracking-tight">Cihan Frames</span>
-              <span className="mt-1 block text-sm text-primary-foreground/75">Protects your eye from harmful blue light rays in style</span>
+              <span className="mt-1 block text-sm text-panel-foreground/75">Protects your eye from harmful blue light rays in style</span>
             </span>
-            <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-primary-foreground text-primary transition-transform group-hover:rotate-45"><ArrowUpRight className="size-4" /></span>
+            <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-panel-foreground text-panel transition-transform group-hover:rotate-45"><ArrowUpRight className="size-4" /></span>
           </Link>
         </div>
       </div>
@@ -143,7 +143,7 @@ function TrustStrip() {
       <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-border bg-border md:grid-cols-3 lg:grid-cols-6">
         {TRUST.map(({ icon: Icon, title, text }) => (
           <li key={title} className="flex flex-col gap-3 bg-background p-5">
-            <Icon className="size-5 text-accent" aria-hidden />
+            <Icon className="size-5 text-tint" aria-hidden />
             <div className="min-w-0">
               <p className="text-sm font-semibold leading-snug text-foreground">{title}</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{text}</p>
@@ -164,12 +164,12 @@ function Collections() {
       <div className="mt-10 grid gap-4 lg:grid-cols-3 lg:grid-rows-2">
         <Link to="/store" className={`${tile} min-h-[26rem] lg:col-span-2 lg:row-span-2 lg:min-h-[34rem]`}>
           <img src="/site-assets/1baf19bb36d19250.jpg" alt="Kaeden Bc Frames" loading="lazy" decoding="async" width={3983} height={2240} className={image} />
-          <span aria-hidden className="absolute inset-0 bg-linear-to-t from-primary/85 via-primary/20 to-transparent" />
-          <span className="absolute inset-x-6 bottom-6 block text-primary-foreground md:inset-x-8 md:bottom-8">
+          <span aria-hidden className="absolute inset-0 bg-linear-to-t from-panel/90 via-panel/25 to-transparent" />
+          <span className="absolute inset-x-6 bottom-6 block text-panel-foreground md:inset-x-8 md:bottom-8">
             <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">Double the protection</span>
             <span className="mt-2 block text-3xl font-semibold tracking-tight md:text-4xl">Kaeden Bc Frames</span>
-            <span className="mt-2 block max-w-sm text-sm leading-relaxed text-primary-foreground/80">With both blue light and photochromic protection</span>
-            <span className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-primary-foreground px-5 text-sm font-semibold text-primary">Shop now <ArrowRight className="size-4" aria-hidden /></span>
+            <span className="mt-2 block max-w-sm text-sm leading-relaxed text-panel-foreground/80">With both blue light and photochromic protection</span>
+            <span className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-panel-foreground px-5 text-sm font-semibold text-panel">Shop now <ArrowRight className="size-4" aria-hidden /></span>
           </span>
         </Link>
         {[
@@ -204,17 +204,17 @@ function Bestsellers() {
 function Deals() {
   return (
     <section className={`${container} mt-24 md:mt-32`}>
-      <div className="grid gap-10 rounded-[2rem] bg-primary p-6 text-primary-foreground md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center lg:gap-14 lg:p-14">
+      <div className="grid gap-10 rounded-[2rem] border border-border bg-card p-6 text-foreground md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center lg:gap-14 lg:p-14">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">Limited time deals</p>
           <h2 className="mt-4 text-3xl font-semibold leading-[1.05] tracking-tight md:text-5xl">Flash sales &amp; price drops</h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-primary-foreground/75">Don't miss out on these exclusive discounts on your favourite frames and lenses.</p>
-          <p className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-primary-foreground/20 px-4 py-3 text-sm text-primary-foreground/80">
+          <p className="mt-4 max-w-md text-base leading-relaxed text-foreground/75">Don't miss out on these exclusive discounts on your favourite frames and lenses.</p>
+          <p className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-foreground/20 px-4 py-3 text-sm text-foreground/80">
             5% off everything with
-            <span className="rounded-full bg-primary-foreground/15 px-3 py-1 font-semibold tracking-widest text-primary-foreground">TESTPROMO</span>
+            <span className="rounded-full bg-foreground/15 px-3 py-1 font-semibold tracking-widest text-foreground">TESTPROMO</span>
           </p>
           <div className="mt-8">
-            <Link to="/promotions" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary-foreground px-6 text-sm font-semibold text-primary transition-transform hover:-translate-y-0.5">View all offers <ArrowRight className="size-4" aria-hidden /></Link>
+            <Link to="/promotions" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">View all offers <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
         </div>
         <div className="grid min-w-0 gap-4 sm:grid-cols-2">
@@ -237,7 +237,7 @@ function Reasons() {
         {REASONS.map(({ icon: Icon, title, text }, index) => (
           <li key={title} className="border-t border-border pt-6">
             <div className="flex items-center justify-between">
-              <span className="grid size-11 place-items-center rounded-full bg-muted text-accent"><Icon className="size-5" aria-hidden /></span>
+              <span className="grid size-11 place-items-center rounded-full bg-muted text-tint"><Icon className="size-5" aria-hidden /></span>
               <span className="text-sm font-medium tabular-nums text-muted-foreground">0{index + 1}</span>
             </div>
             <h3 className="mt-6 text-lg font-semibold tracking-tight text-foreground">{title}</h3>

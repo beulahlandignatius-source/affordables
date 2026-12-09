@@ -9,7 +9,7 @@ import capturedCSS from "../styles/pages/guides.mail-setup-on-your-device.css?ra
 
 export const Route = createFileRoute("/guides_/mail-setup-on-your-device")({
   head: () => ({ meta: [{"title": "Set up your shop e-mail on your device | Guides — AffordablesGH"}, {"name": "description", "content": "How to add your shop e-mail account to Android, iPhone and iPad, Outlook, Apple Mail, Thunderbird, or use it in a browser."}, {"property": "og:title", "content": "Set up your shop e-mail on your device | Guides — AffordablesGH"}, {"property": "og:description", "content": "How to add your shop e-mail account to Android, iPhone and iPad, Outlook, Apple Mail, Thunderbird, or use it in a browser."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

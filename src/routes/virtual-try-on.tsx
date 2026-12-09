@@ -9,7 +9,7 @@ import capturedCSS from "../styles/pages/virtual-try-on.css?raw";
 
 export const Route = createFileRoute("/virtual-try-on")({
   head: () => ({ meta: [{"title": "Virtual Try-On — Affordables"}, {"name": "description", "content": "Upload your photo or use your camera, and try on our frames virtually to find your perfect match."}, {"property": "og:title", "content": "Virtual Try-On — Affordables"}, {"property": "og:description", "content": "Upload your photo or use your camera, and try on our frames virtually to find your perfect match."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 
