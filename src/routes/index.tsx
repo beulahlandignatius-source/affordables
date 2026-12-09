@@ -95,7 +95,7 @@ function ProductCard({ product, badge }: { product: CatalogProduct; badge?: stri
 
 function Hero() {
   return (
-    <section className="pt-24 md:pt-28">
+    <section className="pt-24 md:pt-28 lg:pt-36">
       <div className={`${container} grid items-end gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14`}>
         <div className="min-w-0 pb-2 duration-700 animate-in fade-in slide-in-from-bottom-4 motion-reduce:animate-none lg:pb-10">
           <p className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium text-foreground">
