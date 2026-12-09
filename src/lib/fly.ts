@@ -65,14 +65,17 @@ export function addToCart(line: CartLine, ...sources: (Element | null | undefine
   if (!product || !variant) return false;
   const added = cart.addQuietly(line);
   const photo = productPhoto(product, variant.picks) ?? product.cardImage ?? product.images[0];
-  const from = sources.map(onScreen).find((box) => box !== undefined);
+  const source = sources.find((node) => onScreen(node) !== undefined);
+  const from = onScreen(source);
+  // A tile already showing this version's photo (its own crop) sends that exact picture.
+  const shown = source instanceof HTMLElement ? source.dataset["flyPhoto"] : undefined;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (added === 0 || !photo || !from || calm) {
     cart.announce(key, added);
     return true;
   }
   flying.add(key);
-  void fly(photo.src, from, cartTarget()).then(() => {
+  void fly(shown ?? photo.src, from, cartTarget()).then(() => {
     flying.delete(key);
     cart.announce(key, added);
   });

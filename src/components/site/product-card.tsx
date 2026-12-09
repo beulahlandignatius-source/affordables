@@ -38,7 +38,7 @@ export function ProductCard({ item, eager = false, market = false }: { item: Sto
   };
   return (
     <article className="group relative flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors duration-300 hover:border-foreground/25 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
-      <div ref={photoBox} className="relative m-1.5 aspect-square overflow-hidden rounded-[1.15rem] bg-muted">
+      <div ref={photoBox} {...(image ? { "data-fly-photo": image.src } : {})} className="relative m-1.5 aspect-square overflow-hidden rounded-[1.15rem] bg-muted">
         {image ? (
           <>
             <img
