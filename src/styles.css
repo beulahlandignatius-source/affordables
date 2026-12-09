@@ -866,3 +866,33 @@ html[data-theme-switch]::view-transition-new(root) { z-index: 1; }
     }
   }
 }
+
+/* Order journey scenes: drawn pictures (slip, carton, dispatch rider, doorstep) that move per order step. */
+@keyframes scene-loop-fade { 0% { opacity: 0; } 5%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes scene-case-drop { 0% { transform: translateY(-64px); opacity: 0; } 8% { opacity: 1; } 26%, 100% { transform: translateY(70px); opacity: 1; } }
+@keyframes scene-flap-left { 0%, 30% { transform: rotate(-108deg); } 46%, 100% { transform: rotate(0deg); } }
+@keyframes scene-flap-right { 0%, 34% { transform: rotate(108deg); } 50%, 100% { transform: rotate(0deg); } }
+@keyframes scene-tape { 0%, 52% { transform: scaleY(0); } 64%, 100% { transform: scaleY(1); } }
+@keyframes scene-stamp { 0%, 66% { transform: scale(0); opacity: 0; } 74% { transform: scale(1.18); opacity: 1; } 80%, 100% { transform: scale(1); opacity: 1; } }
+@keyframes scene-road { to { stroke-dashoffset: -56; } }
+@keyframes scene-spin { to { transform: rotate(360deg); } }
+@keyframes scene-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes scene-slide { to { transform: translateX(-400px); } }
+@keyframes scene-streak { 0% { transform: translateX(40px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(-70px); opacity: 0; } }
+@keyframes scene-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes scene-pop { 0% { transform: scale(0); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes scene-land { 0% { transform: translateY(-90px); opacity: 0; } 60% { transform: translateY(4px); opacity: 1; } 100% { transform: translateY(0); opacity: 1; } }
+/* A part of a scene that keeps moving; `--scene` names the keyframes, `--origin` the pivot, `--t` the loop length. */
+@utility scene-part {
+  transform-box: fill-box;
+  transform-origin: var(--origin, center);
+  animation: var(--scene) var(--t, 6s) var(--scene-ease, cubic-bezier(0.65, 0, 0.35, 1)) var(--d, 0s) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+/* A part of a scene that moves once and stays; `--d` delays it. */
+@utility scene-once {
+  transform-box: fill-box;
+  transform-origin: var(--origin, center);
+  animation: var(--scene) var(--t, 0.6s) cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}

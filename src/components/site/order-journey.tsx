@@ -1,6 +1,7 @@
 import { useEffect, useId, useState, type CSSProperties } from "react";
-import { Check, ClipboardCheck, Glasses, MapPin, PackageCheck, PackageSearch, Truck } from "lucide-react";
+import { Check, ClipboardCheck, Glasses, MapPin, PackageCheck, PackageSearch, Play, Truck } from "lucide-react";
 import { stageIndex, stageTimes, type TrackedOrder } from "@/lib/order-status";
+import { OrderScene } from "@/components/site/order-scenes";
 import { card } from "@/components/site/page-kit";
 
 /** The journey every order follows, in order. */
@@ -22,6 +23,9 @@ export function Journey({ lookup }: { lookup: Lookup }) {
   const target = order ? stageIndex(order.status) : -1;
   const [step, setStep] = useState(-1);
   const titleId = useId();
+  /** A finished step the shopper chose to watch again; otherwise the picture follows the journey. */
+  const [view, setView] = useState<number>();
+  useEffect(() => setView(undefined), [order, step]);
 
   // Drive the truck from the first step to the order's real step, one step at a time.
   useEffect(() => {
@@ -40,6 +44,7 @@ export function Journey({ lookup }: { lookup: Lookup }) {
   }, [order, target]);
 
   const idle = !order || step < 0;
+  const shown = view !== undefined && view <= step ? view : step;
   const moving = lookup.state === "loading" || (!idle && step < target);
   const finished = !idle && step === STAGES.length - 1;
   const percent = idle ? 0 : (step / (STAGES.length - 1)) * 100;
@@ -70,6 +75,10 @@ export function Journey({ lookup }: { lookup: Lookup }) {
           <SceneIcon key={heading} className="anim-pop relative size-7 text-tint md:size-8" />
         </span>
       </div>
+
+      {/* The picture for the step on show: film, carton, dispatch rider, doorstep */}
+      <div key={idle ? "idle" : shown} className="anim-swap mt-6"><OrderScene step={idle ? 1 : shown} /></div>
+      {!idle && step === target && target > 0 && <p className="mt-2 text-xs text-muted-foreground">Tap a finished step below to watch it again.</p>}
 
       {/* Truck on the road */}
       <div aria-hidden className="relative mx-5 mt-10 h-16">
@@ -119,9 +128,16 @@ export function Journey({ lookup }: { lookup: Lookup }) {
                 <p className="truncate text-xs text-muted-foreground">{(done || now) && time ? WHEN.format(new Date(time)) : stage.text}</p>
               </div>
               {(done || now) && (
-                <span key={now ? "now" : "done"} className={`anim-rise rounded-full px-2.5 py-1 text-[11px] font-semibold ${now ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
-                  {now ? "Now" : "Done"}
-                </span>
+                <button
+                  key={now ? "now" : "done"}
+                  type="button"
+                  onClick={() => setView(index)}
+                  aria-pressed={shown === index}
+                  aria-label={`${now ? "Now" : "Done"}: show the ${stage.title} picture`}
+                  className={`anim-rise inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${shown === index ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}
+                >
+                  <Play className="size-3" aria-hidden /> {now ? "Now" : "Done"}
+                </button>
               )}
             </li>
           );
