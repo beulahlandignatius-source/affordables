@@ -1,6 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ArrowUpRight, Flame, Home, ScanFace, Store, Mail, Menu, PackageSearch, Phone, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Flame, Mail, Menu, PackageSearch, Phone, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
 import { useEffect, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, searchSite, type SearchEntry } from "@/lib/site-nav";
 
@@ -172,9 +172,9 @@ const headerActionIcon = "size-5 transition-transform duration-300 group-hover/a
 const headerActionLabel = "hidden text-[11px] font-medium leading-none lg:block";
 const navLink = "relative inline-flex h-11 items-center px-3 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-tint after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none";
 
-/** Home menu: clear over the top section, solid once the page scrolls. */
-const homeLink = "inline-flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[15px] font-semibold text-foreground/80 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-foreground/10 aria-[current=page]:text-foreground";
-const homeIcon = "grid size-10 shrink-0 place-items-center rounded-full text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
+/** Home menu: one floating rounded bar that turns solid once the page scrolls. */
+const homeLink = "group/link relative inline-flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:text-foreground after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:scale-0 after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:after:scale-100 aria-[current=page]:after:scale-100 motion-reduce:after:transition-none";
+const homeIcon = "relative grid size-10 shrink-0 place-items-center rounded-full text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
 function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; stuck: boolean }) {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -201,29 +201,26 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
   if (pathname === "/") {
     return (
       <>
-        <header
-          data-site-shell=""
-          data-stuck={stuck ? "true" : undefined}
-          style={{ top }}
-          className="site-shell fixed inset-x-0 z-50 border-b border-transparent text-foreground transition-[background-color,box-shadow,border-color] duration-300 data-[stuck=true]:border-border data-[stuck=true]:bg-background/90 data-[stuck=true]:shadow-float data-[stuck=true]:backdrop-blur-xl"
-        >
-          <div className="mx-auto grid h-16 w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 md:px-8 lg:h-[72px] lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-6">
-            <Link to="/" aria-label="AffordablesGH home" className="flex min-w-0 items-center text-primary transition-opacity hover:opacity-80"><Logo className="h-7 lg:h-8" /></Link>
+        <header data-site-shell="" data-stuck={stuck ? "true" : undefined} style={{ top }} className="site-shell group/bar fixed inset-x-0 z-50 px-3 pt-2 text-foreground md:px-8 lg:pt-3">
+          <div className="anim-rise mx-auto grid h-14 w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-foreground/10 bg-background/55 pl-5 pr-2 shadow-float backdrop-blur-xl transition-[background-color,border-color] duration-300 group-data-[stuck=true]/bar:border-border group-data-[stuck=true]/bar:bg-background/90 lg:h-[60px] lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-4 lg:pl-6">
+            <Link to="/" aria-label="AffordablesGH home" className="flex min-w-0 items-center text-primary transition-opacity hover:opacity-80"><Logo className="h-6 lg:h-7" /></Link>
 
-            <nav aria-label="Main" className="hidden items-center justify-center gap-0.5 lg:flex">
+            <nav aria-label="Main" className="hidden items-center justify-center lg:flex">
               {PRIMARY_NAV.map((item) => (
                 <Link key={item.to} to={item.to} aria-current={isActive(pathname, item.to) ? "page" : undefined} className={homeLink}>{item.label}</Link>
               ))}
             </nav>
 
-            <div className="flex items-center gap-0.5">
-              <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className={homeIcon}><Search className="size-5" aria-hidden /></button>
-              <Link to="/cart" aria-label="Cart" className={homeIcon}><ShoppingBag className="size-5" aria-hidden /></Link>
-              <Link to="/auth" className={`${homeLink} ml-1 hidden sm:inline-flex`}>Sign in</Link>
-              <Link to="/store" className="ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full glass-water px-5 text-[15px] font-semibold transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
-                Shop now <ArrowRight className="size-4" aria-hidden />
+            <div className="flex items-center gap-1">
+              <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className="grid size-10 shrink-0 place-items-center rounded-full text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring xl:flex xl:w-auto xl:gap-2 xl:border xl:border-foreground/10 xl:bg-foreground/5 xl:px-3.5 xl:text-sm xl:text-muted-foreground">
+                <Search className="size-[1.125rem]" aria-hidden /><span className="hidden xl:block">Search</span>
+              </button>
+              <Link to="/auth" aria-label="Sign in" className={`${homeIcon} hidden sm:grid`}><User className="size-[1.125rem]" aria-hidden /></Link>
+              <Link to="/cart" aria-label="Cart" className={homeIcon}><ShoppingBag className="size-[1.125rem]" aria-hidden /></Link>
+              <Link to="/store" className="group/shop ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-5 text-sm font-semibold text-panel transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
+                Shop now <ArrowRight className="size-4 transition-transform group-hover/shop:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
               </Link>
-              <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" className={`${homeIcon} lg:hidden`}><Menu className="size-5" aria-hidden /></button>
+              <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground/10 text-foreground transition-transform active:scale-95 lg:hidden"><Menu className="size-[1.125rem]" aria-hidden /></button>
             </div>
           </div>
         </header>
@@ -345,39 +342,7 @@ function SiteFooter() {
   );
 }
 
-/** Shared announcement strip, full-width two-row menu and footer around every public page. */
-const APP_TABS = [
-  { label: "Home", to: "/", icon: Home },
-  { label: "Shop", to: "/store", icon: Store },
-  { label: "Try-on", to: "/virtual-try-on", icon: ScanFace },
-  { label: "Track", to: "/order-tracking", icon: PackageSearch },
-  { label: "Account", to: "/auth", icon: User },
-] as const;
-
-/** App-style tab bar along the bottom on phones (home and shop front). */
-function AppTabs({ pathname }: { pathname: string }) {
-  return (
-    <>
-      <div aria-hidden className="site-shell h-16! bg-panel! lg:hidden!" />
-      <nav aria-label="Quick links" data-site-shell="" className="site-shell fixed! inset-x-0! bottom-0! z-40! border-t! border-border! bg-background/95! text-foreground! backdrop-blur-xl! lg:hidden!">
-        <ul className="mx-auto! grid! max-w-md! grid-cols-5! pb-[env(safe-area-inset-bottom)]!">
-          {APP_TABS.map(({ label, to, icon: Icon }) => {
-            const on = pathname === to;
-            return (
-              <li key={to}>
-                <Link to={to} aria-current={on ? "page" : undefined} className={`flex! h-16! flex-col! items-center! justify-center! gap-1! text-[11px]! font-medium! transition-colors! ${on ? "text-gold!" : "text-muted-foreground! hover:text-foreground!"}`}>
-                  <Icon className={`size-5! transition-transform! duration-300! motion-reduce:transition-none! ${on ? "-translate-y-0.5! scale-110!" : ""}`} aria-hidden />
-                  {label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </>
-  );
-}
-
+/** Shared announcement strip, menu and footer around every public page. */
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [announcementOpen, setAnnouncementOpen] = useState(true);
@@ -403,7 +368,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <SiteHeader top={top} pathname={pathname} stuck={stuck} />
       {children}
       <SiteFooter />
-      {(pathname === "/" || pathname === "/store") && <AppTabs pathname={pathname} />}
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, ChevronLeft, ChevronRight, Gem, Headphones, Heart, RotateCcw, ShieldCheck, ShoppingCart, Smile, Truck, Zap } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Gem, Pause, Play, Headphones, Heart, RotateCcw, ShieldCheck, ShoppingCart, Smile, Truck, Zap } from "lucide-react";
 import person1 from "@/assets/hero-cutout-1.webp.asset.json";
 import person2 from "@/assets/hero-cutout-2.webp.asset.json";
 import person3 from "@/assets/hero-cutout-3.webp.asset.json";
@@ -41,13 +41,20 @@ const PEOPLE = [
   { photo: person5.url, alt: "Young woman laughing in round glasses" },
 ];
 
-/** The four small product cards floating around the top picture. */
+/** Where the four small product cards float around the top picture; their products change with each person. */
 const HERO_CARDS = [
-  { slug: "gavyn-sunnies-602600", spot: "left-[14%] top-[3%]", tilt: "-3deg" },
-  { slug: "test-product-featured", spot: "right-0 top-[6%]", tilt: "4deg" },
-  { slug: "test-product-alpha", spot: "left-0 top-[42%] hidden sm:block", tilt: "3deg" },
-  { slug: "test-product-in-stock", spot: "bottom-[10%] right-[2%] hidden sm:block", tilt: "-4deg" },
-];
+  { first: "gavyn-sunnies-602600", spot: "left-[14%] top-[3%]", tilt: "-3deg" },
+  { first: "test-product-featured", spot: "right-0 top-[6%]", tilt: "4deg" },
+  { first: "test-product-alpha", spot: "left-0 top-[42%] hidden sm:block", tilt: "3deg" },
+  { first: "test-product-in-stock", spot: "bottom-[10%] right-[2%] hidden sm:block", tilt: "-4deg" },
+].map((card) => ({ ...card, start: Math.max(0, PRODUCTS.findIndex((product) => product.slug === card.first)) }));
+
+/** The product a floating card shows while the given person is on screen. */
+function heroCardProduct(start: number, person: number): Product {
+  return PRODUCTS[(start + person * 2) % PRODUCTS.length] ?? getProduct("test-product-alpha");
+}
+
+const PERSON_SECONDS = 4;
 
 const AVATARS = ["/site-assets/ed09a853ba0bb993.avif", "/site-assets/19577ae2207c4772.avif", "/site-assets/88a6b7b99ef7199e.avif", "/site-assets/e5be2e4611ce693f.avif"];
 
@@ -87,16 +94,17 @@ function SectionHead({ id, title, action }: { id: string; title: string; action:
 const viewAll = `group inline-flex min-h-10 items-center gap-1.5 rounded-full px-1 hover:text-foreground ${focus}`;
 const viewArrow = "size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none";
 
-function HeroCard({ slug }: { slug: string }) {
-  const product = getProduct(slug);
+function HeroCard({ product, order }: { product: Product; order: number }) {
   const peek = usePeek(product);
   const image = product.cardImage ?? product.images[0];
   return (
-    <Link to={product.to} onClick={peek} className={`block w-24 rounded-2xl bg-foreground p-1.5 text-background shadow-float transition-transform hover:scale-105 motion-reduce:transition-none sm:w-28 sm:p-2 ${focus}`}>
-      {image && <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" className="aspect-[4/3] w-full rounded-xl object-cover" />}
-      <span className="mt-1.5 block truncate text-[11px] font-medium leading-tight">{product.name}</span>
-      <span className="block text-xs font-bold">{formatPrice(startingPrice(product).price)}</span>
-    </Link>
+    <span style={{ "--i": order * 2 } as CSSProperties} className="anim-rise block">
+      <Link to={product.to} onClick={peek} className={`block w-24 rounded-2xl bg-foreground p-1.5 text-background shadow-float transition-transform hover:scale-105 motion-reduce:transition-none sm:w-28 sm:p-2 ${focus}`}>
+        {image && <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" className="aspect-[4/3] w-full rounded-xl object-cover" />}
+        <span className="mt-1.5 block truncate text-[11px] font-medium leading-tight">{product.name}</span>
+        <span className="block text-xs font-bold">{formatPrice(startingPrice(product).price)}</span>
+      </Link>
+    </span>
   );
 }
 
@@ -107,10 +115,28 @@ function Hero() {
     const node = row.current;
     if (!node) return;
     const onScroll = () => setActive(Math.round(node.scrollLeft / node.clientWidth));
+    const onEnd = () => { target.current = Math.round(node.scrollLeft / node.clientWidth); };
     node.addEventListener("scroll", onScroll, { passive: true });
-    return () => node.removeEventListener("scroll", onScroll);
+    node.addEventListener("scrollend", onEnd);
+    return () => { node.removeEventListener("scroll", onScroll); node.removeEventListener("scrollend", onEnd); };
   }, []);
-  const go = (index: number) => row.current?.scrollTo({ left: Math.max(0, Math.min(PEOPLE.length - 1, index)) * row.current.clientWidth, behavior: "smooth" });
+  const [playing, setPlaying] = useState(false);
+  // The person being moved to, so quick taps add up while the row is still sliding.
+  const target = useRef(0);
+  const go = (index: number) => {
+    target.current = (index + PEOPLE.length) % PEOPLE.length;
+    row.current?.scrollTo({ left: target.current * row.current.clientWidth, behavior: "smooth" });
+  };
+  // Decided after load: only then is the visitor's motion setting known.
+  useEffect(() => setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => {
+      go(target.current + 1);
+    }, PERSON_SECONDS * 1000);
+    return () => window.clearInterval(timer);
+  }, [playing]);
+  const pick = (index: number) => { setPlaying(false); go(index); };
   const arrow = `absolute bottom-3 z-20 grid size-10 place-items-center rounded-full border border-border bg-background/70 text-foreground transition-colors hover:bg-muted disabled:opacity-40 ${focus}`;
   return (
     <section className="relative overflow-hidden bg-card">
@@ -144,17 +170,23 @@ function Hero() {
               </li>
             ))}
           </ul>
-          {HERO_CARDS.map(({ slug, spot, tilt }, index) => (
-            <div key={slug} style={{ "--tilt": tilt, "--i": index } as CSSProperties} className={`anim-float absolute z-10 ${spot}`}>
-              <HeroCard slug={slug} />
-            </div>
-          ))}
-          <button type="button" aria-label="Previous person" disabled={active === 0} onClick={() => go(active - 1)} className={`${arrow} left-0`}><ChevronLeft className="size-5" aria-hidden /></button>
-          <button type="button" aria-label="Next person" disabled={active === PEOPLE.length - 1} onClick={() => go(active + 1)} className={`${arrow} left-12`}><ChevronRight className="size-5" aria-hidden /></button>
+          {HERO_CARDS.map(({ first, start, spot, tilt }, index) => {
+            const product = heroCardProduct(start, active);
+            return (
+              <div key={first} style={{ "--tilt": tilt, "--i": index } as CSSProperties} className={`anim-float absolute z-10 ${spot}`}>
+                <HeroCard key={product.slug} product={product} order={index} />
+              </div>
+            );
+          })}
+          <button type="button" aria-label="Previous person" onClick={() => pick(target.current - 1)} className={`${arrow} left-0`}><ChevronLeft className="size-5" aria-hidden /></button>
+          <button type="button" aria-label="Next person" onClick={() => pick(target.current + 1)} className={`${arrow} left-12`}><ChevronRight className="size-5" aria-hidden /></button>
+          <button type="button" aria-label={playing ? "Pause people" : "Play people"} onClick={() => setPlaying((value) => !value)} className={`${arrow} left-24`}>
+            {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+          </button>
           <div className="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
             <div className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-background/70 px-2.5 py-1.5">
               {PEOPLE.map(({ photo }, index) => (
-                <button key={photo} type="button" aria-label={`Show person ${index + 1}`} aria-current={index === active ? "true" : undefined} onClick={() => go(index)}
+                <button key={photo} type="button" aria-label={`Show person ${index + 1}`} aria-current={index === active ? "true" : undefined} onClick={() => pick(index)}
                   className={`relative h-2 rounded-full transition-[width,background-color] duration-300 before:absolute before:-inset-2 motion-reduce:transition-none ${index === active ? "w-6 bg-foreground" : "w-2 bg-foreground/40"} ${focus}`} />
               ))}
             </div>
