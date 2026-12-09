@@ -84,7 +84,7 @@ export function CampaignFilm() {
 
   return (
     <section aria-labelledby="campaign-title" className="relative isolate overflow-hidden bg-background">
-      <div className="relative mt-24 aspect-[4/3] w-full sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[68%]">
+      <div className="relative mt-24 aspect-[4/3] w-full sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[72%]">
         <div className="film-mask absolute inset-0">
           <img src={poster.url} alt="" width={1280} height={720} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
           <video
@@ -102,7 +102,7 @@ export function CampaignFilm() {
             className="absolute inset-0 size-full object-cover"
           />
         </div>
-        <Link key={worn.slug} to={worn.to} className={`anim-swap glass-chip absolute bottom-4 right-3 z-10 grid max-w-[15rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl py-2 pl-3.5 pr-2 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none lg:bottom-28 lg:right-8 ${focus}`}>
+        <Link key={worn.slug} to={worn.to} className={`anim-swap glass-chip absolute right-3 top-3 z-10 grid max-w-[15rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl py-2 pl-3.5 pr-2 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none lg:bottom-28 lg:right-8 lg:top-auto ${focus}`}>
           <span className="min-w-0">
             <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground/65">In the film</span>
             <span className="block truncate text-sm font-semibold">{worn.name}</span>
@@ -110,9 +110,24 @@ export function CampaignFilm() {
           </span>
           <span aria-hidden className="grid size-8 place-items-center rounded-full bg-foreground text-background"><ArrowUpRight className="size-4" /></span>
         </Link>
+        <div ref={controls} role="group" aria-label="Campaign film scenes" className="glass-bar absolute inset-x-3 bottom-3 z-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-foreground/10 py-1.5 pl-4 pr-1.5 sm:inset-x-6 lg:inset-x-auto lg:bottom-8 lg:right-8 lg:w-[25rem]">
+          <div className="grid grid-cols-3 gap-2">
+            {SCENES.map((entry, index) => (
+              <button key={entry.label} type="button" onClick={() => show(index)} aria-current={index === scene ? "true" : undefined} className={`group min-w-0 rounded-lg py-1.5 text-left ${focus}`}>
+                <span className={`block truncate text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${index === scene ? "text-foreground" : "text-foreground/55 group-hover:text-foreground"}`}>{entry.label}</span>
+                <span className="mt-1.5 block h-0.5 overflow-hidden rounded-full bg-foreground/20">
+                  <span style={{ scale: index < scene ? "1 1" : index === scene ? "var(--p, 0) 1" : "0 1" }} className="block h-full origin-left bg-foreground" />
+                </span>
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={toggle} aria-label={playing ? "Pause film" : "Play film"} className={`grid size-10 place-items-center rounded-full bg-foreground/10 transition-[background-color,scale] hover:bg-foreground/20 active:scale-90 ${focus}`}>
+            {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+          </button>
+        </div>
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-6xl flex-col px-4 pb-10 pt-6 md:px-8 lg:h-[min(90svh,46rem)] lg:justify-center lg:pb-16 lg:pt-28">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col px-4 pb-10 pt-6 md:px-8 lg:h-[min(84svh,40rem)] lg:justify-center lg:pb-16 lg:pt-28">
         <div className="max-w-xl lg:max-w-[30rem]">
           <p key={scene} className="anim-swap flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold">
             <span className="tabular-nums">0{scene + 1}</span>
@@ -133,21 +148,6 @@ export function CampaignFilm() {
         </div>
       </div>
 
-      <div ref={controls} role="group" aria-label="Campaign film scenes" className="glass-bar relative z-10 mx-4 mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-foreground/10 py-1.5 pl-4 pr-1.5 md:mx-8 lg:absolute lg:bottom-8 lg:right-8 lg:mx-0 lg:mb-0 lg:w-[25rem]">
-        <div className="grid grid-cols-3 gap-2">
-          {SCENES.map((entry, index) => (
-            <button key={entry.label} type="button" onClick={() => show(index)} aria-current={index === scene ? "true" : undefined} className={`group min-w-0 rounded-lg py-1.5 text-left ${focus}`}>
-              <span className={`block truncate text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${index === scene ? "text-foreground" : "text-foreground/55 group-hover:text-foreground"}`}>{entry.label}</span>
-              <span className="mt-1.5 block h-0.5 overflow-hidden rounded-full bg-foreground/20">
-                <span style={{ scale: index < scene ? "1 1" : index === scene ? "var(--p, 0) 1" : "0 1" }} className="block h-full origin-left bg-foreground" />
-              </span>
-            </button>
-          ))}
-        </div>
-        <button type="button" onClick={toggle} aria-label={playing ? "Pause film" : "Play film"} className={`grid size-10 place-items-center rounded-full bg-foreground/10 transition-[background-color,scale] hover:bg-foreground/20 active:scale-90 ${focus}`}>
-          {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-        </button>
-      </div>
     </section>
   );
 }
