@@ -488,6 +488,8 @@
   --border: oklch(0.326 0.0497 263.52 / 0.12);
   --ring: oklch(0.4322 0.0721 268.1);
   --gold: oklch(0.828 0.189 84.429);
+  /* The captured theme pins --color-border to a literal; point it back at this scope's token. */
+  --color-border: var(--border);
   --shadow-float: 0 1px 2px oklch(0.326 0.0497 263.52 / 0.06), 0 12px 40px -12px oklch(0.326 0.0497 263.52 / 0.28);
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   color-scheme: light;
