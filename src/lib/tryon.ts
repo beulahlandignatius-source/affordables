@@ -47,7 +47,7 @@ export type Fit = { x: number; y: number; width: number; angle: number };
 /** Face-mesh points used: outer eye corners, and the sides of the face at eye height. */
 export const FACE_POINTS = { eyeA: 33, eyeB: 263, sideA: 127, sideB: 356 };
 /** The frame is a little wider than the face at the temples. */
-const FRAME_SPREAD = 1.06;
+export const FRAME_SPREAD = 1.1;
 
 /**
  * Places glasses from face-mesh points (0 to 1 across the camera picture). The picture fills `box` the way

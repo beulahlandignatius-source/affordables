@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FACE_POINTS, easeFit, fitGlasses, tryOnFrames, tryOnPaint, tryOnVariant, type Point } from "@/lib/tryon";
+import { FACE_POINTS, FRAME_SPREAD, easeFit, fitGlasses, tryOnFrames, tryOnPaint, tryOnVariant, type Point } from "@/lib/tryon";
 
 function face(eyeA: Point, eyeB: Point, sideA: Point, sideB: Point): Point[] {
   const points: Point[] = Array.from({ length: 478 }, () => ({ x: 0, y: 0 }));
@@ -13,7 +13,7 @@ describe("placing glasses on a face", () => {
   it("centres them between the eyes, level, a little wider than the face", () => {
     const fit = fitGlasses(level, { width: 640, height: 480 }, { width: 640, height: 480 }, false);
     expect(fit).toMatchObject({ x: 320, y: 240, angle: 0 });
-    expect(fit?.width).toBeCloseTo(0.3 * 640 * 1.06);
+    expect(fit?.width).toBeCloseTo(0.3 * 640 * FRAME_SPREAD);
   });
 
   it("follows the face when the selfie view is mirrored", () => {
