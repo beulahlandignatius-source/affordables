@@ -3,6 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Check, Glasses, Minus, Plus, ShoppingBag, Tag, Trash2, Truck, X } from "lucide-react";
 import { formatPrice } from "@/lib/catalog";
+import { lensInfo, prescriptionLabel } from "@/lib/lenses";
 import { FREE_DELIVERY_FROM, MAX_QUANTITY, PROMO_CODES, cart, useCart, type CartItem } from "@/lib/cart";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -56,10 +57,13 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
                 <p className="text-sm font-bold tabular-nums text-foreground">{formatPrice(item.total)}</p>
               </div>
               <p className="mt-0.5 truncate text-xs text-muted-foreground">{picks || item.product.group}</p>
-              {item.line.prescription && (
-                <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-tint/40 bg-tint/10 px-2.5 py-1 text-[11px] font-semibold text-tint">
-                  <Glasses className="size-3.5" aria-hidden /> Prescription lenses
-                </p>
+              {item.line.lens && (
+                <div className="mt-1.5 min-w-0">
+                  <p className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-tint/40 bg-tint/10 px-2.5 py-1 text-[11px] font-semibold text-tint">
+                    <Glasses className="size-3.5 shrink-0" aria-hidden /> <span className="truncate">{lensInfo(item.line.lens.type)?.name} lenses</span>
+                  </p>
+                  <p className="mt-1 truncate text-[11px] text-muted-foreground">{prescriptionLabel(item.line.lens.rx)}</p>
+                </div>
               )}
               <div className="mt-2 flex items-center justify-between gap-3">
                 <div className="inline-flex items-center rounded-full border border-border">

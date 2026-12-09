@@ -1,8 +1,9 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { PRODUCTS, type Product, type ProductVariant } from "@/lib/catalog";
+import { lensPrice, parseLens, type LensChoice } from "@/lib/lenses";
 
-/** One cart row: a product variant, with or without prescription lenses. */
-export type CartLine = { slug: string; sku: string; quantity: number; prescription: boolean };
+/** One cart row: a product variant, bought as a frame only or with the lenses chosen for it. */
+export type CartLine = { slug: string; sku: string; quantity: number; lens?: LensChoice };
 export type CartState = { lines: CartLine[]; promo?: string };
 
 export const MAX_QUANTITY = 10;
@@ -13,8 +14,9 @@ export const PROMO_CODES: Record<string, number> = { WELCOME5: 5 };
 
 export const EMPTY_CART: CartState = { lines: [] };
 
-export function lineKey(line: Pick<CartLine, "sku" | "prescription">): string {
-  return line.prescription ? `${line.sku}:rx` : line.sku;
+/** Pairs with different lenses or prescriptions stay on separate rows. */
+export function lineKey(line: Pick<CartLine, "sku" | "lens">): string {
+  return line.lens ? `${line.sku}|${JSON.stringify(line.lens)}` : line.sku;
 }
 
 function findVariant(slug: string, sku: string): { product: Product; variant: ProductVariant } | undefined {
@@ -56,7 +58,8 @@ export function normalisePromo(code: string): string | undefined {
   return PROMO_CODES[tidy] === undefined ? undefined : tidy;
 }
 
-export type CartItem = { key: string; line: CartLine; product: Product; variant: ProductVariant; total: number };
+/** `unit` is the price of one pair, lenses included. */
+export type CartItem = { key: string; line: CartLine; product: Product; variant: ProductVariant; unit: number; total: number };
 export type CartSummary = {
   items: CartItem[];
   /** Number of pieces, counting quantities. */
@@ -78,7 +81,9 @@ const money = (amount: number) => Math.round(amount * 100) / 100;
 export function summarise(state: CartState): CartSummary {
   const items = state.lines.flatMap((line): CartItem[] => {
     const found = findVariant(line.slug, line.sku);
-    return found ? [{ key: lineKey(line), line, ...found, total: money(found.variant.price * line.quantity) }] : [];
+    if (!found) return [];
+    const unit = money(found.variant.price + lensPrice(line.lens));
+    return [{ key: lineKey(line), line, ...found, unit, total: money(unit * line.quantity) }];
   });
   const subtotal = money(items.reduce((sum, item) => sum + item.total, 0));
   const percent = state.promo === undefined ? 0 : PROMO_CODES[state.promo] ?? 0;
@@ -108,9 +113,11 @@ export function parseCart(raw: string | null): CartState {
     let state: CartState = EMPTY_CART;
     for (const entry of Array.isArray(lines) ? lines : []) {
       if (typeof entry !== "object" || entry === null) continue;
-      const { slug, sku, quantity, prescription } = entry as Record<string, unknown>;
+      const { slug, sku, quantity, prescription, lens: savedLens } = entry as Record<string, unknown>;
       if (typeof slug !== "string" || typeof sku !== "string" || typeof quantity !== "number" || !Number.isFinite(quantity) || quantity < 1) continue;
-      state = addLine(state, { slug, sku, quantity, prescription: prescription === true });
+      // Carts saved before lens choices existed only recorded "fit prescription lenses".
+      const lens = parseLens(savedLens) ?? (prescription === true ? parseLens({ type: "single-vision", rx: { mode: "later" } }) : undefined);
+      state = addLine(state, lens ? { slug, sku, quantity, lens } : { slug, sku, quantity });
     }
     const code = typeof promo === "string" ? normalisePromo(promo) : undefined;
     return code === undefined ? state : { ...state, promo: code };

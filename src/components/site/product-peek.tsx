@@ -60,7 +60,7 @@ export function PeekProvider({ children, scope = "" }: { children: ReactNode; sc
                 </p>
                 <div className="mt-auto grid grid-cols-[auto_minmax(0,1fr)] gap-3 pt-6">
                   {only ? (
-                    <button type="button" onClick={() => { setOpen(false); cart.add({ slug: product.slug, sku: only.sku, quantity: 1, prescription: false }); }} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"><ShoppingCart className="size-4" aria-hidden /> Add to cart</button>
+                    <button type="button" onClick={() => { setOpen(false); cart.add({ slug: product.slug, sku: only.sku, quantity: 1 }); }} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"><ShoppingCart className="size-4" aria-hidden /> Add to cart</button>
                   ) : (
                     <Dialog.Close className="h-12 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">Keep looking</Dialog.Close>
                   )}

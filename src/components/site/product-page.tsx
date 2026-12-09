@@ -1,8 +1,10 @@
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Flag, Heart, ImageOff, Link2, Minus, Plus, RotateCcw, ShieldCheck, ShoppingCart, Star, ThumbsDown, ThumbsUp, Truck } from "lucide-react";
 import { ProductCard } from "@/components/site/product-card";
+import { FrameSize, LensPicker } from "@/components/site/lens-picker";
 import { MAX_QUANTITY, cart } from "@/lib/cart";
+import { frameMeasures, type LensChoice } from "@/lib/lenses";
 import { choosePick, discountPercent, formatPrice, getProduct, matchingVariants, startingPrice, type Product, type ProductReview } from "@/lib/catalog";
 
 const container = "mx-auto w-full max-w-7xl px-4 md:px-8";
@@ -201,7 +203,11 @@ export function ProductPage({ slug }: { slug: string }) {
   const only = product.variants.length === 1 ? product.variants[0] : undefined;
   const [picks, setPicks] = useState<Record<string, string>>(only?.picks ?? {});
   const [quantity, setQuantity] = useState(1);
-  const [prescription, setPrescription] = useState(false);
+  const [lens, setLens] = useState<{ choice?: LensChoice; ready: boolean; price: number }>({ ready: true, price: 0 });
+  const changeLens = useCallback((choice: LensChoice | undefined, ready: boolean, price: number) => {
+    setLens(choice ? { choice, ready, price } : { ready, price });
+    setAdded(false);
+  }, []);
   const [wished, setWished] = useState(false);
   const [added, setAdded] = useState(false);
   const [tab, setTab] = useState<"description" | "faqs">("description");
@@ -210,16 +216,20 @@ export function ProductPage({ slug }: { slug: string }) {
   const selected = matching.length === 1 ? matching[0] : undefined;
   const shownPicks = selected?.picks ?? picks;
   const from = startingPrice(product);
+  /** Price of one pair with the chosen lenses. */
+  const unit = selected ? selected.price + lens.price : 0;
+  const measures = frameMeasures(shownPicks);
   const change = (label: string, value: string) => { setPicks(choosePick(product, picks, label, value)); setAdded(false); };
 
   const addToCart = () => {
-    if (!selected) return;
-    cart.add({ slug: product.slug, sku: selected.sku, quantity, prescription: product.prescription && prescription });
+    if (!selected || !lens.ready) return;
+    const line = { slug: product.slug, sku: selected.sku, quantity };
+    cart.add(lens.choice ? { ...line, lens: lens.choice } : line);
     setAdded(true);
   };
 
   const cartButton = (className: string) => (
-    <button type="button" disabled={!selected} onClick={addToCart} className={`${primaryButton} ${className}`}>
+    <button type="button" disabled={!selected || !lens.ready} onClick={addToCart} className={`${primaryButton} ${className}`}>
       {added ? <Check className="size-4" aria-hidden /> : <ShoppingCart className="size-4" aria-hidden />} {added ? "Added to Cart" : "Add to Cart"}
     </button>
   );
@@ -290,6 +300,9 @@ export function ProductPage({ slug }: { slug: string }) {
             </div>
           )}
 
+          {measures && <FrameSize measures={measures} />}
+          {product.prescription && <LensPicker onChange={changeLens} />}
+
           {/* Quantity and total */}
           <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-border pt-5">
             <div>
@@ -302,20 +315,11 @@ export function ProductPage({ slug }: { slug: string }) {
             </div>
             <div className="text-right">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Total Payable:</p>
-              <p className="mt-1 text-2xl font-bold tracking-tight" data-testid="total-payable">{selected ? formatPrice(selected.price * quantity) : `from ${formatPrice(from.price)}`}</p>
-              {selected?.was !== undefined && <p className="text-sm text-muted-foreground line-through">{formatPrice(selected.was * quantity)}</p>}
+              <p className="mt-1 text-2xl font-bold tracking-tight" data-testid="total-payable">{selected ? formatPrice(unit * quantity) : `from ${formatPrice(from.price)}`}</p>
+              {selected?.was !== undefined && <p className="text-sm text-muted-foreground line-through">{formatPrice((selected.was + lens.price) * quantity)}</p>}
             </div>
           </div>
 
-          {product.prescription && (
-            <label className="mt-5 flex cursor-pointer gap-3 rounded-2xl border border-border bg-card p-4">
-              <input type="checkbox" checked={prescription} onChange={(event) => setPrescription(event.target.checked)} className="mt-0.5 size-5 shrink-0 accent-primary" />
-              <span className="min-w-0">
-                <span className="block text-sm font-semibold">Fit prescription lenses</span>
-                <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">After you place the order, our sales rep will chat with you on WhatsApp to get your prescription. You pay once it has been checked.</span>
-              </span>
-            </label>
-          )}
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {cartButton("w-full")}
@@ -324,6 +328,7 @@ export function ProductPage({ slug }: { slug: string }) {
             </button>
           </div>
           {!selected && <p className="mt-2 text-xs text-muted-foreground">Choose an option to add to cart</p>}
+          {selected && !lens.ready && <p className="mt-2 text-xs text-muted-foreground">Finish your prescription details to add to cart</p>}
           {added && <p className="mt-2 text-xs text-muted-foreground" role="status">Added to your cart. <Link to="/cart" className="font-semibold text-tint hover:underline">View cart</Link></p>}
 
           <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
@@ -377,7 +382,7 @@ export function ProductPage({ slug }: { slug: string }) {
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <p className="min-w-0">
             <span className="block truncate text-xs text-muted-foreground">{product.name}</span>
-            <span className="block text-lg font-bold tracking-tight">{selected ? formatPrice(selected.price * quantity) : `from ${formatPrice(from.price)}`}</span>
+            <span className="block text-lg font-bold tracking-tight">{selected ? formatPrice(unit * quantity) : `from ${formatPrice(from.price)}`}</span>
           </p>
           {cartButton("")}
         </div>
