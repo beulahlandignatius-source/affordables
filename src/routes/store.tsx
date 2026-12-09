@@ -372,7 +372,7 @@ function Store() {
         ) : (
           <div className="mt-4 rounded-2xl border border-dashed border-border p-10 text-center">
             <p className="text-base font-semibold">No products found</p>
-            <p className="mt-1 text-sm text-muted-foreground">Try a different search.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Try a different search or fewer filters.</p>
             <button type="button" onClick={showAll} className={`mt-5 inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground ${focus}`}>Show all products</button>
           </div>
         )}
