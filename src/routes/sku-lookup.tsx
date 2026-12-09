@@ -118,7 +118,7 @@ function Found({ match }: { match: SkuMatch }) {
         <div className="aspect-square overflow-hidden rounded-3xl bg-muted">
           {image ? <img src={image.src} alt={product.name} width={image.width} height={image.height} decoding="async" className="size-full object-cover" /> : <span className="grid size-full place-items-center text-muted-foreground"><Glasses className="size-10" aria-hidden /></span>}
         </div>
-        {measures && <div className="mt-5"><FrameSize measures={measures} /></div>}
+        {measures && <FrameSize measures={measures} />}
       </div>
       <div className="min-w-0">
         <p className="inline-flex items-center gap-1.5 rounded-full bg-tint/15 px-3 py-1 text-xs font-semibold text-tint"><Check className="size-3.5" aria-hidden /> Code found</p>

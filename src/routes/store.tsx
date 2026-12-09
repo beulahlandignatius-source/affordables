@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, Search, ShieldCheck, MessageCircleHeart, Tag, Truck, X, Zap } from "lucide-react";
+import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, ScanSearch, Search, ShieldCheck, MessageCircleHeart, Tag, Truck, X, Zap } from "lucide-react";
 import { z } from "zod";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider } from "@/components/site/product-peek";
@@ -52,6 +52,7 @@ const SERVICES = [
   { icon: MessageCircleHeart, label: "Customer Reviews", to: "/reviews" },
   { icon: LifeBuoy, label: "Support & Help", to: "/help" },
   { icon: PackageSearch, label: "Track Order", to: "/order-tracking" },
+  { icon: ScanSearch, label: "Find by Code", to: "/sku-lookup" },
 ] as const;
 
 /** Time left until midnight, as a ticking clock for the deals panel. */
