@@ -72,15 +72,15 @@ function Promotions() {
               ))}
             </ol>
           </Reveal>
-          <div className="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-[1fr_1.1fr_1fr] md:grid-rows-[auto_auto] md:gap-4">
+          <div className="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-[1fr_1.5fr_1fr] md:grid-rows-[auto_auto] md:gap-4">
             <Reveal className={`${tile} group max-md:aspect-square md:row-span-2`}><img src={framesTrio.url} alt="Three acetate frames" width={722} height={740} loading="lazy" decoding="async" className={photo} /></Reveal>
             <Reveal delay={80} className="flex max-md:col-start-1 max-md:col-end-3 max-md:row-start-1">
               <div className="flex w-full flex-col justify-between rounded-[1.75rem] bg-primary p-6 text-primary-foreground">
                 <TicketPercent className="size-8" aria-hidden />
                 <div className="mt-8">
                   <p className="text-sm opacity-75">Your code</p>
-                  <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-dashed border-current/40 py-1.5 pl-5 pr-1.5">
-                    <code className="truncate text-lg font-semibold tracking-[0.2em]">{CODE}</code>
+                  <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-dashed border-current/40 py-1.5 pl-4 pr-1.5">
+                    <code className="truncate text-base font-semibold tracking-[0.14em]">{CODE}</code>
                     <button type="button" onClick={copy} aria-label={copied ? "Code copied" : "Copy code"} className="grid size-10 place-items-center rounded-full bg-primary-foreground text-primary transition-transform active:scale-90">{copied ? <Check key="done" className="anim-pop size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}</button>
                   </div>
                   <p role="status" className="mt-2 h-4 text-xs opacity-75">{copied ? "Copied. Paste it in your cart." : ""}</p>
