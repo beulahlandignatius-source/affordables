@@ -1,6 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ArrowUpRight, Mail, Menu, Phone, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Flame, Mail, Menu, PackageSearch, Phone, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
 import { useEffect, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, searchSite, type SearchEntry } from "@/lib/site-nav";
 
@@ -166,9 +166,16 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
   );
 }
 
-function SiteHeader({ top, pathname }: { top: number; pathname: string }) {
+const SEARCH_HINTS = ["blue light glasses", "sunglasses", "Aspen frames", "virtual try-on", "order tracking"];
+const headerAction = "group/action relative grid h-11 min-w-11 shrink-0 place-items-center rounded-full px-2 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring lg:h-12 lg:grid-flow-row lg:gap-0.5 lg:rounded-2xl lg:px-3 lg:hover:bg-muted";
+const headerActionIcon = "size-5 transition-transform duration-300 group-hover/action:-translate-y-0.5 motion-reduce:transition-none";
+const headerActionLabel = "hidden text-[11px] font-medium leading-none lg:block";
+const navLink = "relative inline-flex h-11 items-center px-3 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-tint after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none";
+
+function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; stuck: boolean }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hint, setHint] = useState(0);
 
   useEffect(() => {
     function onKey(event: globalThis.KeyboardEvent) {
@@ -181,28 +188,67 @@ function SiteHeader({ top, pathname }: { top: number; pathname: string }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setHint((value) => (value + 1) % SEARCH_HINTS.length), 3200);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <>
-      <header data-site-shell="" style={{ top }} className="site-shell pointer-events-none! fixed! inset-x-0! z-50! px-3! md:px-6!">
-        <div className="pointer-events-auto! mx-auto! grid! h-14! max-w-6xl! grid-cols-[minmax(0,1fr)_auto]! items-center! gap-2! rounded-full! border! border-border! bg-background/90! pl-5! pr-2! text-foreground! shadow-float! backdrop-blur-xl! lg:grid-cols-[auto_minmax(0,1fr)_auto]! lg:gap-6!">
-          <Link to="/" aria-label="AffordablesGH home" className="flex! min-w-0! items-center! text-primary!"><Logo className="h-7!" /></Link>
-          <nav aria-label="Main" className="hidden! items-center! justify-center! gap-0.5! lg:flex!">
-            {PRIMARY_NAV.map((item) => (
-              <Link key={item.to} to={item.to} aria-current={isActive(pathname, item.to) ? "page" : undefined}
-                className="rounded-full! px-3.5! py-2! text-sm! font-medium! text-foreground/70! transition-colors! hover:bg-muted! hover:text-foreground! aria-[current=page]:bg-primary! aria-[current=page]:text-primary-foreground!">
-                {item.label}
+      <header
+        data-site-shell=""
+        data-stuck={stuck ? "true" : undefined}
+        style={{ top }}
+        className="site-shell fixed inset-x-0 z-50 border-b border-border bg-background/85 text-foreground backdrop-blur-xl transition-shadow duration-300 data-[stuck=true]:shadow-float"
+      >
+        <div className="mx-auto grid h-14 w-full max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:gap-3 md:px-8 lg:h-16 lg:gap-8">
+          <Link to="/" aria-label="AffordablesGH home" className="flex min-w-0 items-center text-primary transition-opacity hover:opacity-80"><Logo className="h-7 lg:h-8" /></Link>
+
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search"
+            className="group/search grid h-10 min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-border bg-muted/70 pl-3.5 pr-1 text-left text-sm text-muted-foreground transition-colors hover:border-tint/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring lg:h-11 lg:max-w-2xl lg:justify-self-center lg:w-full"
+          >
+            <Search className="size-4 shrink-0" aria-hidden />
+            <span className="block h-5 min-w-0 overflow-hidden">
+              <span key={hint} className="anim-rise block truncate leading-5">Search {SEARCH_HINTS[hint]}</span>
+            </span>
+            <span className="flex items-center gap-1.5">
+              <kbd className="hidden rounded-md border border-border bg-background px-1.5 py-0.5 font-sans text-[11px] font-medium xl:block">Ctrl K</kbd>
+              <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover/search:scale-105 lg:size-9"><Search className="size-4" aria-hidden /></span>
+            </span>
+          </button>
+
+          <div className="flex items-center lg:gap-1">
+            <Link to="/order-tracking" aria-label="Track order" className={`${headerAction} hidden lg:grid`}>
+              <PackageSearch className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Track order</span>
+            </Link>
+            <Link to="/auth" aria-label="Account" className={`${headerAction} hidden sm:grid`}>
+              <User className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Account</span>
+            </Link>
+            <Link to="/cart" aria-label="Cart" className={headerAction}>
+              <ShoppingBag className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Cart</span>
+            </Link>
+            <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" className="ml-1 grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform active:scale-95 lg:hidden"><Menu className="size-[1.125rem]" aria-hidden /></button>
+          </div>
+        </div>
+
+        <div className="hidden border-t border-border lg:block">
+          <div className="mx-auto grid h-11 w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-6 px-8">
+            <nav aria-label="Main" className="-ml-3 flex items-center">
+              {PRIMARY_NAV.map((item) => (
+                <Link key={item.to} to={item.to} aria-current={isActive(pathname, item.to) ? "page" : undefined} className={navLink}>{item.label}</Link>
+              ))}
+            </nav>
+            <div className="flex items-center gap-5 text-sm">
+              <Link to="/promotions" className="inline-flex h-8 items-center gap-1.5 rounded-full bg-gold/15 px-3 font-semibold text-gold transition-colors hover:bg-gold/25">
+                <Flame className="anim-bob size-4" aria-hidden /> Promotions
               </Link>
-            ))}
-          </nav>
-          <div className="flex! items-center! gap-0.5!">
-            <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className="hidden! h-10! items-center! gap-2! rounded-full! bg-muted! pl-3.5! pr-2! text-sm! text-muted-foreground! transition-colors! hover:text-foreground! xl:flex!">
-              <Search className="size-4!" aria-hidden /> Search
-              <kbd className="rounded-md! border! border-border! bg-background! px-1.5! py-0.5! font-sans! text-[11px]! font-medium!">Ctrl K</kbd>
-            </button>
-            <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className={`${iconButton} xl:hidden!`}><Search className="size-[1.125rem]!" aria-hidden /></button>
-            <Link to="/auth" aria-label="Account" className={`${iconButton} hidden! sm:grid!`}><User className="size-[1.125rem]!" aria-hidden /></Link>
-            <Link to="/cart" aria-label="Cart" className={iconButton}><ShoppingBag className="size-[1.125rem]!" aria-hidden /></Link>
-            <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" className="grid! size-10! shrink-0! place-items-center! rounded-full! bg-primary! text-primary-foreground! lg:hidden!"><Menu className="size-[1.125rem]!" aria-hidden /></button>
+              <Link to="/reviews" className="text-foreground/70 transition-colors hover:text-foreground">Customer reviews</Link>
+              <Link to="/help" className="text-foreground/70 transition-colors hover:text-foreground">Support &amp; help</Link>
+            </div>
           </div>
         </div>
       </header>
@@ -260,14 +306,18 @@ function SiteFooter() {
   );
 }
 
-/** Shared announcement strip, floating menu and footer around every public page. */
+/** Shared announcement strip, full-width two-row menu and footer around every public page. */
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [announcementOpen, setAnnouncementOpen] = useState(true);
   const [scrolled, setScrolled] = useState(0);
+  const [stuck, setStuck] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(Math.min(window.scrollY, ANNOUNCEMENT_HEIGHT));
+    const onScroll = () => {
+      setScrolled(Math.min(window.scrollY, ANNOUNCEMENT_HEIGHT));
+      setStuck(window.scrollY > 8);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -275,11 +325,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
   if (isBarePath(pathname)) return <>{children}</>;
 
-  const top = 12 + (announcementOpen ? ANNOUNCEMENT_HEIGHT - scrolled : 0);
+  const top = announcementOpen ? ANNOUNCEMENT_HEIGHT - scrolled : 0;
   return (
     <>
       {announcementOpen && <AnnouncementBar onClose={() => setAnnouncementOpen(false)} />}
-      <SiteHeader top={top} pathname={pathname} />
+      <SiteHeader top={top} pathname={pathname} stuck={stuck} />
       {children}
       <SiteFooter />
     </>
