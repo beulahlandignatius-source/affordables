@@ -2,13 +2,13 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Glasses, Heart, MapPin, Package, PackageSearch, Truck } from "lucide-react";
 import { ItemThumb, StatusBadge, panel } from "@/components/site/account-kit";
-import { DARK_DOCUMENT, ghostButton, primaryButton } from "@/components/site/page-kit";
+import { DARK_DOCUMENT, pageHead, ghostButton, primaryButton } from "@/components/site/page-kit";
 import { formatWhen, isActiveOrder } from "@/lib/account";
 import { addressesQuery, ordersQuery, wishlistQuery } from "@/lib/account-data";
 import { formatPrice } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/account/")({
-  head: () => ({ meta: [{ title: "My Account — Affordables" }, { name: "description", content: "Your Affordables orders, saved frames and delivery addresses." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...pageHead("My Account — Affordables", "Your Affordables orders, saved frames and delivery addresses.").meta, { name: "robots", content: "noindex" }] }),
   staticData: DARK_DOCUMENT,
   component: Overview,
 });

@@ -4,14 +4,14 @@ import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-q
 import * as Dialog from "@radix-ui/react-dialog";
 import { MapPin, Pencil, Plus, Trash2, X } from "lucide-react";
 import { EmptyState, panel, problemBox } from "@/components/site/account-kit";
-import { DARK_DOCUMENT, field, ghostButton, label, primaryButton } from "@/components/site/page-kit";
+import { DARK_DOCUMENT, pageHead, field, ghostButton, label, primaryButton } from "@/components/site/page-kit";
 import { supabase } from "@/integrations/supabase/client";
 import { ADDRESS_LABELS, addressErrors, addressSchema, type AddressInput } from "@/lib/account";
 import { addressesQuery, type SavedAddress } from "@/lib/account-data";
 import { REGIONS, normaliseGps, normalisePhone } from "@/lib/checkout";
 
 export const Route = createFileRoute("/_authenticated/account/addresses")({
-  head: () => ({ meta: [{ title: "My Addresses — Affordables" }, { name: "description", content: "Delivery addresses saved to your Affordables account." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...pageHead("My Addresses — Affordables", "Delivery addresses saved to your Affordables account.").meta, { name: "robots", content: "noindex" }] }),
   staticData: DARK_DOCUMENT,
   component: Addresses,
 });

@@ -1,13 +1,13 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Heart, ImageOff, ShoppingCart, Trash2 } from "lucide-react";
 import { EmptyState, problemBox } from "@/components/site/account-kit";
-import { DARK_DOCUMENT, ghostButton, primaryButton } from "@/components/site/page-kit";
+import { DARK_DOCUMENT, pageHead, ghostButton, primaryButton } from "@/components/site/page-kit";
 import { useWishlist } from "@/hooks/use-wishlist";
 import { cart } from "@/lib/cart";
 import { PRODUCTS, discountPercent, formatPrice, startingPrice } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/account/wishlist")({
-  head: () => ({ meta: [{ title: "My Wishlist — Affordables" }, { name: "description", content: "Frames you saved to your Affordables account." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...pageHead("My Wishlist — Affordables", "Frames you saved to your Affordables account.").meta, { name: "robots", content: "noindex" }] }),
   staticData: DARK_DOCUMENT,
   component: Wishlist,
 });

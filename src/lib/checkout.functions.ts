@@ -13,7 +13,12 @@ export const placeOrder = createServerFn({ method: "POST" })
     // A signed-in shopper's order is linked to their account so it shows under "My orders".
     const { getRequestHeader } = await import("@tanstack/react-start/server");
     const bearer = getRequestHeader("authorization")?.replace(/^Bearer\s+/i, "");
-    const userId = bearer ? ((await supabaseAdmin.auth.getUser(bearer)).data.user?.id ?? null) : null;
+    let userId: string | null = null;
+    if (bearer) {
+      const { data: authData, error: authError } = await supabaseAdmin.auth.getUser(bearer);
+      if (authError || !authData.user) throw new Error("Your session expired. Please sign in again.");
+      userId = authData.user.id;
+    }
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const order = buildOrder(data, makeReference(crypto.getRandomValues(new Uint8Array(6))), new Date().toISOString());
       if (!order) return { order: null };
