@@ -215,7 +215,37 @@ export function productHead(slug: string) {
 }
 
 export type StoreItem = { key: string; product: Product; variant?: ProductVariant; price: number; was?: number };
-export type StoreQuery = { q: string; sort: string; group: string; list: string; filters: string[] };
+export type StoreQuery = { q: string; sort: string; group: string; list: string; filters: string[]; /** A `PRICE_BANDS` id; anything else means every price. */ price?: string };
+
+/** Price ranges offered in the shop's filter panel, in GH₵; `max` is not included in the range. */
+export const PRICE_BANDS: { id: string; label: string; min: number; max: number }[] = [
+  { id: "under-50", label: "Under GH₵50", min: 0, max: 50 },
+  { id: "50-150", label: "GH₵50 – GH₵150", min: 50, max: 150 },
+  { id: "over-150", label: "Over GH₵150", min: 150, max: Infinity },
+];
+
+export const SORT_CHOICES = [
+  { id: "default", label: "Recommended" },
+  { id: "price-asc", label: "Price: low to high" },
+  { id: "price-desc", label: "Price: high to low" },
+  { id: "name-asc", label: "Name: A to Z" },
+];
+
+/** Filter panel groups and the option labels each one reads (the source data spells colour both ways). */
+const FACETS: { label: string; keys: string[] }[] = [
+  { label: "Colour", keys: ["Colour", "Color"] },
+  { label: "Frame shape", keys: ["Frame Shape"] },
+  { label: "Gender", keys: ["Gender"] },
+  { label: "Material", keys: ["Material"] },
+];
+
+/** The filter panel's groups with the values the catalog actually has; groups with no value are left out. */
+export function shopFacets(): { label: string; values: string[] }[] {
+  return FACETS.map(({ label, keys }) => ({
+    label,
+    values: [...new Set(PRODUCTS.flatMap((product) => product.options.filter((option) => keys.includes(option.label)).flatMap((option) => option.values)))].sort(),
+  })).filter((facet) => facet.values.length > 0);
+}
 
 /** Products in the shop's "Hot Selling" row, in rank order (the source site's bestsellers). */
 export const HOT_SELLING = ["gavyn-sunnies-602600", "quavo-frames-824191", "test-product-in-stock", "test-product-discounted", "test-product-featured", "test-product-alpha"];
@@ -233,8 +263,9 @@ export function storeFilterGroups(): { label: string; values: string[] }[] {
 
 function itemValues(item: StoreItem, label: string): string[] {
   if (label === "Categories") return [item.product.category];
-  if (item.variant) return [item.variant.picks[label]].filter((value): value is string => value !== undefined);
-  return item.product.options.find((option) => option.label === label)?.values ?? [];
+  const keys = FACETS.find((facet) => facet.label === label)?.keys ?? [label];
+  if (item.variant) return keys.map((key) => item.variant?.picks[key]).filter((value): value is string => value !== undefined);
+  return item.product.options.filter((option) => keys.includes(option.label)).flatMap((option) => option.values);
 }
 
 /** The products (or single variants) the store lists for a search, group, filters and sort order. */
@@ -253,7 +284,9 @@ export function storeItems(query: StoreQuery): StoreItem[] {
     wanted.set(label, [...(wanted.get(label) ?? []), entry.slice(cut + 1)]);
   }
   const text = query.q.trim().toLowerCase();
+  const band = PRICE_BANDS.find((entry) => entry.id === query.price);
   const kept = all.filter((item) => {
+    if (band && (item.price < band.min || item.price >= band.max)) return false;
     if (query.group !== "all" && item.product.group !== query.group) return false;
     if (text && ![item.product.name, item.product.category, item.product.group, item.product.brand ?? "", item.variant?.sku ?? ""].some((field) => field.toLowerCase().includes(text))) return false;
     return [...wanted.entries()].every(([label, values]) => itemValues(item, label).some((value) => values.includes(value)));
@@ -264,4 +297,23 @@ export function storeItems(query: StoreQuery): StoreItem[] {
   else if (query.sort === "name-asc") kept.sort(byName);
   else if (query.sort === "name-desc") kept.sort((a, b) => byName(b, a));
   return kept;
+}
+
+/* ---------- Product code lookup ---------- */
+
+export type SkuMatch = { product: Product; variant: ProductVariant };
+
+/** A product code as compared: capitals and digits only, so spaces, dashes and letter case never matter. */
+export function normaliseSku(code: string): string {
+  return code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+/** The item with exactly this code plus its other colours and sizes; without one, items whose code contains what was typed (from 3 characters). */
+export function lookupSku(code: string): { exact?: SkuMatch; close: SkuMatch[] } {
+  const wanted = normaliseSku(code);
+  if (!wanted) return { close: [] };
+  const all: SkuMatch[] = PRODUCTS.flatMap((product) => product.variants.map((variant) => ({ product, variant })));
+  const exact = all.find((item) => normaliseSku(item.variant.sku) === wanted);
+  if (exact) return { exact, close: all.filter((item) => item.product === exact.product && item !== exact) };
+  return { close: wanted.length < 3 ? [] : all.filter((item) => normaliseSku(item.variant.sku).includes(wanted)).slice(0, 6) };
 }

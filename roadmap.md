@@ -30,5 +30,8 @@
 - [ ] Payments are not collected yet: mobile money, card and bank transfer orders are saved as unpaid with a "we will send a payment request / link / bank details" message. Needs a payment provider (e.g. Paystack) and the shop's bank details from the user.
 - [ ] Delivery fees are samples (Greater Accra 20, Ashanti 30, elsewhere 40), kept by the user's choice until real fees are given. Branch names (Osu, East Legon, Kumasi) come from the brief, without street addresses.
 - [ ] No staff page yet for seeing placed orders or moving their status; no order emails are sent.
-- [ ] Step 4: SKU lookup page and richer shop filters. Note: the user earlier had shop filters removed; confirm before adding.
+- [x] Step 4a: product code lookup page (`/sku-lookup`), linked from the shop shortcuts, footer and search.
+- [x] Step 4b: shop filter panel behind one Filter button (sort, price, colour, frame shape, gender, material) — the user chose this on 2026-12-09, replacing the earlier "no filters" decision.
+- [ ] Filter choices are thin (one shape, one gender, one material) because few products list those details. Waiting on the user: shape, gender and material for the other frames.
+- [ ] Branch stock on the code lookup: left out until the user answers (sample numbers or none).
 - [ ] Step 5: account area (orders, addresses, wishlist).

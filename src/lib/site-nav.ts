@@ -28,6 +28,7 @@ export const FOOTER_COLUMNS: { title: string; links: SiteLink[] }[] = [
       { label: "Virtual try-on", to: "/virtual-try-on" },
       { label: "Customer reviews", to: "/reviews" },
       { label: "Order tracking", to: "/order-tracking" },
+      { label: "Find by product code", to: "/sku-lookup" },
     ],
   },
   {
@@ -61,6 +62,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
   { group: "Pages", label: "Promotions", to: "/promotions", hint: "Offers and promo codes" },
   { group: "Pages", label: "Virtual try-on", to: "/virtual-try-on", hint: "See frames on your face" },
   { group: "Pages", label: "Order tracking", to: "/order-tracking", hint: "Follow a delivery" },
+  { group: "Pages", label: "Find by product code", to: "/sku-lookup", hint: "Look up a frame code" },
   { group: "Pages", label: "Customer reviews", to: "/reviews" },
   { group: "Pages", label: "Cart", to: "/cart" },
   { group: "Pages", label: "Sign in or register", to: "/auth", hint: "Account" },
