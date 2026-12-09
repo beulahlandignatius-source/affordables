@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { REGIONS, normaliseGps, normalisePhone } from "@/lib/checkout";
+import { lookupSku } from "@/lib/catalog";
 import { stageIndex, ORDER_STATUSES, type OrderStatus } from "@/lib/order-status";
 
 /** Rules for the customer account area: what a saved address needs, how orders are grouped, small display helpers. */
@@ -18,10 +19,13 @@ export function memberSince(iso: string): string {
   return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
+/** The order tabs: "Being prepared" covers preparing and packed. */
 export const ORDER_FILTERS = [
-  { id: "all", label: "All" },
-  { id: "active", label: "Active" },
-  { id: "completed", label: "Completed" },
+  { id: "all", label: "All", statuses: ORDER_STATUSES },
+  { id: "placed", label: "Placed", statuses: ["placed"] },
+  { id: "preparing", label: "Being prepared", statuses: ["preparing", "packed"] },
+  { id: "on_the_way", label: "On the way", statuses: ["on_the_way"] },
+  { id: "delivered", label: "Delivered", statuses: ["delivered"] },
 ] as const;
 export type OrderFilter = (typeof ORDER_FILTERS)[number]["id"];
 
@@ -30,7 +34,24 @@ export function isActiveOrder(status: OrderStatus): boolean {
   return stageIndex(status) < ORDER_STATUSES.length - 1;
 }
 export function orderMatches(status: OrderStatus, filter: OrderFilter): boolean {
-  return filter === "all" || (filter === "active") === isActiveOrder(status);
+  const statuses: readonly OrderStatus[] = ORDER_FILTERS.find((item) => item.id === filter)?.statuses ?? [];
+  return statuses.includes(status);
+}
+
+/**
+ * Where to send a customer after sign-in: only a page of this site, never the sign-in pages
+ * themselves and never another website.
+ */
+export function safeNext(value: unknown): string | undefined {
+  if (typeof value !== "string" || value.length > 300 || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return undefined;
+  const path = value.split(/[?#]/)[0] ?? "";
+  if (path === "/auth" || path.startsWith("/auth/") || path === "/reset-password") return undefined;
+  return value;
+}
+
+/** The first name to greet a customer with, from their profile name or sign-in details. */
+export function firstName(name: string | null | undefined): string {
+  return (name ?? "").trim().split(/\s+/)[0] ?? "";
 }
 
 export const ADDRESS_LABELS = ["Home", "Office", "Family"] as const;
@@ -80,6 +101,18 @@ export function readItems(value: unknown): OrderItem[] {
     const lens = row["lens"];
     return [typeof lens === "string" ? { ...item, lens } : item];
   });
+}
+
+/**
+ * Cart lines for buying an order again. Items the shop no longer lists and items with lenses
+ * (the prescription has to be chosen again on the product page) are counted as skipped.
+ */
+export function reorderLines(items: OrderItem[]): { lines: { slug: string; sku: string; quantity: number }[]; skipped: number } {
+  const lines = items.flatMap((item) => {
+    const match = item.sku && item.lens === undefined ? lookupSku(item.sku).exact : undefined;
+    return match ? [{ slug: match.product.slug, sku: match.variant.sku, quantity: item.quantity }] : [];
+  });
+  return { lines, skipped: items.length - lines.length };
 }
 
 /** Where an order is going, as short lines: the branch for pickup, or the delivery address. */
