@@ -33,13 +33,13 @@ function Chapter({ chapter, index }: { chapter: (typeof CHAPTERS)[number]; index
       <div aria-hidden className="absolute inset-0 bg-linear-to-t from-panel via-panel/55 to-panel/10 lg:bg-linear-to-r lg:from-panel lg:via-panel/80 lg:to-transparent" />
 
       {/* Middle layer: a second photo, moving faster than the portrait */}
-      <div aria-hidden className="story-mid absolute right-4 top-24 w-[30%] max-w-36 overflow-hidden rounded-3xl border border-panel-foreground/20 shadow-float sm:max-w-44 lg:left-[44%] lg:right-auto lg:top-[16%] lg:w-[15%] lg:max-w-none">
+      <div aria-hidden className="story-mid absolute right-4 top-24 w-[30%] max-w-36 overflow-hidden rounded-3xl border border-panel-foreground/20 shadow-float sm:max-w-44 lg:left-[50%] lg:right-auto lg:top-[14%] lg:w-[14%] lg:max-w-none">
         <img src={chapter.side} alt="" width={736} height={920} loading="lazy" decoding="async" style={{ objectPosition: chapter.sideAt }} className="aspect-[3/4] size-full object-cover" />
       </div>
 
       <div className="absolute inset-x-0 bottom-0 mx-auto grid w-full max-w-6xl gap-5 px-5 pb-10 md:px-8 lg:inset-y-0 lg:content-center lg:pb-0">
         <p className="story-fade text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Chapter 0{index + 1} / 0{CHAPTERS.length}</p>
-        <h3 className="text-[3.1rem] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-7xl lg:max-w-[52%] lg:text-[5.75rem]">
+        <h3 className="text-[3.1rem] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-7xl lg:max-w-[46%] lg:text-[4.5rem] xl:text-[5.5rem]">
           <span className="story-line-a block">{chapter.lines[0]}</span>
           <span className="story-line-b block text-tint">{chapter.lines[1]}</span>
         </h3>
