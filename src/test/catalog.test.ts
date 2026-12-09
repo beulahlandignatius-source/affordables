@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HOT_SELLING, PRODUCTS, STORE_GROUPS, choosePick, discountPercent, getProduct, matchingVariants, storeItems } from "@/lib/catalog";
+import { HOT_SELLING, PRODUCTS, STORE_GROUPS, choosePick, discountPercent, getProduct, lookupSku, matchingVariants, storeItems } from "@/lib/catalog";
 
 const base = { q: "", sort: "default", group: "all", list: "products", filters: [] as string[] };
 
@@ -52,5 +52,22 @@ describe("product options", () => {
     const variant = getProduct("test-product-discounted").variants[0];
     expect(variant).toMatchObject({ price: 39.99, was: 49.99 });
     expect(discountPercent(39.99, 49.99)).toBe(20);
+  });
+});
+
+describe("product code lookup", () => {
+  it("finds the exact colour and size whatever the spacing, dashes or letter case", () => {
+    const found = lookupSku(" asduoc 2105-03 ").exact;
+    expect(found?.product.slug).toBe("test-product-variants");
+    expect(found?.variant).toMatchObject({ price: 39.99, picks: { Color: "Leopard" } });
+  });
+
+  it("offers close matches for part of a code and nothing for an unknown one", () => {
+    const part = lookupSku("ASDUOC");
+    expect(part.exact).toBeUndefined();
+    expect(part.close.map((item) => item.variant.sku)).toEqual(["ASDUOC-2105-01", "ASDUOC-2105-02", "ASDUOC-2105-03"]);
+    expect(lookupSku("ZZZ-0000")).toEqual({ close: [] });
+    expect(lookupSku("AS")).toEqual({ close: [] });
+    expect(lookupSku("  ")).toEqual({ close: [] });
   });
 });
