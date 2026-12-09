@@ -51,7 +51,7 @@ export function ProductCard({ item, eager = false }: { item: StoreItem; eager?: 
           <p className="min-w-0">
             {!variant && <span className="mr-1 text-[11px] text-muted-foreground">from</span>}
             <span className="text-lg font-bold tracking-tight text-foreground">{formatPrice(price)}</span>
-            {was !== undefined && <span className="ml-1.5 text-xs text-muted-foreground line-through">{formatPrice(was)}</span>}
+            {was !== undefined && <span className="block text-xs text-muted-foreground line-through">{formatPrice(was)}</span>}
           </p>
           <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-foreground transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
             <ShoppingCart className="size-4" />
