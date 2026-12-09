@@ -25,7 +25,7 @@
 # Customer shopping experience (from the uploaded brief, 2026-12-09)
 - [x] Step 1: live cart — add from product pages and the product preview, slide-out cart, cart page, quantities, promo code, free-delivery progress (GH₵500), prescription badge.
 - [x] Step 2: lens options on product pages (frame only or four lens types, prescription typed in / slip photo / sent later, frame size drawing), carried into the cart.
-- [ ] Lens prices are samples (120 / 150 / 220 / 280). Waiting on the user for the real prices. The slip photo itself is only named in the cart; it gets sent with the order once checkout exists (Step 3).
+- [ ] Lens prices are samples (120 / 150 / 220 / 280). The user chose to keep the samples for now (2026-12-09) and swap in real prices later. The slip photo itself is only named in the cart; it gets sent with the order once checkout exists (Step 3).
 - [ ] Step 3: Ghana checkout (GhanaPost GPS / branch pickup, MoMo, card, bank transfer, pay on delivery), confirmation and invoice. Until then "Proceed to checkout" shows an "opening soon" note.
 - [ ] Step 4: SKU lookup page and richer shop filters. Note: the user earlier had shop filters removed; confirm before adding.
 - [ ] Step 5: account area (orders, addresses, wishlist).
