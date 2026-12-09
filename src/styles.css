@@ -560,7 +560,7 @@
     color-scheme: light;
   }
   /* Navy surfaces inside the light theme (footer, announcement strip) keep the bright accents. */
-  html[data-theme="light"] .site-shell[data-deep], html[data-theme="light"] .site-shell [data-deep] {
+  html[data-theme="light"] .site-shell[data-deep], html[data-theme="light"] .site-shell :is([data-deep], .bg-panel) {
     --gold: oklch(0.828 0.189 84.429);
     --aqua: oklch(0.84 0.1 215);
     --tint: oklch(0.82 0.09 240);

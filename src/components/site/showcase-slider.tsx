@@ -73,10 +73,10 @@ export function ShowcaseSlider({ products }: { products: Product[] }) {
                   <span className="mt-1.5 flex flex-wrap items-baseline gap-x-2 text-sm">
                     <span className="font-semibold">{formatPrice(price)}</span>
                     {was !== undefined && <span className="text-xs line-through opacity-75">{formatPrice(was)}</span>}
-                    {was !== undefined && <span className="rounded-md bg-brand-foreground px-1.5 py-0.5 text-[11px] font-bold text-background">-{discountPercent(price, was)}%</span>}
+                    {was !== undefined && <span className="rounded-md bg-brand-foreground px-1.5 py-0.5 text-[11px] font-bold text-panel">-{discountPercent(price, was)}%</span>}
                   </span>
                 </span>
-                <span className="absolute bottom-4 left-4 inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-foreground px-3.5 text-xs font-semibold text-background">
+                <span className="absolute bottom-4 left-4 inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-foreground px-3.5 text-xs font-semibold text-panel">
                   Shop now <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
                 </span>
                 {image && (

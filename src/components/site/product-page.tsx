@@ -17,7 +17,7 @@ const ghostButton = `inline-flex h-12 items-center justify-center gap-2 rounded-
 function Rating({ value, className = "text-xs" }: { value: number; className?: string }) {
   return (
     <span role="img" aria-label={`Rated ${value.toFixed(1)} out of 5`} className={`inline-flex items-baseline gap-1 rounded-full bg-gold/15 px-2.5 py-0.5 font-bold tabular-nums text-gold ${className}`}>
-      {value.toFixed(1)}<span className="font-medium text-gold/70">/ 5</span>
+      {value.toFixed(1)}<span className="font-medium text-gold/90">/ 5</span>
     </span>
   );
 }
