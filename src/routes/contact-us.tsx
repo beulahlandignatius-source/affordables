@@ -8,7 +8,7 @@ import capturedCSS from "../styles/pages/contact-us.css?raw";
 
 export const Route = createFileRoute("/contact-us")({
   head: () => ({ meta: [{ title: "Contact Us — Affordables" }, { name: "description", content: "Contact AffordablesGH by email, phone or message for help with orders, products and services." }, { property: "og:title", content: "Contact Us — Affordables" }, { property: "og:description", content: "Contact AffordablesGH by email, phone or message for help with orders, products and services." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
-  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

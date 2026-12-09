@@ -1,0 +1,115 @@
+import type { LinkProps } from "@tanstack/react-router";
+
+export type SiteLink = { label: string; to: NonNullable<LinkProps["to"]> };
+
+export const PRIMARY_NAV: SiteLink[] = [
+  { label: "Home", to: "/" },
+  { label: "Shop", to: "/store" },
+  { label: "Try-on", to: "/virtual-try-on" },
+  { label: "Resources", to: "/resources" },
+  { label: "FAQ", to: "/frequently-asked-questions" },
+  { label: "About", to: "/about-us" },
+  { label: "Contact", to: "/contact-us" },
+];
+
+export const SECONDARY_NAV: SiteLink[] = [
+  { label: "Promotions", to: "/promotions" },
+  { label: "Order tracking", to: "/order-tracking" },
+  { label: "Customer reviews", to: "/reviews" },
+  { label: "Support & help", to: "/help" },
+];
+
+export const FOOTER_COLUMNS: { title: string; links: SiteLink[] }[] = [
+  {
+    title: "Shop",
+    links: [
+      { label: "All eyewear", to: "/store" },
+      { label: "Promotions", to: "/promotions" },
+      { label: "Virtual try-on", to: "/virtual-try-on" },
+      { label: "Customer reviews", to: "/reviews" },
+      { label: "Order tracking", to: "/order-tracking" },
+    ],
+  },
+  {
+    title: "Help",
+    links: [
+      { label: "Support & help", to: "/help" },
+      { label: "FAQ", to: "/frequently-asked-questions" },
+      { label: "Guides", to: "/guides" },
+      { label: "Using your account", to: "/guides/using-your-account" },
+      { label: "Resources", to: "/resources" },
+      { label: "Contact", to: "/contact-us" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About us", to: "/about-us" },
+      { label: "Returns policy", to: "/returns-policy" },
+      { label: "Warranty information", to: "/warranty" },
+      { label: "Terms of service", to: "/terms" },
+      { label: "Privacy policy", to: "/privacy-policy" },
+      { label: "Cookie settings", to: "/cookie-settings" },
+    ],
+  },
+];
+
+export type SearchEntry = SiteLink & { group: "Pages" | "Products" | "Guides & articles"; hint?: string };
+
+export const SEARCH_ENTRIES: SearchEntry[] = [
+  { group: "Pages", label: "Shop all eyewear", to: "/store", hint: "Frames, sunglasses, lenses" },
+  { group: "Pages", label: "Promotions", to: "/promotions", hint: "Offers and promo codes" },
+  { group: "Pages", label: "Virtual try-on", to: "/virtual-try-on", hint: "See frames on your face" },
+  { group: "Pages", label: "Order tracking", to: "/order-tracking", hint: "Follow a delivery" },
+  { group: "Pages", label: "Customer reviews", to: "/reviews" },
+  { group: "Pages", label: "Cart", to: "/cart" },
+  { group: "Pages", label: "Sign in or register", to: "/auth", hint: "Account" },
+  { group: "Pages", label: "About us", to: "/about-us" },
+  { group: "Pages", label: "Contact", to: "/contact-us" },
+  { group: "Pages", label: "FAQ", to: "/frequently-asked-questions" },
+  { group: "Pages", label: "Support & help", to: "/help" },
+  { group: "Pages", label: "Returns policy", to: "/returns-policy" },
+  { group: "Pages", label: "Warranty information", to: "/warranty" },
+  { group: "Pages", label: "Terms of service", to: "/terms" },
+  { group: "Pages", label: "Privacy policy", to: "/privacy-policy" },
+  { group: "Pages", label: "Cookie settings", to: "/cookie-settings" },
+  { group: "Products", label: "Gavyn Sunnies", to: "/products/gavyn-sunnies-602600", hint: "Sunglasses" },
+  { group: "Products", label: "Quavo Frames", to: "/products/quavo-frames-824191", hint: "Frames" },
+  { group: "Products", label: "Test Product Featured", to: "/products/test-product-featured" },
+  { group: "Products", label: "Test Product Discounted", to: "/products/test-product-discounted" },
+  { group: "Products", label: "Test Product In Stock", to: "/products/test-product-in-stock" },
+  { group: "Products", label: "Test Product Low Stock", to: "/products/test-product-low-stock" },
+  { group: "Products", label: "Test Product Variants", to: "/products/test-product-variants" },
+  { group: "Products", label: "Test Product Alpha", to: "/products/test-product-alpha" },
+  { group: "Products", label: "Test Product Beta", to: "/products/test-product-beta" },
+  { group: "Products", label: "Test Product Long Text", to: "/products/test-product-long-text" },
+  { group: "Products", label: "Test Product No Image", to: "/products/test-product-no-image" },
+  { group: "Guides & articles", label: "Resources", to: "/resources", hint: "Eyewear advice" },
+  { group: "Guides & articles", label: "Guides", to: "/guides", hint: "Step-by-step help" },
+  { group: "Guides & articles", label: "Using your account", to: "/guides/using-your-account" },
+  { group: "Guides & articles", label: "Set up your shop e-mail", to: "/guides/mail-setup-on-your-device" },
+  { group: "Guides & articles", label: "Test Article Caretips", to: "/resources/test-article-caretips" },
+  { group: "Guides & articles", label: "Test Article Eyehealth", to: "/resources/test-article-eyehealth" },
+  { group: "Guides & articles", label: "Test Article Faceshape", to: "/resources/test-article-faceshape" },
+  { group: "Guides & articles", label: "Test Article Fitguide", to: "/resources/test-article-fitguide" },
+  { group: "Guides & articles", label: "Test Article Framematerial", to: "/resources/test-article-framematerial" },
+  { group: "Guides & articles", label: "Test Article Framesize", to: "/resources/test-article-framesize" },
+  { group: "Guides & articles", label: "Test Article Lensguide", to: "/resources/test-article-lensguide" },
+  { group: "Guides & articles", label: "Laravel Search Test Article", to: "/resources/test-article-search-laravel" },
+];
+
+export function searchSite(query: string): SearchEntry[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return SEARCH_ENTRIES.filter((e) => e.group === "Pages").slice(0, 6);
+  return SEARCH_ENTRIES.filter((e) => `${e.label} ${e.hint ?? ""} ${e.group}`.toLowerCase().includes(q)).slice(0, 12);
+}
+
+/** Pages with their own full-screen layout: the shared menu and footer stay out. */
+export function isBarePath(pathname: string): boolean {
+  return pathname === "/auth" || pathname.startsWith("/auth/");
+}
+
+/** Imported pages whose content starts at the very top and would sit under the floating menu. */
+export function needsMenuOffset(pathname: string): boolean {
+  return pathname === "/reviews";
+}

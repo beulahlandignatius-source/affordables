@@ -9,7 +9,7 @@ import capturedCSS from "../styles/pages/returns-policy.css?raw";
 
 export const Route = createFileRoute("/returns-policy")({
   head: () => ({ meta: [{"title": "Shipping & Returns — Affordables"}, {"name": "description", "content": "Have questions about our shipping and returns? feel free to reach out to our dedicated support team."}, {"property": "og:title", "content": "Shipping & Returns — Affordables"}, {"property": "og:description", "content": "Have questions about our shipping and returns? feel free to reach out to our dedicated support team."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

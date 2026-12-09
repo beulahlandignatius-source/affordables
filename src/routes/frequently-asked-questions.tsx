@@ -8,7 +8,7 @@ import capturedCSS from "../styles/pages/frequently-asked-questions.css?raw";
 
 export const Route = createFileRoute("/frequently-asked-questions")({
   head: () => ({ meta: [{ title: "Frequently Asked Questions — Affordables" }, { name: "description", content: "Answers to frequently asked questions about AffordablesGH prescriptions, lenses, frames, ordering and care." }, { property: "og:title", content: "Frequently Asked Questions — Affordables" }, { property: "og:description", content: "Answers to frequently asked questions about AffordablesGH prescriptions, lenses, frames, ordering and care." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
-  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

@@ -9,7 +9,7 @@ import capturedCSS from "../styles/pages/resources.test-article-framesize.css?ra
 
 export const Route = createFileRoute("/resources_/test-article-framesize")({
   head: () => ({ meta: [{"title": "Test Article Framesize — AffordablesGH"}, {"name": "description", "content": "This is seeded test content."}, {"property": "og:title", "content": "Test Article Framesize — AffordablesGH"}, {"property": "og:description", "content": "This is seeded test content."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

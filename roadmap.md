@@ -4,3 +4,9 @@
 - [x] Check final targeted pages on desktop and phone and record remaining limitations.
 - [ ] Restore source-dependent account, order, payment, review and camera flows. Blocker: importing public pages does not transfer source services or private records; no connection details supplied.
 - [ ] Establish full interaction and visual parity. Remaining gaps and unverified controls are listed in `.site-import/observations/latest/remaining.md`.
+
+# Premium redesign (prototype)
+- [x] Phase 1: shared floating menu with search, announcement strip, footer, light look on every page.
+- [ ] Phase 2: homepage.
+- [ ] Phase 3: store and product pages.
+- [ ] Phase 4: supporting pages (About, Contact, FAQ, Reviews, policies).
