@@ -38,7 +38,8 @@ function Journey({ reference, run }: { reference: string | undefined; run: numbe
       return;
     }
     setStep(0);
-    const timers = Array.from({ length: SAMPLE_STAGE }, (_, index) => window.setTimeout(() => setStep(index + 1), STEP_MS * (index + 1)));
+    // The first move waits a little longer so the card has scrolled into view on phones.
+    const timers = Array.from({ length: SAMPLE_STAGE }, (_, index) => window.setTimeout(() => setStep(index + 1), 400 + STEP_MS * (index + 1)));
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [run]);
 
@@ -120,6 +121,7 @@ function OrderTracking() {
     const value = new FormData(event.currentTarget).get("reference");
     setReference(typeof value === "string" ? value.trim().toUpperCase() : undefined);
     setRun((count) => count + 1);
+    document.getElementById("journey")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
   return (
     <Page>
@@ -135,7 +137,7 @@ function OrderTracking() {
             <div><button type="submit" className={primaryButton}><PackageSearch className="size-4" aria-hidden /> Track Order</button></div>
           </form>
         </section>
-        <div style={{ "--i": 3 } as CSSProperties} className="anim-rise min-w-0">
+        <div id="journey" style={{ "--i": 3 } as CSSProperties} className="anim-rise min-w-0 scroll-mt-20 lg:scroll-mt-32">
           <Journey reference={reference} run={run} />
         </div>
       </div>
