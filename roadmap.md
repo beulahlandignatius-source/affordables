@@ -8,5 +8,5 @@
 # Premium redesign (prototype)
 - [x] Phase 1: shared floating menu with search, announcement strip, footer, light look on every page.
 - [x] Phase 2: homepage.
-- [ ] Phase 3: store and product pages.
+- [x] Phase 3: store and product pages.
 - [ ] Phase 4: supporting pages (About, Contact, FAQ, Reviews, policies).
