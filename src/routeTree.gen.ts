@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as CookieSettingsRouteImport } from './routes/cookie-settings'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -32,6 +33,7 @@ import { Route as VirtualTryOnRouteImport } from './routes/virtual-try-on'
 import { Route as WarrantyRouteImport } from './routes/warranty'
 import { Route as GuidesMailSetupOnYourDeviceRouteImport } from './routes/guides_.mail-setup-on-your-device'
 import { Route as GuidesUsingYourAccountRouteImport } from './routes/guides_.using-your-account'
+import { Route as OrderConfirmedReferenceRouteImport } from './routes/order-confirmed.$reference'
 import { Route as ProductsGavynSunnies602600RouteImport } from './routes/products_.gavyn-sunnies-602600'
 import { Route as ProductsQuavoFrames824191RouteImport } from './routes/products_.quavo-frames-824191'
 import { Route as ProductsTestProductAlphaRouteImport } from './routes/products_.test-product-alpha'
@@ -71,6 +73,11 @@ const AuthRoute = AuthRouteImport.update({
 const CartRoute = CartRouteImport.update({
   id: '/cart',
   path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactUsRoute = ContactUsRouteImport.update({
@@ -168,6 +175,11 @@ const GuidesMailSetupOnYourDeviceRoute =
 const GuidesUsingYourAccountRoute = GuidesUsingYourAccountRouteImport.update({
   id: '/guides_/using-your-account',
   path: '/guides/using-your-account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderConfirmedReferenceRoute = OrderConfirmedReferenceRouteImport.update({
+  id: '/order-confirmed/$reference',
+  path: '/order-confirmed/$reference',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsGavynSunnies602600Route =
@@ -295,6 +307,7 @@ export interface FileRoutesByFullPath {
   '/about-us': typeof AboutUsRoute
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/contact-us': typeof ContactUsRoute
   '/cookie-settings': typeof CookieSettingsRoute
   '/faq': typeof FaqRoute
@@ -314,6 +327,7 @@ export interface FileRoutesByFullPath {
   '/warranty': typeof WarrantyRoute
   '/guides/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
   '/guides/using-your-account': typeof GuidesUsingYourAccountRoute
+  '/order-confirmed/$reference': typeof OrderConfirmedReferenceRoute
   '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
   '/products/test-product-alpha': typeof ProductsTestProductAlphaRoute
@@ -340,6 +354,7 @@ export interface FileRoutesByTo {
   '/about-us': typeof AboutUsRoute
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/contact-us': typeof ContactUsRoute
   '/cookie-settings': typeof CookieSettingsRoute
   '/faq': typeof FaqRoute
@@ -359,6 +374,7 @@ export interface FileRoutesByTo {
   '/warranty': typeof WarrantyRoute
   '/guides/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
   '/guides/using-your-account': typeof GuidesUsingYourAccountRoute
+  '/order-confirmed/$reference': typeof OrderConfirmedReferenceRoute
   '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
   '/products/test-product-alpha': typeof ProductsTestProductAlphaRoute
@@ -386,6 +402,7 @@ export interface FileRoutesById {
   '/about-us': typeof AboutUsRoute
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/contact-us': typeof ContactUsRoute
   '/cookie-settings': typeof CookieSettingsRoute
   '/faq': typeof FaqRoute
@@ -405,6 +422,7 @@ export interface FileRoutesById {
   '/warranty': typeof WarrantyRoute
   '/guides_/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
   '/guides_/using-your-account': typeof GuidesUsingYourAccountRoute
+  '/order-confirmed/$reference': typeof OrderConfirmedReferenceRoute
   '/products_/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
   '/products_/quavo-frames-824191': typeof ProductsQuavoFrames824191Route
   '/products_/test-product-alpha': typeof ProductsTestProductAlphaRoute
@@ -433,6 +451,7 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/auth'
     | '/cart'
+    | '/checkout'
     | '/contact-us'
     | '/cookie-settings'
     | '/faq'
@@ -452,6 +471,7 @@ export interface FileRouteTypes {
     | '/warranty'
     | '/guides/mail-setup-on-your-device'
     | '/guides/using-your-account'
+    | '/order-confirmed/$reference'
     | '/products/gavyn-sunnies-602600'
     | '/products/quavo-frames-824191'
     | '/products/test-product-alpha'
@@ -478,6 +498,7 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/auth'
     | '/cart'
+    | '/checkout'
     | '/contact-us'
     | '/cookie-settings'
     | '/faq'
@@ -497,6 +518,7 @@ export interface FileRouteTypes {
     | '/warranty'
     | '/guides/mail-setup-on-your-device'
     | '/guides/using-your-account'
+    | '/order-confirmed/$reference'
     | '/products/gavyn-sunnies-602600'
     | '/products/quavo-frames-824191'
     | '/products/test-product-alpha'
@@ -523,6 +545,7 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/auth'
     | '/cart'
+    | '/checkout'
     | '/contact-us'
     | '/cookie-settings'
     | '/faq'
@@ -542,6 +565,7 @@ export interface FileRouteTypes {
     | '/warranty'
     | '/guides_/mail-setup-on-your-device'
     | '/guides_/using-your-account'
+    | '/order-confirmed/$reference'
     | '/products_/gavyn-sunnies-602600'
     | '/products_/quavo-frames-824191'
     | '/products_/test-product-alpha'
@@ -569,6 +593,7 @@ export interface RootRouteChildren {
   AboutUsRoute: typeof AboutUsRoute
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
+  CheckoutRoute: typeof CheckoutRoute
   ContactUsRoute: typeof ContactUsRoute
   CookieSettingsRoute: typeof CookieSettingsRoute
   FaqRoute: typeof FaqRoute
@@ -588,6 +613,7 @@ export interface RootRouteChildren {
   WarrantyRoute: typeof WarrantyRoute
   GuidesMailSetupOnYourDeviceRoute: typeof GuidesMailSetupOnYourDeviceRoute
   GuidesUsingYourAccountRoute: typeof GuidesUsingYourAccountRoute
+  OrderConfirmedReferenceRoute: typeof OrderConfirmedReferenceRoute
   ProductsGavynSunnies602600Route: typeof ProductsGavynSunnies602600Route
   ProductsQuavoFrames824191Route: typeof ProductsQuavoFrames824191Route
   ProductsTestProductAlphaRoute: typeof ProductsTestProductAlphaRoute
@@ -638,6 +664,13 @@ declare module '@tanstack/react-router' {
       path: '/cart'
       fullPath: '/cart'
       preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact-us': {
@@ -771,6 +804,13 @@ declare module '@tanstack/react-router' {
       path: '/guides/using-your-account'
       fullPath: '/guides/using-your-account'
       preLoaderRoute: typeof GuidesUsingYourAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-confirmed/$reference': {
+      id: '/order-confirmed/$reference'
+      path: '/order-confirmed/$reference'
+      fullPath: '/order-confirmed/$reference'
+      preLoaderRoute: typeof OrderConfirmedReferenceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products_/gavyn-sunnies-602600': {
@@ -921,6 +961,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutUsRoute: AboutUsRoute,
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,
+  CheckoutRoute: CheckoutRoute,
   ContactUsRoute: ContactUsRoute,
   CookieSettingsRoute: CookieSettingsRoute,
   FaqRoute: FaqRoute,
@@ -940,6 +981,7 @@ const rootRouteChildren: RootRouteChildren = {
   WarrantyRoute: WarrantyRoute,
   GuidesMailSetupOnYourDeviceRoute: GuidesMailSetupOnYourDeviceRoute,
   GuidesUsingYourAccountRoute: GuidesUsingYourAccountRoute,
+  OrderConfirmedReferenceRoute: OrderConfirmedReferenceRoute,
   ProductsGavynSunnies602600Route: ProductsGavynSunnies602600Route,
   ProductsQuavoFrames824191Route: ProductsQuavoFrames824191Route,
   ProductsTestProductAlphaRoute: ProductsTestProductAlphaRoute,

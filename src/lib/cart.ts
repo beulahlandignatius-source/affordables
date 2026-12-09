@@ -195,6 +195,8 @@ export const cart = {
   },
   removePromo: () => update((state) => ({ lines: state.lines })),
   setOpen: (open: boolean) => update((state) => state, open),
+  /** Empties the cart, e.g. after an order is placed. */
+  clear: () => update(() => EMPTY_CART, false),
 };
 
 /** Live cart for components; empty on the server and until the saved cart is read. */

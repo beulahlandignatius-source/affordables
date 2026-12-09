@@ -26,6 +26,9 @@
 - [x] Step 1: live cart — add from product pages and the product preview, slide-out cart, cart page, quantities, promo code, free-delivery progress (GH₵500), prescription badge.
 - [x] Step 2: lens options on product pages (frame only or four lens types, prescription typed in / slip photo / sent later, frame size drawing), carried into the cart.
 - [ ] Lens prices are samples (120 / 150 / 220 / 280). The user chose to keep the samples for now (2026-12-09) and swap in real prices later. The slip photo itself is only named in the cart; it gets sent with the order once checkout exists (Step 3).
-- [ ] Step 3: Ghana checkout (GhanaPost GPS / branch pickup, MoMo, card, bank transfer, pay on delivery), confirmation and invoice. Until then "Proceed to checkout" shows an "opening soon" note.
+- [x] Step 3: checkout (your details, delivery with GhanaPost GPS or branch pickup, payment choice), saved orders that can be tracked, confirmation page and printable invoice.
+- [ ] Payments are not collected yet: mobile money, card and bank transfer orders are saved as unpaid with a "we will send a payment request / link / bank details" message. Needs a payment provider (e.g. Paystack) and the shop's bank details from the user.
+- [ ] Delivery fees are samples (Greater Accra 20, Ashanti 30, elsewhere 40), kept by the user's choice until real fees are given. Branch names (Osu, East Legon, Kumasi) come from the brief, without street addresses.
+- [ ] No staff page yet for seeing placed orders or moving their status; no order emails are sent.
 - [ ] Step 4: SKU lookup page and richer shop filters. Note: the user earlier had shop filters removed; confirm before adding.
 - [ ] Step 5: account area (orders, addresses, wishlist).

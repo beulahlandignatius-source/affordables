@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link, createFileRoute, useHydrated } from "@tanstack/react-router";
 import { ArrowRight, Lock, RotateCcw, ShieldCheck, ShoppingBag } from "lucide-react";
 import { CartDelivery, CartLines, CartPromo, CartTotals } from "@/components/site/cart";
@@ -14,7 +13,6 @@ export const Route = createFileRoute("/cart")({
 function Cart() {
   const hydrated = useHydrated();
   const { items, count } = useCart();
-  const [asked, setAsked] = useState(false);
 
   // The cart is saved on the shopper's device, so nothing is known until the page is live in the browser.
   if (!hydrated) return <Page><section className={`${container} min-h-[60dvh]`} aria-busy="true" /></Page>;
@@ -51,8 +49,7 @@ function Cart() {
             <h2 className="text-lg font-semibold tracking-tight text-foreground">Order summary</h2>
             <CartPromo />
             <CartTotals />
-            <button type="button" onClick={() => setAsked(true)} className={`${primaryButton} w-full`}><Lock className="size-4" aria-hidden /> Proceed to checkout</button>
-            {asked && <p role="status" className="rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-foreground">Checkout is opening soon. Your cart is saved on this device, so it will be waiting when you come back.</p>}
+            <Link to="/checkout" className={`${primaryButton} w-full`}><Lock className="size-4" aria-hidden /> Proceed to checkout</Link>
             <ul className="grid gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
               <li className="flex items-center gap-2"><ShieldCheck className="size-4 shrink-0 text-tint" aria-hidden /> Prescription lenses are checked on WhatsApp before you pay</li>
               <li className="flex items-center gap-2"><RotateCcw className="size-4 shrink-0 text-tint" aria-hidden /> 30-day money-back guarantee</li>
