@@ -20,6 +20,7 @@ import tryOnFace from "@/assets/home/tryon-model.webp.asset.json";
 import { CampaignFilm } from "@/components/site/campaign-film";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider, usePeek } from "@/components/site/product-peek";
+import { Story } from "@/components/site/story";
 import { Reveal, useMidnightCountdown } from "@/components/site/motion";
 import { BESTSELLERS, PRODUCTS, startingPrice, storeItems } from "@/lib/catalog";
 import { GUIDES } from "@/lib/site-content";
@@ -428,6 +429,7 @@ function Index() {
       <div className="mt-2 md:mt-8"><PerkStrip items={PERKS} label="Why shop with us" /></div>
       <Collections />
       <NewArrivals />
+      <Story />
       <Featured />
       <Campaign />
       <TryOn />

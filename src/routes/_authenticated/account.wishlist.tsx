@@ -3,7 +3,7 @@ import { Heart, ImageOff, ShoppingCart, Trash2 } from "lucide-react";
 import { EmptyState, problemBox } from "@/components/site/account-kit";
 import { DARK_DOCUMENT, pageHead, ghostButton, primaryButton } from "@/components/site/page-kit";
 import { useWishlist } from "@/hooks/use-wishlist";
-import { cart } from "@/lib/cart";
+import { addToCart } from "@/lib/fly";
 import { PRODUCTS, discountPercent, formatPrice, startingPrice } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/account/wishlist")({

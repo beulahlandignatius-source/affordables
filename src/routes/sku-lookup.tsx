@@ -6,7 +6,7 @@ import { Accent, Kicker, Pin, SectionIntro, displayTitle } from "@/components/si
 import { Reveal } from "@/components/site/motion";
 import framesTrio from "@/assets/brand/frames-trio.webp.asset.json";
 import { Crumbs, DARK_DOCUMENT, Page, card, container, eyebrow, ghostButton, pageHead, primaryButton, sectionTitle } from "@/components/site/page-kit";
-import { cart } from "@/lib/cart";
+import { addToCart } from "@/lib/fly";
 import { COLOUR_LABELS, discountPercent, formatPrice, lookupSku, type SkuMatch } from "@/lib/catalog";
 import { BRANCHES } from "@/lib/checkout";
 import { frameMeasures } from "@/lib/lenses";
