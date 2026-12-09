@@ -102,9 +102,9 @@ export function CampaignFilm() {
             className="absolute inset-0 size-full object-cover"
           />
         </div>
-        <Link key={worn.slug} to={worn.to} className={`anim-swap glass-chip absolute right-3 top-3 z-10 grid max-w-[15rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl py-2 pl-3.5 pr-2 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none lg:bottom-28 lg:right-8 lg:top-auto ${focus}`}>
+        <Link key={worn.slug} to={worn.to} className={`anim-swap glass-chip absolute right-3 top-3 z-10 grid max-w-[12.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl py-1.5 pl-3 pr-1.5 lg:max-w-[15rem] lg:gap-3 lg:py-2 lg:pl-3.5 lg:pr-2 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none lg:bottom-28 lg:right-8 lg:top-auto ${focus}`}>
           <span className="min-w-0">
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground/65">In the film</span>
+            <span className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground/65 lg:block">In the film</span>
             <span className="block truncate text-sm font-semibold">{worn.name}</span>
             <span className="block text-xs text-foreground/80">{formatPrice(startingPrice(worn).price)}</span>
           </span>

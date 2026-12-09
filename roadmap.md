@@ -50,3 +50,8 @@
 - [x] Account overview, order progress/details, saved addresses, wishlist, profile, preferences and sign-out.
 - [x] Signed-in checkout links orders to the verified customer and offers saved-address selection.
 - [ ] Full uploaded account brief: standalone order detail/invoice pages with VAT/QR, avatar uploads, live message delivery and full personal-data purge are not implemented; VAT/retention rules and messaging provider details are not supplied.
+
+# Home page campaign (2026-12-09)
+- [x] Home page only: three-scene campaign film at the top (frame parts assemble, the case, a woman and a man wearing the frames) with scene and pause buttons; Shop by collection, Featured eyewear, campaign portraits, Everyday eyewear; best sellers, offers and promises kept.
+- [ ] The film and all campaign photos are AI-made stand-ins (the film uses the Aspen Signature and Gavyn Sunnies product photos as reference). Waiting on the user: real campaign footage and photos, if they have them.
+- [ ] "Women's Eyewear", "Men's Eyewear" and "Accessories" open the whole shop: products are not labelled for women or men and there are no accessory products yet. Waiting on the user: which frames are women's / men's, and any accessories to sell.
