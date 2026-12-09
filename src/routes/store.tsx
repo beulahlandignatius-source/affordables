@@ -1,22 +1,24 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, ScanSearch, Search, ShieldCheck, MessageCircleHeart, Tag, Truck, X, Zap } from "lucide-react";
+import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, ScanSearch, Search, ShieldCheck, SlidersHorizontal, MessageCircleHeart, Tag, Truck, X, Zap } from "lucide-react";
 import { z } from "zod";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider } from "@/components/site/product-peek";
 import { ShowcaseSlider } from "@/components/site/showcase-slider";
-import { HOT_SELLING, PRODUCTS, STORE_GROUPS, discountPercent, formatPrice, getProduct, startingPrice, storeItems } from "@/lib/catalog";
+import { HOT_SELLING, PRICE_BANDS, PRODUCTS, SORT_CHOICES, STORE_GROUPS, discountPercent, formatPrice, getProduct, shopFacets, startingPrice, storeItems } from "@/lib/catalog";
 
 const TITLE = "Shop Eyewear — Affordables";
 const DESCRIPTION = "Shop frames, lenses and eyewear accessories from AffordablesGH.";
 
-const DEFAULTS = { q: "", sort: "default", group: "all", list: "products", f: [] as string[] };
+const DEFAULTS = { q: "", sort: "default", group: "all", list: "products", price: "all", f: [] as string[] };
 
 const storeSearch = z.object({
   q: z.string().default(DEFAULTS.q).catch(DEFAULTS.q),
   sort: z.string().default(DEFAULTS.sort).catch(DEFAULTS.sort),
   group: z.string().default(DEFAULTS.group).catch(DEFAULTS.group),
   list: z.string().default(DEFAULTS.list).catch(DEFAULTS.list),
+  price: z.string().default(DEFAULTS.price).catch(DEFAULTS.price),
   f: z.string().array().default(DEFAULTS.f).catch(DEFAULTS.f),
 });
 
@@ -96,7 +98,7 @@ function Store() {
   const showAll = () => update(DEFAULTS);
   const showProducts = () => document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
-  const items = storeItems({ q: search.q, sort: search.sort, group: search.group, list: search.list, filters: search.f });
+  const items = storeItems({ q: search.q, sort: search.sort, group: search.group, list: search.list, filters: search.f, price: search.price });
   const featured = getProduct("test-product-featured");
   const featuredImage = featured.images[0];
   const hot = HOT_SELLING.map((slug) => getProduct(slug));
@@ -111,7 +113,11 @@ function Store() {
       from: Math.min(...members.map((product) => startingPrice(product).price)),
     };
   });
-  const active = search.f.length + (search.q ? 1 : 0) + (search.group !== "all" ? 1 : 0) + (search.sort !== "default" ? 1 : 0) + (search.list !== "products" ? 1 : 0);
+  const [panel, setPanel] = useState(false);
+  const facets = shopFacets();
+  const narrowed = search.f.length + (search.price !== "all" ? 1 : 0) + (search.sort !== "default" ? 1 : 0);
+  const toggle = (entry: string) => update({ f: search.f.includes(entry) ? search.f.filter((item) => item !== entry) : [...search.f, entry] });
+  const active = search.f.length + (search.price !== "all" ? 1 : 0) + (search.q ? 1 : 0) + (search.group !== "all" ? 1 : 0) + (search.sort !== "default" ? 1 : 0) + (search.list !== "products" ? 1 : 0);
   const groups = [{ id: "all", label: "All Products", count: PRODUCTS.length }, ...STORE_GROUPS.map((group) => ({ id: group, label: group, count: PRODUCTS.filter((product) => product.group === group).length }))];
   const heading = search.q ? `Results for “${search.q}”` : search.group !== "all" ? search.group : "Recommended for You";
 
@@ -342,11 +348,17 @@ function Store() {
       <section id="products" aria-labelledby="products-title" className={`${container} mt-8 scroll-mt-24 lg:scroll-mt-32`}>
         <div className="grid min-h-10 grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <h2 id="products-title" className="truncate text-xl font-semibold tracking-tight md:text-2xl">{heading}</h2>
-          {active > 0 && (
-            <button type="button" onClick={showAll} className={`inline-flex h-10 items-center gap-1 rounded-full border border-border bg-card px-3.5 text-sm font-medium transition-colors hover:border-tint/60 ${focus}`}>
-              <X className="size-4" aria-hidden /> Show all
+          <div className="flex items-center gap-2">
+            {active > 0 && (
+              <button type="button" onClick={showAll} className={`inline-flex h-10 items-center gap-1 rounded-full border border-border bg-card px-3.5 text-sm font-medium transition-colors hover:border-tint/60 ${focus}`}>
+                <X className="size-4" aria-hidden /> Show all
+              </button>
+            )}
+            <button type="button" onClick={() => setPanel(true)} className={`inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors ${narrowed > 0 ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-tint/60"} ${focus}`}>
+              <SlidersHorizontal className="size-4" aria-hidden /> Filter
+              {narrowed > 0 && <span className="grid size-5 place-items-center rounded-full bg-primary-foreground text-[11px] font-bold tabular-nums text-primary">{narrowed}</span>}
             </button>
-          )}
+          </div>
         </div>
 
         {items.length > 0 ? (
@@ -366,6 +378,54 @@ function Store() {
         )}
       </section>
     </main>
+    <Dialog.Root open={panel} onOpenChange={setPanel}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="site-shell shop-front peek-fade fixed inset-0 z-[72] bg-panel/70 backdrop-blur-sm" />
+        <Dialog.Content aria-describedby={undefined} className="site-shell shop-front cart-slide fixed inset-y-0 right-0 z-[73] flex w-full max-w-sm flex-col border-l border-border bg-card text-foreground shadow-float outline-hidden">
+          <header className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
+            <Dialog.Title className="flex items-center gap-2.5 text-lg font-semibold tracking-tight"><SlidersHorizontal className="size-5 text-tint" aria-hidden /> Filter and sort</Dialog.Title>
+            <Dialog.Close aria-label="Close filters" className={`grid size-10 place-items-center rounded-full bg-muted text-foreground transition-colors hover:bg-accent ${focus}`}><X className="size-5" aria-hidden /></Dialog.Close>
+          </header>
+          <div className="grid flex-1 content-start gap-7 overflow-y-auto px-5 py-6">
+            <FilterGroup title="Sort by">
+              {SORT_CHOICES.map((choice) => <FilterChip key={choice.id} on={search.sort === choice.id} onClick={() => update({ sort: choice.id })}>{choice.label}</FilterChip>)}
+            </FilterGroup>
+            <FilterGroup title="Price">
+              {PRICE_BANDS.map((band) => <FilterChip key={band.id} on={search.price === band.id} onClick={() => update({ price: search.price === band.id ? "all" : band.id })}>{band.label}</FilterChip>)}
+            </FilterGroup>
+            {facets.map((facet) => (
+              <FilterGroup key={facet.label} title={facet.label}>
+                {facet.values.map((value) => {
+                  const entry = `${facet.label}:${value}`;
+                  return <FilterChip key={value} on={search.f.includes(entry)} onClick={() => toggle(entry)}>{value}</FilterChip>;
+                })}
+              </FilterGroup>
+            ))}
+          </div>
+          <footer className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 border-t border-border px-5 py-4">
+            <button type="button" disabled={narrowed === 0} onClick={() => update({ f: [], price: "all", sort: "default" })} className={`h-12 rounded-full border border-border px-5 text-sm font-semibold transition-colors hover:bg-muted disabled:opacity-50 ${focus}`}>Clear all</button>
+            <button type="button" onClick={() => { setPanel(false); showProducts(); }} className={`h-12 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground ${focus}`}>{items.length === 0 ? "No products match" : `Show ${items.length} ${items.length === 1 ? "product" : "products"}`}</button>
+          </footer>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
     </PeekProvider>
+  );
+}
+
+function FilterGroup({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section aria-label={title}>
+      <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{title}</h3>
+      <div className="mt-3 flex flex-wrap gap-2">{children}</div>
+    </section>
+  );
+}
+
+function FilterChip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" aria-pressed={on} onClick={onClick} className={`inline-flex h-10 items-center rounded-full border px-4 text-sm font-medium transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"} ${focus}`}>
+      {children}
+    </button>
   );
 }

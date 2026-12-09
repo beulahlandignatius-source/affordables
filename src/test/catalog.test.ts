@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HOT_SELLING, PRODUCTS, STORE_GROUPS, choosePick, discountPercent, getProduct, lookupSku, matchingVariants, storeItems } from "@/lib/catalog";
+import { HOT_SELLING, PRODUCTS, STORE_GROUPS, choosePick, discountPercent, getProduct, lookupSku, matchingVariants, shopFacets, storeItems } from "@/lib/catalog";
 
 const base = { q: "", sort: "default", group: "all", list: "products", filters: [] as string[] };
 
@@ -71,5 +71,28 @@ describe("product code lookup", () => {
     expect(lookupSku("ZZZ-0000")).toEqual({ close: [] });
     expect(lookupSku("AS")).toEqual({ close: [] });
     expect(lookupSku("  ")).toEqual({ close: [] });
+  });
+});
+
+describe("shop filter panel", () => {
+  const slugs = (query: Parameters<typeof storeItems>[0]) => storeItems(query).map((item) => item.product.slug).sort();
+
+  it("offers only values the catalog has, with both spellings of colour in one group", () => {
+    const facets = Object.fromEntries(shopFacets().map((facet) => [facet.label, facet.values]));
+    expect(facets).toEqual({ Colour: ["Black", "Blue", "Leopard"], "Frame shape": ["Round"], Gender: ["Unisex"], Material: ["Pc"] });
+  });
+
+  it("keeps products inside the chosen price range (the top price is not included)", () => {
+    expect(slugs({ ...base, price: "over-150" })).toEqual(["quavo-frames-824191"]);
+    expect(slugs({ ...base, price: "50-150" })).toEqual(["gavyn-sunnies-602600"]);
+    expect(storeItems({ ...base, price: "under-50" })).toHaveLength(9);
+    expect(storeItems({ ...base, price: "anything" })).toHaveLength(11);
+  });
+
+  it("matches any value inside a group and every group together", () => {
+    expect(slugs({ ...base, filters: ["Colour:Leopard"] })).toEqual(["test-product-variants"]);
+    expect(slugs({ ...base, filters: ["Colour:Blue"] })).toEqual(["quavo-frames-824191", "test-product-variants"]);
+    expect(slugs({ ...base, filters: ["Colour:Blue", "Frame shape:Round"] })).toEqual(["quavo-frames-824191"]);
+    expect(slugs({ ...base, filters: ["Colour:Blue", "Colour:Leopard"], price: "under-50" })).toEqual(["test-product-variants"]);
   });
 });
