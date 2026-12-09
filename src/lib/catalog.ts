@@ -67,6 +67,8 @@ export type Product = {
   images: ProductImage[];
   /** Photo used on store cards. */
   cardImage?: ProductImage;
+  /** The photo of each colour, by colour name; each one is also in `images`. */
+  colourPhotos?: Record<string, ProductImage>;
   options: { label: string; values: string[] }[];
   variants: ProductVariant[];
   /** Whether "Fit prescription lenses" is offered. */
@@ -85,6 +87,46 @@ function photo(name: string): ProductImage {
   return { src: `/site-assets/shop-${name}.jpg`, width: 1024, height: 1024 };
 }
 
+/** Extra studio photos (other angles, worn, other colours) kept as hosted files. */
+const SHOTS = import.meta.glob<{ url: string }>("../assets/products/*.webp.asset.json", { eager: true, import: "default" });
+
+function shot(name: string): ProductImage {
+  const pointer = SHOTS[`../assets/products/${name}.webp.asset.json`];
+  if (!pointer) throw new Error(`Missing product photo: ${name}`);
+  return { src: pointer.url, width: 1024, height: 1024 };
+}
+
+/** Option labels that hold the frame colour (the source data spells it both ways). */
+export const COLOUR_LABELS = ["Colour", "Color"];
+
+/** Paint for each colour's round swatch. */
+export const SWATCHES: Record<string, string> = {
+  Black: "#1b1b1d", Blue: "#2f5fa8", Clear: "#e6ebf0", Gold: "#d4af6a", Grey: "#8a8f96", Honey: "#c98a35", Leopard: "#b07a3c",
+  Navy: "#1f2f5c", Olive: "#56602f", Rose: "#e6a4b0", "Rose Gold": "#d9a08c", Silver: "#b9bec5", Smoke: "#70757b", Tortoise: "#7a4a22",
+};
+
+/** Gallery for a product: main photo, a second angle, worn by a person, then one photo per other colour. */
+function gallery(key: string, main: ProductImage, angle: "front" | "side", colours: string[]): Pick<Product, "images" | "colourPhotos"> {
+  const [first, ...others] = colours;
+  const extra = others.map((name): [string, ProductImage] => [name, shot(`${key}-${name.toLowerCase().replace(/\s/g, "")}`)]);
+  return {
+    images: [main, shot(`${key}-${angle}`), shot(`${key}-worn`), ...extra.map(([, image]) => image)],
+    colourPhotos: Object.fromEntries(first === undefined ? extra : [[first, main], ...extra]),
+  };
+}
+
+/** One variant per colour: the first keeps `sku`, the others swap its last part for their own code. Other details are the same for all. */
+function colourways(sku: string, price: number, label: string, colours: [name: string, code: string][], facts: Record<string, string> = {}, was?: number): { options: Product["options"]; variants: ProductVariant[] } {
+  return {
+    options: [{ label, values: colours.map(([name]) => name) }, ...Object.entries(facts).map(([fact, value]) => ({ label: fact, values: [value] }))],
+    variants: colours.map(([name, code], index) => {
+      const picks = { [label]: name, ...facts };
+      const own = index === 0 ? sku : sku.replace(/[^-]+$/, code);
+      return was === undefined ? { sku: own, price, picks } : { sku: own, price, was, picks };
+    }),
+  };
+}
+
 function single(sku: string, price: number, picks: Record<string, string>, was?: number): { options: Product["options"]; variants: ProductVariant[] } {
   return {
     options: Object.entries(picks).map(([label, value]) => ({ label, values: [value] })),
@@ -92,14 +134,15 @@ function single(sku: string, price: number, picks: Record<string, string>, was?:
   };
 }
 
-function frame(slug: string, to: SiteLink["to"], name: string, sku: string, image: ProductImage, extra: Partial<Product> = {}, price = 29.99, was?: number): Product {
+function frame(slug: string, to: SiteLink["to"], name: string, sku: string, key: string, colours: [name: string, code: string][], extra: Partial<Product> = {}, price = 29.99, was?: number): Product {
+  const image = photo(key);
   return {
     slug, to, name,
     category: "Unisex Frames", group: "Optical Frames", brand: "Aspen",
     summary: FRAME_SUMMARY,
     description: `${name} is a lightweight everyday frame. ${CARE}`,
-    images: [image], cardImage: image,
-    ...single(sku, price, { Color: "Black" }, was),
+    ...gallery(key, image, "front", colours.map(([colour]) => colour)), cardImage: image,
+    ...colourways(sku, price, "Color", colours, {}, was),
     prescription: true,
     similar: FRAME_SLUGS.filter((other) => other !== slug),
     reviews: [],
@@ -112,46 +155,46 @@ export const PRODUCTS: Product[] = [
     slug: "test-product-alpha", to: "/products/test-product-alpha", name: "Aura Blue Light Glasses",
     category: "Blue Light", group: "Blue Light Glasses", brand: "Affordables",
     summary: "Clear-frame blue light glasses for screen days", description: "Clear acetate glasses with blue light filtering lenses for long days at a screen.",
-    images: [photo("aura")], cardImage: photo("aura"),
-    ...single("AFAURA-1001-CLR", 29.99, {}),
+    ...gallery("aura", photo("aura"), "front", ["Clear", "Rose", "Smoke"]), cardImage: photo("aura"),
+    ...colourways("AFAURA-1001-CLR", 29.99, "Colour", [["Clear", "CLR"], ["Rose", "RSE"], ["Smoke", "SMK"]]),
     prescription: false, similar: ["test-product-beta", "quavo-frames-824191"], reviews: [],
   },
   {
     slug: "test-product-beta", to: "/products/test-product-beta", name: "Lumen Tortoise Glasses",
     category: "Blue Light", group: "Blue Light Glasses", brand: "Affordables",
     summary: "Tortoiseshell blue light glasses", description: "Tortoiseshell acetate glasses with blue light filtering lenses.",
-    images: [photo("lumen")], cardImage: photo("lumen"),
-    ...single("AFLUME-1002-TRT", 49.99, {}),
+    ...gallery("lumen", photo("lumen"), "front", ["Tortoise", "Black", "Honey"]), cardImage: photo("lumen"),
+    ...colourways("AFLUME-1002-TRT", 49.99, "Colour", [["Tortoise", "TRT"], ["Black", "BLK"], ["Honey", "HNY"]]),
     prescription: false, similar: ["test-product-alpha", "quavo-frames-824191"], reviews: [],
   },
   {
     slug: "quavo-frames-824191", to: "/products/quavo-frames-824191", name: "Quavo Frames",
     category: "Blue Light", group: "Blue Light Glasses",
     summary: "Lightweight blue light protection frame", description: "Lightweight blue light protection frame",
-    images: [{ src: "/site-assets/c68bdfc5b099cee4.jpg", width: 860, height: 550 }],
+    ...gallery("quavo", { src: "/site-assets/c68bdfc5b099cee4.jpg", width: 860, height: 550 }, "side", ["Blue", "Black", "Clear"]),
     cardImage: { src: "/site-assets/store-b96612b138fe.jpg", width: 860, height: 550 },
-    ...single("TEQUAV-5234-NIL", 185, { Colour: "Blue", Gender: "Unisex", Material: "Pc", "Lens Width": "55", "Frame Shape": "Round", "Bridge Width": "17", "Temple Length": "138", "Prescription Compatible": "Yes" }),
+    ...colourways("TEQUAV-5234-NIL", 185, "Colour", [["Blue", "NIL"], ["Black", "BLK"], ["Clear", "CLR"]], { Gender: "Unisex", Material: "Pc", "Lens Width": "55", "Frame Shape": "Round", "Bridge Width": "17", "Temple Length": "138", "Prescription Compatible": "Yes" }),
     prescription: false, similar: ["test-product-alpha", "test-product-beta"], reviews: [],
   },
   {
     slug: "gavyn-sunnies-602600", to: "/products/gavyn-sunnies-602600", name: "Gavyn Sunnies",
     category: "Sunglasses", group: "Sunglasses",
     summary: "Sleek black sunglasses", description: "Sleek black sunglasses for a classic look",
-    images: [{ src: "/site-assets/34da57406f416b6e.jpg", width: 600, height: 600 }],
+    ...gallery("gavyn", { src: "/site-assets/34da57406f416b6e.jpg", width: 600, height: 600 }, "side", ["Black", "Tortoise", "Olive"]),
     cardImage: { src: "/site-assets/store-ece1b139c367.jpg", width: 860, height: 550 },
-    ...single("SUGAVY-2349-NIL", 145, { Colour: "Black", Gender: "Unisex", Material: "Pc", "Lens Width": "56", "Bridge Width": "19", "Temple Length": "147", "Prescription Compatible": "Yes" }),
+    ...colourways("SUGAVY-2349-NIL", 145, "Colour", [["Black", "NIL"], ["Tortoise", "TRT"], ["Olive", "OLV"]], { Gender: "Unisex", Material: "Pc", "Lens Width": "56", "Bridge Width": "19", "Temple Length": "147", "Prescription Compatible": "Yes" }),
     prescription: false, similar: [], reviews: [],
   },
-  frame("test-product-in-stock", "/products/test-product-in-stock", "Aspen Oval Wire Frame", "ASOVAL-2101-BLK", photo("oval"), {
+  frame("test-product-in-stock", "/products/test-product-in-stock", "Aspen Oval Wire Frame", "ASOVAL-2101-BLK", "oval", [["Black", "BLK"], ["Gold", "GLD"], ["Silver", "SLV"]], {
     reviews: [{ title: "Clear lenses and a comfortable fit", author: "Ama C.", date: "Oct 12, 2026", rating: 5, verified: true, text: "The frames arrived quickly and the lenses are perfectly clear. I wear them all day without any discomfort.", helpful: 1, unhelpful: 1 }],
   }),
-  frame("test-product-low-stock", "/products/test-product-low-stock", "Aspen Round Metal Frame", "ASROUN-2102-BLK", photo("round")),
-  frame("test-product-no-image", "/products/test-product-no-image", "Aspen Square Acetate Frame", "ASSQUA-2103-BLK", photo("square")),
-  frame("test-product-featured", "/products/test-product-featured", "Aspen Signature Browline Frame", "ASSIGN-2104-BLK", photo("signature"), {
+  frame("test-product-low-stock", "/products/test-product-low-stock", "Aspen Round Metal Frame", "ASROUN-2102-BLK", "round", [["Black", "BLK"], ["Gold", "GLD"], ["Rose Gold", "RSG"]]),
+  frame("test-product-no-image", "/products/test-product-no-image", "Aspen Square Acetate Frame", "ASSQUA-2103-BLK", "square", [["Black", "BLK"], ["Tortoise", "TRT"], ["Clear", "CLR"]]),
+  frame("test-product-featured", "/products/test-product-featured", "Aspen Signature Browline Frame", "ASSIGN-2104-BLK", "signature", [["Black", "BLK"], ["Tortoise", "TRT"], ["Navy", "NVY"]], {
     badge: "Popular",
     reviews: [{ title: "A very detailed review", author: "Ama C.", date: "Oct 12, 2026", rating: 4, text: "I compared these frames with several others before ordering and kept notes on fit, weight and lens clarity. I compared these frames with several others before ordering and kept notes on fit, weight and lens clarity. I compared these frames with several others before ordering and kept notes on fit, w...", helpful: 0, unhelpful: 0 }],
   }),
-  frame("test-product-variants", "/products/test-product-variants", "Aspen Duo Colour Frame", "ASDUOC-2105-01", photo("duo"), {
+  frame("test-product-variants", "/products/test-product-variants", "Aspen Duo Colour Frame", "ASDUOC-2105-01", "duo", [["Blue", "01"], ["Leopard", "03"], ["Black", "02"]], {
     options: [{ label: "Size", values: ["42 18 155", "47 19 135"] }, { label: "Color", values: ["Blue", "Leopard", "Black"] }],
     variants: [
       { sku: "ASDUOC-2105-01", price: 34.99, picks: { Size: "42 18 155", Color: "Blue" } },
@@ -159,8 +202,8 @@ export const PRODUCTS: Product[] = [
       { sku: "ASDUOC-2105-03", price: 39.99, picks: { Size: "47 19 135", Color: "Leopard" } },
     ],
   }),
-  frame("test-product-discounted", "/products/test-product-discounted", "Aspen Slim Rectangle Frame", "ASSLIM-2106-BLK", photo("slim"), {}, 39.99, 49.99),
-  frame("test-product-long-text", "/products/test-product-long-text", "Aspen Everyday Keyhole Frame", "ASEVER-2107-BLK", photo("everyday"), {
+  frame("test-product-discounted", "/products/test-product-discounted", "Aspen Slim Rectangle Frame", "ASSLIM-2106-BLK", "slim", [["Black", "BLK"], ["Gold", "GLD"], ["Silver", "SLV"]], {}, 39.99, 49.99),
+  frame("test-product-long-text", "/products/test-product-long-text", "Aspen Everyday Keyhole Frame", "ASEVER-2107-BLK", "everyday", [["Black", "BLK"], ["Tortoise", "TRT"], ["Grey", "GRY"]], {
     summary: "Lightweight blue light frames with flexible hinges, adjustable nose pads and anti-glare lenses for long screen days. Ships with a hard case, cleaning cloth and care guide, and fits most face shapes without a trip to the optician.",
     description: Array.from({ length: 8 }, () => CARE).join(" "),
   }),
@@ -170,6 +213,17 @@ export function getProduct(slug: string): Product {
   const product = PRODUCTS.find((item) => item.slug === slug);
   if (!product) throw new Error(`Unknown product: ${slug}`);
   return product;
+}
+
+/** The option that holds a product's colours, when it has one. */
+export function colourOption(product: Product): Product["options"][number] | undefined {
+  return product.options.find((option) => COLOUR_LABELS.includes(option.label));
+}
+
+/** The photo to show for a product; with a colour among the picks, that colour's own photo. */
+export function productPhoto(product: Product, picks: Record<string, string> = {}): ProductImage | undefined {
+  const colour = COLOUR_LABELS.map((label) => picks[label]).find((value) => value !== undefined);
+  return (colour === undefined ? undefined : product.colourPhotos?.[colour]) ?? product.cardImage ?? product.images[0];
 }
 
 export function formatPrice(amount: number): string {
@@ -233,7 +287,7 @@ export const SORT_CHOICES = [
 
 /** Filter panel groups and the option labels each one reads (the source data spells colour both ways). */
 const FACETS: { label: string; keys: string[] }[] = [
-  { label: "Colour", keys: ["Colour", "Color"] },
+  { label: "Colour", keys: COLOUR_LABELS },
   { label: "Frame shape", keys: ["Frame Shape"] },
   { label: "Gender", keys: ["Gender"] },
   { label: "Material", keys: ["Material"] },
