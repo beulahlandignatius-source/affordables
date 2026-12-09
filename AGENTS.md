@@ -41,3 +41,5 @@ use the editor.
 - All pages render the source site's dark theme (`DARK_DOCUMENT` in `staticData`, dark tokens in the `site-shell` scope). Why: the user wants the original site colours everywhere.
 - Paths the source site answers with its own 404 (`/faq`, `/prescriptions`) render `MissingPage`. Why: content stays as on the source.
 - Observations and the control ledger for the import are in `.site-import/observations/`; capture records may be archived as `capture.json.gz`. Why: they record what the source site showed.
+- The shop front page (`/store`) adds the `shop-front` class beside `site-shell`; it alone turns actions and the `shop-banner` blue (source brand scale, hue 240). Why: the user wants the old site's blue on the shop front only.
+- Product names, labels, codes and photos in `src/lib/catalog.ts` must not contain "test" (a test in `src/test/catalog.test.ts` enforces it); product slugs keep their source paths. Why: the prototype must read as a real shop without breaking links.
