@@ -43,7 +43,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <ul className="divide-y divide-border">
       {items.map((item) => {
-        const image = item.product.cardImage ?? item.product.images[0];
+        const image = productPhoto(item.product, item.variant.picks);
         const picks = pickText(item);
         const linkProps = onNavigate ? { onClick: onNavigate } : {};
         return (

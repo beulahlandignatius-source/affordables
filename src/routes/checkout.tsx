@@ -207,7 +207,7 @@ function Checkout() {
             <h2 className="text-lg font-semibold tracking-tight text-foreground">Order summary</h2>
             <ul className="grid gap-3">
               {summary.items.map((item) => {
-                const image = item.product.cardImage ?? item.product.images[0];
+                const image = productPhoto(item.product, item.variant.picks);
                 return (
                   <li key={item.key} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
                     <span className="relative block size-14 overflow-hidden rounded-xl border border-border bg-muted">

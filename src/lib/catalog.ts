@@ -127,13 +127,6 @@ function colourways(sku: string, price: number, label: string, colours: [name: s
   };
 }
 
-function single(sku: string, price: number, picks: Record<string, string>, was?: number): { options: Product["options"]; variants: ProductVariant[] } {
-  return {
-    options: Object.entries(picks).map(([label, value]) => ({ label, values: [value] })),
-    variants: [was === undefined ? { sku, price, picks } : { sku, price, was, picks }],
-  };
-}
-
 function frame(slug: string, to: SiteLink["to"], name: string, sku: string, key: string, colours: [name: string, code: string][], extra: Partial<Product> = {}, price = 29.99, was?: number): Product {
   const image = photo(key);
   return {

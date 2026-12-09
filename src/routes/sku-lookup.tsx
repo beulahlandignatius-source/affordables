@@ -104,7 +104,7 @@ function SkuLookup() {
 
 function Found({ match }: { match: SkuMatch }) {
   const { product, variant } = match;
-  const image = product.images[0];
+  const image = product.colourPhotos?.[COLOUR_LABELS.map((label) => variant.picks[label]).find(Boolean) ?? ""] ?? product.images[0];
   const measures = frameMeasures(variant.picks);
   const details = [
     ["Category", product.group],
