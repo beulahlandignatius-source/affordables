@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ChevronLeft, ChevronRight, Gem, Headphones, Heart, RotateCcw, ShieldCheck, ShoppingCart, Smile, Truck, Zap } from "lucide-react";
-import person1 from "@/assets/hero-person-1.webp.asset.json";
-import person2 from "@/assets/hero-person-2.webp.asset.json";
-import person3 from "@/assets/hero-person-3.webp.asset.json";
-import person4 from "@/assets/hero-person-4.webp.asset.json";
-import person5 from "@/assets/hero-person-5.webp.asset.json";
+import person1 from "@/assets/hero-cutout-1.webp.asset.json";
+import person2 from "@/assets/hero-cutout-2.webp.asset.json";
+import person3 from "@/assets/hero-cutout-3.webp.asset.json";
+import person4 from "@/assets/hero-cutout-4.webp.asset.json";
+import person5 from "@/assets/hero-cutout-5.webp.asset.json";
 import { PeekProvider, usePeek } from "@/components/site/product-peek";
 import { Reveal, useMidnightCountdown } from "@/components/site/motion";
 import { BESTSELLERS, PRODUCTS, discountPercent, formatPrice, getProduct, startingPrice, type Product } from "@/lib/catalog";
@@ -32,13 +32,21 @@ const container = "mx-auto w-full max-w-6xl px-4 md:px-8";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const lift = "transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none";
 
-/** People photos in the top slider, each with a product to open. */
-const SLIDES = [
-  { photo: person1.url, alt: "Woman smiling in clear round glasses", slug: "test-product-alpha" },
-  { photo: person2.url, alt: "Man in bold black square glasses", slug: "quavo-frames-824191" },
-  { photo: person3.url, alt: "Woman in tortoiseshell sunglasses", slug: "gavyn-sunnies-602600" },
-  { photo: person4.url, alt: "Older man in thin wire glasses", slug: "test-product-featured" },
-  { photo: person5.url, alt: "Young woman laughing in round metal glasses", slug: "test-product-in-stock" },
+/** People in the top picture; swipe to change. */
+const PEOPLE = [
+  { photo: person1.url, alt: "Woman wearing clear-frame glasses" },
+  { photo: person2.url, alt: "Man wearing bold black square glasses" },
+  { photo: person3.url, alt: "Woman wearing tortoiseshell sunglasses" },
+  { photo: person4.url, alt: "Older man wearing thin wire glasses" },
+  { photo: person5.url, alt: "Young woman laughing in round glasses" },
+];
+
+/** The four small product cards floating around the top picture. */
+const HERO_CARDS = [
+  { slug: "gavyn-sunnies-602600", spot: "left-[14%] top-[3%]", tilt: "-3deg" },
+  { slug: "test-product-featured", spot: "right-0 top-[6%]", tilt: "4deg" },
+  { slug: "test-product-alpha", spot: "left-0 top-[42%] hidden sm:block", tilt: "3deg" },
+  { slug: "test-product-in-stock", spot: "bottom-[10%] right-[2%] hidden sm:block", tilt: "-4deg" },
 ];
 
 const AVATARS = ["/site-assets/ed09a853ba0bb993.avif", "/site-assets/19577ae2207c4772.avif", "/site-assets/88a6b7b99ef7199e.avif", "/site-assets/e5be2e4611ce693f.avif"];
@@ -79,16 +87,15 @@ function SectionHead({ id, title, action }: { id: string; title: string; action:
 const viewAll = `group inline-flex min-h-10 items-center gap-1.5 rounded-full px-1 hover:text-foreground ${focus}`;
 const viewArrow = "size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none";
 
-function SlideChip({ slug }: { slug: string }) {
+function HeroCard({ slug }: { slug: string }) {
   const product = getProduct(slug);
   const peek = usePeek(product);
+  const image = product.cardImage ?? product.images[0];
   return (
-    <Link to={product.to} onClick={peek} className={`glass grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl px-3.5 py-2.5 ${focus}`}>
-      <span className="min-w-0">
-        <span className="block truncate text-sm font-semibold">{product.name}</span>
-        <span className="block text-xs text-foreground/80">from {formatPrice(startingPrice(product).price)}</span>
-      </span>
-      <span aria-hidden className="glass-water grid size-9 shrink-0 place-items-center rounded-full"><ArrowRight className="size-4" /></span>
+    <Link to={product.to} onClick={peek} className={`block w-24 rounded-2xl bg-foreground p-1.5 text-background shadow-float transition-transform hover:scale-105 motion-reduce:transition-none sm:w-28 sm:p-2 ${focus}`}>
+      {image && <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" className="aspect-[4/3] w-full rounded-xl object-cover" />}
+      <span className="mt-1.5 block truncate text-[11px] font-medium leading-tight">{product.name}</span>
+      <span className="block text-xs font-bold">{formatPrice(startingPrice(product).price)}</span>
     </Link>
   );
 }
@@ -103,26 +110,23 @@ function Hero() {
     node.addEventListener("scroll", onScroll, { passive: true });
     return () => node.removeEventListener("scroll", onScroll);
   }, []);
-  const go = (index: number) => row.current?.scrollTo({ left: Math.max(0, Math.min(SLIDES.length - 1, index)) * row.current.clientWidth, behavior: "smooth" });
-  const arrow = `glass absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full transition-transform hover:scale-110 disabled:opacity-40 motion-reduce:transition-none sm:grid ${focus}`;
+  const go = (index: number) => row.current?.scrollTo({ left: Math.max(0, Math.min(PEOPLE.length - 1, index)) * row.current.clientWidth, behavior: "smooth" });
+  const arrow = `absolute bottom-3 z-20 grid size-10 place-items-center rounded-full border border-border bg-background/70 text-foreground transition-colors hover:bg-muted disabled:opacity-40 ${focus}`;
   return (
     <section className="relative overflow-hidden bg-card">
-      <div aria-hidden className="hero-dots absolute inset-0 opacity-40" />
-      <div aria-hidden className="water-pool absolute -left-24 top-10 size-96 opacity-60" />
-      <div aria-hidden style={{ "--i": 1 } as CSSProperties} className="water-pool absolute left-[30%] top-[45%] size-80 opacity-40" />
-      <div aria-hidden style={{ "--i": 2 } as CSSProperties} className="water-pool absolute -right-20 top-0 size-[28rem] opacity-50" />
-      <div className={`${container} relative grid items-center gap-8 pb-10 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-12 lg:pb-16 lg:pt-28`}>
-        <div className="min-w-0">
-          <p className="anim-rise glass inline-flex h-8 items-center rounded-full px-4 text-[11px] font-semibold uppercase tracking-[0.22em]">Trending now</p>
+      <div aria-hidden className="hero-dots absolute inset-0 opacity-50" />
+      <div className={`${container} relative grid items-end gap-4 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:pt-28`}>
+        <div className="min-w-0 pb-4 lg:self-center lg:pb-16">
+          <p className="anim-rise text-xs font-semibold uppercase tracking-[0.22em] text-gold">Trending now</p>
           <h1 style={{ "--i": 1 } as CSSProperties} className="anim-rise mt-4 text-[2.6rem] font-semibold leading-[1.04] tracking-tight text-foreground sm:text-6xl">
             Discover Eyewear You’ll Love
           </h1>
           <p style={{ "--i": 2 } as CSSProperties} className="anim-rise mt-5 max-w-sm text-base leading-relaxed text-muted-foreground md:text-lg">Quality lenses, fashionable frames, and expert prescriptions.</p>
           <div style={{ "--i": 3 } as CSSProperties} className="anim-rise mt-7 flex flex-wrap gap-3">
-            <Link to="/store" className={`glass-water group inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold ${lift} ${focus}`}>
+            <Link to="/store" className={`group inline-flex h-12 items-center gap-2 rounded-lg bg-gold px-6 text-sm font-semibold text-panel ${lift} ${focus}`}>
               Shop Now <ArrowRight className={viewArrow} aria-hidden />
             </Link>
-            <Link to="/promotions" className={`glass inline-flex h-12 items-center rounded-full px-6 text-sm font-semibold ${lift} ${focus}`}>Explore Collection</Link>
+            <Link to="/promotions" className={`inline-flex h-12 items-center rounded-lg border border-border bg-background/40 px-6 text-sm font-semibold text-foreground transition-colors hover:bg-muted ${focus}`}>Explore Collection</Link>
           </div>
           <div style={{ "--i": 4 } as CSSProperties} className="anim-rise mt-8 flex items-center gap-3">
             <span className="flex -space-x-2" aria-hidden>
@@ -132,28 +136,29 @@ function Hero() {
           </div>
         </div>
 
-        <div style={{ "--i": 2 } as CSSProperties} role="group" aria-roledescription="carousel" aria-label="People wearing our glasses" className="anim-rise relative mx-auto w-full max-w-md lg:max-w-none">
-          <div aria-hidden className="hero-glow absolute -inset-8 rounded-full" />
-          <div className="glass relative overflow-hidden rounded-[2rem] p-1.5">
-            <ul ref={row} className="flex aspect-[4/5] snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-[1.6rem] [scrollbar-width:none]">
-              {SLIDES.map(({ photo, alt, slug }, index) => (
-                <li key={slug} aria-label={`${index + 1} of ${SLIDES.length}`} className="relative size-full shrink-0 snap-center">
-                  <img src={photo} alt={alt} width={960} height={1200} decoding="async" fetchPriority={index === 0 ? "high" : undefined} loading={index === 0 ? "eager" : "lazy"} draggable={false} className="size-full object-cover" />
-                  <div className="absolute inset-x-3 bottom-12"><SlideChip slug={slug} /></div>
-                </li>
+        <div style={{ "--i": 2 } as CSSProperties} role="group" aria-roledescription="carousel" aria-label="People wearing our glasses" className="anim-rise relative mx-auto aspect-square w-full max-w-[34rem] lg:max-w-none">
+          <ul ref={row} className="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
+            {PEOPLE.map(({ photo, alt }, index) => (
+              <li key={photo} aria-label={`${index + 1} of ${PEOPLE.length}`} className="size-full shrink-0 snap-center">
+                <img src={photo} alt={alt} width={1024} height={1024} decoding="async" fetchPriority={index === 0 ? "high" : undefined} loading={index === 0 ? "eager" : "lazy"} draggable={false} className="size-full object-contain" />
+              </li>
+            ))}
+          </ul>
+          {HERO_CARDS.map(({ slug, spot, tilt }, index) => (
+            <div key={slug} style={{ "--tilt": tilt, "--i": index } as CSSProperties} className={`anim-float absolute z-10 ${spot}`}>
+              <HeroCard slug={slug} />
+            </div>
+          ))}
+          <button type="button" aria-label="Previous person" disabled={active === 0} onClick={() => go(active - 1)} className={`${arrow} left-0`}><ChevronLeft className="size-5" aria-hidden /></button>
+          <button type="button" aria-label="Next person" disabled={active === PEOPLE.length - 1} onClick={() => go(active + 1)} className={`${arrow} left-12`}><ChevronRight className="size-5" aria-hidden /></button>
+          <div className="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
+            <div className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-background/70 px-2.5 py-1.5">
+              {PEOPLE.map(({ photo }, index) => (
+                <button key={photo} type="button" aria-label={`Show person ${index + 1}`} aria-current={index === active ? "true" : undefined} onClick={() => go(index)}
+                  className={`relative h-2 rounded-full transition-[width,background-color] duration-300 before:absolute before:-inset-2 motion-reduce:transition-none ${index === active ? "w-6 bg-foreground" : "w-2 bg-foreground/40"} ${focus}`} />
               ))}
-            </ul>
-            <div className="absolute inset-x-0 bottom-4 flex justify-center">
-              <div className="glass flex items-center gap-1.5 rounded-full px-2.5 py-1.5">
-                {SLIDES.map(({ slug }, index) => (
-                  <button key={slug} type="button" aria-label={`Show photo ${index + 1}`} aria-current={index === active ? "true" : undefined} onClick={() => go(index)}
-                    className={`relative h-2 rounded-full transition-[width,background-color] duration-300 before:absolute before:-inset-2 motion-reduce:transition-none ${index === active ? "w-6 bg-foreground" : "w-2 bg-foreground/40"} ${focus}`} />
-                ))}
-              </div>
             </div>
           </div>
-          <button type="button" aria-label="Previous photo" disabled={active === 0} onClick={() => go(active - 1)} className={`${arrow} -left-4`}><ChevronLeft className="size-5" aria-hidden /></button>
-          <button type="button" aria-label="Next photo" disabled={active === SLIDES.length - 1} onClick={() => go(active + 1)} className={`${arrow} -right-4`}><ChevronRight className="size-5" aria-hidden /></button>
         </div>
       </div>
     </section>
