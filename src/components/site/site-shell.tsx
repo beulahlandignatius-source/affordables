@@ -6,7 +6,7 @@ import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, searchSite, typ
 import { Button } from "@/components/ui/button";
 import { FEATURED_PRODUCT } from "@/lib/catalog";
 import { CartAdded, CartDrawer, CartLink } from "@/components/site/cart";
-import { AccountMenu, AppTabs } from "@/components/site/account-menu";
+import { AccountMenu, AppTabs, WishlistLink } from "@/components/site/account-menu";
 import { useCart } from "@/lib/cart";
 import { useSession } from "@/lib/auth-session";
 import { ThemeToggle } from "@/components/site/theme-toggle";
@@ -254,6 +254,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
                 <Search className="size-[1.125rem]" aria-hidden /><span className="hidden xl:block">Search</span>
               </button>
               <ThemeToggle className={homeIcon} />
+              <WishlistLink className={`${homeIcon} hidden md:grid`}><Heart className="size-[1.125rem]" aria-hidden /></WishlistLink>
               <AccountMenu className={`${homeIcon} hidden sm:grid`}><User className="size-[1.125rem]" aria-hidden /></AccountMenu>
               <CartLink className={homeIcon}><ShoppingBag className="size-[1.125rem]" aria-hidden /></CartLink>
               <Link to="/store" className="group/shop ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-5 text-sm font-semibold text-panel transition-transform hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
@@ -277,7 +278,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
         style={{ top }}
         className="site-shell glass-bar fixed inset-x-0 z-50 border-b border-border text-foreground transition-[background-color] duration-300 data-[stuck=true]:bg-background/80"
       >
-        <div className="mx-auto grid h-14 w-full max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:gap-3 md:px-8 lg:h-16 lg:gap-8">
+        <div className="mx-auto grid h-14 w-full max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:gap-3 md:px-8 lg:h-16 lg:gap-5 xl:gap-8">
           <Link to="/" aria-label="AffordablesGH home" className="flex min-w-0 items-center text-primary transition-opacity hover:opacity-80"><Logo className="h-7 lg:h-8" /></Link>
 
           <button
@@ -296,11 +297,14 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
             </span>
           </button>
 
-          <div className="flex items-center lg:gap-1">
+          <div className="flex items-center xl:gap-1">
             <Link to="/order-tracking" aria-label="Track order" className={`${headerAction} hidden lg:grid`}>
               <PackageSearch className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Track order</span>
             </Link>
             <ThemeToggle className="size-10 rounded-full text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring" />
+            <WishlistLink className={`${headerAction} hidden md:grid`}>
+              <Heart className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Saved</span>
+            </WishlistLink>
             <AccountMenu className={`${headerAction} hidden sm:grid`}>
               <User className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Account</span>
             </AccountMenu>
