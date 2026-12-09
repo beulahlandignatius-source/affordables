@@ -92,3 +92,12 @@ export function destinationLines(value: unknown, branchName: (id: string) => str
   }
   return { pickup: false, lines: [...text("gps"), ...text("town"), ...text("region"), ...text("landmark")] };
 }
+
+export const STATUS_LABELS: Record<OrderStatus, string> = { placed: "Order placed", preparing: "Being prepared", packed: "Packed", on_the_way: "On the way", delivered: "Delivered" };
+export const PAYMENT_LABELS: Record<string, string> = { momo: "Mobile money", card: "Card", bank: "Bank transfer", cod: "Pay on delivery" };
+
+/** "9 Dec 2026, 10:42" in Ghana time. */
+export function formatWhen(iso: string): string {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? "" : date.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Accra" });
+}
