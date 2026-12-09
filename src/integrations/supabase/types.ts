@@ -14,16 +14,86 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      order_status_events: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          status: Database["public"]["Enums"]["order_status"]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          status: Database["public"]["Enums"]["order_status"]
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          status?: Database["public"]["Enums"]["order_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_status_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          reference: string
+          status: Database["public"]["Enums"]["order_status"]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          reference: string
+          status?: Database["public"]["Enums"]["order_status"]
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          reference?: string
+          status?: Database["public"]["Enums"]["order_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      track_order: {
+        Args: { _email: string; _reference: string }
+        Returns: {
+          events: Json
+          reference: string
+          status: Database["public"]["Enums"]["order_status"]
+          updated_at: string
+        }[]
+      }
     }
     Enums: {
-      [_ in never]: never
+      order_status:
+        | "placed"
+        | "preparing"
+        | "packed"
+        | "on_the_way"
+        | "delivered"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +220,14 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      order_status: [
+        "placed",
+        "preparing",
+        "packed",
+        "on_the_way",
+        "delivered",
+      ],
+    },
   },
 } as const
