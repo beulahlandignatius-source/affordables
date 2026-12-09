@@ -66,7 +66,7 @@ function SkuLookup() {
         )}
         {result && result.close.length > 0 && (
           <div className="mt-8">
-            <h2 className={eyebrow}>{result.exact ? "Related codes" : "Close matches"}</h2>
+            <h2 className={eyebrow}>{result.exact ? "Other colours and sizes" : "Close matches"}</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {result.close.map(({ product, variant }) => (
                 <li key={variant.sku} className="min-w-0">
@@ -74,7 +74,7 @@ function SkuLookup() {
                     <span className="aspect-square overflow-hidden rounded-xl bg-muted">{product.cardImage && <img src={product.cardImage.src} alt="" width={product.cardImage.width} height={product.cardImage.height} loading="lazy" decoding="async" className="size-full object-cover" />}</span>
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-semibold text-foreground">{product.name}</span>
-                      <span className="block truncate text-xs tracking-wide text-muted-foreground">{variant.sku}</span>
+                      <span className="block truncate text-xs tracking-wide text-muted-foreground">{variant.sku}{result.exact ? ` · ${Object.values(variant.picks).join(" · ")}` : ""}</span>
                     </span>
                   </Link>
                 </li>

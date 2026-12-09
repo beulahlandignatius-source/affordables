@@ -275,12 +275,12 @@ export function normaliseSku(code: string): string {
   return code.toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 
-/** The item with exactly this code, and items whose code contains what was typed (from 3 characters). */
+/** The item with exactly this code plus its other colours and sizes; without one, items whose code contains what was typed (from 3 characters). */
 export function lookupSku(code: string): { exact?: SkuMatch; close: SkuMatch[] } {
   const wanted = normaliseSku(code);
   if (!wanted) return { close: [] };
   const all: SkuMatch[] = PRODUCTS.flatMap((product) => product.variants.map((variant) => ({ product, variant })));
   const exact = all.find((item) => normaliseSku(item.variant.sku) === wanted);
-  const close = wanted.length < 3 ? [] : all.filter((item) => item !== exact && normaliseSku(item.variant.sku).includes(wanted)).slice(0, 6);
-  return exact ? { exact, close } : { close };
+  if (exact) return { exact, close: all.filter((item) => item.product === exact.product && item !== exact) };
+  return { close: wanted.length < 3 ? [] : all.filter((item) => normaliseSku(item.variant.sku).includes(wanted)).slice(0, 6) };
 }

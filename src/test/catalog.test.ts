@@ -60,6 +60,8 @@ describe("product code lookup", () => {
     const found = lookupSku(" asduoc 2105-03 ").exact;
     expect(found?.product.slug).toBe("test-product-variants");
     expect(found?.variant).toMatchObject({ price: 39.99, picks: { Color: "Leopard" } });
+    expect(lookupSku("ASDUOC-2105-03").close.map((item) => item.variant.sku)).toEqual(["ASDUOC-2105-01", "ASDUOC-2105-02"]);
+    expect(lookupSku("SUGAVY-2349-NIL").close).toEqual([]);
   });
 
   it("offers close matches for part of a code and nothing for an unknown one", () => {
