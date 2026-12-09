@@ -527,7 +527,7 @@
 }
 
 /* Light version of the brand colours, chosen with the theme switch (src/lib/theme.ts). The page
-   lightens to sky blue with deep navy ink; the deep panel (footer, announcement strip, labels over
+   lightens to sky blue with deep navy ink and pure white boxes (never off-white); the deep panel (footer, announcement strip, labels over
    photos) stays navy with light text. */
 @media screen {
   html[data-theme="light"] { color-scheme: light !important; }
@@ -535,12 +535,12 @@
   html[data-theme="light"] .site-shell {
     --background: oklch(0.955 0.028 236);
     --foreground: oklch(0.2 0.05 262);
-    --card: oklch(0.992 0.008 236);
+    --card: oklch(1 0 0);
     --card-foreground: oklch(0.2 0.05 262);
-    --popover: oklch(0.992 0.008 236);
+    --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.2 0.05 262);
     --primary: oklch(0.24 0.07 262);
-    --primary-foreground: oklch(0.985 0.008 236);
+    --primary-foreground: oklch(1 0 0);
     --secondary: oklch(0.915 0.042 236);
     --secondary-foreground: oklch(0.2 0.05 262);
     --accent: oklch(0.9 0.05 236);
