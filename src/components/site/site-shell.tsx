@@ -8,7 +8,7 @@ import { FEATURED_PRODUCT } from "@/lib/catalog";
 import { CartDrawer, CartLink } from "@/components/site/cart";
 import { useSession } from "@/lib/auth-session";
 import { ThemeToggle } from "@/components/site/theme-toggle";
-import { SOCIALS } from "@/lib/site-content";
+import { SocialLinks } from "@/components/site/social-links";
 
 /*
  * Every utility here carries the important flag (`!`): imported pages still load their captured
@@ -357,11 +357,7 @@ function SiteFooter() {
               <li><a href="mailto:hello@affordablesgh.com" className="inline-flex! items-center! gap-2.5! text-panel-foreground/80! transition-colors! hover:text-panel-foreground!"><Mail className="size-4!" aria-hidden /> hello@affordablesgh.com</a></li>
             </ul>
             <p className="mt-8! text-[11px]! font-semibold! uppercase! tracking-[0.18em]! text-panel-foreground/50!">Follow and chat</p>
-            <ul className="mt-4! flex! flex-wrap! gap-2!">
-              {SOCIALS.map((social) => (
-                <li key={social.href}><a href={social.href} target="_blank" rel="noopener noreferrer" className="inline-flex! h-9! items-center! gap-2! rounded-full! border! border-panel-foreground/20! px-3.5! text-xs! font-medium! text-panel-foreground/85! transition-colors! hover:border-panel-foreground/50! hover:text-panel-foreground!"><span className="text-panel-foreground/55!">{social.network}</span> {social.handle}</a></li>
-              ))}
-            </ul>
+            <SocialLinks deep className="mt-4! max-w-sm!" />
           </div>
           {FOOTER_COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title}>

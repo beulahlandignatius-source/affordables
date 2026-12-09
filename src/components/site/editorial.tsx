@@ -1,8 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowUpRight, AtSign, Instagram, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/site/motion";
 import { container } from "@/components/site/page-kit";
-import { SOCIALS } from "@/lib/site-content";
+import { SocialLinks } from "@/components/site/social-links";
 
 /* Editorial building blocks shared by About, Resources, Promotions and Find by code:
    centred headings with an italic tinted phrase, small dotted labels, and labelled photos. */
@@ -45,33 +44,12 @@ export function Pin({ children, className = "", index = 0 }: { children: ReactNo
   );
 }
 
-const ICONS = { Instagram, Threads: AtSign, WhatsApp: MessageCircle };
-
-/** The shop's social pages as a row of cards. */
+/** The shop's social pages as a row of outlined tiles. */
 export function SocialCards({ title, text }: { title: ReactNode; text: string }) {
   return (
     <section aria-labelledby="socials-title" className={`${container} mt-24 md:mt-32`}>
       <SectionIntro id="socials-title" kicker="Stay close" title={title} text={text} />
-      <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {SOCIALS.map((social, index) => {
-          const Icon = ICONS[social.network];
-          return (
-            <li key={social.href} className="min-w-0">
-              <Reveal delay={index * 70} className="h-full">
-                <a href={social.href} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col rounded-[1.75rem] border border-border bg-card p-6 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-tint/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none">
-                  <span className="flex items-center justify-between">
-                    <span className="grid size-11 place-items-center rounded-full bg-muted text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground"><Icon className="size-5" aria-hidden /></span>
-                    <ArrowUpRight className="size-5 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none" aria-hidden />
-                  </span>
-                  <span className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">{social.network}</span>
-                  <span className="mt-1 truncate text-xl font-semibold tracking-tight text-foreground">{social.handle}</span>
-                  <span className="mt-2 text-sm leading-relaxed text-muted-foreground">{social.note}</span>
-                </a>
-              </Reveal>
-            </li>
-          );
-        })}
-      </ul>
+      <Reveal className="mx-auto mt-10 max-w-3xl"><SocialLinks large className="max-sm:grid-cols-1" /></Reveal>
     </section>
   );
 }
