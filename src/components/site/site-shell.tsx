@@ -2,7 +2,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, ArrowUpRight, Mail, Menu, Phone, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
 import { useEffect, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, searchSite, type SearchEntry } from "@/lib/site-nav";
+import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, needsMenuOffset, searchSite, type SearchEntry } from "@/lib/site-nav";
 
 /*
  * Every utility here carries the important flag (`!`): imported pages still load their captured
@@ -280,7 +280,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <>
       {announcementOpen && <AnnouncementBar onClose={() => setAnnouncementOpen(false)} />}
       <SiteHeader top={top} pathname={pathname} />
-      {children}
+      {needsMenuOffset(pathname) ? <div className="pt-20!">{children}</div> : children}
       <SiteFooter />
     </>
   );

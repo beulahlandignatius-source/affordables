@@ -108,3 +108,8 @@ export function searchSite(query: string): SearchEntry[] {
 export function isBarePath(pathname: string): boolean {
   return pathname === "/auth" || pathname.startsWith("/auth/");
 }
+
+/** Imported pages whose content starts at the very top and would sit under the floating menu. */
+export function needsMenuOffset(pathname: string): boolean {
+  return pathname === "/reviews";
+}
