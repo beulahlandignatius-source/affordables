@@ -40,7 +40,7 @@ function isActive(pathname: string, to: string) {
 
 function AnnouncementBar({ onClose }: { onClose: () => void }) {
   return (
-    <div data-site-shell="" className="site-shell relative! z-40! flex! print:hidden! h-10! items-center! justify-center! gap-6! bg-panel! px-12! text-xs! text-panel-foreground!">
+    <div data-site-shell="" data-deep="" className="site-shell relative! z-40! flex! print:hidden! h-10! items-center! justify-center! gap-6! bg-panel! px-12! text-xs! text-panel-foreground!">
       <span className="hidden! items-center! gap-1.5! text-panel-foreground/70! lg:flex!"><Truck className="size-3.5!" aria-hidden /> Delivery nationwide</span>
       <p className="truncate! tracking-wide!">
         5% off everything this season <span className="mx-1.5! text-panel-foreground/50!">·</span> Use code{" "}
@@ -335,7 +335,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
 
 function SiteFooter() {
   return (
-    <footer data-site-shell="" className="site-shell relative! overflow-hidden! bg-panel! text-panel-foreground!">
+    <footer data-site-shell="" data-deep="" className="site-shell relative! overflow-hidden! bg-panel! text-panel-foreground!">
       <div className="mx-auto! max-w-6xl! px-5! md:px-8!">
         <div className="grid! gap-8! border-b! border-panel-foreground/15! py-14! md:grid-cols-[minmax(0,1fr)_auto]! md:items-end! md:py-20!">
           <div>

@@ -559,6 +559,14 @@
     --shadow-float: 0 1px 2px oklch(0.2 0.05 262 / 0.08), 0 12px 40px -12px oklch(0.3 0.1 250 / 0.28);
     color-scheme: light;
   }
+  /* Navy surfaces inside the light theme (footer, announcement strip) keep the bright accents. */
+  html[data-theme="light"] .site-shell[data-deep], html[data-theme="light"] .site-shell [data-deep] {
+    --gold: oklch(0.828 0.189 84.429);
+    --aqua: oklch(0.84 0.1 215);
+    --tint: oklch(0.82 0.09 240);
+  }
+  /* Gold buttons carry navy text, so the fill stays bright while gold text on the page darkens. */
+  html[data-theme="light"] .site-shell .bg-gold { background-color: oklch(0.82 0.165 84); }
   html[data-theme="light"] .shop-front {
     --primary: oklch(0.48 0.16 248);
     --primary-foreground: oklch(0.985 0.005 240);
