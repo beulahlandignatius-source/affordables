@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteShell } from "../components/site/site-shell";
 import { InstallPrompt } from "../components/site/install-prompt";
 import { registerAppWorker } from "../lib/pwa";
+import { watchSession } from "../lib/auth-session";
 
 function NotFoundComponent() {
   return (
@@ -146,6 +147,12 @@ function RootComponent() {
   useEffect(() => {
     void registerAppWorker();
   }, []);
+  const router = useRouter();
+  // The one sign-in listener: refresh pages on sign-in or sign-out, and reload saved data except after sign-out.
+  useEffect(() => watchSession((event) => {
+    void router.invalidate();
+    if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+  }), [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>

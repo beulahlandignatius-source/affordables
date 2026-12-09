@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
@@ -33,6 +34,7 @@ import { Route as StoreRouteImport } from './routes/store'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VirtualTryOnRouteImport } from './routes/virtual-try-on'
 import { Route as WarrantyRouteImport } from './routes/warranty'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as GuidesMailSetupOnYourDeviceRouteImport } from './routes/guides_.mail-setup-on-your-device'
 import { Route as GuidesUsingYourAccountRouteImport } from './routes/guides_.using-your-account'
 import { Route as OrderConfirmedReferenceRouteImport } from './routes/order-confirmed.$reference'
@@ -55,11 +57,17 @@ import { Route as ResourcesTestArticleFramematerialRouteImport } from './routes/
 import { Route as ResourcesTestArticleFramesizeRouteImport } from './routes/resources_.test-article-framesize'
 import { Route as ResourcesTestArticleLensguideRouteImport } from './routes/resources_.test-article-lensguide'
 import { Route as ResourcesTestArticleSearchLaravelRouteImport } from './routes/resources_.test-article-search-laravel'
+import { Route as AuthenticatedAccountIndexRouteImport } from './routes/_authenticated/account.index'
+import { Route as AuthenticatedAccountOrdersRouteImport } from './routes/_authenticated/account.orders'
 import { Route as AuthForgotPasswordRequestRouteImport } from './routes/auth_.forgot-password_.request'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutUsRoute = AboutUsRouteImport.update({
@@ -177,6 +185,11 @@ const WarrantyRoute = WarrantyRouteImport.update({
   id: '/warranty',
   path: '/warranty',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const GuidesMailSetupOnYourDeviceRoute =
   GuidesMailSetupOnYourDeviceRouteImport.update({
@@ -307,6 +320,18 @@ const ResourcesTestArticleSearchLaravelRoute =
     path: '/resources/test-article-search-laravel',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedAccountIndexRoute =
+  AuthenticatedAccountIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
+const AuthenticatedAccountOrdersRoute =
+  AuthenticatedAccountOrdersRouteImport.update({
+    id: '/orders',
+    path: '/orders',
+    getParentRoute: () => AuthenticatedAccountRoute,
+  } as any)
 const AuthForgotPasswordRequestRoute =
   AuthForgotPasswordRequestRouteImport.update({
     id: '/auth_/forgot-password_/request',
@@ -339,6 +364,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/account': typeof AuthenticatedAccountRouteWithChildren
   '/guides/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
   '/guides/using-your-account': typeof GuidesUsingYourAccountRoute
   '/order-confirmed/$reference': typeof OrderConfirmedReferenceRoute
@@ -361,7 +387,9 @@ export interface FileRoutesByFullPath {
   '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/account/orders': typeof AuthenticatedAccountOrdersRoute
   '/auth/forgot-password/request': typeof AuthForgotPasswordRequestRoute
+  '/account/': typeof AuthenticatedAccountIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -410,11 +438,14 @@ export interface FileRoutesByTo {
   '/resources/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/account/orders': typeof AuthenticatedAccountOrdersRoute
   '/auth/forgot-password/request': typeof AuthForgotPasswordRequestRoute
+  '/account': typeof AuthenticatedAccountIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about-us': typeof AboutUsRoute
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
@@ -438,6 +469,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRouteWithChildren
   '/guides_/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
   '/guides_/using-your-account': typeof GuidesUsingYourAccountRoute
   '/order-confirmed/$reference': typeof OrderConfirmedReferenceRoute
@@ -460,7 +492,9 @@ export interface FileRoutesById {
   '/resources_/test-article-framesize': typeof ResourcesTestArticleFramesizeRoute
   '/resources_/test-article-lensguide': typeof ResourcesTestArticleLensguideRoute
   '/resources_/test-article-search-laravel': typeof ResourcesTestArticleSearchLaravelRoute
+  '/_authenticated/account/orders': typeof AuthenticatedAccountOrdersRoute
   '/auth_/forgot-password_/request': typeof AuthForgotPasswordRequestRoute
+  '/_authenticated/account/': typeof AuthenticatedAccountIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -489,6 +523,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-try-on'
     | '/warranty'
+    | '/account'
     | '/guides/mail-setup-on-your-device'
     | '/guides/using-your-account'
     | '/order-confirmed/$reference'
@@ -511,7 +546,9 @@ export interface FileRouteTypes {
     | '/resources/test-article-framesize'
     | '/resources/test-article-lensguide'
     | '/resources/test-article-search-laravel'
+    | '/account/orders'
     | '/auth/forgot-password/request'
+    | '/account/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -560,10 +597,13 @@ export interface FileRouteTypes {
     | '/resources/test-article-framesize'
     | '/resources/test-article-lensguide'
     | '/resources/test-article-search-laravel'
+    | '/account/orders'
     | '/auth/forgot-password/request'
+    | '/account'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about-us'
     | '/auth'
     | '/cart'
@@ -587,6 +627,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-try-on'
     | '/warranty'
+    | '/_authenticated/account'
     | '/guides_/mail-setup-on-your-device'
     | '/guides_/using-your-account'
     | '/order-confirmed/$reference'
@@ -609,11 +650,14 @@ export interface FileRouteTypes {
     | '/resources_/test-article-framesize'
     | '/resources_/test-article-lensguide'
     | '/resources_/test-article-search-laravel'
+    | '/_authenticated/account/orders'
     | '/auth_/forgot-password_/request'
+    | '/_authenticated/account/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutUsRoute: typeof AboutUsRoute
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
@@ -669,6 +713,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about-us': {
@@ -832,6 +883,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WarrantyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/guides_/mail-setup-on-your-device': {
       id: '/guides_/mail-setup-on-your-device'
       path: '/guides/mail-setup-on-your-device'
@@ -986,6 +1044,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesTestArticleSearchLaravelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account/': {
+      id: '/_authenticated/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AuthenticatedAccountIndexRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
+    '/_authenticated/account/orders': {
+      id: '/_authenticated/account/orders'
+      path: '/orders'
+      fullPath: '/account/orders'
+      preLoaderRoute: typeof AuthenticatedAccountOrdersRouteImport
+      parentRoute: typeof AuthenticatedAccountRoute
+    }
     '/auth_/forgot-password_/request': {
       id: '/auth_/forgot-password_/request'
       path: '/auth/forgot-password/request'
@@ -996,8 +1068,33 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAccountRouteChildren {
+  AuthenticatedAccountOrdersRoute: typeof AuthenticatedAccountOrdersRoute
+  AuthenticatedAccountIndexRoute: typeof AuthenticatedAccountIndexRoute
+}
+
+const AuthenticatedAccountRouteChildren: AuthenticatedAccountRouteChildren = {
+  AuthenticatedAccountOrdersRoute: AuthenticatedAccountOrdersRoute,
+  AuthenticatedAccountIndexRoute: AuthenticatedAccountIndexRoute,
+}
+
+const AuthenticatedAccountRouteWithChildren =
+  AuthenticatedAccountRoute._addFileChildren(AuthenticatedAccountRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutUsRoute: AboutUsRoute,
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,

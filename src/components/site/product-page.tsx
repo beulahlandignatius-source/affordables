@@ -4,6 +4,7 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight, Flag, Heart, ImageOff, Li
 import { ProductCard } from "@/components/site/product-card";
 import { FrameSize, LensPicker } from "@/components/site/lens-picker";
 import { MAX_QUANTITY, cart } from "@/lib/cart";
+import { useWishlist } from "@/hooks/use-wishlist";
 import { frameMeasures, type LensChoice } from "@/lib/lenses";
 import { COLOUR_LABELS, SWATCHES, choosePick, discountPercent, formatPrice, getProduct, matchingVariants, startingPrice, type Product, type ProductReview } from "@/lib/catalog";
 
@@ -234,7 +235,8 @@ export function ProductPage({ slug }: { slug: string }) {
     setLens(choice ? { choice, ready, price } : { ready, price });
     setAdded(false);
   }, []);
-  const [wished, setWished] = useState(false);
+  const wishlist = useWishlist();
+  const wished = wishlist.has(product.slug);
   const [added, setAdded] = useState(false);
   const [tab, setTab] = useState<"description" | "faqs">("description");
 
@@ -360,9 +362,13 @@ export function ProductPage({ slug }: { slug: string }) {
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {cartButton("w-full")}
-            <button type="button" aria-pressed={wished} onClick={() => setWished(!wished)} className={`${ghostButton} w-full`}>
-              <Heart key={String(wished)} className={`size-4 ${wished ? "anim-pop fill-gold text-gold" : ""}`} aria-hidden /> {wished ? "Added to Wishlist" : "Add to Wishlist"}
-            </button>
+            {wishlist.ready && !wishlist.signedIn ? (
+              <Link to="/auth" className={`${ghostButton} w-full`}><Heart className="size-4" aria-hidden /> Sign in to save</Link>
+            ) : (
+              <button type="button" aria-pressed={wished} disabled={!wishlist.ready} onClick={() => wishlist.toggle(product.slug, !wished)} className={`${ghostButton} w-full`}>
+                <Heart key={String(wished)} className={`size-4 ${wished ? "anim-pop fill-gold text-gold" : ""}`} aria-hidden /> {wished ? "Added to Wishlist" : "Add to Wishlist"}
+              </button>
+            )}
           </div>
           {!selected && <p className="mt-2 text-xs text-muted-foreground">Choose an option to add to cart</p>}
           {selected && !lens.ready && <p className="mt-2 text-xs text-muted-foreground">Finish your prescription details to add to cart</p>}
