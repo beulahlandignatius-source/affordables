@@ -84,8 +84,8 @@ const NEW_ARRIVALS = [...EVERY_PRODUCT].reverse().slice(0, 6);
 
 /** The three try-on steps, worded as on the Virtual Try-On page. */
 const TRY_STEPS = [
-  { title: "Upload your photo", text: "Or switch on your camera. A front-facing photo in good light works best." },
-  { title: "Select frames", text: "Tap any frame to see how it looks on you." },
+  { title: "Turn on your camera", text: "Or use a photo. Face the camera in good light." },
+  { title: "Pick a frame and colour", text: "It follows your face as you move." },
   { title: "Find your match", text: "View the details and add your favourite to the cart." },
 ];
 
