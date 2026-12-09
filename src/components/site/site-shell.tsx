@@ -184,7 +184,7 @@ function SiteHeader({ top, pathname }: { top: number; pathname: string }) {
   return (
     <>
       <header data-site-shell="" style={{ top }} className="site-shell pointer-events-none! fixed! inset-x-0! z-50! px-3! md:px-6!">
-        <div className="pointer-events-auto! mx-auto! grid! h-14! max-w-6xl! grid-cols-[minmax(0,1fr)_auto]! items-center! gap-2! rounded-full! border! border-border! bg-background/80! pl-5! pr-2! text-foreground! shadow-float! backdrop-blur-xl! lg:grid-cols-[auto_minmax(0,1fr)_auto]! lg:gap-6!">
+        <div className="pointer-events-auto! mx-auto! grid! h-14! max-w-6xl! grid-cols-[minmax(0,1fr)_auto]! items-center! gap-2! rounded-full! border! border-border! bg-background/90! pl-5! pr-2! text-foreground! shadow-float! backdrop-blur-xl! lg:grid-cols-[auto_minmax(0,1fr)_auto]! lg:gap-6!">
           <Link to="/" aria-label="AffordablesGH home" className="flex! min-w-0! items-center! text-primary!"><Logo className="h-7!" /></Link>
           <nav aria-label="Main" className="hidden! items-center! justify-center! gap-0.5! lg:flex!">
             {PRIMARY_NAV.map((item) => (
