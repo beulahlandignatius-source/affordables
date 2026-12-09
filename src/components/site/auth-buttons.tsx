@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 
 const base = "inline-flex h-12 w-full items-center justify-center gap-2.5 [&_svg]:size-[18px] rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60";
 
@@ -13,11 +12,3 @@ export function GoogleButton({ onClick, disabled }: { onClick: () => void; disab
   );
 }
 
-export function LovableButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
-  return (
-    <Button variant="ghost" type="button" onClick={onClick} disabled={disabled} className={`${base} border border-border text-foreground hover:bg-muted`}>
-      <LovableMark className="size-[18px] shrink-0" />
-      Continue with Lovable
-    </Button>
-  );
-}
