@@ -7,6 +7,12 @@ import portraitAdjust from "@/assets/brand/portrait-adjust.webp.asset.json";
 import portraitQuavo from "@/assets/brand/portrait-quavo.webp.asset.json";
 import sunniesCase from "@/assets/brand/sunnies-pair.webp.asset.json";
 import unboxing from "@/assets/brand/unboxing.webp.asset.json";
+import shoppingBag from "@/assets/brand/shopping-bag.webp.asset.json";
+import guideAccount from "@/assets/guides/guide-account.webp.asset.json";
+import guideCare from "@/assets/guides/guide-care.webp.asset.json";
+import guideMail from "@/assets/guides/guide-mail.webp.asset.json";
+import guidePd from "@/assets/guides/guide-pd.webp.asset.json";
+import guidePrescription from "@/assets/guides/guide-prescription.webp.asset.json";
 
 
 /** Text and lists shown on the redesigned supporting pages; values come from the imported site. */
@@ -102,21 +108,21 @@ export function relatedArticles(article: Article): Article[] {
 }
 
 export type GuideGroup = "Eyewear" | "Your account";
-export type Guide = { slug: string; to: SiteLink["to"]; title: string; summary: string; group: GuideGroup };
+export type Guide = { slug: string; to: SiteLink["to"]; title: string; summary: string; group: GuideGroup; image: string; alt: string };
 export const GUIDE_GROUPS: GuideGroup[] = ["Eyewear", "Your account"];
 
 /* Guide text lives in src/content/guides/<slug>.html. */
 export const GUIDES: Guide[] = [
-  { slug: "how-to-read-your-prescription", to: "/guides/how-to-read-your-prescription", title: "How to read your prescription", summary: "What OD, OS, SPH, CYL, AXIS, ADD and PD mean, and how to copy them without mistakes.", group: "Eyewear" },
-  { slug: "how-to-measure-your-pd", to: "/guides/how-to-measure-your-pd", title: "How to measure your PD", summary: "Measure the distance between your pupils at home with a ruler and a mirror, or with a friend.", group: "Eyewear" },
-  { slug: "find-your-frame-size", to: "/guides/find-your-frame-size", title: "Find your frame size", summary: "Two ways to pick the right size: copy a pair that fits, or measure your face.", group: "Eyewear" },
-  { slug: "choosing-your-lenses", to: "/guides/choosing-your-lenses", title: "Choosing your lenses", summary: "Match a lens type to your prescription and your day, step by step.", group: "Eyewear" },
-  { slug: "ordering-prescription-glasses", to: "/guides/ordering-prescription-glasses", title: "Ordering prescription glasses", summary: "From choosing a frame to sending your prescription, checking out and following your order.", group: "Eyewear" },
-  { slug: "caring-for-your-glasses", to: "/guides/caring-for-your-glasses", title: "Caring for your glasses", summary: "A daily and weekly routine for cleaning, storing and handling your glasses.", group: "Eyewear" },
-  { slug: "getting-used-to-new-glasses", to: "/guides/getting-used-to-new-glasses", title: "Getting used to new glasses", summary: "What is normal in the first days, how to adapt faster, and when to contact us.", group: "Eyewear" },
-  { slug: "delivery-pickup-and-tracking", to: "/guides/delivery-pickup-and-tracking", title: "Delivery, pick-up and tracking", summary: "How your order reaches you, what delivery costs and how to follow each step.", group: "Eyewear" },
-  { slug: "using-your-account", to: "/guides/using-your-account", title: "Using your account", summary: "Everything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses, your wishlist and closing your account.", group: "Your account" },
-  { slug: "mail-setup-on-your-device", to: "/guides/mail-setup-on-your-device", title: "Set up your shop e-mail on your device", summary: "How to add your shop e-mail account to Android, iPhone and iPad, Outlook, Apple Mail, Thunderbird, or use it in a browser.", group: "Your account" },
+  { slug: "how-to-read-your-prescription", to: "/guides/how-to-read-your-prescription", title: "How to read your prescription", summary: "What OD, OS, SPH, CYL, AXIS, ADD and PD mean, and how to copy them without mistakes.", group: "Eyewear", image: guidePrescription.url, alt: "Gold round glasses resting on a paper form beside a pen" },
+  { slug: "how-to-measure-your-pd", to: "/guides/how-to-measure-your-pd", title: "How to measure your PD", summary: "Measure the distance between your pupils at home with a ruler and a mirror, or with a friend.", group: "Eyewear", image: guidePd.url, alt: "Black glasses beside a clear ruler and a hand mirror" },
+  { slug: "find-your-frame-size", to: "/guides/find-your-frame-size", title: "Find your frame size", summary: "Two ways to pick the right size: copy a pair that fits, or measure your face.", group: "Eyewear", image: framesTrio.url, alt: "Three frames in different colours" },
+  { slug: "choosing-your-lenses", to: "/guides/choosing-your-lenses", title: "Choosing your lenses", summary: "Match a lens type to your prescription and your day, step by step.", group: "Eyewear", image: lensFitting.url, alt: "A lens being fitted by hand at Affordables" },
+  { slug: "ordering-prescription-glasses", to: "/guides/ordering-prescription-glasses", title: "Ordering prescription glasses", summary: "From choosing a frame to sending your prescription, checking out and following your order.", group: "Eyewear", image: unboxing.url, alt: "A customer's unboxing: glasses in a pouch beside a soft case" },
+  { slug: "caring-for-your-glasses", to: "/guides/caring-for-your-glasses", title: "Caring for your glasses", summary: "A daily and weekly routine for cleaning, storing and handling your glasses.", group: "Eyewear", image: guideCare.url, alt: "Tortoiseshell glasses on a cleaning cloth beside their case and a spray bottle" },
+  { slug: "getting-used-to-new-glasses", to: "/guides/getting-used-to-new-glasses", title: "Getting used to new glasses", summary: "What is normal in the first days, how to adapt faster, and when to contact us.", group: "Eyewear", image: portraitAdjust.url, alt: "A woman adjusting her dark-framed Affordables glasses" },
+  { slug: "delivery-pickup-and-tracking", to: "/guides/delivery-pickup-and-tracking", title: "Delivery, pick-up and tracking", summary: "How your order reaches you, what delivery costs and how to follow each step.", group: "Eyewear", image: shoppingBag.url, alt: "An Affordables shopping bag being handed over" },
+  { slug: "using-your-account", to: "/guides/using-your-account", title: "Using your account", summary: "Everything a buyer needs: signing in, placing and paying for an order, following it, invoices, your addresses, your wishlist and closing your account.", group: "Your account", image: guideAccount.url, alt: "A phone, clear glasses and a navy shopping bag" },
+  { slug: "mail-setup-on-your-device", to: "/guides/mail-setup-on-your-device", title: "Set up your shop e-mail on your device", summary: "How to add your shop e-mail account to Android, iPhone and iPad, Outlook, Apple Mail, Thunderbird, or use it in a browser.", group: "Your account", image: guideMail.url, alt: "Glasses resting on a closed laptop beside an envelope" },
 ];
 
 /** The shop's own pages, from its Instagram profile. */
