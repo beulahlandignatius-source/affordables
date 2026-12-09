@@ -106,6 +106,19 @@ export const addressesQuery = queryOptions({
   },
 });
 
+export type MyReview = { slug: string; rating: number; body: string; updatedAt: string };
+
+/** The customer's own product reviews, newest first. */
+export const reviewsQuery = queryOptions({
+  queryKey: ["account", "reviews"],
+  queryFn: async (): Promise<MyReview[]> => {
+    await currentUser();
+    const { data, error } = await supabase.from("product_reviews").select("product_key, rating, body, updated_at").order("updated_at", { ascending: false });
+    if (error) throw new Error("We could not load your reviews");
+    return data.map((row) => ({ slug: row.product_key, rating: row.rating, body: row.body, updatedAt: row.updated_at }));
+  },
+});
+
 /** Product slugs the customer saved, newest first. */
 export const wishlistQuery = queryOptions({
   queryKey: ["account", "wishlist"],
