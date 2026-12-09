@@ -121,7 +121,7 @@ function Hero() {
         </div>
         <div className="relative min-w-0 duration-1000 animate-in fade-in motion-reduce:animate-none">
           <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-primary sm:aspect-[5/4] lg:aspect-[4/5]">
-            <img src="/site-assets/169ad6e79a7f5281.jpg" alt="Woman wearing clear Cihan frames" width={1536} height={864} fetchPriority="high" decoding="async" className="size-full object-cover object-left" />
+            <img src="/site-assets/169ad6e79a7f5281.jpg" alt="Woman wearing clear Cihan frames" width={1536} height={864} fetchPriority="high" decoding="async" className="size-full object-cover object-[36%_50%]" />
           </div>
           <Link to="/store" className="group absolute inset-x-4 bottom-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-primary-foreground/20 bg-primary/70 p-4 text-primary-foreground backdrop-blur-xl md:inset-x-5 md:bottom-5 md:p-5">
             <span className="min-w-0">
@@ -178,13 +178,11 @@ function Collections() {
         ].map((item) => (
           <Link key={item.title} to="/store" className={`${tile} min-h-[16rem]`}>
             <img src={item.src} alt="" loading="lazy" decoding="async" width={860} height={550} className={image} />
-            <span className="absolute inset-x-4 bottom-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl bg-background/90 px-4 py-3 backdrop-blur-sm">
-              <span className="min-w-0">
-                <span className="block truncate text-base font-semibold tracking-tight text-foreground">{item.title}</span>
-                <span className="block truncate text-xs text-muted-foreground">{item.text}</span>
-              </span>
-              <ArrowUpRight className="size-4 shrink-0 text-foreground transition-transform group-hover:rotate-45" aria-hidden />
+            <span className="absolute left-4 top-4 max-w-[calc(100%-2rem)] rounded-2xl bg-background/90 px-4 py-2.5 backdrop-blur-sm">
+              <span className="block truncate text-base font-semibold tracking-tight text-foreground">{item.title}</span>
+              <span className="block truncate text-xs text-muted-foreground">{item.text}</span>
             </span>
+            <span aria-hidden className="absolute bottom-4 right-4 grid size-10 place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:rotate-45"><ArrowUpRight className="size-4" /></span>
           </Link>
         ))}
       </div>
