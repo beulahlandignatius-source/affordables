@@ -31,6 +31,7 @@ use the editor.
 
 ## Imported site (v0.affordablesgh.com)
 
+- Redesigned pages (so far: `/`) are hand-written with normal Tailwind utilities inside a `site-shell` wrapper, with no captured stylesheet; shared product data lives in `src/lib/catalog.ts`. Why: the premium redesign replaces captured markup page by page, and the `site-shell` scope supplies the light brand tokens.
 - Each imported page keeps its own captured markup, popups and hooks inside its route file in `src/routes/`. Why: the site importer re-imports and repairs one route file at a time.
 - The menu, announcement strip and footer are shared: `SiteShell` in `src/components/site/site-shell.tsx`, rendered around `<Outlet />` in `__root.tsx`, with links and search entries in `src/lib/site-nav.ts`. Captured headers, banners and footers stay in the route files and are hidden by the `site-shell-hide` CSS layer. Why: the redesign needs one consistent shell across all pages.
 - Shared shell elements (portals included) carry the `site-shell` class for their colour tokens and write every utility with `!`. Why: imported pages set their own tokens and reset.
