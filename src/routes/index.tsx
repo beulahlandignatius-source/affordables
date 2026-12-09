@@ -232,10 +232,10 @@ function Categories() {
             <Reveal delay={index * 70} className="h-full">
               <Link {...link} className={`group relative block h-full overflow-hidden rounded-3xl bg-muted ${focus}`}>
                 <img src={image} alt="" loading="lazy" decoding="async" width={500} height={375} className="absolute inset-0 size-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110 motion-reduce:transition-none" />
-                <span aria-hidden className="absolute inset-0 bg-linear-to-t from-panel/85 via-panel/15 to-transparent" />
+                <span aria-hidden className="absolute inset-0 bg-linear-to-t from-panel/90 via-panel/30 to-transparent" />
                 <span className="absolute inset-x-3 bottom-3 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 text-panel-foreground">
                   <span className="min-w-0">
-                    <span className={`block truncate font-semibold tracking-tight ${index === 0 ? "text-xl md:text-3xl" : "text-base md:text-lg"}`}>{label}</span>
+                    <span className={`block font-semibold leading-tight tracking-tight ${index === 0 ? "text-xl md:text-3xl" : "text-base md:text-lg"}`}>{label}</span>
                     <span className="block text-xs text-panel-foreground/75">Shop Now</span>
                   </span>
                   <span aria-hidden className="glass-chip grid size-9 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"><ArrowRight className="size-4" /></span>
@@ -351,7 +351,7 @@ function Banners() {
         <Link to="/promotions" className={`sale-banner group relative grid min-h-56 grid-cols-[minmax(0,1fr)_38%] items-center gap-3 overflow-hidden rounded-3xl p-6 md:p-8 ${focus}`}>
           <span className="min-w-0">
             <span className="block text-sm font-semibold">Flash Sale</span>
-            <span className="mt-1 block text-3xl font-bold tracking-[-0.03em] md:text-5xl">Up To 40% Off</span>
+            <span className="mt-1 block text-3xl font-bold tracking-[-0.03em] md:text-4xl xl:text-5xl">Up To 40% Off</span>
             <span role="timer" aria-label="Time left today" className="mt-4 flex gap-2">
               {(["Hours", "Mins", "Secs"] as const).map((unit, index) => (
                 <span key={unit} className="grid min-w-14 place-items-center rounded-2xl bg-panel/15 px-2 py-1.5">
@@ -371,7 +371,7 @@ function Banners() {
           <span aria-hidden className="absolute inset-0 bg-linear-to-r from-panel via-panel/80 to-transparent" />
           <span className="relative block max-w-[70%] text-panel-foreground">
             <span className="block text-sm font-semibold text-gold">New Collection</span>
-            <span className="mt-1 block text-3xl font-bold tracking-[-0.03em] md:text-5xl">Kaeden Bc Frames</span>
+            <span className="mt-1 block text-3xl font-bold tracking-[-0.03em] md:text-4xl xl:text-5xl">Kaeden Bc Frames</span>
             <span className="mt-2 block text-sm leading-relaxed text-panel-foreground/80">With both blue light and photochromic protection</span>
             <span className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-panel-foreground px-5 text-sm font-semibold text-panel">Shop Collection <ArrowRight className={viewArrow} aria-hidden /></span>
           </span>

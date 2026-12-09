@@ -140,7 +140,7 @@ function Reviews({ product }: { product: Product }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Customer Reviews</h2>
-          <p className="mt-1 inline-flex items-center gap-2 text-sm text-muted-foreground"><Rating value={average} /> {reviews.length} {reviews.length === 1 ? "review" : "reviews"}</p>
+          <p className="mt-1 inline-flex items-center gap-2 text-sm text-muted-foreground">{reviews.length > 0 && <Rating value={average} />} {reviews.length} {reviews.length === 1 ? "review" : "reviews"}</p>
         </div>
         <Link to="/reviews" className={ghostButton}>Write a Review</Link>
       </div>

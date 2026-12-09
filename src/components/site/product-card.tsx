@@ -63,11 +63,11 @@ export function ProductCard({ item, eager = false, market = false }: { item: Sto
         )}
         <div className="mt-auto grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 pt-2">
           <p className="min-w-0">
-            {!variant && <span className="mr-1 text-[11px] text-muted-foreground">from</span>}
-            <span className="text-lg font-bold tracking-tight text-foreground">{formatPrice(price)}</span>
+            {!variant && <span className="block text-[11px] leading-tight text-muted-foreground">from</span>}
+            <span className="block truncate text-base font-bold tracking-tight text-foreground sm:text-lg">{formatPrice(price)}</span>
             {was !== undefined && <span className="block text-xs text-muted-foreground line-through">{formatPrice(was)}</span>}
           </p>
-          <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-foreground transition-[background-color,color,scale] duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-active:scale-90">
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-muted sm:size-10 text-foreground transition-[background-color,color,scale] duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-active:scale-90">
             <ShoppingBag className="size-4" />
           </span>
         </div>
