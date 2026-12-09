@@ -82,3 +82,14 @@ describe("saved cart", () => {
     expect(state.lines[2]?.lens).toEqual({ type: "single-vision", rx: { mode: "later" } });
   });
 });
+
+describe("adding from a shop tile", () => {
+  it("only lets in what still fits under the most one order may hold", async () => {
+    const { roomFor } = await import("@/lib/cart");
+    expect(roomFor(EMPTY_CART, quavo)).toBe(1);
+    const nearlyFull = addLine(EMPTY_CART, { ...quavo, quantity: MAX_QUANTITY - 1 });
+    expect(roomFor(nearlyFull, { ...quavo, quantity: 3 })).toBe(1);
+    expect(roomFor(addLine(nearlyFull, quavo), quavo)).toBe(0);
+    expect(roomFor(EMPTY_CART, { slug: "no-such-product", sku: "NOPE", quantity: 1 })).toBe(0);
+  });
+});
