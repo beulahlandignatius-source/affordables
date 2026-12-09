@@ -5,7 +5,7 @@ import type { SiteLink } from "@/lib/site-nav";
 
 /* Shared building blocks for the redesigned supporting pages. Colours come from the `.site-shell` scope. */
 
-export const container = "mx-auto w-full max-w-6xl px-5 md:px-8";
+export const container = "mx-auto w-full max-w-6xl min-[1700px]:max-w-7xl px-5 md:px-8";
 export const eyebrow = "text-[11px] font-semibold uppercase tracking-[0.22em] text-tint";
 export const sectionTitle = "text-2xl font-semibold tracking-tight text-foreground md:text-3xl";
 export const card = "rounded-[1.75rem] border border-border bg-card";

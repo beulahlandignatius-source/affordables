@@ -113,7 +113,7 @@ function Countdown() {
 
 const bubble = "group flex w-[4.75rem] flex-col items-center gap-2 rounded-2xl py-1 text-center md:w-24";
 const bubbleDisc = "grid size-16 place-items-center overflow-hidden rounded-full border-2 bg-card transition-[transform,border-color] duration-300 group-hover:-translate-y-1 group-hover:scale-105 motion-reduce:transition-none md:size-[4.5rem]";
-const container = "mx-auto w-full max-w-7xl px-4 md:px-8";
+const container = "mx-auto w-full max-w-7xl min-[1700px]:max-w-[90rem] px-4 md:px-8";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function Store() {
@@ -173,7 +173,7 @@ function Store() {
             <PhotoSlider label="People wearing our eyewear" photos={BANNER_PHOTOS} />
           </div>
           <div className="flex min-w-0 flex-col justify-center p-6 md:p-10">
-            <h1 id="shop-title" className="text-[2.6rem] font-black uppercase leading-[0.92] tracking-[-0.045em] sm:text-6xl lg:text-[4.25rem]">
+            <h1 id="shop-title" className="text-[2.6rem] font-black uppercase leading-[0.92] tracking-[-0.045em] sm:text-6xl lg:text-[3.3rem] xl:text-[4.25rem]">
               <span className="anim-rise block">Frames for</span>
               <span style={{ "--i": 1 } as CSSProperties} className="anim-rise block text-tint">bolder days</span>
             </h1>
@@ -199,7 +199,7 @@ function Store() {
       {/* Search beside the moving product cards */}
       <section className={`${container} mt-6 md:mt-8`}>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-10">
-          <div className="flex flex-col justify-center py-2 lg:py-4">
+          <div className="flex min-w-0 flex-col justify-center py-2 lg:py-4">
             <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-tint">Premium Eyewear</p>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Find your pair</h2>

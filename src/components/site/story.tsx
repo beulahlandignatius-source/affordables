@@ -37,7 +37,7 @@ function Chapter({ chapter, index }: { chapter: (typeof CHAPTERS)[number]; index
         <img src={chapter.side} alt="" width={736} height={920} loading="lazy" decoding="async" style={{ objectPosition: chapter.sideAt }} className="aspect-[3/4] size-full object-cover" />
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 mx-auto grid w-full max-w-6xl gap-5 px-5 pb-10 md:px-8 lg:inset-y-0 lg:content-center lg:pb-0">
+      <div className="absolute inset-x-0 bottom-0 mx-auto grid w-full max-w-6xl min-[1700px]:max-w-7xl gap-5 px-5 pb-10 md:px-8 lg:inset-y-0 lg:content-center lg:pb-0">
         <p className="story-fade text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Chapter 0{index + 1} / 0{CHAPTERS.length}</p>
         <h3 className="text-[3.1rem] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-7xl lg:max-w-[46%] lg:text-[4.5rem] xl:text-[5.5rem]">
           <span className="story-line-a block">{chapter.lines[0]}</span>

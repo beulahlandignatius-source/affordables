@@ -240,7 +240,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
     return (
       <>
         <header data-site-shell="" data-stuck={stuck ? "true" : undefined} style={{ top }} className="site-shell group/bar fixed inset-x-0 z-50 px-3 pt-2 text-foreground md:px-8 lg:pt-3">
-          <div className="anim-rise mx-auto grid h-14 w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 glass-bar rounded-full border border-foreground/10 pl-5 pr-2 transition-[background-color,border-color] duration-300 group-data-[stuck=true]/bar:border-foreground/15 group-data-[stuck=true]/bar:bg-background/80 lg:h-[60px] lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-4 lg:pl-6">
+          <div className="anim-rise mx-auto grid h-14 w-full max-w-6xl min-[1700px]:max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 glass-bar rounded-full border border-foreground/10 pl-5 pr-2 transition-[background-color,border-color] duration-300 group-data-[stuck=true]/bar:border-foreground/15 group-data-[stuck=true]/bar:bg-background/80 lg:h-[60px] lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-4 lg:pl-6">
             <Link to="/" aria-label="AffordablesGH home" className="flex min-w-0 items-center text-primary transition-opacity hover:opacity-80"><Logo className="h-6 lg:h-7" /></Link>
 
             <nav aria-label="Main" className="hidden items-center justify-center lg:flex">
@@ -278,7 +278,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
         style={{ top }}
         className="site-shell glass-bar fixed inset-x-0 z-50 border-b border-border text-foreground transition-[background-color] duration-300 data-[stuck=true]:bg-background/80"
       >
-        <div className="mx-auto grid h-14 w-full max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:gap-3 md:px-8 lg:h-16 lg:gap-5 xl:gap-8">
+        <div className="mx-auto grid h-14 w-full max-w-7xl min-[1700px]:max-w-[90rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:gap-3 md:px-8 lg:h-16 lg:gap-5 xl:gap-8">
           <Link to="/" aria-label="AffordablesGH home" className="flex min-w-0 items-center text-primary transition-opacity hover:opacity-80"><Logo className="h-7 lg:h-8" /></Link>
 
           <button
@@ -287,8 +287,8 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
             aria-label="Search"
             className="group/search grid h-10 min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-border bg-muted/70 pl-3.5 pr-1 text-left text-sm text-muted-foreground transition-colors hover:border-tint/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring lg:h-11 lg:max-w-2xl lg:justify-self-center lg:w-full"
           >
-            <Search className="size-4 shrink-0" aria-hidden />
-            <span className="block h-5 min-w-0 overflow-hidden">
+            <Search className="hidden size-4 shrink-0 min-[380px]:block" aria-hidden />
+            <span className="col-start-2 block h-5 min-w-0 overflow-hidden">
               <span key={hint} className="anim-rise block truncate leading-5">Search {SEARCH_HINTS[hint]}</span>
             </span>
             <span className="flex items-center gap-1.5">
@@ -316,7 +316,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
         </div>
 
         <div className="hidden border-t border-border lg:block">
-          <div className="mx-auto grid h-11 w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-6 px-8">
+          <div className="mx-auto grid h-11 w-full max-w-7xl min-[1700px]:max-w-[90rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-6 px-8">
             <nav aria-label="Main" className="-ml-3 flex items-center">
               {PRIMARY_NAV.map((item) => (
                 <Link key={item.to} to={item.to} aria-current={isActive(pathname, item.to) ? "page" : undefined} className={navLink}>{item.label}</Link>
@@ -341,7 +341,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
 function SiteFooter() {
   return (
     <footer data-site-shell="" data-deep="" className="site-shell relative! overflow-hidden! bg-panel! text-panel-foreground!">
-      <div className="mx-auto! max-w-6xl! px-5! md:px-8!">
+      <div className="mx-auto! max-w-6xl! min-[1700px]:max-w-7xl! px-5! md:px-8!">
         <div className="grid! gap-8! border-b! border-panel-foreground/15! py-14! md:grid-cols-[minmax(0,1fr)_auto]! md:items-end! md:py-20!">
           <div>
             <p className="text-[11px]! font-semibold! uppercase! tracking-[0.22em]! text-gold!">AffordablesGH</p>
@@ -381,7 +381,7 @@ function SiteFooter() {
           <p>Delivery nationwide · 30-day returns</p>
         </div>
       </div>
-      <div aria-hidden className="pointer-events-none! mx-auto! h-16! max-w-6xl! overflow-hidden! px-5! text-panel-foreground/10! sm:h-28! md:h-40! md:px-8!">
+      <div aria-hidden className="pointer-events-none! mx-auto! h-16! max-w-6xl! min-[1700px]:max-w-7xl! overflow-hidden! px-5! text-panel-foreground/10! sm:h-28! md:h-40! md:px-8!">
         <span style={LOGO_MASK} className="block! aspect-[450/149]! w-full! bg-current!" />
       </div>
     </footer>
