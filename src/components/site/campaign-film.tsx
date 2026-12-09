@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
-import film from "@/assets/home/campaign-film-3.mp4.asset.json";
-import poster from "@/assets/home/campaign-poster.webp.asset.json";
+import film from "@/assets/home/hero-worn.mp4.asset.json";
+import poster from "@/assets/home/hero-worn-poster.webp.asset.json";
 import wornBold from "@/assets/home/hero-worn-bold.webp.asset.json";
 import wornGolden from "@/assets/home/hero-worn-golden.webp.asset.json";
 import wornPink from "@/assets/home/hero-worn-pink.webp.asset.json";
@@ -10,13 +10,12 @@ import wornSquare from "@/assets/home/hero-worn-square.webp.asset.json";
 import { formatPrice, getProduct, startingPrice, colourOption } from "@/lib/catalog";
 
 /**
- * The film's three scenes. Each opens wide with the headline, then at `close` the picture pushes
- * in and the scene's frame slides up as a product panel. `origin` is where the push-in aims.
+ * The film's scenes (one today: the worn close-up; the making and case scenes moved to order tracking).
+ * A scene opens wide with the headline, then at `close` the picture pushes in and the scene's frame
+ * slides up as a product panel. `origin` is where the push-in aims.
  */
 const SCENES = [
-  { start: 0, close: 3.5, label: "Made by hand", frame: "test-product-featured", origin: "50% 45%" },
-  { start: 6.9, close: 8.7, label: "Packed with care", frame: "test-product-featured", origin: "50% 55%" },
-  { start: 10.55, close: 12.7, label: "Worn your way", frame: "gavyn-sunnies-602600", origin: "52% 32%" },
+  { start: 0, close: 2.1, label: "Worn your way", frame: "gavyn-sunnies-602600", origin: "52% 32%" },
 ];
 
 /**
@@ -42,8 +41,7 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 const ease = "ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none";
 
 /**
- * Home top section: a short campaign film (parts assemble, the case, a push-in on someone in
- * sunglasses), then four portraits that each drift in and push in, then the film again.
+ * Home top section: a short campaign film (a push-in on someone in sunglasses), then four portraits that each drift in and push in, then the film again.
  * It starts by itself (the owner asked for it), rests while off screen, and has a pause button.
  * On phones the words sit over the lower, faded part of the picture; from `lg` they sit beside it.
  */
@@ -137,7 +135,7 @@ export function CampaignFilm() {
               autoPlay
               playsInline
               preload="auto"
-              aria-label="Campaign film: the parts of a frame come together, the glasses rest in their case, then a close-up of a person lowering dark sunglasses"
+              aria-label="Campaign film: a slow close-up of a person lowering dark sunglasses"
               onTimeUpdate={sync}
               onSeeked={sync}
               onEnded={filmEnded}

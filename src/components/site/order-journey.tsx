@@ -1,6 +1,7 @@
 import { useEffect, useId, useState, type CSSProperties } from "react";
 import { Check, ClipboardCheck, Glasses, MapPin, PackageCheck, PackageSearch, Truck } from "lucide-react";
 import { stageIndex, stageTimes, type TrackedOrder } from "@/lib/order-status";
+import { OrderScene } from "@/components/site/order-scenes";
 import { card } from "@/components/site/page-kit";
 
 /** The journey every order follows, in order. */
@@ -70,6 +71,9 @@ export function Journey({ lookup }: { lookup: Lookup }) {
           <SceneIcon key={heading} className="anim-pop relative size-7 text-tint md:size-8" />
         </span>
       </div>
+
+      {/* The picture for the step on show: film, carton, dispatch rider, doorstep */}
+      <div key={idle ? "idle" : step} className="anim-swap mt-6"><OrderScene step={idle ? 1 : step} /></div>
 
       {/* Truck on the road */}
       <div aria-hidden className="relative mx-5 mt-10 h-16">
