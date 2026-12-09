@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { choosePick, discountPercent, getProduct, matchingVariants, storeItems } from "@/lib/catalog";
+import { HOT_SELLING, PRODUCTS, STORE_GROUPS, choosePick, discountPercent, getProduct, matchingVariants, storeItems } from "@/lib/catalog";
 
 const base = { q: "", sort: "default", group: "all", list: "products", filters: [] as string[] };
 
@@ -10,15 +10,29 @@ describe("store listing", () => {
   });
 
   it("matches the group counts shown on the store (3, 1, 7)", () => {
-    expect(storeItems({ ...base, group: "Test Group" })).toHaveLength(3);
-    expect(storeItems({ ...base, group: "eyewear" })).toHaveLength(1);
-    expect(storeItems({ ...base, group: "Frame" })).toHaveLength(7);
+    expect(storeItems({ ...base, group: "Blue Light Glasses" })).toHaveLength(3);
+    expect(storeItems({ ...base, group: "Sunglasses" })).toHaveLength(1);
+    expect(storeItems({ ...base, group: "Optical Frames" })).toHaveLength(7);
   });
 
   it("filters by option value and sorts by price", () => {
     expect(storeItems({ ...base, filters: ["Frame Shape:Round"] }).map((item) => item.product.slug)).toEqual(["quavo-frames-824191"]);
-    expect(storeItems({ ...base, filters: ["Color:Leopard"], list: "variants" }).map((item) => item.key)).toEqual(["TEST-VARIANTS-03"]);
+    expect(storeItems({ ...base, filters: ["Color:Leopard"], list: "variants" }).map((item) => item.key)).toEqual(["ASDUOC-2105-03"]);
     expect(storeItems({ ...base, sort: "price-desc" })[0]?.product.slug).toBe("quavo-frames-824191");
+  });
+});
+
+describe("shop wording", () => {
+  it("shows no product name, label, code or picture that says \"test\"", () => {
+    for (const product of PRODUCTS) {
+      const shown = [product.name, product.category, product.group, product.brand ?? "", product.summary, product.description, ...product.images.map((image) => image.src), product.cardImage?.src ?? "", ...product.variants.map((variant) => variant.sku), ...product.reviews.map((review) => review.author)];
+      for (const text of shown) expect(text.toLowerCase()).not.toContain("test");
+    }
+    for (const group of STORE_GROUPS) expect(group.toLowerCase()).not.toContain("test");
+  });
+
+  it("ranks six existing products as hot selling", () => {
+    expect(HOT_SELLING.map((slug) => getProduct(slug).slug)).toHaveLength(6);
   });
 });
 
@@ -27,11 +41,11 @@ describe("product options", () => {
 
   it("needs a choice before a variant is selected", () => {
     expect(matchingVariants(product, {})).toHaveLength(3);
-    expect(matchingVariants(product, { Size: "42 18 155", Color: "Black" }).map((variant) => variant.sku)).toEqual(["TEST-VARIANTS-02"]);
+    expect(matchingVariants(product, { Size: "42 18 155", Color: "Black" }).map((variant) => variant.sku)).toEqual(["ASDUOC-2105-02"]);
   });
 
   it("selects the only variant of a size and drops picks that cannot combine", () => {
-    expect(matchingVariants(product, choosePick(product, { Color: "Blue" }, "Size", "47 19 135"))[0]).toMatchObject({ sku: "TEST-VARIANTS-03", price: 39.99 });
+    expect(matchingVariants(product, choosePick(product, { Color: "Blue" }, "Size", "47 19 135"))[0]).toMatchObject({ sku: "ASDUOC-2105-03", price: 39.99 });
   });
 
   it("shows the discounted product at GH₵39.99, down 20% from GH₵49.99", () => {

@@ -10,3 +10,8 @@
 - [x] Phase 2: homepage.
 - [x] Phase 3: store and product pages.
 - [x] Phase 4: all supporting pages (About, Contact, FAQ, Help, Reviews, Promotions, Resources and articles, Guides, policies, Order tracking, Cart, Virtual try-on, Sign in).
+
+# Shop front page (marketplace look)
+- [x] Rebuild only the shop front page like Alibaba/1688: old site blue, category rail, featured and hot-selling rows, no Previous/Next.
+- [x] Replace every "test" name, label and picture with real-looking product names and photos, on the shop front and product pages.
+- [ ] Promo code "TESTPROMO" (announcement strip, Promotions) and the `/products/test-product-*` web addresses still say "test". Waiting on the user: the real promo code, and whether to rename the addresses.
