@@ -1,7 +1,7 @@
-import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, ClipboardCheck, Glasses, MapPin, PackageCheck, PackageSearch, Truck } from "lucide-react";
+import { PackageSearch } from "lucide-react";
 import { Journey, type Lookup } from "@/components/site/order-journey";
 import { trackOrder } from "@/lib/orders.functions";
 import { DARK_DOCUMENT, Page, PageHero, card, container, field, label, pageHead, primaryButton, sectionTitle } from "@/components/site/page-kit";

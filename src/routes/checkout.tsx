@@ -8,7 +8,7 @@ import { cart, useCart } from "@/lib/cart";
 import { formatPrice, productPhoto } from "@/lib/catalog";
 import { BRANCHES, MOMO_NETWORKS, PAYMENT_METHODS, REGIONS, checkoutErrors, deliveryFee, rememberPlacedOrder, type PaymentMethod, type Region } from "@/lib/checkout";
 import { placeOrder } from "@/lib/checkout.functions";
-import { addressesQuery, profileQuery, type SavedAddress } from "@/lib/account-data";
+import { addressesQuery, ordersQuery, profileQuery, type SavedAddress } from "@/lib/account-data";
 import { useSession } from "@/lib/auth-session";
 
 export const Route = createFileRoute("/checkout")({
@@ -88,6 +88,8 @@ function Checkout() {
       if (!placed) throw new Error("empty");
       setLeaving(true);
       rememberPlacedOrder(placed);
+      // The new order shows up in "My orders" straight away.
+      void queryClient.invalidateQueries({ queryKey: ordersQuery.queryKey });
       await navigate({ to: "/order-confirmed/$reference", params: { reference: placed.reference } });
       cart.clear();
     },

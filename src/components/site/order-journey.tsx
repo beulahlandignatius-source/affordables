@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useId, useState, type CSSProperties } from "react";
 import { Check, ClipboardCheck, Glasses, MapPin, PackageCheck, PackageSearch, Truck } from "lucide-react";
 import { stageIndex, stageTimes, type TrackedOrder } from "@/lib/order-status";
 import { card } from "@/components/site/page-kit";
@@ -21,6 +21,7 @@ export function Journey({ lookup }: { lookup: Lookup }) {
   const order = lookup.state === "found" ? lookup.order : undefined;
   const target = order ? stageIndex(order.status) : -1;
   const [step, setStep] = useState(-1);
+  const titleId = useId();
 
   // Drive the truck from the first step to the order's real step, one step at a time.
   useEffect(() => {
@@ -53,11 +54,11 @@ export function Journey({ lookup }: { lookup: Lookup }) {
     current ? current.text : "Enter your order number to watch your eyewear move from our workshop to your door.";
 
   return (
-    <section aria-labelledby="journey-title" className={`${card} relative overflow-hidden p-6 md:p-8`}>
+    <section aria-labelledby={titleId} className={`${card} relative overflow-hidden p-6 md:p-8`}>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-tint">{order ? `Order ${order.reference}` : "Order journey"}</p>
-          <h2 id="journey-title" aria-live="polite" className="mt-2 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+          <h2 id={titleId} aria-live="polite" className="mt-2 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
             <span key={heading} className="anim-rise block truncate">{heading}</span>
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{detail}</p>
