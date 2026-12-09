@@ -1,6 +1,6 @@
-import { type CSSProperties, type ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Gem, Headphones, RotateCcw, ShieldCheck, ShoppingCart, Smile, Timer, Truck } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Camera, Gem, Headphones, RotateCcw, ShieldCheck, ShoppingCart, Smile, Timer, Truck } from "lucide-react";
 import colAccess from "@/assets/home/col-access.webp.asset.json";
 import colBlue from "@/assets/home/col-blue.webp.asset.json";
 import colMen from "@/assets/home/col-men.webp.asset.json";
@@ -16,11 +16,13 @@ import edLocs from "@/assets/home/ed-locs.webp.asset.json";
 import edMan from "@/assets/home/ed-man.webp.asset.json";
 import edSleek from "@/assets/home/ed-sleek.webp.asset.json";
 import edUpdo from "@/assets/home/ed-updo.webp.asset.json";
+import tryOnFace from "@/assets/home/tryon-face.webp.asset.json";
 import { CampaignFilm } from "@/components/site/campaign-film";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider, usePeek } from "@/components/site/product-peek";
 import { Reveal, useMidnightCountdown } from "@/components/site/motion";
 import { BESTSELLERS, PRODUCTS, startingPrice, storeItems } from "@/lib/catalog";
+import { GUIDES } from "@/lib/site-content";
 
 const TITLE = "AffordablesGH — Premium Eyewear in Ghana";
 const DESCRIPTION = "Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions.";
@@ -71,8 +73,26 @@ const COLLECTIONS = [
   { label: "Accessories", note: "Cases, cloths and care", image: colAccess.url, link: shop, span: "lg:col-span-3", lead: false },
 ];
 
+const EVERY_PRODUCT = storeItems({ q: "", sort: "default", group: "all", list: "products", filters: [] });
+
 /** Products in the "Featured eyewear" grid, straight from the catalog. */
-const FEATURED = storeItems({ q: "", sort: "default", group: "all", list: "products", filters: [] }).slice(0, 8);
+const FEATURED = EVERY_PRODUCT.slice(0, 8);
+
+/** The "New Arrivals" row: the catalog's latest entries, newest first. */
+const NEW_ARRIVALS = [...EVERY_PRODUCT].reverse().slice(0, 6);
+
+/** The three try-on steps, worded as on the Virtual Try-On page. */
+const TRY_STEPS = [
+  { title: "Upload your photo", text: "Or switch on your camera. A front-facing photo in good light works best." },
+  { title: "Select frames", text: "Tap any frame to see how it looks on you." },
+  { title: "Find your match", text: "View the details and add your favourite to the cart." },
+];
+
+/** Reading rows in the "Guides" section: the shop's guides, then the article library. */
+const READING = [
+  ...GUIDES.map((guide) => ({ title: guide.title, text: guide.summary, link: { to: guide.to } })),
+  { title: "Eyewear resources", text: "Expert guides, tips, and information to help you make informed decisions about your eyewear and eye health.", link: { to: "/resources" as const } },
+];
 
 /** Campaign portraits, in two columns that drift against each other while the page scrolls. */
 const CAMPAIGN = [
@@ -141,6 +161,100 @@ function Collections() {
                   </span>
                   <span aria-hidden className="glass-chip grid size-9 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"><ArrowUpRight className="size-4" /></span>
                 </span>
+              </Link>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+const railButton = `grid size-10 place-items-center rounded-full border border-border text-foreground transition-colors hover:border-foreground/40 hover:bg-card active:scale-95 ${focus}`;
+
+function NewArrivals() {
+  const rail = useRef<HTMLUListElement>(null);
+  const slide = (direction: 1 | -1) => {
+    const list = rail.current;
+    if (!list) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollBy({ left: direction * list.clientWidth * 0.8, behavior: calm ? "auto" : "smooth" });
+  };
+  return (
+    <section aria-labelledby="new-title" className={`${container} mt-14 md:mt-24`}>
+      <SectionHead
+        id="new-title"
+        title="New Arrivals"
+        action={
+          <span className="flex items-center gap-2">
+            <Link to="/store" className={viewAll}>View all <ArrowRight className={viewArrow} aria-hidden /></Link>
+            <button type="button" onClick={() => slide(-1)} aria-label="Earlier new arrivals" className={`${railButton} hidden md:grid`}><ArrowLeft className="size-4" aria-hidden /></button>
+            <button type="button" onClick={() => slide(1)} aria-label="More new arrivals" className={`${railButton} hidden md:grid`}><ArrowRight className="size-4" aria-hidden /></button>
+          </span>
+        }
+      />
+      <ul ref={rail} className="-mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:scroll-px-0 md:px-0 lg:gap-4">
+        {NEW_ARRIVALS.map((item, index) => (
+          <li key={item.key} className="flex w-[62%] shrink-0 snap-start sm:w-[40%] md:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-3rem)/4)]">
+            <Reveal delay={(index % 4) * 70} className="flex w-full"><ProductCard item={item} /></Reveal>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function TryOn() {
+  return (
+    <section aria-labelledby="tryon-title" className={`${container} mt-14 md:mt-24`}>
+      <div className="grid overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-2">
+        <div className="scroll-unveil relative aspect-[4/3] overflow-hidden bg-muted lg:aspect-auto lg:min-h-[26rem]">
+          <img src={tryOnFace.url} alt="Woman looking straight at the camera in black browline glasses" loading="lazy" decoding="async" width={1120} height={840} className="scroll-settle absolute inset-0 size-full object-cover object-[50%_20%]" />
+          <span className="glass-chip absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold md:left-4 md:top-4"><Camera className="size-3.5" aria-hidden /> Camera or photo</span>
+        </div>
+        <div className="min-w-0 p-6 md:p-10 lg:self-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Virtual Try-On</p>
+          <h2 id="tryon-title" className="mt-3 text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl">See them on you first.</h2>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">Upload your photo or use your camera, and try on our frames virtually to find your perfect match.</p>
+          <ol className="mt-6 divide-y divide-border border-y border-border">
+            {TRY_STEPS.map(({ title, text }, index) => (
+              <li key={title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2 py-3.5">
+                <span aria-hidden className="pt-0.5 font-mono text-xs tabular-nums text-muted-foreground">0{index + 1}</span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-foreground">{title}</span>
+                  <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">{text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <Link to="/virtual-try-on" className={`group mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background active:scale-[0.97] ${lift} ${focus}`}>
+            Try frames on <ArrowRight className={viewArrow} aria-hidden />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Guides() {
+  return (
+    <section aria-labelledby="guides-title" className={`${container} mt-14 grid gap-6 md:mt-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12`}>
+      <div className="min-w-0">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Guides</p>
+        <h2 id="guides-title" className="mt-3 text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-foreground md:text-4xl">Good to know before you buy.</h2>
+        <Link to="/guides" className={`${viewAll} mt-4 text-sm font-medium text-muted-foreground`}>All guides <ArrowRight className={viewArrow} aria-hidden /></Link>
+      </div>
+      <ul className="min-w-0 divide-y divide-border border-y border-border">
+        {READING.map(({ title, text, link }, index) => (
+          <li key={title}>
+            <Reveal delay={index * 70}>
+              <Link {...link} className={`group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-2xl py-5 md:grid-cols-[2.5rem_minmax(0,1fr)_auto] ${focus}`}>
+                <span aria-hidden className="hidden font-mono text-xs tabular-nums text-muted-foreground md:block">0{index + 1}</span>
+                <span className="min-w-0">
+                  <span className="block text-lg font-semibold tracking-tight text-foreground md:text-xl">{title}</span>
+                  <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{text}</span>
+                </span>
+                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-border text-foreground transition-[transform,background-color,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-foreground group-hover:text-background motion-reduce:transition-none"><ArrowUpRight className="size-4" /></span>
               </Link>
             </Reveal>
           </li>
@@ -322,11 +436,14 @@ function Index() {
       <CampaignFilm />
       <div className="mt-2 md:mt-8"><PerkStrip items={PERKS} label="Why shop with us" /></div>
       <Collections />
+      <NewArrivals />
       <Featured />
       <Campaign />
+      <TryOn />
       <Everyday />
       <BestSellers />
       <Banners />
+      <Guides />
       <Reveal className="mt-6 md:mt-8"><PerkStrip items={PROMISES} label="Our promise" /></Reveal>
     </main>
     </PeekProvider>

@@ -55,3 +55,4 @@
 - [x] Home page only: three-scene campaign film at the top (frame parts assemble, the case, a woman and a man wearing the frames) with scene and pause buttons; Shop by collection, Featured eyewear, campaign portraits, Everyday eyewear; best sellers, offers and promises kept.
 - [ ] The film and all campaign photos are AI-made stand-ins (the film uses the Aspen Signature and Gavyn Sunnies product photos as reference). Waiting on the user: real campaign footage and photos, if they have them.
 - [ ] "Women's Eyewear", "Men's Eyewear" and "Accessories" open the whole shop: products are not labelled for women or men and there are no accessory products yet. Waiting on the user: which frames are women's / men's, and any accessories to sell.
+- [x] Home page: New Arrivals row, Virtual Try-On section and Guides section added back. New Arrivals shows the catalog's last entries (no real arrival dates yet); the try-on photo is the AI stand-in from the film.
