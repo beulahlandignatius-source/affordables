@@ -116,7 +116,7 @@ function SkuLookup() {
                 <li key={title} className="min-w-0">
                   <Reveal delay={index * 90} className="h-full">
                     <div className={`${card} group h-full p-7 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-tint/50 motion-reduce:transition-none`}>
-                      <p className="text-5xl font-semibold tabular-nums tracking-tighter text-tint/40 transition-colors group-hover:text-tint">{String(index + 1).padStart(2, "0")}</p>
+                      <p className="text-5xl font-semibold tabular-nums tracking-tighter text-tint/70 transition-colors group-hover:text-tint">{String(index + 1).padStart(2, "0")}</p>
                       <h2 className="mt-6 text-xl font-semibold tracking-tight text-foreground">{title}</h2>
                       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
                     </div>

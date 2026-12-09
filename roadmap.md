@@ -71,7 +71,8 @@
 - [x] Find by product code page restyled in the same manner.
 
 # Hero motion, guides pictures, sky-blue light theme, socials (2026-12-09)
-- [ ] Hero: remove the Crafted/Cased/Worn bar and numbered line; short 2–3 word label; headline then zoom + product panel sliding up (after the uploaded video); drop the first Worn photo.
-- [ ] Guides: pictures on the guides list and each guide; home Guides becomes one box (picture, "Guides", short intro, See more).
-- [ ] Light theme: sky blue over deep navy, with a contrast check in both themes.
-- [ ] Social links restyled after the "Enski Dreamers Trybe" project.
+- [x] Hero: scene bar and numbered line removed; short label; headline then push-in with a product panel sliding up; first Worn photo removed.
+- [x] Guides: pictures on the guides list and each guide; home Guides is one box with See more.
+- [x] Light theme: sky blue with deep navy; contrast checked on 13 pages in both themes.
+- [x] Social links restyled after the Enski community site (the name "Enski Dreamers Trybe" matched no project; "Enski Community" holds the Dreamers Trybe pages).
+- [ ] Five guide pictures (prescription, PD ruler, care kit, account, e-mail) are generated still-lifes without people; the rest are the shop's Instagram photos. Waiting on the user: real photos if preferred.
