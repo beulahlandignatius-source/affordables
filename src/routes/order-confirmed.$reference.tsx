@@ -95,10 +95,10 @@ function OrderConfirmed() {
           </table>
 
           <dl className="ml-auto mt-6 grid max-w-xs gap-2 text-sm">
-            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Subtotal</dt><dd className="tabular-nums text-foreground">{formatPrice(order.subtotal)}</dd></div>
-            {order.promo && <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Discount ({order.promo})</dt><dd className="tabular-nums text-foreground">-{formatPrice(order.discount)}</dd></div>}
-            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{order.destination.mode === "pickup" ? "Pickup" : "Delivery"}</dt><dd className="tabular-nums text-foreground">{order.deliveryFee === 0 ? "Free" : formatPrice(order.deliveryFee)}</dd></div>
-            <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-border pt-3"><dt className="text-base font-semibold text-foreground">Total</dt><dd className="text-2xl font-bold tracking-tight tabular-nums text-foreground" data-testid="invoice-total">{formatPrice(order.total)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Subtotal</dt><dd className="shrink-0 whitespace-nowrap tabular-nums text-foreground">{formatPrice(order.subtotal)}</dd></div>
+            {order.promo && <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Discount ({order.promo})</dt><dd className="shrink-0 whitespace-nowrap tabular-nums text-foreground">-{formatPrice(order.discount)}</dd></div>}
+            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{order.destination.mode === "pickup" ? "Pickup" : "Delivery"}</dt><dd className="shrink-0 whitespace-nowrap tabular-nums text-foreground">{order.deliveryFee === 0 ? "Free" : formatPrice(order.deliveryFee)}</dd></div>
+            <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-border pt-3"><dt className="text-base font-semibold text-foreground">Total</dt><dd className="text-2xl font-bold tracking-tight shrink-0 whitespace-nowrap tabular-nums text-foreground" data-testid="invoice-total">{formatPrice(order.total)}</dd></div>
           </dl>
         </article>
 

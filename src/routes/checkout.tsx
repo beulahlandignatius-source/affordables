@@ -257,10 +257,10 @@ function Checkout() {
               })}
             </ul>
             <dl className="grid gap-2 border-t border-border pt-4 text-sm">
-              <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Subtotal</dt><dd className="font-medium tabular-nums text-foreground">{formatPrice(summary.subtotal)}</dd></div>
-              {summary.promo && <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Discount ({summary.promo})</dt><dd className="font-medium tabular-nums text-gold">-{formatPrice(summary.discount)}</dd></div>}
-              <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{mode === "pickup" ? "Pickup" : "Delivery"}</dt><dd className="font-medium tabular-nums text-foreground" data-testid="checkout-fee">{feeText}</dd></div>
-              <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-border pt-3"><dt className="text-base font-semibold text-foreground">Total</dt><dd className="text-2xl font-bold tracking-tight tabular-nums text-foreground" data-testid="checkout-total">{formatPrice(total)}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Subtotal</dt><dd className="font-medium shrink-0 whitespace-nowrap tabular-nums text-foreground">{formatPrice(summary.subtotal)}</dd></div>
+              {summary.promo && <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Discount ({summary.promo})</dt><dd className="font-medium shrink-0 whitespace-nowrap tabular-nums text-gold">-{formatPrice(summary.discount)}</dd></div>}
+              <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{mode === "pickup" ? "Pickup" : "Delivery"}</dt><dd className="font-medium shrink-0 whitespace-nowrap tabular-nums text-foreground" data-testid="checkout-fee">{feeText}</dd></div>
+              <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-border pt-3"><dt className="text-base font-semibold text-foreground">Total</dt><dd className="text-2xl font-bold tracking-tight shrink-0 whitespace-nowrap tabular-nums text-foreground" data-testid="checkout-total">{formatPrice(total)}</dd></div>
             </dl>
             <button type="submit" disabled={order.isPending} className={`${primaryButton} w-full`}>
               {order.isPending ? <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden /> : <Lock className="size-4" aria-hidden />} {order.isPending ? "Placing your order…" : "Place order"}
