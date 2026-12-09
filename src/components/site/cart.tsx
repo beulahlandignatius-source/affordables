@@ -47,8 +47,8 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
         const picks = pickText(item);
         const linkProps = onNavigate ? { onClick: onNavigate } : {};
         return (
-          <li key={item.key} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 py-4 first:pt-0 last:pb-0">
-            <Link to={item.product.to} {...linkProps} tabIndex={-1} aria-hidden className="block size-20 overflow-hidden rounded-2xl border border-border bg-muted sm:size-24">
+          <li key={item.key} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 py-4 min-[360px]:gap-4 first:pt-0 last:pb-0">
+            <Link to={item.product.to} {...linkProps} tabIndex={-1} aria-hidden className="block size-16 overflow-hidden rounded-2xl border border-border bg-muted min-[360px]:size-20 sm:size-24">
               {image && <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" className="size-full object-cover" />}
             </Link>
             <div className="min-w-0">
