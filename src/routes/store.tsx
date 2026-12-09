@@ -4,11 +4,27 @@ import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router
 import { ArrowRight, ArrowUpRight, Flame, Glasses, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, ScanSearch, Search, ShieldCheck, SlidersHorizontal, MessageCircleHeart, Tag, Timer, Truck, X } from "lucide-react";
 import { z } from "zod";
 import shopCrew from "@/assets/home/day-friends.webp.asset.json";
+import shopAmber from "@/assets/home/shop-man-amber.webp.asset.json";
+import shopCoat from "@/assets/home/shop-man-coat.webp.asset.json";
+import shopMono from "@/assets/home/shop-man-mono.webp.asset.json";
+import shopReach from "@/assets/home/shop-man-reach.webp.asset.json";
+import shopRings from "@/assets/home/shop-man-rings.webp.asset.json";
+import { PhotoSlider, type SlidePhoto } from "@/components/site/photo-slider";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider } from "@/components/site/product-peek";
 import { ShopperStrip } from "@/components/site/shopper";
 import { ShowcaseSlider } from "@/components/site/showcase-slider";
 import { HOT_SELLING, PRICE_BANDS, PRODUCTS, SORT_CHOICES, STORE_GROUPS, discountPercent, formatPrice, getProduct, shopFacets, startingPrice, storeItems } from "@/lib/catalog";
+
+/** The shop banner's photos; they can be swiped and move on by themselves. */
+const BANNER_PHOTOS: SlidePhoto[] = [
+  { src: shopCrew.url, alt: "Three friends in bold sunglasses", width: 896, height: 1120, at: "50% 18%" },
+  { src: shopCoat.url, alt: "Man in a black coat wearing black sunglasses", width: 736, height: 920, at: "50% 22%" },
+  { src: shopReach.url, alt: "Man holding a pair of clear frames out towards the camera", width: 736, height: 981, at: "45% 22%" },
+  { src: shopAmber.url, alt: "Man in a black T-shirt wearing black frames with amber lenses", width: 461, height: 691, at: "50% 26%" },
+  { src: shopRings.url, alt: "Man with curly hair wearing silver wraparound sunglasses", width: 715, height: 749, at: "50% 32%" },
+  { src: shopMono.url, alt: "Man in a dark jacket wearing black sunglasses", width: 736, height: 1318, at: "50% 30%" },
+];
 
 const TITLE = "Shop Eyewear — Affordables";
 const DESCRIPTION = "Shop frames, lenses and eyewear accessories from AffordablesGH.";
@@ -154,7 +170,7 @@ function Store() {
       <section aria-labelledby="shop-title" className={`${container} mt-6 md:mt-8`}>
         <div className="grid overflow-hidden rounded-[2rem] border border-border bg-card md:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
           <div className="relative aspect-[4/3] overflow-hidden bg-muted md:aspect-auto md:min-h-[24rem]">
-            <img src={shopCrew.url} alt="Three friends in bold sunglasses" width={896} height={1120} fetchPriority="high" decoding="async" className="anim-kenburns absolute inset-0 size-full object-cover object-[50%_18%]" />
+            <PhotoSlider label="People wearing our eyewear" photos={BANNER_PHOTOS} />
           </div>
           <div className="flex min-w-0 flex-col justify-center p-6 md:p-10">
             <h1 id="shop-title" className="text-[2.6rem] font-black uppercase leading-[0.92] tracking-[-0.045em] sm:text-6xl lg:text-[4.25rem]">

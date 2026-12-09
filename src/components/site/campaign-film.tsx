@@ -3,6 +3,9 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import film from "@/assets/home/hero-worn.mp4.asset.json";
 import poster from "@/assets/home/hero-worn-poster.webp.asset.json";
+import manThinker from "@/assets/home/hero-man-thinker.webp.asset.json";
+import manTrench from "@/assets/home/hero-man-trench.webp.asset.json";
+import manWrap from "@/assets/home/hero-man-wrap.webp.asset.json";
 import wornBold from "@/assets/home/hero-worn-bold.webp.asset.json";
 import wornGolden from "@/assets/home/hero-worn-golden.webp.asset.json";
 import wornPink from "@/assets/home/hero-worn-pink.webp.asset.json";
@@ -24,8 +27,11 @@ const SCENES = [
  */
 const STILLS = [
   { src: wornSquare.url, width: 736, height: 1104, at: "45% 30%", label: "Bold and clear", frame: "test-product-featured", alt: "Woman with a sleek ponytail wearing bold black square glasses" },
+  { src: manThinker.url, width: 736, height: 920, at: "52% 34%", label: "Sharp at work", frame: "test-product-alpha", alt: "Man in a dark suit wearing black glasses, hand on his chin" },
   { src: wornPink.url, width: 736, height: 1102, at: "55% 42%", label: "Colour your day", frame: "gavyn-sunnies-602600", alt: "Woman in a pink knit wearing dark sunglasses with rose lenses" },
+  { src: manTrench.url, width: 736, height: 981, at: "42% 32%", label: "Easy confidence", frame: "quavo-frames-824191", alt: "Man in a trench coat wearing dark tinted glasses" },
   { src: wornGolden.url, width: 735, height: 1105, at: "48% 34%", label: "Golden hour", frame: "test-product-beta", alt: "Woman in warm evening light wearing oversized black square glasses" },
+  { src: manWrap.url, width: 736, height: 920, at: "45% 32%", label: "Turn every head", frame: "gavyn-sunnies-602600", alt: "Man resting his face in his hands, wearing silver wraparound sunglasses" },
   { src: wornBold.url, width: 736, height: 676, at: "52% 40%", label: "Made to be noticed", frame: "quavo-frames-824191", alt: "Woman wearing large black statement glasses" },
 ];
 /** How long each portrait stays, and when its push-in starts. */
@@ -41,7 +47,7 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 const ease = "ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none";
 
 /**
- * Home top section: a short campaign film (a push-in on someone in sunglasses), then four portraits that each drift in and push in, then the film again.
+ * Home top section: a short campaign film (a push-in on someone in sunglasses), then seven portraits that each drift in and push in, then the film again.
  * It starts by itself (the owner asked for it), rests while off screen, and has a pause button.
  * On phones the words sit over the lower, faded part of the picture; from `lg` they sit beside it.
  */

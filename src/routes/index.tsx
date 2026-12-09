@@ -3,11 +3,11 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Camera, Gem, Headphones, RotateCcw, ShieldCheck, ShoppingCart, Smile, Timer, Truck } from "lucide-react";
 import colAccess from "@/assets/home/look-ornate.webp.asset.json";
 import colBlue from "@/assets/home/look-bold.webp.asset.json";
-import colMen from "@/assets/home/look-men.webp.asset.json";
+import colMen from "@/assets/home/look-men-frost.webp.asset.json";
 import colRx from "@/assets/home/look-optical.webp.asset.json";
 import colSun from "@/assets/home/look-sun.webp.asset.json";
 import colWomen from "@/assets/home/look-women.webp.asset.json";
-import dayCasual from "@/assets/home/day-sun.webp.asset.json";
+import dayCasual from "@/assets/home/day-home.webp.asset.json";
 import daySocial from "@/assets/home/day-friends.webp.asset.json";
 import dayStyle from "@/assets/home/day-pair.webp.asset.json";
 import dayWork from "@/assets/home/day-shirt.webp.asset.json";
@@ -105,7 +105,7 @@ const CAMPAIGN = [
 
 const EVERYDAY = [
   { image: dayWork.url, alt: "Woman in a white shirt wearing large aviator glasses", title: "At work", text: "Clean lines that sit well with a crisp shirt.", link: group("Optical Frames"), action: "Shop frames" },
-  { image: dayCasual.url, alt: "Woman with curly hair in clear glasses in bright sunlight", title: "Out and about", text: "Light frames for errands, markets and the beach road.", link: shop, action: "Shop all eyewear" },
+  { image: dayCasual.url, alt: "Man laughing at home in light rimless glasses", title: "Out and about", text: "Light frames for errands, markets and the beach road.", link: shop, action: "Shop all eyewear" },
   { image: daySocial.url, alt: "Three friends in sunglasses posing together", title: "With friends", text: "Frames that hold their own in every photo.", link: shop, action: "Shop all eyewear" },
   { image: dayStyle.url, alt: "Two women in bold black sunglasses", title: "Your own style", text: "Find the shape that looks like you.", link: group("Sunglasses"), action: "Shop sunglasses" },
 ];
