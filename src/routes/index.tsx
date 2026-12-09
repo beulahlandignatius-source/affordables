@@ -46,7 +46,7 @@ const COMMUNITY = [
 ];
 
 const container = "mx-auto w-full max-w-6xl px-5 md:px-8";
-const eyebrow = "text-[11px] font-semibold uppercase tracking-[0.22em] text-brand";
+const eyebrow = "text-[11px] font-semibold uppercase tracking-[0.22em] text-tint";
 const heading = "text-3xl font-semibold leading-[1.05] tracking-tight text-foreground md:text-5xl";
 const primaryButton = "inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const ghostButton = "inline-flex h-12 items-center gap-2 rounded-full border border-border px-6 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -102,7 +102,7 @@ function Hero() {
             <span className="size-1.5 rounded-full bg-gold" aria-hidden /> New in · With blue light protection
           </p>
           <h1 className="mt-6 text-5xl font-semibold leading-[0.98] tracking-tighter text-foreground sm:text-6xl lg:text-7xl">
-            Premium eyewear for <span className="text-brand">every style.</span>
+            Premium eyewear for <span className="text-tint">every style.</span>
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">Quality lenses, fashionable frames, and expert prescriptions.</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -143,7 +143,7 @@ function TrustStrip() {
       <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-border bg-border md:grid-cols-3 lg:grid-cols-6">
         {TRUST.map(({ icon: Icon, title, text }) => (
           <li key={title} className="flex flex-col gap-3 bg-background p-5">
-            <Icon className="size-5 text-brand" aria-hidden />
+            <Icon className="size-5 text-tint" aria-hidden />
             <div className="min-w-0">
               <p className="text-sm font-semibold leading-snug text-foreground">{title}</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{text}</p>
@@ -237,7 +237,7 @@ function Reasons() {
         {REASONS.map(({ icon: Icon, title, text }, index) => (
           <li key={title} className="border-t border-border pt-6">
             <div className="flex items-center justify-between">
-              <span className="grid size-11 place-items-center rounded-full bg-muted text-brand"><Icon className="size-5" aria-hidden /></span>
+              <span className="grid size-11 place-items-center rounded-full bg-muted text-tint"><Icon className="size-5" aria-hidden /></span>
               <span className="text-sm font-medium tabular-nums text-muted-foreground">0{index + 1}</span>
             </div>
             <h3 className="mt-6 text-lg font-semibold tracking-tight text-foreground">{title}</h3>

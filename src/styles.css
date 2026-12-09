@@ -187,7 +187,7 @@
   --color-gold: var(--gold);
   --color-panel: var(--panel);
   --color-panel-foreground: var(--panel-foreground);
-  --color-brand: var(--brand);
+  --color-tint: var(--tint);
   --shadow-float: var(--shadow-float);
   --color-site-import-background: var(--site-import-background);
   --color-site-import-foreground: var(--site-import-foreground);
@@ -496,7 +496,7 @@
   --panel: oklch(0.14 0.012 255);
   --panel-foreground: oklch(0.96 0.005 255);
   /* Tinted text for labels and highlighted words. */
-  --brand: oklch(0.78 0.05 255);
+  --tint: oklch(0.78 0.05 255);
   /* The captured theme pins --color-border to a literal; point it back at this scope's token. */
   --color-border: var(--border);
   --shadow-float: 0 1px 2px oklch(0 0 0 / 0.3), 0 12px 40px -12px oklch(0 0 0 / 0.6);

@@ -145,7 +145,7 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
           <nav aria-label="Main" className="mt-4! flex! flex-col!">
             {PRIMARY_NAV.map((item) => (
               <Link key={item.to} to={item.to} onClick={close} aria-current={isActive(pathname, item.to) ? "page" : undefined}
-                className="flex! items-center! justify-between! border-b! border-border! py-3.5! text-2xl! font-semibold! tracking-tight! text-foreground! aria-[current=page]:text-brand!">
+                className="flex! items-center! justify-between! border-b! border-border! py-3.5! text-2xl! font-semibold! tracking-tight! text-foreground! aria-[current=page]:text-tint!">
                 {item.label}
                 <ArrowUpRight className="size-5! text-muted-foreground!" aria-hidden />
               </Link>
