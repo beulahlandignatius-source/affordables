@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Eye, ImageOff, ShoppingCart, Star } from "lucide-react";
+import { Eye, ImageOff, ShoppingCart } from "lucide-react";
+import { usePeek } from "@/components/site/product-peek";
 import { discountPercent, formatPrice, type StoreItem } from "@/lib/catalog";
 
 /** Compact marketplace-style product tile used on the store and in "Similar Products". */
@@ -7,12 +8,12 @@ import { discountPercent, formatPrice, type StoreItem } from "@/lib/catalog";
 export function ProductCard({ item, eager = false, market = false }: { item: StoreItem; eager?: boolean; market?: boolean }) {
   const { product, variant, price, was } = item;
   const image = product.cardImage && product.images.length > 0 ? product.cardImage : undefined;
-  const reviews = product.reviews;
-  const rating = reviews.length > 0 ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : undefined;
   const picks = variant ? Object.values(variant.picks).join(" · ") : "";
+  const peek = usePeek(product);
   return (
     <Link
       to={product.to}
+      onClick={peek}
       className="group flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-tint/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <div className="relative aspect-square overflow-hidden bg-muted">
@@ -51,12 +52,6 @@ export function ProductCard({ item, eager = false, market = false }: { item: Sto
           <p className="flex flex-wrap gap-1">
             {product.brand && <span className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-tint">{product.brand}</span>}
             {product.prescription && <span className="rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">Prescription ready</span>}
-          </p>
-        )}
-        {rating !== undefined && (
-          <p className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Star className="size-3.5 fill-gold text-gold" aria-hidden />
-            <span className="font-semibold text-foreground">{rating.toFixed(1)}</span> ({reviews.length})
           </p>
         )}
         <div className="mt-auto grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 pt-1.5">

@@ -220,7 +220,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
               <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className={homeIcon}><Search className="size-5" aria-hidden /></button>
               <Link to="/cart" aria-label="Cart" className={homeIcon}><ShoppingBag className="size-5" aria-hidden /></Link>
               <Link to="/auth" className={`${homeLink} ml-1 hidden sm:inline-flex`}>Sign in</Link>
-              <Link to="/store" className="ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-5 text-[15px] font-semibold text-panel transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
+              <Link to="/store" className="ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full glass-water px-5 text-[15px] font-semibold transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
                 Shop now <ArrowRight className="size-4" aria-hidden />
               </Link>
               <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" className={`${homeIcon} lg:hidden`}><Menu className="size-5" aria-hidden /></button>
