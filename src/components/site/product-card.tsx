@@ -12,7 +12,7 @@ export function ProductCard({ item, eager = false }: { item: StoreItem; eager?: 
   return (
     <Link
       to={product.to}
-      className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-tint/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="group flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-tint/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <div className="relative aspect-square overflow-hidden bg-muted">
         {image ? (
