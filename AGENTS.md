@@ -31,15 +31,13 @@ use the editor.
 
 ## Imported site (v0.affordablesgh.com)
 
-- Redesigned pages (so far: `/`, `/store`, `/products/*`) are hand-written with normal Tailwind utilities inside a `site-shell` wrapper, with no captured stylesheet; shared product data and the store filter/variant rules live in `src/lib/catalog.ts`; every product route is a thin file rendering `ProductPage` from `src/components/site/product-page.tsx`. Why: the premium redesign replaces captured markup page by page, and the `site-shell` scope supplies the brand tokens.
-- Each imported page keeps its own captured markup, popups and hooks inside its route file in `src/routes/`. Why: the site importer re-imports and repairs one route file at a time.
-- The menu, announcement strip and footer are shared: `SiteShell` in `src/components/site/site-shell.tsx`, rendered around `<Outlet />` in `__root.tsx`, with links and search entries in `src/lib/site-nav.ts`. Captured headers, banners and footers stay in the route files and are hidden by the `site-shell-hide` CSS layer. Why: the redesign needs one consistent shell across all pages.
-- Shared shell elements (portals included) carry the `site-shell` class for their colour tokens and write every utility with `!`. Why: imported pages set their own tokens and reset.
-- All pages render the source site's dark theme (`dark` class in `staticData`, dark tokens in the `site-shell` scope). Why: the user wants the original site colours everywhere.
-- Captured styles live in `src/styles/pages/<slug>.css` and are injected per route inside CSS layers that include a reset. New UI added to an imported page must use Tailwind important utilities (`pt-20!`). Why: the captured reset layer otherwise zeroes spacing from normal utilities.
-- Class strings written with `\x..` escapes are intentional; leave them escaped. Why: they keep Tailwind from regenerating classes that the captured CSS already styles.
-- Rebuilt popups and banners take their colours from the `importedDialogTokens` style object in the route file. Why: the root theme tokens in `src/styles.css` are approximations of the source theme.
-- Links between imported pages stay plain `<a href>` with the source path. Why: unimported pages must keep their source path on the preview origin.
-- Observations and the control ledger for the import are in `.site-import/observations/`. Why: repairs are replayed against them.
-
-- Completed capture records may be archived losslessly as `capture.json.gz`; decompress before re-importing that page. Why: preserving full records in compressed form keeps large imports within the artifact size limit.
+- Every public page is hand-written with normal Tailwind utilities inside a `site-shell` wrapper; no captured markup or captured stylesheets remain. Why: the premium redesign replaced the imported pages, and the `site-shell` scope supplies the brand tokens.
+- Shared product data and the store filter/variant rules live in `src/lib/catalog.ts`; every product route is a thin file rendering `ProductPage` from `src/components/site/product-page.tsx`. Why: one layout for all products.
+- Supporting pages are built from `src/components/site/page-kit.tsx` (`Page`, `PageHero`, `Band`, `DocPage`, `MissingPage`, `pageHead`, `DARK_DOCUMENT`, shared class strings); their text and filter rules (FAQ, articles, guides, contact details, reviews) live in `src/lib/site-content.ts`. Why: one look and one source of copy across pages.
+- Article and guide routes are thin files rendering `ArticlePage` / `GuidePage`; guide bodies are static HTML in `src/content/guides/*.html` imported with `?raw` and styled by the `site-prose` utility in `src/styles.css`. Why: long guide text stays verbatim from the source site.
+- Sign-in pages use `AuthLayout` and render without the shared shell (`isBarePath`). Why: they are full-screen.
+- Forms and account, order, review and camera-upload actions are demo-only and show a `PreviewNote`. Why: the project is a design prototype with no backend.
+- The menu, announcement strip and footer are shared: `SiteShell` in `src/components/site/site-shell.tsx`, rendered around `<Outlet />` in `__root.tsx`, with links and search entries in `src/lib/site-nav.ts`. Why: one consistent shell across all pages.
+- All pages render the source site's dark theme (`DARK_DOCUMENT` in `staticData`, dark tokens in the `site-shell` scope). Why: the user wants the original site colours everywhere.
+- Paths the source site answers with its own 404 (`/faq`, `/prescriptions`) render `MissingPage`. Why: content stays as on the source.
+- Observations and the control ledger for the import are in `.site-import/observations/`; capture records may be archived as `capture.json.gz`. Why: they record what the source site showed.
