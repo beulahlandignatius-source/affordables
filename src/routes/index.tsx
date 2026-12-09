@@ -1,22 +1,22 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Camera, Gem, Headphones, RotateCcw, ShieldCheck, ShoppingCart, Smile, Timer, Truck } from "lucide-react";
-import colAccess from "@/assets/home/col-access.webp.asset.json";
-import colBlue from "@/assets/home/col-blue.webp.asset.json";
-import colMen from "@/assets/home/col-men.webp.asset.json";
-import colRx from "@/assets/home/col-rx.webp.asset.json";
-import colSun from "@/assets/home/col-sun.webp.asset.json";
-import colWomen from "@/assets/home/col-women.webp.asset.json";
-import dayCasual from "@/assets/home/day-casual.webp.asset.json";
-import daySocial from "@/assets/home/day-social.webp.asset.json";
-import dayStyle from "@/assets/home/day-style.webp.asset.json";
-import dayWork from "@/assets/home/day-work.webp.asset.json";
+import colAccess from "@/assets/home/look-ornate.webp.asset.json";
+import colBlue from "@/assets/home/look-bold.webp.asset.json";
+import colMen from "@/assets/home/look-men.webp.asset.json";
+import colRx from "@/assets/home/look-optical.webp.asset.json";
+import colSun from "@/assets/home/look-sun.webp.asset.json";
+import colWomen from "@/assets/home/look-women.webp.asset.json";
+import dayCasual from "@/assets/home/day-sun.webp.asset.json";
+import daySocial from "@/assets/home/day-friends.webp.asset.json";
+import dayStyle from "@/assets/home/day-pair.webp.asset.json";
+import dayWork from "@/assets/home/day-shirt.webp.asset.json";
 import edBraids from "@/assets/home/ed-braids.webp.asset.json";
 import edLocs from "@/assets/home/ed-locs.webp.asset.json";
 import edMan from "@/assets/home/ed-man.webp.asset.json";
 import edSleek from "@/assets/home/ed-sleek.webp.asset.json";
 import edUpdo from "@/assets/home/ed-updo.webp.asset.json";
-import tryOnFace from "@/assets/home/tryon-face.webp.asset.json";
+import tryOnFace from "@/assets/home/tryon-model.webp.asset.json";
 import { CampaignFilm } from "@/components/site/campaign-film";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider, usePeek } from "@/components/site/product-peek";
@@ -107,10 +107,10 @@ const CAMPAIGN = [
 ];
 
 const EVERYDAY = [
-  { image: dayWork.url, alt: "Woman in blue-light glasses working at a laptop", title: "At work", text: "Long days at the screen, lighter on your eyes.", link: group("Blue Light Glasses"), action: "Shop blue-light" },
-  { image: dayCasual.url, alt: "Man in sunglasses walking down a sunny street", title: "Out and about", text: "Sunglasses for errands, markets and the beach road.", link: group("Sunglasses"), action: "Shop sunglasses" },
-  { image: daySocial.url, alt: "Three friends in glasses laughing at a rooftop table", title: "With friends", text: "Frames that hold their own in every photo.", link: shop, action: "Shop all eyewear" },
-  { image: dayStyle.url, alt: "Woman trying on tortoiseshell glasses at a mirror", title: "Your own style", text: "Find the shape that looks like you.", link: group("Optical Frames"), action: "Shop frames" },
+  { image: dayWork.url, alt: "Woman in a white shirt wearing large aviator glasses", title: "At work", text: "Clean lines that sit well with a crisp shirt.", link: group("Optical Frames"), action: "Shop frames" },
+  { image: dayCasual.url, alt: "Woman with curly hair in clear glasses in bright sunlight", title: "Out and about", text: "Light frames for errands, markets and the beach road.", link: shop, action: "Shop all eyewear" },
+  { image: daySocial.url, alt: "Three friends in sunglasses posing together", title: "With friends", text: "Frames that hold their own in every photo.", link: shop, action: "Shop all eyewear" },
+  { image: dayStyle.url, alt: "Two women in bold black sunglasses", title: "Your own style", text: "Find the shape that looks like you.", link: group("Sunglasses"), action: "Shop sunglasses" },
 ];
 
 function SectionHead({ id, title, action }: { id: string; title: string; action: ReactNode }) {
@@ -209,7 +209,7 @@ function TryOn() {
     <section aria-labelledby="tryon-title" className={`${container} mt-14 md:mt-24`}>
       <div className="grid overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-2">
         <div className="scroll-unveil relative aspect-[4/3] overflow-hidden bg-muted lg:aspect-auto lg:min-h-[26rem]">
-          <img src={tryOnFace.url} alt="Woman looking straight at the camera in black browline glasses" loading="lazy" decoding="async" width={1120} height={840} className="scroll-settle absolute inset-0 size-full object-cover object-[50%_20%]" />
+          <img src={tryOnFace.url} alt="Model looking straight at the camera, lowering dark sunglasses with a gloved hand" loading="lazy" decoding="async" width={1120} height={840} className="scroll-settle absolute inset-0 size-full object-cover object-[40%_30%]" />
           <span className="glass-chip absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold md:left-4 md:top-4"><Camera className="size-3.5" aria-hidden /> Camera or photo</span>
         </div>
         <div className="min-w-0 p-6 md:p-10 lg:self-center">
