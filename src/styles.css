@@ -527,35 +527,36 @@
 }
 
 /* Light version of the brand colours, chosen with the theme switch (src/lib/theme.ts). The page
-   lightens to sky blue with deep navy ink and pure white boxes (never off-white); the deep panel (footer, announcement strip, labels over
+   lightens to a deeper sky blue with navy ink and boxes in a pale tint of the logo navy (no pure white); the deep panel (footer, announcement strip, labels over
    photos) stays navy with light text. */
 @media screen {
   html[data-theme="light"] { color-scheme: light !important; }
-  html[data-theme="light"], html[data-theme="light"] body { background: oklch(0.955 0.028 236); }
+  html[data-theme="light"], html[data-theme="light"] body { background: oklch(0.86 0.058 240); }
+  /* One colour family (the logo's navy-blue, hue 240-262) at different depths: deeper sky page, paler boxes, navy ink; gold is its warm opposite. */
   html[data-theme="light"] .site-shell {
-    --background: oklch(0.955 0.028 236);
+    --background: oklch(0.86 0.058 240);
     --foreground: oklch(0.2 0.05 262);
-    --card: oklch(1 0 0);
+    --card: oklch(0.935 0.03 242);
     --card-foreground: oklch(0.2 0.05 262);
-    --popover: oklch(1 0 0);
+    --popover: oklch(0.935 0.03 242);
     --popover-foreground: oklch(0.2 0.05 262);
     --primary: oklch(0.24 0.07 262);
-    --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.915 0.042 236);
+    --primary-foreground: oklch(0.97 0.012 240);
+    --secondary: oklch(0.81 0.07 240);
     --secondary-foreground: oklch(0.2 0.05 262);
-    --accent: oklch(0.9 0.05 236);
+    --accent: oklch(0.78 0.078 240);
     --accent-foreground: oklch(0.2 0.05 262);
-    --muted: oklch(0.915 0.042 236);
-    --muted-foreground: oklch(0.4 0.045 258);
-    --border: oklch(0.24 0.07 262 / 0.16);
-    --input: oklch(0.24 0.07 262 / 0.22);
-    --ring: oklch(0.5 0.14 245);
-    --gold: oklch(0.5 0.115 70);
-    --aqua: oklch(0.52 0.12 232);
+    --muted: oklch(0.81 0.07 240);
+    --muted-foreground: oklch(0.34 0.05 258);
+    --border: oklch(0.24 0.07 262 / 0.2);
+    --input: oklch(0.24 0.07 262 / 0.28);
+    --ring: oklch(0.45 0.14 248);
+    --gold: oklch(0.42 0.1 70);
+    --aqua: oklch(0.42 0.1 232);
     --panel: oklch(0.2 0.05 262);
-    --panel-foreground: oklch(0.97 0.012 236);
-    --tint: oklch(0.44 0.14 248);
-    --destructive: oklch(0.5 0.2 27);
+    --panel-foreground: oklch(0.95 0.02 240);
+    --tint: oklch(0.38 0.13 250);
+    --destructive: oklch(0.45 0.19 27);
     --shadow-float: 0 1px 2px oklch(0.2 0.05 262 / 0.08), 0 12px 40px -12px oklch(0.3 0.1 250 / 0.28);
     color-scheme: light;
   }
@@ -568,9 +569,9 @@
   /* Gold buttons carry navy text, so the fill stays bright while gold text on the page darkens. */
   html[data-theme="light"] .site-shell .bg-gold { background-color: oklch(0.82 0.165 84); }
   html[data-theme="light"] .shop-front {
-    --primary: oklch(0.48 0.16 248);
-    --primary-foreground: oklch(0.985 0.005 240);
-    --tint: oklch(0.44 0.15 248);
+    --primary: oklch(0.44 0.16 250);
+    --primary-foreground: oklch(0.97 0.012 240);
+    --tint: oklch(0.38 0.15 250);
     --ring: oklch(0.6 0.17 245);
   }
 }

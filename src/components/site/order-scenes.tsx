@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Pause, Play } from "lucide-react";
 import film from "@/assets/home/order-prepare.mp4.asset.json";
 import poster from "@/assets/home/order-prepare-poster.webp.asset.json";
 
@@ -46,13 +45,9 @@ export function PrepareFilm() {
         playsInline
         preload="metadata"
         aria-label="Film: the parts of a frame come together, then the finished glasses rest in their case"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
+        onClick={toggle}
         className="absolute inset-0 size-full object-cover"
       />
-      <button type="button" onClick={toggle} aria-label={playing ? "Pause film" : "Play film"} className="glass-chip absolute right-3 top-3 grid size-10 place-items-center rounded-full transition-[scale] active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-        {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-      </button>
     </div>
   );
 }

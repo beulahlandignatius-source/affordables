@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
 
 export type SlidePhoto = { src: string; alt: string; width: number; height: number; /** The point kept in view on every screen shape. */ at: string };
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-/** A photo area that can be swiped, moves on by itself, and has dots and a pause button. Fills its parent. */
+/** A photo area that can be swiped, moves on by itself until the shopper touches it, and has dots. Fills its parent. */
 export function PhotoSlider({ photos, label }: { photos: SlidePhoto[]; label: string }) {
   const row = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
@@ -29,7 +28,7 @@ export function PhotoSlider({ photos, label }: { photos: SlidePhoto[]; label: st
 
   return (
     <div role="group" aria-roledescription="carousel" aria-label={label} className="absolute inset-0">
-      <ul ref={row} onScroll={onScroll} className="flex size-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
+      <ul ref={row} onScroll={onScroll} onPointerDown={() => setPlaying(false)} className="flex size-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
         {photos.map((photo, index) => (
           <li key={photo.src} aria-hidden={index !== active} className="relative size-full shrink-0 snap-start overflow-hidden">
             <img
@@ -51,9 +50,6 @@ export function PhotoSlider({ photos, label }: { photos: SlidePhoto[]; label: st
             <span className={`block h-1.5 rounded-full bg-current transition-[width,opacity] duration-300 ${index === active ? "w-5 opacity-100" : "w-1.5 opacity-50"}`} />
           </button>
         ))}
-        <button type="button" onClick={() => setPlaying((value) => !value)} aria-label={playing ? "Pause photos" : "Play photos"} className={`grid size-7 place-items-center rounded-full ${focus}`}>
-          {playing ? <Pause className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
-        </button>
       </div>
     </div>
   );
