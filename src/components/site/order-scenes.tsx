@@ -135,7 +135,6 @@ export function CourierScene() {
         {/* carton on the carrier */}
         <rect x="138" y="96" width="46" height="40" rx="4" className="fill-gold stroke-panel/25" strokeWidth="1.5" />
         <rect x="157" y="96" width="8" height="40" className="fill-tint" />
-        <text x="161" y="128" textAnchor="middle" fontSize="6" fontWeight="700" letterSpacing="0.6" className="fill-panel">AFFORDABLES</text>
         {/* bike body */}
         <path d="M150 140h74l18-22h14l8 26" fill="none" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" className="stroke-primary" />
         <path d="M250 112l12-8" strokeWidth="5" strokeLinecap="round" className="stroke-primary" />

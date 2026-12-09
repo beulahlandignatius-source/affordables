@@ -93,3 +93,8 @@
 # Hero portraits and wording (2026-12-09)
 - [x] Four uploaded portraits follow the film in the home top section, each drifting and pushing in, fitted for phones; new headline "See clearly. Look unforgettable." with words over the picture on phones.
 - [ ] The four portraits are pictures from other sources (one carried another person's handle, cropped out). Waiting on the user: permission to use them, or their own photos.
+
+# Order journey pictures (2026-12-09)
+- [x] The frame-making and case film moved from the home top section to the order journey (tracking page and each order in the account); home keeps the worn close-up and the portraits.
+- [x] Drawn animations for the other steps: order slip, carton packed and sealed, dispatch rider on the road, parcel at the door; finished steps can be replayed.
+- [ ] The doorstep (delivered) picture was not seen in a check: no delivered order exists to open.
