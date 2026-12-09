@@ -57,3 +57,15 @@
 - [ ] "Women's Eyewear", "Men's Eyewear" and "Accessories" open the whole shop: products are not labelled for women or men and there are no accessory products yet. Waiting on the user: which frames are women's / men's, and any accessories to sell.
 - [x] Home page: New Arrivals row, Virtual Try-On section and Guides section added back. New Arrivals shows the catalog's last entries (no real arrival dates yet); the try-on photo is the AI stand-in from the film.
 - [x] Home page: collection, everyday, try-on photos and the film's "Worn" scene now use the user's uploaded photos (cut from screenshots, so low resolution; they are other brands' pictures and need permission or replacing before going live). Film always auto-plays.
+
+# About, Resources, guides, theme switch (2026-12-09)
+- [x] About and Resources pages redone after the uploaded "Trexlens" reference, in brand colours, with photos from the brand's Instagram.
+- [x] Eight real articles and eight new eyewear guides; old test article addresses redirect.
+- [x] Light/dark theme switch with an animated reveal; social links (Instagram x2, Threads, WhatsApp) in the footer and on About/Resources/Promotions.
+- [ ] Instagram photos are small (taken from the public page). Waiting on the user: original photo files.
+- [ ] Contact page and footer still show the imported phone/e-mail (+233 30 000 0001, hello@affordablesgh.com) and checkout lists Osu/East Legon/Kumasi branches, while Instagram shows WhatsApp 055 857 9417 / 059 707 1689, affordablesgh@yahoo.com and one shop in Madina. Waiting on the user: which details are right.
+
+# Order journey, Promotions, Find by code (2026-12-09)
+- [x] Order journey animated further (turning ring and changing icon for the current step, streaks behind the truck, connecting line that fills, arrival pin).
+- [x] Promotions page redesigned after the second uploaded reference, brand colours and font kept.
+- [x] Find by product code page restyled in the same manner.

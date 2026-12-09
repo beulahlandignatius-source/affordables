@@ -90,7 +90,7 @@ const TRY_STEPS = [
 
 /** Reading rows in the "Guides" section: the shop's guides, then the article library. */
 const READING = [
-  ...GUIDES.map((guide) => ({ title: guide.title, text: guide.summary, link: { to: guide.to } })),
+  ...GUIDES.slice(0, 4).map((guide) => ({ title: guide.title, text: guide.summary, link: { to: guide.to } })),
   { title: "Eyewear resources", text: "Expert guides, tips, and information to help you make informed decisions about your eyewear and eye health.", link: { to: "/resources" as const } },
 ];
 

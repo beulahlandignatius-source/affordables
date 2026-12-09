@@ -1,9 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArticlePage, articleHead } from "@/components/site/article-page";
-import { DARK_DOCUMENT } from "@/components/site/page-kit";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/* Earlier address of this article; kept so old links still arrive. */
 export const Route = createFileRoute("/resources_/test-article-framematerial")({
-  head: () => articleHead("test-article-framematerial"),
-  staticData: DARK_DOCUMENT,
-  component: () => <ArticlePage slug="test-article-framematerial" />,
+  beforeLoad: () => {
+    throw redirect({ to: "/resources/acetate-metal-or-tr90", statusCode: 301 });
+  },
 });

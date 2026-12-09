@@ -2,7 +2,10 @@ import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Check, Glasses, MapPin, ScanSearch, Search, ShoppingCart } from "lucide-react";
 import { FrameSize } from "@/components/site/lens-picker";
-import { DARK_DOCUMENT, Page, PageHero, card, container, eyebrow, field, ghostButton, pageHead, primaryButton, sectionTitle } from "@/components/site/page-kit";
+import { Accent, Kicker, Pin, SectionIntro, displayTitle } from "@/components/site/editorial";
+import { Reveal } from "@/components/site/motion";
+import framesTrio from "@/assets/brand/frames-trio.webp.asset.json";
+import { Crumbs, DARK_DOCUMENT, Page, card, container, eyebrow, ghostButton, pageHead, primaryButton, sectionTitle } from "@/components/site/page-kit";
 import { cart } from "@/lib/cart";
 import { COLOUR_LABELS, discountPercent, formatPrice, lookupSku, type SkuMatch } from "@/lib/catalog";
 import { BRANCHES } from "@/lib/checkout";
@@ -20,6 +23,9 @@ export const Route = createFileRoute("/sku-lookup")({
 });
 
 /** Options that describe size are drawn in the frame diagram instead of listed. */
+/** Real codes offered as one-tap examples. */
+const EXAMPLES = ["ASOVAL-2101-BLK", "SUGAVY-2349-NIL", "ASSLIM-2106-BLK"].filter((code) => lookupSku(code).exact);
+
 const SIZE_LABELS = ["Size", "Lens Width", "Bridge Width", "Temple Length", "Prescription Compatible"];
 
 function SkuLookup() {
@@ -37,24 +43,40 @@ function SkuLookup() {
 
   return (
     <Page>
-      <PageHero
-        kicker="Product code lookup"
-        title="Find a frame by its code"
-        text="Every frame has a product code. Type it in to see the exact colour, size, price and lens options — handy when you saw a pair in a branch or on a friend's invoice."
-        crumbs={[{ label: "Shop", to: "/store" }, { label: "Find by code" }]}
-      >
-        <form onSubmit={submit} role="search" className="grid max-w-xl grid-cols-[minmax(0,1fr)_auto] gap-3">
-          <label className="relative block min-w-0">
-            <span className="sr-only">Product code</span>
-            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-            <input name="code" value={typed} onChange={(event) => setTyped(event.target.value)} placeholder="e.g. ASOVAL-2101-BLK" autoCapitalize="characters" autoComplete="off" spellCheck={false} maxLength={40} className={`${field} pl-11 font-medium uppercase tracking-wide placeholder:normal-case placeholder:tracking-normal`} />
-          </label>
-          <button type="submit" className={primaryButton}><ScanSearch className="size-4" aria-hidden /> Look up</button>
-        </form>
-        <p className="mt-3 text-sm text-muted-foreground">Capital letters, spaces and dashes don't matter.</p>
-      </PageHero>
+      {/* Opening: the search, beside a photo of frames with their codes on the arms. */}
+      <section className={container}>
+        <div className="relative grid overflow-hidden rounded-[2.5rem] border border-border bg-card lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <div aria-hidden className="pointer-events-none absolute -left-24 -top-16 size-[24rem] rounded-full bg-tint/20 blur-3xl" />
+          <div className="relative min-w-0 p-6 md:p-12">
+            <div className="anim-rise"><Crumbs items={[{ label: "Shop", to: "/store" }, { label: "Find by code" }]} /></div>
+            <Kicker className="anim-rise">Product code lookup</Kicker>
+            <h1 style={{ "--i": 1 } as CSSProperties} className={`${displayTitle} anim-rise mt-4`}>Find a frame <Accent>by its code.</Accent></h1>
+            <p style={{ "--i": 2 } as CSSProperties} className="anim-rise mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">Every frame has a product code. Type it in to see the exact colour, size, price and lens options — handy when you saw a pair in a branch or on a friend's invoice.</p>
+            <form style={{ "--i": 3 } as CSSProperties} onSubmit={submit} role="search" className="anim-rise mt-8 grid max-w-xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-border bg-background p-1.5 transition-colors focus-within:border-tint">
+              <label className="relative block min-w-0">
+                <span className="sr-only">Product code</span>
+                <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+                <input name="code" value={typed} onChange={(event) => setTyped(event.target.value)} placeholder="e.g. ASOVAL-2101-BLK" autoCapitalize="characters" autoComplete="off" spellCheck={false} maxLength={40} className="h-12 w-full min-w-0 rounded-full bg-transparent pl-11 pr-3 text-base font-medium uppercase tracking-wide text-foreground placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground/70 focus-visible:outline-hidden" />
+              </label>
+              <button type="submit" className={primaryButton}><ScanSearch className="size-4" aria-hidden /> Look up</button>
+            </form>
+            <p style={{ "--i": 4 } as CSSProperties} className="anim-rise mt-3 text-sm text-muted-foreground">Capital letters, spaces and dashes don't matter.</p>
+            <div style={{ "--i": 5 } as CSSProperties} className="anim-rise mt-6 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Try</span>
+              {EXAMPLES.map((example) => (
+                <Link key={example} to="." search={{ code: example }} className="inline-flex h-9 items-center rounded-full border border-border px-3.5 text-xs font-semibold tracking-wide text-foreground transition-colors hover:border-tint/60 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{example}</Link>
+              ))}
+            </div>
+          </div>
+          <div className="relative min-h-[16rem] overflow-hidden bg-muted lg:min-h-[30rem]">
+            <img src={framesTrio.url} alt="Three frames with their codes printed inside the arms" width={722} height={740} fetchPriority="high" decoding="async" className="anim-kenburns absolute inset-0 size-full object-cover" />
+            <Pin index={0} className="left-[10%] top-[38%]">The code is printed inside the arm</Pin>
+            <Pin index={1} className="bottom-[12%] right-[8%]">One code per colour and size</Pin>
+          </div>
+        </div>
+      </section>
 
-      <section aria-live="polite" className={`${container} mt-12 md:mt-16`}>
+      <section aria-live="polite" className={`${container} mt-16 md:mt-24`}>
         {result?.exact && <Found match={result.exact} />}
         {result && !result.exact && (
           <div className={`${card} p-6 md:p-8`}>
@@ -83,19 +105,26 @@ function SkuLookup() {
           </div>
         )}
         {!result && (
-          <div className="grid gap-4 md:grid-cols-3">
-            {[
-              ["On the product page", "Open any frame in the shop — the code sits under the price and changes with the colour or size you pick."],
-              ["On your invoice", "Each item on an order confirmation or printed invoice is listed with its code."],
-              ["In a branch", "Ask a team member for the code of the pair you tried on, then order it here later."],
-            ].map(([title, text], index) => (
-              <div key={title} style={{ "--i": index } as CSSProperties} className={`${card} anim-rise p-6`}>
-                <p className="text-sm font-semibold tabular-nums text-tint">{String(index + 1).padStart(2, "0")}</p>
-                <h2 className="mt-3 text-lg font-semibold tracking-tight text-foreground">{title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-              </div>
-            ))}
-          </div>
+          <>
+            <SectionIntro kicker="Where to find it" title={<>Three places <Accent>your code lives.</Accent></>} />
+            <ol className="mt-10 grid gap-4 md:grid-cols-3">
+              {[
+                ["On the product page", "Open any frame in the shop — the code sits under the price and changes with the colour or size you pick."],
+                ["On your invoice", "Each item on an order confirmation or printed invoice is listed with its code."],
+                ["In a branch", "Ask a team member for the code of the pair you tried on, then order it here later."],
+              ].map(([title, text], index) => (
+                <li key={title} className="min-w-0">
+                  <Reveal delay={index * 90} className="h-full">
+                    <div className={`${card} group h-full p-7 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-tint/50 motion-reduce:transition-none`}>
+                      <p className="text-5xl font-semibold tabular-nums tracking-tighter text-tint/40 transition-colors group-hover:text-tint">{String(index + 1).padStart(2, "0")}</p>
+                      <h2 className="mt-6 text-xl font-semibold tracking-tight text-foreground">{title}</h2>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </>
         )}
       </section>
     </Page>

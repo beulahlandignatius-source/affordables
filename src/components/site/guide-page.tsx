@@ -1,11 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import mailSetup from "@/content/guides/mail-setup-on-your-device.html?raw";
-import usingYourAccount from "@/content/guides/using-your-account.html?raw";
 import { Crumbs, Page, card, container, eyebrow, pageHead } from "@/components/site/page-kit";
 import { GUIDES, type Guide } from "@/lib/site-content";
 
 /* Guide text is the site's own static content, saved as HTML in src/content/guides. */
-const BODIES: Record<string, string> = { "using-your-account": usingYourAccount, "mail-setup-on-your-device": mailSetup };
+const BODIES = import.meta.glob<string>("../../content/guides/*.html", { query: "?raw", import: "default", eager: true });
 const SEE_ALSO: Record<string, string[]> = { "mail-setup-on-your-device": ["using-your-account"] };
 
 function getGuide(slug: string): Guide {
@@ -29,9 +27,9 @@ export function guideHead(slug: string) {
 
 export function GuidePage({ slug }: { slug: string }) {
   const guide = getGuide(slug);
-  const html = BODIES[slug] ?? "";
+  const html = BODIES[`../../content/guides/${slug}.html`] ?? "";
   const toc = contents(html);
-  const seeAlso = (SEE_ALSO[slug] ?? []).map(getGuide);
+  const seeAlso = SEE_ALSO[slug]?.map(getGuide) ?? GUIDES.filter((other) => other.group === guide.group && other.slug !== slug).slice(0, 4);
   const list = (
     <ul className="grid gap-0.5 text-sm">
       {toc.map((item) => (
@@ -51,7 +49,7 @@ export function GuidePage({ slug }: { slug: string }) {
           </nav>
         </aside>
         <article className="min-w-0 max-w-3xl">
-          <Crumbs items={[{ label: "Guides", to: "/guides" }, { label: "For everyone" }, { label: guide.title }]} />
+          <Crumbs items={[{ label: "Guides", to: "/guides" }, { label: guide.group }, { label: guide.title }]} />
           <h1 className="text-4xl font-semibold leading-[1.05] tracking-tighter text-foreground md:text-5xl">{guide.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{guide.summary}</p>
           <details className={`${card} mt-8 p-5 lg:hidden`}>
