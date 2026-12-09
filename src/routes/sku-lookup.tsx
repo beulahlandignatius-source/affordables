@@ -4,7 +4,7 @@ import { ArrowRight, Check, Glasses, MapPin, ScanSearch, Search, ShoppingCart } 
 import { FrameSize } from "@/components/site/lens-picker";
 import { DARK_DOCUMENT, Page, PageHero, card, container, eyebrow, field, ghostButton, pageHead, primaryButton, sectionTitle } from "@/components/site/page-kit";
 import { cart } from "@/lib/cart";
-import { discountPercent, formatPrice, lookupSku, type SkuMatch } from "@/lib/catalog";
+import { COLOUR_LABELS, discountPercent, formatPrice, lookupSku, type SkuMatch } from "@/lib/catalog";
 import { BRANCHES } from "@/lib/checkout";
 import { frameMeasures } from "@/lib/lenses";
 
@@ -104,7 +104,7 @@ function SkuLookup() {
 
 function Found({ match }: { match: SkuMatch }) {
   const { product, variant } = match;
-  const image = product.images[0];
+  const image = product.colourPhotos?.[COLOUR_LABELS.map((label) => variant.picks[label]).find(Boolean) ?? ""] ?? product.images[0];
   const measures = frameMeasures(variant.picks);
   const details = [
     ["Category", product.group],

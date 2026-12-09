@@ -1,11 +1,11 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Flag, Heart, ImageOff, Link2, Minus, Plus, RotateCcw, ShieldCheck, ShoppingCart, ThumbsDown, ThumbsUp, Truck } from "lucide-react";
 import { ProductCard } from "@/components/site/product-card";
 import { FrameSize, LensPicker } from "@/components/site/lens-picker";
 import { MAX_QUANTITY, cart } from "@/lib/cart";
 import { frameMeasures, type LensChoice } from "@/lib/lenses";
-import { choosePick, discountPercent, formatPrice, getProduct, matchingVariants, startingPrice, type Product, type ProductReview } from "@/lib/catalog";
+import { COLOUR_LABELS, SWATCHES, choosePick, discountPercent, formatPrice, getProduct, matchingVariants, startingPrice, type Product, type ProductReview } from "@/lib/catalog";
 
 const container = "mx-auto w-full max-w-7xl px-4 md:px-8";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -21,15 +21,29 @@ function Rating({ value, className = "text-xs" }: { value: number; className?: s
   );
 }
 
-function Gallery({ product }: { product: Product }) {
+/** `show` is the photo to jump to, set when the shopper picks a colour; swiping, the arrows and the small photos move freely after that. */
+function Gallery({ product, show }: { product: Product; show?: string }) {
   const [index, setIndex] = useState(0);
+  const touchStart = useRef<number | null>(null);
   const count = product.images.length;
   const image = product.images[index] ?? product.images[0];
   const step = (by: number) => setIndex((index + by + count) % count);
+  useEffect(() => {
+    const wanted = product.images.findIndex((entry) => entry.src === show);
+    if (wanted >= 0) setIndex(wanted);
+  }, [product, show]);
+  const onTouchStart = (event: TouchEvent) => { touchStart.current = event.touches[0]?.clientX ?? null; };
+  const onTouchEnd = (event: TouchEvent) => {
+    const from = touchStart.current;
+    const to = event.changedTouches[0]?.clientX;
+    touchStart.current = null;
+    if (count < 2 || from === null || to === undefined || Math.abs(to - from) < 40) return;
+    step(to < from ? 1 : -1);
+  };
   const arrow = `glass-chip absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full transition-[background-color,scale] hover:bg-muted active:scale-90 ${focus}`;
   return (
     <div className="min-w-0 lg:sticky lg:top-36 lg:self-start">
-      <div className="group/gallery relative aspect-square overflow-hidden rounded-[2rem] border border-border bg-muted">
+      <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} className="group/gallery relative aspect-square touch-pan-y overflow-hidden rounded-[2rem] border border-border bg-muted">
         {image ? (
           <img key={image.src} src={image.src} alt={product.name} width={image.width} height={image.height} fetchPriority="high" decoding="async" className="anim-swap size-full object-cover transition-transform duration-[900ms] ease-out group-hover/gallery:scale-[1.05] motion-reduce:transition-none" />
         ) : (
@@ -211,7 +225,9 @@ function Similar({ product }: { product: Product }) {
 export function ProductPage({ slug }: { slug: string }) {
   const product = getProduct(slug);
   const only = product.variants.length === 1 ? product.variants[0] : undefined;
-  const [picks, setPicks] = useState<Record<string, string>>(only?.picks ?? {});
+  /** With colour as the only choice the first colour starts selected; with more to choose (size too) nothing is preselected. */
+  const preselected = product.options.filter((option) => option.values.length > 1).length <= 1 ? product.variants[0] : only;
+  const [picks, setPicks] = useState<Record<string, string>>(preselected?.picks ?? {});
   const [quantity, setQuantity] = useState(1);
   const [lens, setLens] = useState<{ choice?: LensChoice; ready: boolean; price: number }>({ ready: true, price: 0 });
   const changeLens = useCallback((choice: LensChoice | undefined, ready: boolean, price: number) => {
@@ -236,6 +252,8 @@ export function ProductPage({ slug }: { slug: string }) {
     ...product.options.filter((option) => option.values.length === 1).map((option): [string, string] => [option.label, option.values[0] ?? ""]),
     ["Product code", selected?.sku ?? "Choose an option"],
   ];
+  const pickedColour = COLOUR_LABELS.map((label) => shownPicks[label]).find((value) => value !== undefined);
+  const colourPhoto = pickedColour === undefined ? undefined : product.colourPhotos?.[pickedColour];
   const change = (label: string, value: string) => { setPicks(choosePick(product, picks, label, value)); setAdded(false); };
 
   const addToCart = () => {
@@ -260,7 +278,7 @@ export function ProductPage({ slug }: { slug: string }) {
       </nav>
 
       <div className={`${container} mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14`}>
-        <Gallery product={product} />
+        <Gallery product={product} {...(colourPhoto ? { show: colourPhoto.src } : {})} />
 
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-tint">{[product.brand, product.group].filter(Boolean).join(" · ")}</p>
@@ -299,6 +317,7 @@ export function ProductPage({ slug }: { slug: string }) {
                   <div className="mt-2 flex flex-wrap gap-2">
                     {option.values.map((value) => {
                       const on = shownPicks[option.label] === value;
+                      const paint = COLOUR_LABELS.includes(option.label) ? SWATCHES[value] : undefined;
                       return (
                         <button
                           key={value}
@@ -307,6 +326,7 @@ export function ProductPage({ slug }: { slug: string }) {
                           onClick={() => change(option.label, value)}
                           className={`inline-flex h-10 items-center rounded-full border px-4 text-sm font-medium transition-[background-color,border-color,color,scale] duration-300 active:scale-95 ${focus} ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-foreground hover:bg-muted"}`}
                         >
+                          {paint && <span aria-hidden style={{ backgroundColor: paint }} className="-ml-1.5 mr-2 block size-5 rounded-full border border-foreground/25" />}
                           {value}
                         </button>
                       );

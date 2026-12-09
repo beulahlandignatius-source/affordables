@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Banknote, CreditCard, Landmark, Loader2, Lock, MapPin, ShoppingBag, Smartphone, Store, Truck } from "lucide-react";
 import { DARK_DOCUMENT, Page, card, container, eyebrow, field, pageHead, primaryButton } from "@/components/site/page-kit";
 import { cart, useCart } from "@/lib/cart";
-import { formatPrice } from "@/lib/catalog";
+import { formatPrice, productPhoto } from "@/lib/catalog";
 import { BRANCHES, MOMO_NETWORKS, PAYMENT_METHODS, REGIONS, checkoutErrors, deliveryFee, rememberPlacedOrder, type PaymentMethod, type Region } from "@/lib/checkout";
 import { placeOrder } from "@/lib/checkout.functions";
 
@@ -207,7 +207,7 @@ function Checkout() {
             <h2 className="text-lg font-semibold tracking-tight text-foreground">Order summary</h2>
             <ul className="grid gap-3">
               {summary.items.map((item) => {
-                const image = item.product.cardImage ?? item.product.images[0];
+                const image = productPhoto(item.product, item.variant.picks);
                 return (
                   <li key={item.key} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
                     <span className="relative block size-14 overflow-hidden rounded-xl border border-border bg-muted">

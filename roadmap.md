@@ -39,4 +39,8 @@
 # Visual refinement (2026-12-09)
 - [x] Liquid glass on menus, panels, pop-ups and small controls; blue line-pattern banner and dot pattern removed; star and sparkle icons removed site-wide.
 - [x] Home page, shop front, product tiles and product pages refined, with page, gallery and feedback motion.
-- [ ] Every product has one photo, so the gallery arrows, thumbnails and the second-photo-on-hover on tiles stay hidden. Waiting on the user: extra photos (other angles) per product.
+- [x] Every product now has five photos (two angles, worn by a person, two more colours) and three colours to choose on tiles, the preview and the product page. The extra photos and colours are made up for the prototype. Waiting on the user: the real photos and real colour ranges.
+
+# App on phones (2026-12-09)
+- [x] Installable web app: app name, icons, home-screen install card, offline support on the published site.
+- [ ] Android / iOS store apps (Capacitor wrapper): cannot be built inside this project; the installable web app covers the home-screen icon for now.
