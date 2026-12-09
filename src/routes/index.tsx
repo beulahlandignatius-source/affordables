@@ -105,9 +105,6 @@ function SectionHead({ id, title, action }: { id: string; title: string; action:
 const viewAll = `group inline-flex min-h-10 items-center gap-1.5 rounded-full px-1 hover:text-foreground ${focus}`;
 const viewArrow = "size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none";
 
-const viewAll = `group inline-flex min-h-10 items-center gap-1.5 rounded-full px-1 hover:text-foreground ${focus}`;
-const viewArrow = "size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none";
-
 function PerkStrip({ items, label }: { items: typeof PERKS; label: string }) {
   return (
     <section aria-label={label} className={container}>
