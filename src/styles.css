@@ -691,3 +691,15 @@
   animation: peek-fade 0.3s ease-out both;
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
+
+/* Cart panel sliding in from the right, and the bump on the cart counter. */
+@keyframes cart-slide { from { transform: translateX(100%); } }
+@keyframes cart-bump { 40% { transform: scale(1.35); } }
+@utility cart-slide {
+  animation: cart-slide 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility cart-bump {
+  animation: cart-bump 0.4s ease-out;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}

@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Flag, Heart, ImageOff, Link2, Minus, Plus, RotateCcw, ShieldCheck, ShoppingCart, Star, ThumbsDown, ThumbsUp, Truck } from "lucide-react";
 import { ProductCard } from "@/components/site/product-card";
+import { MAX_QUANTITY, cart } from "@/lib/cart";
 import { choosePick, discountPercent, formatPrice, getProduct, matchingVariants, startingPrice, type Product, type ProductReview } from "@/lib/catalog";
 
 const container = "mx-auto w-full max-w-7xl px-4 md:px-8";
@@ -211,8 +212,14 @@ export function ProductPage({ slug }: { slug: string }) {
   const from = startingPrice(product);
   const change = (label: string, value: string) => { setPicks(choosePick(product, picks, label, value)); setAdded(false); };
 
+  const addToCart = () => {
+    if (!selected) return;
+    cart.add({ slug: product.slug, sku: selected.sku, quantity, prescription: product.prescription && prescription });
+    setAdded(true);
+  };
+
   const cartButton = (className: string) => (
-    <button type="button" disabled={!selected} onClick={() => setAdded(true)} className={`${primaryButton} ${className}`}>
+    <button type="button" disabled={!selected} onClick={addToCart} className={`${primaryButton} ${className}`}>
       {added ? <Check className="size-4" aria-hidden /> : <ShoppingCart className="size-4" aria-hidden />} {added ? "Added to Cart" : "Add to Cart"}
     </button>
   );
@@ -290,7 +297,7 @@ export function ProductPage({ slug }: { slug: string }) {
               <div className="mt-2 inline-flex items-center rounded-full border border-border">
                 <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity(quantity - 1)} className={`grid size-11 place-items-center rounded-full disabled:opacity-40 ${focus}`}><Minus className="size-4" aria-hidden /></button>
                 <span className="w-10 text-center text-base font-semibold tabular-nums" aria-live="polite">{quantity}</span>
-                <button type="button" aria-label="Increase quantity" onClick={() => setQuantity(quantity + 1)} className={`grid size-11 place-items-center rounded-full ${focus}`}><Plus className="size-4" aria-hidden /></button>
+                <button type="button" aria-label="Increase quantity" disabled={quantity >= MAX_QUANTITY} onClick={() => setQuantity(quantity + 1)} className={`grid size-11 place-items-center rounded-full disabled:opacity-40 ${focus}`}><Plus className="size-4" aria-hidden /></button>
               </div>
             </div>
             <div className="text-right">

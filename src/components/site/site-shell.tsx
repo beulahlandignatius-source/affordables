@@ -5,6 +5,7 @@ import { useEffect, useState, type CSSProperties, type KeyboardEvent, type React
 import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, searchSite, type SearchEntry } from "@/lib/site-nav";
 import { Button } from "@/components/ui/button";
 import { FEATURED_PRODUCT } from "@/lib/catalog";
+import { CartDrawer, CartLink } from "@/components/site/cart";
 
 /*
  * Every utility here carries the important flag (`!`): imported pages still load their captured
@@ -246,7 +247,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
                 <Search className="size-[1.125rem]" aria-hidden /><span className="hidden xl:block">Search</span>
               </button>
               <Link to="/auth" aria-label="Sign in" className={`${homeIcon} hidden sm:grid`}><User className="size-[1.125rem]" aria-hidden /></Link>
-              <Link to="/cart" aria-label="Cart" className={homeIcon}><ShoppingBag className="size-[1.125rem]" aria-hidden /></Link>
+              <CartLink className={homeIcon}><ShoppingBag className="size-[1.125rem]" aria-hidden /></CartLink>
               <Link to="/store" className="group/shop ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-5 text-sm font-semibold text-panel transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
                 Shop now <ArrowRight className="size-4 transition-transform group-hover/shop:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
               </Link>
@@ -294,9 +295,9 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
             <Link to="/auth" aria-label="Account" className={`${headerAction} hidden sm:grid`}>
               <User className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Account</span>
             </Link>
-            <Link to="/cart" aria-label="Cart" className={headerAction}>
+            <CartLink className={headerAction}>
               <ShoppingBag className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Cart</span>
-            </Link>
+            </CartLink>
             <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" className="ml-1 grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform active:scale-95 lg:hidden"><Menu className="size-[1.125rem]" aria-hidden /></button>
           </div>
         </div>
@@ -398,6 +399,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <SiteHeader top={top} pathname={pathname} stuck={stuck} />
       {children}
       <SiteFooter />
+      <CartDrawer />
     </>
   );
 }
