@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Gem, Headphones, RotateCcw, ShieldCheck, ShoppingCart, Smile, Timer, Truck } from "lucide-react";
 import colAccess from "@/assets/home/col-access.webp.asset.json";
