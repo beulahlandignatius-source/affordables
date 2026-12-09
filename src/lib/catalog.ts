@@ -217,6 +217,9 @@ export function productHead(slug: string) {
 export type StoreItem = { key: string; product: Product; variant?: ProductVariant; price: number; was?: number };
 export type StoreQuery = { q: string; sort: string; group: string; list: string; filters: string[] };
 
+/** Products in the shop's "Hot Selling" row, in rank order (the source site's bestsellers). */
+export const HOT_SELLING = ["gavyn-sunnies-602600", "quavo-frames-824191", "test-product-in-stock", "test-product-discounted", "test-product-featured", "test-product-alpha"];
+
 export const STORE_GROUPS = ["Blue Light Glasses", "Sunglasses", "Optical Frames"];
 
 /** Filter groups shown in the store sidebar: categories first, then every option label. */

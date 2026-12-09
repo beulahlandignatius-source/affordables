@@ -504,6 +504,36 @@
   color-scheme: dark;
 }
 
+/* Shop front page only: the source site's royal blue (its brand scale, hue 240) for actions,
+   labels and the welcome banner. Declared after .site-shell so it wins on the same element. */
+.shop-front {
+  --primary: oklch(0.5 0.15 240);
+  --primary-foreground: oklch(0.985 0.005 240);
+  --tint: oklch(0.8 0.1 240);
+  --ring: oklch(0.645 0.18 240);
+  --brand-deep: oklch(0.33 0.12 240);
+  --brand-mid: oklch(0.48 0.12 240);
+  --brand-rich: oklch(0.38 0.12 240);
+  --brand-bright: oklch(0.645 0.18 240);
+  --brand-foreground: oklch(0.985 0.005 240);
+}
+
+@theme inline {
+  --color-brand-bright: var(--brand-bright);
+  --color-brand-foreground: var(--brand-foreground);
+}
+
+/* The source shop's banner: blue gradient, fine grid and a soft glow. */
+@utility shop-banner {
+  color: var(--brand-foreground);
+  background-image:
+    radial-gradient(60% 90% at 88% 0%, color-mix(in oklab, var(--brand-bright) 50%, transparent), transparent 70%),
+    linear-gradient(to right, oklch(1 0 0 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.05) 1px, transparent 1px),
+    linear-gradient(135deg, var(--brand-deep), var(--brand-mid) 55%, var(--brand-rich));
+  background-size: auto, 32px 32px, 32px 32px, auto;
+}
+
 /* The captured menus, banners and footers stay in the imported page files but are replaced by
    the shared ones. This layer is declared first in __root.tsx so its !important rules win. */
 @layer site-shell-hide {

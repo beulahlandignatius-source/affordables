@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { choosePick, discountPercent, getProduct, matchingVariants, storeItems } from "@/lib/catalog";
+import { HOT_SELLING, PRODUCTS, STORE_GROUPS, choosePick, discountPercent, getProduct, matchingVariants, storeItems } from "@/lib/catalog";
 
 const base = { q: "", sort: "default", group: "all", list: "products", filters: [] as string[] };
 
@@ -19,6 +19,20 @@ describe("store listing", () => {
     expect(storeItems({ ...base, filters: ["Frame Shape:Round"] }).map((item) => item.product.slug)).toEqual(["quavo-frames-824191"]);
     expect(storeItems({ ...base, filters: ["Color:Leopard"], list: "variants" }).map((item) => item.key)).toEqual(["ASDUOC-2105-03"]);
     expect(storeItems({ ...base, sort: "price-desc" })[0]?.product.slug).toBe("quavo-frames-824191");
+  });
+});
+
+describe("shop wording", () => {
+  it("shows no product name, label, code or picture that says \"test\"", () => {
+    for (const product of PRODUCTS) {
+      const shown = [product.name, product.category, product.group, product.brand ?? "", product.summary, product.description, ...product.images.map((image) => image.src), product.cardImage?.src ?? "", ...product.variants.map((variant) => variant.sku), ...product.reviews.map((review) => review.author)];
+      for (const text of shown) expect(text.toLowerCase()).not.toContain("test");
+    }
+    for (const group of STORE_GROUPS) expect(group.toLowerCase()).not.toContain("test");
+  });
+
+  it("ranks six existing products as hot selling", () => {
+    expect(HOT_SELLING.map((slug) => getProduct(slug).slug)).toHaveLength(6);
   });
 });
 
