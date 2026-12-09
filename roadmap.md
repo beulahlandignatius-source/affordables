@@ -35,3 +35,8 @@
 - [ ] Filter choices are thin (one shape, one gender, one material) because few products list those details. Waiting on the user: shape, gender and material for the other frames.
 - [ ] Branch stock on the code lookup: left out until the user answers (sample numbers or none).
 - [ ] Step 5: account area (orders, addresses, wishlist).
+
+# Visual refinement (2026-12-09)
+- [x] Liquid glass on menus, panels, pop-ups and small controls; blue line-pattern banner and dot pattern removed; star and sparkle icons removed site-wide.
+- [x] Home page, shop front, product tiles and product pages refined, with page, gallery and feedback motion.
+- [ ] Every product has one photo, so the gallery arrows, thumbnails and the second-photo-on-hover on tiles stay hidden. Waiting on the user: extra photos (other angles) per product.
