@@ -15,7 +15,7 @@ import { formatPrice, getProduct, startingPrice, colourOption } from "@/lib/cata
  * slides up as a product panel. `origin` is where the push-in aims.
  */
 const SCENES = [
-  { start: 0, close: 2.1, label: "Worn your way", frame: "gavyn-sunnies-602600", origin: "52% 32%" },
+  { start: 0, close: 1.7, label: "Worn your way", frame: "gavyn-sunnies-602600", origin: "52% 32%" },
 ];
 
 /**
