@@ -623,3 +623,21 @@
   & [data-note] p { margin-top: 0; }
   & > :first-child { margin-top: 0; }
 }
+
+/* Home page top picture: fades into the page on every side. */
+@utility hero-fade {
+  mask-image: radial-gradient(closest-side, black 72%, transparent);
+}
+/* Home page sale banner: warm gold sweep with dark text. */
+@utility sale-banner {
+  color: var(--panel);
+  background-image: linear-gradient(120deg, var(--gold), color-mix(in oklab, var(--gold) 70%, oklch(0.6 0.2 40)));
+}
+/* Shop front slider: one colour per card (set `--tone` to one of these). */
+.shop-front {
+  --tone-1: oklch(0.52 0.17 250);
+  --tone-2: oklch(0.6 0.13 70);
+  --tone-3: oklch(0.56 0.17 25);
+  --tone-4: oklch(0.52 0.1 185);
+  --tone-5: oklch(0.5 0.16 300);
+}

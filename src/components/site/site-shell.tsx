@@ -1,6 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ArrowUpRight, Flame, Mail, Menu, PackageSearch, Phone, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Flame, Home, ScanFace, Store, Mail, Menu, PackageSearch, Phone, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
 import { useEffect, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, searchSite, type SearchEntry } from "@/lib/site-nav";
 
@@ -346,6 +346,38 @@ function SiteFooter() {
 }
 
 /** Shared announcement strip, full-width two-row menu and footer around every public page. */
+const APP_TABS = [
+  { label: "Home", to: "/", icon: Home },
+  { label: "Shop", to: "/store", icon: Store },
+  { label: "Try-on", to: "/virtual-try-on", icon: ScanFace },
+  { label: "Track", to: "/order-tracking", icon: PackageSearch },
+  { label: "Account", to: "/auth", icon: User },
+] as const;
+
+/** App-style tab bar along the bottom on phones (home and shop front). */
+function AppTabs({ pathname }: { pathname: string }) {
+  return (
+    <>
+      <div aria-hidden className="site-shell h-16! bg-panel! lg:hidden!" />
+      <nav aria-label="Quick links" data-site-shell="" className="site-shell fixed! inset-x-0! bottom-0! z-40! border-t! border-border! bg-background/95! text-foreground! backdrop-blur-xl! lg:hidden!">
+        <ul className="mx-auto! grid! max-w-md! grid-cols-5! pb-[env(safe-area-inset-bottom)]!">
+          {APP_TABS.map(({ label, to, icon: Icon }) => {
+            const on = pathname === to;
+            return (
+              <li key={to}>
+                <Link to={to} aria-current={on ? "page" : undefined} className={`flex! h-16! flex-col! items-center! justify-center! gap-1! text-[11px]! font-medium! transition-colors! ${on ? "text-gold!" : "text-muted-foreground! hover:text-foreground!"}`}>
+                  <Icon className={`size-5! transition-transform! duration-300! motion-reduce:transition-none! ${on ? "-translate-y-0.5! scale-110!" : ""}`} aria-hidden />
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
+  );
+}
+
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [announcementOpen, setAnnouncementOpen] = useState(true);
@@ -371,6 +403,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <SiteHeader top={top} pathname={pathname} stuck={stuck} />
       {children}
       <SiteFooter />
+      {(pathname === "/" || pathname === "/store") && <AppTabs pathname={pathname} />}
     </>
   );
 }

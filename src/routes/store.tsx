@@ -3,6 +3,7 @@ import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router
 import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, Search, ShieldCheck, Sparkles, Star, Tag, Truck, X, Zap } from "lucide-react";
 import { z } from "zod";
 import { ProductCard } from "@/components/site/product-card";
+import { ShowcaseSlider } from "@/components/site/showcase-slider";
 import { HOT_SELLING, PRODUCTS, STORE_GROUPS, discountPercent, formatPrice, getProduct, startingPrice, storeItems } from "@/lib/catalog";
 
 const TITLE = "Shop Eyewear — Affordables";
@@ -51,13 +52,6 @@ const SERVICES = [
   { icon: LifeBuoy, label: "Support & Help", to: "/help" },
   { icon: PackageSearch, label: "Track Order", to: "/order-tracking" },
 ] as const;
-
-/** Where the three floating photos sit in the welcome banner. */
-const SHOWCASE_SPOTS = [
-  { style: "left-10 top-4 z-10 size-44", tilt: "-4deg" },
-  { style: "right-0 top-0 size-28", tilt: "7deg" },
-  { style: "bottom-0 right-8 size-28", tilt: "-8deg" },
-];
 
 /** Time left until midnight, as a ticking clock for the deals panel. */
 function Countdown() {
@@ -115,10 +109,6 @@ function Store() {
       from: Math.min(...members.map((product) => startingPrice(product).price)),
     };
   });
-  const showcase = [featured, ...hot.filter((product) => product.slug !== featured.slug)]
-    .flatMap((product) => (product.cardImage ? [product.cardImage] : []))
-    .slice(0, 3)
-    .map((image, index) => ({ image, ...SHOWCASE_SPOTS[index]! }));
   const active = search.f.length + (search.q ? 1 : 0) + (search.group !== "all" ? 1 : 0) + (search.sort !== "default" ? 1 : 0) + (search.list !== "products" ? 1 : 0);
   const groups = [{ id: "all", label: "All Products", count: PRODUCTS.length }, ...STORE_GROUPS.map((group) => ({ id: group, label: group, count: PRODUCTS.filter((product) => product.group === group).length }))];
   const heading = search.q ? `Results for “${search.q}”` : search.group !== "all" ? search.group : "Recommended for You";
@@ -144,11 +134,11 @@ function Store() {
 
       {/* Welcome and search */}
       <section className={`${container} mt-4`}>
-        <div className="shop-banner relative overflow-hidden rounded-3xl p-5 md:px-8 md:py-6">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+          <div className="shop-banner relative flex flex-col justify-center overflow-hidden rounded-3xl p-5 md:p-7">
             <div className="anim-rise min-w-0">
               <p className="inline-flex items-center gap-2 rounded-full bg-brand-foreground/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-foreground"><Sparkles className="size-3.5" aria-hidden /> Premium Eyewear</p>
-              <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Welcome to Our Shop</h1>
+              <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-[2rem]">Welcome to Our Shop</h1>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-foreground/80 md:text-base">Discover your perfect style from our curated collection of premium eyewear</p>
               <form
                 role="search"
@@ -184,14 +174,8 @@ function Store() {
                 ))}
               </div>
             </div>
-            <div aria-hidden className="relative hidden h-64 lg:block">
-              {showcase.map(({ image, style, tilt }, index) => (
-                <div key={image.src} style={{ "--i": index, "--tilt": tilt } as CSSProperties} className={`anim-float absolute overflow-hidden rounded-3xl border border-brand-foreground/20 bg-muted shadow-float ${style}`}>
-                  <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" className="size-full object-cover" />
-                </div>
-              ))}
-            </div>
           </div>
+          <ShowcaseSlider products={hot} />
         </div>
       </section>
 
