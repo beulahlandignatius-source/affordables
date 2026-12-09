@@ -1,8 +1,9 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, ScanSearch, Search, ShieldCheck, SlidersHorizontal, MessageCircleHeart, Tag, Timer, Truck, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Flame, Glasses, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, ScanSearch, Search, ShieldCheck, SlidersHorizontal, MessageCircleHeart, Tag, Timer, Truck, X } from "lucide-react";
 import { z } from "zod";
+import shopCrew from "@/assets/home/day-friends.webp.asset.json";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider } from "@/components/site/product-peek";
 import { ShowcaseSlider } from "@/components/site/showcase-slider";
@@ -44,6 +45,13 @@ const PROMISES = [
   { icon: RotateCcw, title: "Free returns", text: "30-day money-back guarantee" },
   { icon: ShieldCheck, title: "Quality guaranteed", text: "Premium materials, checked" },
   { icon: Headphones, title: "Best customer service", text: "Here to help 24/7" },
+];
+
+/** The three promises under the banner headline. */
+const BANNER_PERKS = [
+  { icon: Glasses, title: "Trendy designs" },
+  { icon: Truck, title: "Delivery nationwide" },
+  { icon: RotateCcw, title: "30-day returns" },
 ];
 
 const POPULAR = ["Sunglasses", "Blue Light", "Aspen", "Frames"];
@@ -141,18 +149,44 @@ function Store() {
         </div>
       </section>
 
-      {/* Welcome and search */}
+      {/* Top banner: group photo on one side, bold two-line headline and perks on the other. */}
+      <section aria-labelledby="shop-title" className={`${container} mt-6 md:mt-8`}>
+        <div className="grid overflow-hidden rounded-[2rem] border border-border bg-card md:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
+          <div className="relative aspect-[4/3] overflow-hidden bg-muted md:aspect-auto md:min-h-[24rem]">
+            <img src={shopCrew.url} alt="Three friends in bold sunglasses" width={896} height={1120} fetchPriority="high" decoding="async" className="anim-kenburns absolute inset-0 size-full object-cover object-[50%_18%]" />
+          </div>
+          <div className="flex min-w-0 flex-col justify-center p-6 md:p-10">
+            <h1 id="shop-title" className="text-[2.6rem] font-black uppercase leading-[0.92] tracking-[-0.045em] sm:text-6xl lg:text-[4.25rem]">
+              <span className="anim-rise block">Frames for</span>
+              <span style={{ "--i": 1 } as CSSProperties} className="anim-rise block text-tint">bolder days</span>
+            </h1>
+            <p style={{ "--i": 2 } as CSSProperties} className="anim-rise mt-4 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">Discover your perfect style from our curated collection of premium eyewear.</p>
+            <button type="button" onClick={showProducts} style={{ "--i": 3 } as CSSProperties} className={`anim-rise group mt-6 inline-flex h-13 w-fit items-center gap-4 rounded-full bg-foreground py-1.5 pl-6 pr-1.5 text-sm font-semibold text-background transition-[scale] active:scale-[0.97] ${focus}`}>
+              Shop Now
+              <span aria-hidden className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none"><ArrowUpRight className="size-4" /></span>
+            </button>
+            <ul style={{ "--i": 4 } as CSSProperties} className="anim-rise mt-7 grid grid-cols-3 divide-x divide-border border-t border-border pt-5">
+              {BANNER_PERKS.map(({ icon: Icon, title }) => (
+                <li key={title} className="flex min-w-0 flex-col items-center gap-1.5 px-2 text-center text-[11px] font-semibold leading-tight sm:flex-row sm:justify-center sm:gap-2.5 sm:text-left sm:text-xs">
+                  <Icon className="size-5 shrink-0 text-tint" aria-hidden />{title}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Search beside the moving product cards */}
       <section className={`${container} mt-6 md:mt-8`}>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-10">
           <div className="flex flex-col justify-center py-2 lg:py-4">
-            <div className="anim-rise min-w-0">
+            <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-tint">Premium Eyewear</p>
-              <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-5xl">Welcome to Our Shop</h1>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">Discover your perfect style from our curated collection of premium eyewear</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Find your pair</h2>
               <form
                 role="search"
                 onSubmit={(event) => { event.preventDefault(); showProducts(); }}
-                className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1 rounded-full border border-border bg-card p-1.5 transition-colors focus-within:border-tint/70"
+                className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1 rounded-full border border-border bg-card p-1.5 transition-colors focus-within:border-tint/70"
               >
                 <label className="relative block min-w-0">
                   <span className="sr-only">Search products</span>
