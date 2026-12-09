@@ -19,4 +19,4 @@
 # Home page and shop front as a new shop (2026-12-09)
 - [x] Rebuild the home page after the uploaded reference picture (dark brand colours).
 - [x] Shop front: colour-card slider in the top section, scroll-in animations, phone tab bar.
-- [ ] Home page colours: waiting on the user's answer (dark brand, white/orange like the picture, or white with blue).
+- [x] Home page colours: user confirmed the dark brand colours with gold.
