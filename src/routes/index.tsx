@@ -20,7 +20,7 @@ import { CampaignFilm } from "@/components/site/campaign-film";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider, usePeek } from "@/components/site/product-peek";
 import { Reveal, useMidnightCountdown } from "@/components/site/motion";
-import { BESTSELLERS, PRODUCTS, discountPercent, formatPrice, startingPrice, storeItems } from "@/lib/catalog";
+import { BESTSELLERS, PRODUCTS, startingPrice, storeItems } from "@/lib/catalog";
 
 const TITLE = "AffordablesGH — Premium Eyewear in Ghana";
 const DESCRIPTION = "Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions.";
