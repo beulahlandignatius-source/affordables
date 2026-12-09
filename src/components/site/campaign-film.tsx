@@ -46,6 +46,8 @@ export function CampaignFilm() {
     const node = video.current;
     if (!node) return;
     wanted.current = true;
+    // The film may already be running before the page becomes interactive.
+    setPlaying(!node.paused);
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.some((entry) => entry.isIntersecting);
       if (visible && wanted.current) void node.play().catch(() => undefined);
