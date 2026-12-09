@@ -34,10 +34,10 @@ export function PeekProvider({ children, scope = "" }: { children: ReactNode; sc
       {children}
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className={`site-shell ${scope} peek-fade fixed inset-0 z-[70] bg-panel/70 backdrop-blur-sm`} />
+          <Dialog.Overlay className={`site-shell ${scope} peek-fade glass-veil fixed inset-0 z-[70]`} />
           <Dialog.Content
             key={product?.slug}
-            className={`site-shell ${scope} peek-sheet fixed inset-x-0 bottom-0 z-[71] mx-auto flex min-h-[52dvh] w-full max-w-lg flex-col rounded-t-[2rem] border border-b-0 border-border bg-card px-5 pb-8 pt-28 text-center text-foreground shadow-float outline-hidden md:bottom-6 md:min-h-0 md:rounded-[2rem] md:border-b`}
+            className={`site-shell ${scope} peek-sheet fixed inset-x-0 bottom-0 z-[71] mx-auto flex min-h-[52dvh] w-full max-w-lg flex-col rounded-t-[2rem] glass-sheet border border-b-0 border-border px-5 pb-8 pt-28 text-center text-foreground outline-hidden md:bottom-6 md:min-h-0 md:rounded-[2rem] md:border-b`}
           >
             <span aria-hidden className="absolute left-1/2 top-3 h-1 w-10 -translate-x-1/2 rounded-full bg-foreground/25" />
             <div aria-hidden className="peek-pop pointer-events-none absolute inset-x-0 -top-24 mx-auto size-48">
@@ -45,7 +45,7 @@ export function PeekProvider({ children, scope = "" }: { children: ReactNode; sc
                 {image && <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" className="size-full object-cover" />}
               </div>
             </div>
-            <Dialog.Close aria-label="Close preview" className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-muted text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
+            <Dialog.Close aria-label="Close preview" className="absolute right-4 top-4 glass-chip grid size-10 place-items-center rounded-full transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
               <X className="size-5" aria-hidden />
             </Dialog.Close>
             {product && cost && (

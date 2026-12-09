@@ -46,3 +46,18 @@ export function useMidnightCountdown(): [string, string, string] {
   const pad = (value: number) => String(value).padStart(2, "0");
   return [pad(Math.floor(left / 3600)), pad(Math.floor((left % 3600) / 60)), pad(left % 60)];
 }
+
+/** Writes how far the page has scrolled into `--scroll` on the element, for gentle depth effects. Off under reduced motion. */
+export function useScrollDepth<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const write = () => { frame = 0; node.style.setProperty("--scroll", String(Math.min(window.scrollY, 900))); };
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(write); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); window.cancelAnimationFrame(frame); };
+  }, []);
+  return ref;
+}
