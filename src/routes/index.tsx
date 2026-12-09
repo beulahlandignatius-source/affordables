@@ -1,7 +1,12 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, ChevronLeft, ChevronRight, Gem, Headphones, Heart, RotateCcw, ShieldCheck, ShoppingCart, Star, Truck, Zap } from "lucide-react";
-import heroAsset from "@/assets/home-hero.webp.asset.json";
+import { ArrowRight, ChevronLeft, ChevronRight, Gem, Headphones, Heart, RotateCcw, ShieldCheck, ShoppingCart, Smile, Truck, Zap } from "lucide-react";
+import person1 from "@/assets/hero-person-1.webp.asset.json";
+import person2 from "@/assets/hero-person-2.webp.asset.json";
+import person3 from "@/assets/hero-person-3.webp.asset.json";
+import person4 from "@/assets/hero-person-4.webp.asset.json";
+import person5 from "@/assets/hero-person-5.webp.asset.json";
+import { PeekProvider, usePeek } from "@/components/site/product-peek";
 import { Reveal, useMidnightCountdown } from "@/components/site/motion";
 import { BESTSELLERS, PRODUCTS, discountPercent, formatPrice, getProduct, startingPrice, type Product } from "@/lib/catalog";
 
@@ -27,12 +32,13 @@ const container = "mx-auto w-full max-w-6xl px-4 md:px-8";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const lift = "transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none";
 
-/** The four small product cards floating around the top picture. */
-const HERO_CARDS = [
-  { slug: "gavyn-sunnies-602600", spot: "left-[14%] top-[3%]", tilt: "-3deg" },
-  { slug: "test-product-featured", spot: "right-0 top-[6%]", tilt: "4deg" },
-  { slug: "test-product-alpha", spot: "left-0 top-[42%] hidden sm:block", tilt: "3deg" },
-  { slug: "test-product-in-stock", spot: "bottom-[10%] right-[2%] hidden sm:block", tilt: "-4deg" },
+/** People photos in the top slider, each with a product to open. */
+const SLIDES = [
+  { photo: person1.url, alt: "Woman smiling in clear round glasses", slug: "test-product-alpha" },
+  { photo: person2.url, alt: "Man in bold black square glasses", slug: "quavo-frames-824191" },
+  { photo: person3.url, alt: "Woman in tortoiseshell sunglasses", slug: "gavyn-sunnies-602600" },
+  { photo: person4.url, alt: "Older man in thin wire glasses", slug: "test-product-featured" },
+  { photo: person5.url, alt: "Young woman laughing in round metal glasses", slug: "test-product-in-stock" },
 ];
 
 const AVATARS = ["/site-assets/ed09a853ba0bb993.avif", "/site-assets/19577ae2207c4772.avif", "/site-assets/88a6b7b99ef7199e.avif", "/site-assets/e5be2e4611ce693f.avif"];
@@ -48,7 +54,7 @@ const PROMISES = [
   { icon: Gem, title: "Premium Quality", text: "Made with the finest materials" },
   { icon: Truck, title: "Delivery To Your Door", text: "Fast and secure" },
   { icon: Zap, title: "Fast Service", text: "Quick turnaround on prescriptions" },
-  { icon: Star, title: "Customer Satisfaction", text: "100% money-back guarantee" },
+  { icon: Smile, title: "Customer Satisfaction", text: "100% money-back guarantee" },
 ];
 
 const group = (name: string) => ({ to: "/store", search: { group: name } }) as const;
@@ -60,22 +66,6 @@ const CATEGORIES = [
   { label: "Virtual Try-On", image: "/site-assets/e5be2e4611ce693f.avif", link: { to: "/virtual-try-on" } as const },
   { label: "Guides", image: "/site-assets/19577ae2207c4772.avif", link: { to: "/guides" } as const },
 ];
-
-function averageRating(product: Product) {
-  return product.reviews.length > 0 ? product.reviews.reduce((sum, review) => sum + review.rating, 0) / product.reviews.length : undefined;
-}
-
-function Stars({ value, count }: { value: number; count?: number }) {
-  return (
-    <span className="flex items-center gap-1 text-xs text-muted-foreground">
-      <span className="flex gap-0.5" aria-hidden>
-        {[1, 2, 3, 4, 5].map((star) => <Star key={star} className={`size-3 ${star <= Math.round(value) ? "fill-gold text-gold" : "text-muted-foreground/50"}`} />)}
-      </span>
-      <span className="sr-only">Rated {value.toFixed(1)} out of 5</span>
-      {count !== undefined ? <span>({count})</span> : <span aria-hidden>{value.toFixed(1)}</span>}
-    </span>
-  );
-}
 
 function SectionHead({ id, title, action }: { id: string; title: string; action: ReactNode }) {
   return (
@@ -89,22 +79,50 @@ function SectionHead({ id, title, action }: { id: string; title: string; action:
 const viewAll = `group inline-flex min-h-10 items-center gap-1.5 rounded-full px-1 hover:text-foreground ${focus}`;
 const viewArrow = "size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none";
 
+function SlideChip({ slug }: { slug: string }) {
+  const product = getProduct(slug);
+  const peek = usePeek(product);
+  return (
+    <Link to={product.to} onClick={peek} className={`glass grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl px-3.5 py-2.5 ${focus}`}>
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-semibold">{product.name}</span>
+        <span className="block text-xs text-foreground/80">from {formatPrice(startingPrice(product).price)}</span>
+      </span>
+      <span aria-hidden className="glass-water grid size-9 shrink-0 place-items-center rounded-full"><ArrowRight className="size-4" /></span>
+    </Link>
+  );
+}
+
 function Hero() {
+  const row = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const node = row.current;
+    if (!node) return;
+    const onScroll = () => setActive(Math.round(node.scrollLeft / node.clientWidth));
+    node.addEventListener("scroll", onScroll, { passive: true });
+    return () => node.removeEventListener("scroll", onScroll);
+  }, []);
+  const go = (index: number) => row.current?.scrollTo({ left: Math.max(0, Math.min(SLIDES.length - 1, index)) * row.current.clientWidth, behavior: "smooth" });
+  const arrow = `glass absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full transition-transform hover:scale-110 disabled:opacity-40 motion-reduce:transition-none sm:grid ${focus}`;
   return (
     <section className="relative overflow-hidden bg-card">
-      <div aria-hidden className="hero-dots absolute inset-0 opacity-50" />
-      <div className={`${container} relative grid items-end gap-4 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:pt-28`}>
-        <div className="min-w-0 pb-4 lg:self-center lg:pb-16">
-          <p className="anim-rise text-xs font-semibold uppercase tracking-[0.22em] text-gold">Trending now</p>
+      <div aria-hidden className="hero-dots absolute inset-0 opacity-40" />
+      <div aria-hidden className="water-pool absolute -left-24 top-10 size-96 opacity-60" />
+      <div aria-hidden style={{ "--i": 1 } as CSSProperties} className="water-pool absolute left-[30%] top-[45%] size-80 opacity-40" />
+      <div aria-hidden style={{ "--i": 2 } as CSSProperties} className="water-pool absolute -right-20 top-0 size-[28rem] opacity-50" />
+      <div className={`${container} relative grid items-center gap-8 pb-10 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-12 lg:pb-16 lg:pt-28`}>
+        <div className="min-w-0">
+          <p className="anim-rise glass inline-flex h-8 items-center rounded-full px-4 text-[11px] font-semibold uppercase tracking-[0.22em]">Trending now</p>
           <h1 style={{ "--i": 1 } as CSSProperties} className="anim-rise mt-4 text-[2.6rem] font-semibold leading-[1.04] tracking-tight text-foreground sm:text-6xl">
             Discover Eyewear You’ll Love
           </h1>
           <p style={{ "--i": 2 } as CSSProperties} className="anim-rise mt-5 max-w-sm text-base leading-relaxed text-muted-foreground md:text-lg">Quality lenses, fashionable frames, and expert prescriptions.</p>
           <div style={{ "--i": 3 } as CSSProperties} className="anim-rise mt-7 flex flex-wrap gap-3">
-            <Link to="/store" className={`group inline-flex h-12 items-center gap-2 rounded-lg bg-gold px-6 text-sm font-semibold text-panel ${lift} ${focus}`}>
+            <Link to="/store" className={`glass-water group inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold ${lift} ${focus}`}>
               Shop Now <ArrowRight className={viewArrow} aria-hidden />
             </Link>
-            <Link to="/promotions" className={`inline-flex h-12 items-center rounded-lg border border-border bg-background/40 px-6 text-sm font-semibold text-foreground transition-colors hover:bg-muted ${focus}`}>Explore Collection</Link>
+            <Link to="/promotions" className={`glass inline-flex h-12 items-center rounded-full px-6 text-sm font-semibold ${lift} ${focus}`}>Explore Collection</Link>
           </div>
           <div style={{ "--i": 4 } as CSSProperties} className="anim-rise mt-8 flex items-center gap-3">
             <span className="flex -space-x-2" aria-hidden>
@@ -114,22 +132,28 @@ function Hero() {
           </div>
         </div>
 
-        <div style={{ "--i": 2 } as CSSProperties} className="anim-rise relative mx-auto aspect-square w-full max-w-[34rem] lg:max-w-none">
-          <div aria-hidden className="hero-glow absolute inset-[6%] rounded-full" />
-          <img src={heroAsset.url} alt="Woman wearing clear-frame glasses" width={1024} height={1024} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-contain" />
-          {HERO_CARDS.map(({ slug, spot, tilt }, index) => {
-            const product = getProduct(slug);
-            const image = product.cardImage ?? product.images[0];
-            return (
-              <div key={slug} style={{ "--tilt": tilt, "--i": index } as CSSProperties} className={`anim-float absolute z-10 ${spot}`}>
-                <Link to={product.to} className={`block w-24 rounded-2xl bg-foreground p-1.5 text-background shadow-float transition-transform hover:scale-105 motion-reduce:transition-none sm:w-28 sm:p-2 ${focus}`}>
-                  {image && <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" className="aspect-[4/3] w-full rounded-xl object-cover" />}
-                  <span className="mt-1.5 block truncate text-[11px] font-medium leading-tight">{product.name}</span>
-                  <span className="block text-xs font-bold">{formatPrice(startingPrice(product).price)}</span>
-                </Link>
+        <div style={{ "--i": 2 } as CSSProperties} role="group" aria-roledescription="carousel" aria-label="People wearing our glasses" className="anim-rise relative mx-auto w-full max-w-md lg:max-w-none">
+          <div aria-hidden className="hero-glow absolute -inset-8 rounded-full" />
+          <div className="glass relative overflow-hidden rounded-[2rem] p-1.5">
+            <ul ref={row} className="flex aspect-[4/5] snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-[1.6rem] [scrollbar-width:none]">
+              {SLIDES.map(({ photo, alt, slug }, index) => (
+                <li key={slug} aria-label={`${index + 1} of ${SLIDES.length}`} className="relative size-full shrink-0 snap-center">
+                  <img src={photo} alt={alt} width={960} height={1200} decoding="async" fetchPriority={index === 0 ? "high" : undefined} loading={index === 0 ? "eager" : "lazy"} draggable={false} className="size-full object-cover" />
+                  <div className="absolute inset-x-3 bottom-12"><SlideChip slug={slug} /></div>
+                </li>
+              ))}
+            </ul>
+            <div className="absolute inset-x-0 bottom-4 flex justify-center">
+              <div className="glass flex items-center gap-1.5 rounded-full px-2.5 py-1.5">
+                {SLIDES.map(({ slug }, index) => (
+                  <button key={slug} type="button" aria-label={`Show photo ${index + 1}`} aria-current={index === active ? "true" : undefined} onClick={() => go(index)}
+                    className={`relative h-2 rounded-full transition-[width,background-color] duration-300 before:absolute before:-inset-2 motion-reduce:transition-none ${index === active ? "w-6 bg-foreground" : "w-2 bg-foreground/40"} ${focus}`} />
+                ))}
               </div>
-            );
-          })}
+            </div>
+          </div>
+          <button type="button" aria-label="Previous photo" disabled={active === 0} onClick={() => go(active - 1)} className={`${arrow} -left-4`}><ChevronLeft className="size-5" aria-hidden /></button>
+          <button type="button" aria-label="Next photo" disabled={active === SLIDES.length - 1} onClick={() => go(active + 1)} className={`${arrow} -right-4`}><ChevronRight className="size-5" aria-hidden /></button>
         </div>
       </div>
     </section>
@@ -183,12 +207,12 @@ function Categories() {
 
 function ArrivalCard({ product }: { product: Product }) {
   const [saved, setSaved] = useState(false);
+  const peek = usePeek(product);
   const image = product.cardImage ?? product.images[0];
   const { price, was } = startingPrice(product);
-  const rating = averageRating(product);
   return (
     <div className={`group relative h-full overflow-hidden rounded-2xl border border-border bg-card ${lift}`}>
-      <Link to={product.to} className={`block h-full rounded-2xl ${focus}`}>
+      <Link to={product.to} onClick={peek} className={`block h-full rounded-2xl ${focus}`}>
         <span className="block aspect-square overflow-hidden bg-muted">
           {image && <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none" />}
         </span>
@@ -198,7 +222,6 @@ function ArrivalCard({ product }: { product: Product }) {
             <span className="text-sm font-bold text-foreground">{formatPrice(price)}</span>
             {was !== undefined && <span className="text-xs text-muted-foreground line-through">{formatPrice(was)}</span>}
           </span>
-          <span className="mt-1.5 block min-h-4">{rating !== undefined && <Stars value={rating} count={product.reviews.length} />}</span>
         </span>
         <span aria-hidden className="absolute bottom-3 right-3 grid size-8 place-items-center rounded-full bg-foreground text-background transition-colors group-hover:bg-gold group-hover:text-panel"><ShoppingCart className="size-4" /></span>
       </Link>
@@ -206,7 +229,7 @@ function ArrivalCard({ product }: { product: Product }) {
         {was !== undefined ? `-${discountPercent(price, was)}%` : "New"}
       </span>
       <button type="button" aria-pressed={saved} aria-label={`Save ${product.name}`} onClick={() => setSaved((value) => !value)} className={`absolute right-2 top-2 grid size-9 place-items-center rounded-full bg-background/70 text-foreground backdrop-blur-sm transition-transform hover:scale-110 motion-reduce:transition-none ${focus}`}>
-        <Heart className={`size-4 ${saved ? "fill-gold text-gold" : ""}`} aria-hidden />
+        <Heart className={`size-4 ${saved ? "fill-foreground" : ""}`} aria-hidden />
       </button>
     </div>
   );
@@ -232,32 +255,39 @@ function NewArrivals() {
   );
 }
 
+function BestCard({ item }: { item: (typeof BESTSELLERS)[number] }) {
+  const product = PRODUCTS.find((entry) => entry.to === item.to);
+  const peek = usePeek(product);
+  const summary = product?.summary;
+  return (
+    <Link to={item.to} onClick={peek} className={`group relative grid grid-cols-[40%_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-border bg-card p-3 ${lift} ${focus}`}>
+      <span className="aspect-square overflow-hidden rounded-xl bg-muted">
+        <img src={item.image} alt="" loading="lazy" decoding="async" width={400} height={400} className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none" />
+      </span>
+      <span className="absolute left-5 top-5 rounded-md bg-gold px-2 py-0.5 text-[11px] font-bold text-panel">Bestseller</span>
+      <span className="min-w-0 py-1">
+        <span className="block truncate text-base font-semibold text-foreground">{item.name}</span>
+        <span className="mt-1 block text-base font-bold text-foreground">{item.price}</span>
+        {summary && <span className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{summary}</span>}
+        <span className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+          <span className="inline-flex h-9 items-center justify-center rounded-lg bg-foreground px-3 text-xs font-semibold text-background transition-colors group-hover:bg-gold group-hover:text-panel">Quick Add</span>
+          <span aria-hidden className="grid size-9 place-items-center rounded-lg border border-border text-foreground"><ShoppingCart className="size-4" /></span>
+        </span>
+      </span>
+    </Link>
+  );
+}
+
 function BestSellers() {
   return (
     <section aria-labelledby="best-title" className={`${container} mt-12 md:mt-16`}>
       <SectionHead id="best-title" title="Best Sellers" action={<Link to="/store" className={viewAll}>View All Best Sellers <ArrowRight className={viewArrow} aria-hidden /></Link>} />
       <ul className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {BESTSELLERS.slice(0, 3).map((item, index) => {
-          const summary = PRODUCTS.find((product) => product.to === item.to)?.summary;
           return (
             <li key={item.sku} className="min-w-0">
               <Reveal delay={index * 90}>
-                <Link to={item.to} className={`group relative grid grid-cols-[40%_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-border bg-card p-3 ${lift} ${focus}`}>
-                  <span className="aspect-square overflow-hidden rounded-xl bg-muted">
-                    <img src={item.image} alt="" loading="lazy" decoding="async" width={400} height={400} className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none" />
-                  </span>
-                  <span className="absolute left-5 top-5 rounded-md bg-gold px-2 py-0.5 text-[11px] font-bold text-panel">Bestseller</span>
-                  <span className="min-w-0 py-1">
-                    <span className="block truncate text-base font-semibold text-foreground">{item.name}</span>
-                    <span className="mt-1 block text-base font-bold text-foreground">{item.price}</span>
-                    {item.rating && <span className="mt-1.5 block"><Stars value={Number(item.rating)} /></span>}
-                    {summary && <span className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{summary}</span>}
-                    <span className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
-                      <span className="inline-flex h-9 items-center justify-center rounded-lg bg-foreground px-3 text-xs font-semibold text-background transition-colors group-hover:bg-gold group-hover:text-panel">Quick Add</span>
-                      <span aria-hidden className="grid size-9 place-items-center rounded-lg border border-border text-foreground"><ShoppingCart className="size-4" /></span>
-                    </span>
-                  </span>
-                </Link>
+                <BestCard item={item} />
               </Reveal>
             </li>
           );
@@ -310,6 +340,7 @@ function Banners() {
 
 function Index() {
   return (
+    <PeekProvider>
     <main className="site-shell bg-background pb-16 text-foreground md:pb-24">
       <Hero />
       <div className="mt-6 md:mt-8"><PerkStrip items={PERKS} label="Why shop with us" /></div>
@@ -319,5 +350,6 @@ function Index() {
       <Banners />
       <Reveal className="mt-6 md:mt-8"><PerkStrip items={PROMISES} label="Our promise" /></Reveal>
     </main>
+    </PeekProvider>
   );
 }

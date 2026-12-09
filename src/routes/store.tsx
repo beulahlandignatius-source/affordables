@@ -1,8 +1,9 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, Search, ShieldCheck, Sparkles, Star, Tag, Truck, X, Zap } from "lucide-react";
+import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, Search, ShieldCheck, MessageCircleHeart, Tag, Truck, X, Zap } from "lucide-react";
 import { z } from "zod";
 import { ProductCard } from "@/components/site/product-card";
+import { PeekProvider } from "@/components/site/product-peek";
 import { ShowcaseSlider } from "@/components/site/showcase-slider";
 import { HOT_SELLING, PRODUCTS, STORE_GROUPS, discountPercent, formatPrice, getProduct, startingPrice, storeItems } from "@/lib/catalog";
 
@@ -48,7 +49,7 @@ const POPULAR = ["Sunglasses", "Blue Light", "Aspen", "Frames"];
 const SERVICES = [
   { icon: Tag, label: "Hot Deals", to: "/promotions" },
   { icon: ScanFace, label: "Virtual Try-On", to: "/virtual-try-on" },
-  { icon: Star, label: "Customer Reviews", to: "/reviews" },
+  { icon: MessageCircleHeart, label: "Customer Reviews", to: "/reviews" },
   { icon: LifeBuoy, label: "Support & Help", to: "/help" },
   { icon: PackageSearch, label: "Track Order", to: "/order-tracking" },
 ] as const;
@@ -114,6 +115,7 @@ function Store() {
   const heading = search.q ? `Results for “${search.q}”` : search.group !== "all" ? search.group : "Recommended for You";
 
   return (
+    <PeekProvider scope="shop-front">
     <main className="site-shell shop-front bg-background pb-24 pt-20 text-foreground lg:pt-32">
       {/* Moving promise strip */}
       <section aria-label="Why shop with us" className="overflow-hidden border-y border-border bg-card/70">
@@ -137,7 +139,7 @@ function Store() {
         <div className="grid gap-4 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
           <div className="shop-banner relative flex flex-col justify-center overflow-hidden rounded-3xl p-5 md:p-7">
             <div className="anim-rise min-w-0">
-              <p className="inline-flex items-center gap-2 rounded-full bg-brand-foreground/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-foreground"><Sparkles className="size-3.5" aria-hidden /> Premium Eyewear</p>
+              <p className="inline-flex items-center gap-2 rounded-full bg-brand-foreground/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-foreground">Premium Eyewear</p>
               <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-[2rem]">Welcome to Our Shop</h1>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-foreground/80 md:text-base">Discover your perfect style from our curated collection of premium eyewear</p>
               <form
@@ -327,7 +329,7 @@ function Store() {
         </Link>
         <Link to="/reviews" className={`group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-border bg-card p-5 transition-colors hover:border-tint/50 md:p-7 ${focus}`}>
           <span className="min-w-0">
-            <span className="flex gap-0.5 text-gold" aria-hidden>{[0, 1, 2, 3, 4].map((star) => <Star key={star} className="size-4 fill-gold" />)}</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">From our shoppers</span>
             <span className="mt-3 block text-2xl font-semibold tracking-tight">Customer Reviews</span>
             <span className="mt-1 block text-sm text-muted-foreground">Our highest-rated frames loved by customers</span>
           </span>
@@ -363,5 +365,6 @@ function Store() {
         )}
       </section>
     </main>
+    </PeekProvider>
   );
 }

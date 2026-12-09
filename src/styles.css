@@ -185,6 +185,7 @@
 @theme inline {
   --font-sans: Inter, sans-serif;
   --color-gold: var(--gold);
+  --color-aqua: var(--aqua);
   --color-panel: var(--panel);
   --color-panel-foreground: var(--panel-foreground);
   --color-tint: var(--tint);
@@ -492,6 +493,8 @@
   --border: oklch(1 0 0 / 0.09);
   --ring: oklch(0.55 0.04 255);
   --gold: oklch(0.828 0.189 84.429);
+  /* Water tint for the liquid-glass surfaces. */
+  --aqua: oklch(0.84 0.1 215);
   /* Deepest surface (announcement strip, footer, overlays on photos) and its text. */
   --panel: oklch(0.14 0.012 255);
   --panel-foreground: oklch(0.96 0.005 255);
@@ -587,7 +590,7 @@
   background-size: 26px 26px;
 }
 @utility hero-glow {
-  background-image: radial-gradient(closest-side, color-mix(in oklab, var(--tint) 38%, transparent), transparent);
+  background-image: radial-gradient(closest-side, color-mix(in oklab, var(--aqua) 34%, transparent), transparent);
 }
 
 /* The captured menus, banners and footers stay in the imported page files but are replaced by
@@ -640,4 +643,51 @@
   --tone-3: oklch(0.56 0.17 25);
   --tone-4: oklch(0.52 0.1 185);
   --tone-5: oklch(0.5 0.16 300);
+}
+
+/* Liquid glass (home top section, product preview): frosted, light-catching surfaces with a water tint. */
+@keyframes site-drift { 50% { transform: translate(6%, -8%) scale(1.15); } }
+@keyframes peek-sheet { from { transform: translateY(100%); } 60% { transform: translateY(-3%); } 80% { transform: translateY(1.5%); } }
+@keyframes peek-pop { from { opacity: 0; transform: translateY(110%) scale(0.5); } 55% { opacity: 1; transform: translateY(-14%) scale(1.06); } 78% { transform: translateY(5%) scale(0.98); } }
+@keyframes peek-sway { from { transform: translateX(-12px) rotate(-6deg); } to { transform: translateX(12px) rotate(6deg); } }
+@keyframes peek-fade { from { opacity: 0; } }
+@utility glass {
+  border: 1px solid color-mix(in oklab, var(--foreground) 24%, transparent);
+  background-image: linear-gradient(135deg, color-mix(in oklab, var(--foreground) 22%, transparent), color-mix(in oklab, var(--foreground) 6%, transparent) 48%, color-mix(in oklab, var(--aqua) 16%, transparent));
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 50%, transparent), inset 0 -1px 0 color-mix(in oklab, var(--foreground) 10%, transparent), 0 14px 36px -14px oklch(0 0 0 / 0.65);
+  color: var(--foreground);
+}
+/* The same glass filled with water: for the main action. */
+@utility glass-water {
+  border: 1px solid color-mix(in oklab, var(--aqua) 55%, transparent);
+  background-image: linear-gradient(160deg, color-mix(in oklab, var(--foreground) 34%, transparent), color-mix(in oklab, var(--aqua) 30%, transparent) 42%, color-mix(in oklab, var(--aqua) 48%, transparent));
+  backdrop-filter: blur(18px) saturate(200%);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 65%, transparent), inset 0 -6px 12px -6px color-mix(in oklab, var(--aqua) 60%, transparent), 0 12px 32px -12px color-mix(in oklab, var(--aqua) 55%, transparent);
+  color: var(--foreground);
+}
+/* Soft drifting pools of colour for the glass to sit on. */
+@utility water-pool {
+  border-radius: 9999px;
+  background-image: radial-gradient(closest-side, color-mix(in oklab, var(--aqua) 55%, transparent), transparent);
+  filter: blur(30px);
+  animation: site-drift 11s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -3.5s);
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility peek-sheet {
+  animation: peek-sheet 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility peek-pop {
+  animation: peek-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility peek-sway {
+  animation: peek-sway 2.4s ease-in-out 0.9s infinite alternate;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility peek-fade {
+  animation: peek-fade 0.3s ease-out both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
 }
