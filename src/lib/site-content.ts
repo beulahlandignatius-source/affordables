@@ -1,11 +1,11 @@
 import type { SiteLink } from "@/lib/site-nav";
-import frameTortoise from "@/assets/brand/frame-tortoise.webp.asset.json";
+import frameTortoise from "@/assets/brand/frame-acetate.webp.asset.json";
 import framesBrowline from "@/assets/brand/frames-browline.webp.asset.json";
 import framesTrio from "@/assets/brand/frames-trio.webp.asset.json";
 import lensFitting from "@/assets/brand/lens-fitting.webp.asset.json";
 import portraitAdjust from "@/assets/brand/portrait-adjust.webp.asset.json";
 import portraitQuavo from "@/assets/brand/portrait-quavo.webp.asset.json";
-import sunniesCase from "@/assets/brand/sunnies-case.webp.asset.json";
+import sunniesCase from "@/assets/brand/sunnies-pair.webp.asset.json";
 import unboxing from "@/assets/brand/unboxing.webp.asset.json";
 
 

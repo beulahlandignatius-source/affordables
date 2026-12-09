@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Clock, MapPin, MessageCircle, ScanFace } from "lucide-react";
-import frameTortoise from "@/assets/brand/frame-tortoise.webp.asset.json";
+import frameTortoise from "@/assets/brand/frame-acetate.webp.asset.json";
 import framesBrowline from "@/assets/brand/frames-browline.webp.asset.json";
 import framesStack from "@/assets/brand/frames-stack.webp.asset.json";
 import framesTrio from "@/assets/brand/frames-trio.webp.asset.json";
@@ -10,7 +10,7 @@ import lensFitting from "@/assets/brand/lens-fitting.webp.asset.json";
 import portraitAdjust from "@/assets/brand/portrait-adjust.webp.asset.json";
 import portraitQuavo from "@/assets/brand/portrait-quavo.webp.asset.json";
 import shoppingBag from "@/assets/brand/shopping-bag.webp.asset.json";
-import sunniesCase from "@/assets/brand/sunnies-case.webp.asset.json";
+import sunniesCase from "@/assets/brand/sunnies-pair.webp.asset.json";
 import unboxing from "@/assets/brand/unboxing.webp.asset.json";
 import { Accent, Kicker, Pin, SectionIntro, SocialCards, displayTitle, sectionHeading } from "@/components/site/editorial";
 import { Reveal } from "@/components/site/motion";
@@ -115,12 +115,12 @@ function AboutUs() {
             </Reveal>
             <Reveal delay={120}>
               <figure className="scroll-unveil overflow-hidden rounded-[1.75rem] bg-muted">
-                <img src={sunniesCase.url} alt="Grey round sunglasses beside their Affordables case" width={1280} height={960} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+                <img src={sunniesCase.url} alt="Grey round sunglasses beside their Affordables case" width={962} height={850} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
               </figure>
             </Reveal>
           </div>
           <div style={{ "--tilt": "-9deg" } as CSSProperties} className="anim-float absolute -bottom-2 right-0 w-[46%] max-w-[15rem] overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-(--shadow-float)">
-            <img src={frameTortoise.url} alt="A tortoiseshell acetate frame" width={1024} height={1000} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
+            <img src={frameTortoise.url} alt="A tortoiseshell acetate frame" width={1024} height={950} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
           </div>
         </div>
       </section>

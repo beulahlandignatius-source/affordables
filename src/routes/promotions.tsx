@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, Copy, Flame, TicketPercent, Truck } fr
 import framesStack from "@/assets/brand/frames-stack.webp.asset.json";
 import framesTrio from "@/assets/brand/frames-trio.webp.asset.json";
 import portraitQuavo from "@/assets/brand/portrait-quavo.webp.asset.json";
-import sunniesCase from "@/assets/brand/sunnies-case.webp.asset.json";
+import sunniesCase from "@/assets/brand/sunnies-pair.webp.asset.json";
 import { Accent, Kicker, SocialCards, sectionHeading } from "@/components/site/editorial";
 import { Reveal } from "@/components/site/motion";
 import { ProductCard } from "@/components/site/product-card";
@@ -47,7 +47,7 @@ function Promotions() {
         <Kicker className="anim-rise">Deals</Kicker>
         <h1 style={{ "--i": 1 } as CSSProperties} className="anim-rise relative z-10 mt-3 text-[clamp(2.75rem,10vw,7.5rem)] font-semibold leading-[0.95] tracking-tighter text-foreground">Offers &amp; <Accent>Promotions</Accent></h1>
         <div style={{ "--i": 2 } as CSSProperties} className="anim-rise group relative -mt-3 overflow-hidden rounded-[2rem] bg-muted md:-mt-8 md:rounded-[2.5rem]">
-          <img src={sunniesCase.url} alt="Grey round sunglasses beside their Affordables case" width={1280} height={960} fetchPriority="high" decoding="async" className="anim-kenburns aspect-[4/5] w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]" />
+          <img src={sunniesCase.url} alt="Grey round sunglasses beside their Affordables case" width={962} height={850} fetchPriority="high" decoding="async" className="anim-kenburns aspect-[4/5] w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]" />
           <div aria-hidden className="absolute inset-0 bg-linear-to-t from-panel via-panel/35 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 grid gap-4 p-6 text-panel-foreground md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-10">
             <p className="max-w-sm text-sm leading-relaxed text-panel-foreground/80 md:text-base">Save more on your eyewear with our latest deals. Copy the code, pick your favourite frames and pay less at checkout.</p>
