@@ -21,3 +21,10 @@
 - [x] Shop front: colour-card slider in the top section, scroll-in animations, phone tab bar.
 - [x] Home page colours: user confirmed the dark brand colours with gold.
 - [x] Home top section in liquid glass, five swipeable people photos, star icons removed, half-screen product preview on tap (home and shop front).
+
+# Customer shopping experience (from the uploaded brief, 2026-12-09)
+- [x] Step 1: live cart — add from product pages and the product preview, slide-out cart, cart page, quantities, promo code, free-delivery progress (GH₵500), prescription badge.
+- [ ] Step 2: prescription lens options on product pages (lens types, prescription entry/upload, frame sizes).
+- [ ] Step 3: Ghana checkout (GhanaPost GPS / branch pickup, MoMo, card, bank transfer, pay on delivery), confirmation and invoice. Until then "Proceed to checkout" shows an "opening soon" note.
+- [ ] Step 4: SKU lookup page and richer shop filters. Note: the user earlier had shop filters removed; confirm before adding.
+- [ ] Step 5: account area (orders, addresses, wishlist).
