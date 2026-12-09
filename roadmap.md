@@ -83,3 +83,7 @@
 - [x] Shop front: banner after the uploaded reference (group photo, bold two-line headline, Shop Now pill, three perks).
 - [ ] The banner photo is one of the user's uploaded screenshots (another brand's picture, low resolution). Waiting on the user: their own group photo.
 
+
+# Account connected to shopping (2026-12-09)
+- [ ] Sign-in returns to the page the shopper was on; account menu in the header; account home as a shopping page (orders by status, cart, saved frames, recently viewed, recommended); heart on product tiles; buy again; animated journey inside each order.
+- [ ] Bottom tabs on phones (Home, Shop, Saved, Cart, Me) only when the app is installed (user's answer 2026-12-09).
