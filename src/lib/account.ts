@@ -1,0 +1,94 @@
+import { z } from "zod";
+import { REGIONS, normaliseGps, normalisePhone } from "@/lib/checkout";
+import { stageIndex, ORDER_STATUSES, type OrderStatus } from "@/lib/order-status";
+
+/** Rules for the customer account area: what a saved address needs, how orders are grouped, small display helpers. */
+
+/** Up to two letters for the round badge: from the name, else from the email. */
+export function initials(name: string | null | undefined, email: string | null | undefined): string {
+  const words = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  const first = words[0]?.[0];
+  if (first) return (first + (words.length > 1 ? (words.at(-1)?.[0] ?? "") : "")).toUpperCase();
+  return (email ?? "").trim().slice(0, 1).toUpperCase() || "A";
+}
+
+/** "Nov 2024" for the "Member since" badge. */
+export function memberSince(iso: string): string {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+export const ORDER_FILTERS = [
+  { id: "all", label: "All" },
+  { id: "active", label: "Active" },
+  { id: "completed", label: "Completed" },
+] as const;
+export type OrderFilter = (typeof ORDER_FILTERS)[number]["id"];
+
+/** An order is active until it is delivered or collected. */
+export function isActiveOrder(status: OrderStatus): boolean {
+  return stageIndex(status) < ORDER_STATUSES.length - 1;
+}
+export function orderMatches(status: OrderStatus, filter: OrderFilter): boolean {
+  return filter === "all" || (filter === "active") === isActiveOrder(status);
+}
+
+export const ADDRESS_LABELS = ["Home", "Office", "Family"] as const;
+
+export const addressSchema = z.object({
+  label: z.enum(ADDRESS_LABELS),
+  recipient: z.string().trim().min(2, "Enter the recipient's full name.").max(80),
+  phone: z.string().max(24).refine((value) => normalisePhone(value) !== undefined, "Enter a Ghana phone number, like 024 123 4567."),
+  gps: z.string().max(20).refine((value) => normaliseGps(value) !== undefined, "Enter a GhanaPost GPS address like GA-183-8164."),
+  street: z.string().trim().max(120),
+  area: z.string().trim().min(2, "Enter the town or area.").max(80),
+  region: z.enum(REGIONS, "Choose a region."),
+  landmark: z.string().trim().max(160),
+  isDefault: z.boolean(),
+});
+export type AddressInput = z.infer<typeof addressSchema>;
+
+/** The first message per field, keyed by field name. */
+export function addressErrors(input: unknown): Record<string, string> {
+  const result = addressSchema.safeParse(input);
+  const errors: Record<string, string> = {};
+  if (result.success) return errors;
+  for (const issue of result.error.issues) errors[issue.path.join(".")] ??= issue.message;
+  return errors;
+}
+
+/** New passwords need 8 characters or more and must be typed the same twice. */
+export function passwordProblem(password: string, again: string): string | undefined {
+  if (password.length < 8) return "Use at least 8 characters.";
+  if (password !== again) return "The two passwords don't match.";
+  return undefined;
+}
+
+export type OrderItem = { name: string; sku: string; detail: string; lens?: string; quantity: number; total: number };
+
+/** Reads the items saved with an order; anything that is not an item is left out. */
+export function readItems(value: unknown): OrderItem[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry): OrderItem[] => {
+    if (typeof entry !== "object" || entry === null) return [];
+    const row = entry as Record<string, unknown>;
+    const name = row["name"];
+    const quantity = row["quantity"];
+    const total = row["total"];
+    if (typeof name !== "string" || typeof quantity !== "number" || typeof total !== "number") return [];
+    const item: OrderItem = { name, quantity, total, sku: typeof row["sku"] === "string" ? row["sku"] : "", detail: typeof row["detail"] === "string" ? row["detail"] : "" };
+    const lens = row["lens"];
+    return [typeof lens === "string" ? { ...item, lens } : item];
+  });
+}
+
+/** Where an order is going, as short lines: the branch for pickup, or the delivery address. */
+export function destinationLines(value: unknown, branchName: (id: string) => string | undefined): { pickup: boolean; lines: string[] } {
+  const row = typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {};
+  const text = (key: string) => (typeof row[key] === "string" && row[key] !== "" ? [row[key]] : []);
+  if (row["mode"] === "pickup") {
+    const branch = typeof row["branch"] === "string" ? branchName(row["branch"]) : undefined;
+    return { pickup: true, lines: branch ? [branch] : [] };
+  }
+  return { pickup: false, lines: [...text("gps"), ...text("town"), ...text("region"), ...text("landmark")] };
+}

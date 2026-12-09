@@ -1,20 +1,25 @@
-import { useState, type FormEvent, type ReactNode } from "react";
-import { Link, createFileRoute } from "@tanstack/react-router";
-import { Eye, EyeOff, KeyRound } from "lucide-react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Eye, EyeOff, MailCheck } from "lucide-react";
 import { AuthLayout } from "@/components/site/auth-layout";
-import { DARK_DOCUMENT, PreviewNote, field, ghostButton, label, pageHead, primaryButton } from "@/components/site/page-kit";
+import { GoogleButton, LovableButton } from "@/components/site/auth-buttons";
+import { DARK_DOCUMENT, field, ghostButton, label, pageHead, primaryButton } from "@/components/site/page-kit";
+import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable";
+import { passwordProblem } from "@/lib/account";
+import { useSession } from "@/lib/auth-session";
+import { normalisePhone } from "@/lib/checkout";
 
 export const Route = createFileRoute("/auth")({
-  head: () => pageHead("Sign In — Affordables", "Login or register to create a new AffordablesGH account."),
+  head: () => pageHead("Sign In — Affordables", "Sign in or create your AffordablesGH account with Google or your email."),
   staticData: DARK_DOCUMENT,
   component: Auth,
 });
 
-const TABS = ["Login", "Register"] as const;
 const inlineLink = "font-medium text-foreground underline underline-offset-4";
-const checkbox = "size-4 shrink-0 rounded border-border accent-(--tint)";
+const problemBox = "rounded-2xl border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-foreground";
 
-function PasswordField({ id, name, text, extra }: { id: string; name: string; text: string; extra?: ReactNode }) {
+function PasswordField({ id, name, text, extra, autoComplete }: { id: string; name: string; text: string; extra?: ReactNode; autoComplete: string }) {
   const [shown, setShown] = useState(false);
   return (
     <div>
@@ -23,7 +28,7 @@ function PasswordField({ id, name, text, extra }: { id: string; name: string; te
         {extra}
       </div>
       <div className="relative">
-        <input id={id} name={name} type={shown ? "text" : "password"} placeholder="••••••••" required className={`${field} pr-12`} />
+        <input id={id} name={name} type={shown ? "text" : "password"} placeholder="••••••••" autoComplete={autoComplete} required className={`${field} pr-12`} />
         <button type="button" onClick={() => setShown(!shown)} aria-label={shown ? "Hide password" : "Show password"} aria-pressed={shown} className="absolute right-1.5 top-1.5 grid size-9 place-items-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground">
           {shown ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
         </button>
@@ -33,48 +38,126 @@ function PasswordField({ id, name, text, extra }: { id: string; name: string; te
 }
 
 function Auth() {
-  const [tab, setTab] = useState<(typeof TABS)[number]>("Login");
-  const [note, setNote] = useState(false);
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setNote(true);
-  };
-  const preview = note && <PreviewNote>This is a design preview, so accounts aren't available yet.</PreviewNote>;
-  return (
-    <AuthLayout text="Enter your email below to login or register to create a new account">
-      <div role="tablist" aria-label="Account" className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
-        {TABS.map((name) => (
-          <button key={name} type="button" role="tab" id={`tab-${name}`} aria-selected={tab === name} aria-controls={`panel-${name}`} onClick={() => { setTab(name); setNote(false); }} className={`h-10 rounded-full text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-ring ${tab === name ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>{name}</button>
-        ))}
-      </div>
+  const navigate = useNavigate();
+  const { ready, user } = useSession();
+  const [mode, setMode] = useState<"login" | "register">("login");
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string>();
+  /** The email a confirmation link was sent to, or that still needs confirming. */
+  const [pending, setPending] = useState<{ email: string; sent: boolean }>();
+  const [resent, setResent] = useState(false);
 
-      {tab === "Login" ? (
-        <form onSubmit={onSubmit} role="tabpanel" id="panel-Login" aria-labelledby="tab-Login" className="mt-6 grid gap-5">
+  // Already signed in (or just came back from Google): go to the account area.
+  useEffect(() => {
+    if (user) void navigate({ to: "/account", replace: true });
+  }, [user, navigate]);
+
+  const social = async (provider: "google" | "lovable") => {
+    setProblem(undefined);
+    setBusy(true);
+    const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/auth` });
+    if (result.redirected) return;
+    setBusy(false);
+    if (result.error) setProblem("Sign-in didn't finish. Please try again.");
+  };
+
+  const login = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const email = String(form.get("email") ?? "").trim();
+    setProblem(undefined);
+    setBusy(true);
+    const { error } = await supabase.auth.signInWithPassword({ email, password: String(form.get("password") ?? "") });
+    setBusy(false);
+    if (!error) return;
+    if (error.code === "email_not_confirmed") setPending({ email, sent: false });
+    else setProblem(error.code === "invalid_credentials" ? "That email and password don't match. Please try again." : "We couldn't sign you in. Please try again in a moment.");
+  };
+
+  const register = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const email = String(form.get("email") ?? "").trim();
+    const password = String(form.get("password") ?? "");
+    const phone = String(form.get("phone") ?? "").trim();
+    const tidyPhone = phone === "" ? "" : normalisePhone(phone);
+    const weak = passwordProblem(password, String(form.get("password_confirmation") ?? ""));
+    if (tidyPhone === undefined) return setProblem("Enter a Ghana phone number, like 024 123 4567, or leave it empty.");
+    if (weak) return setProblem(weak);
+    setProblem(undefined);
+    setBusy(true);
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: String(form.get("full_name") ?? "").trim(), phone: tidyPhone } },
+    });
+    setBusy(false);
+    if (error) return setProblem(error.code === "weak_password" ? "Please choose a stronger password." : "We couldn't create your account. Please try again in a moment.");
+    // An email that already has an account comes back with no sign-in methods attached.
+    if (data.user && (data.user.identities ?? []).length === 0) return setProblem("This email already has an account. Sign in instead.");
+    if (!data.session) setPending({ email, sent: true });
+  };
+
+  const resend = async () => {
+    if (!pending) return;
+    setBusy(true);
+    const { error } = await supabase.auth.resend({ type: "signup", email: pending.email, options: { emailRedirectTo: `${window.location.origin}/auth` } });
+    setBusy(false);
+    if (error) setProblem("We couldn't send the email. Please wait a minute and try again.");
+    else setResent(true);
+  };
+
+  if (pending) {
+    return (
+      <AuthLayout text="One more step to finish setting up your account.">
+        <div className="rounded-[1.75rem] border border-border bg-card p-6 text-center">
+          <span className="mx-auto grid size-12 place-items-center rounded-full bg-muted text-tint"><MailCheck className="size-5" aria-hidden /></span>
+          <h2 className="mt-4 text-xl font-semibold tracking-tight text-foreground">Confirm your email</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{pending.sent ? "We sent a confirmation link to" : "Your email isn't confirmed yet. Open the link we sent to"} <span className="font-medium text-foreground">{pending.email}</span>, then sign in.</p>
+          {resent && <p role="status" className="mt-4 text-sm text-foreground">A new link is on its way.</p>}
+          {problem && <p role="alert" className={`${problemBox} mt-4 text-left`}>{problem}</p>}
+          <div className="mt-6 grid gap-3">
+            <button type="button" onClick={resend} disabled={busy} className={`${ghostButton} w-full`}>Resend confirmation email</button>
+            <button type="button" onClick={() => { setPending(undefined); setResent(false); setProblem(undefined); setMode("login"); }} className={`${primaryButton} w-full`}>Back to sign in</button>
+          </div>
+        </div>
+      </AuthLayout>
+    );
+  }
+
+  const waiting = busy || !ready || user !== null;
+  return (
+    <AuthLayout text={mode === "login" ? "Sign in to follow your orders, saved frames and addresses." : "Create your account to follow orders and save your favourite frames."}>
+      <div className="grid gap-3">
+        <GoogleButton onClick={() => void social("google")} disabled={waiting} />
+        <LovableButton onClick={() => void social("lovable")} disabled={waiting} />
+      </div>
+      <div className="my-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 text-xs uppercase tracking-[0.14em] text-muted-foreground"><span className="h-px bg-border" />or<span className="h-px bg-border" /></div>
+
+      {mode === "login" ? (
+        <form onSubmit={login} className="grid gap-5">
           <div><label htmlFor="login-email" className={label}>Email</label><input id="login-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required className={field} /></div>
-          <PasswordField id="login-password" name="password" text="Password" extra={<Link to="/auth/forgot-password/request" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Forgot password?</Link>} />
-          <label className="flex items-center gap-3 text-sm text-muted-foreground"><input type="checkbox" name="rememberme" className={checkbox} /> Remember me for 30 days</label>
-          {preview}
-          <button type="submit" className={`${primaryButton} w-full`}>Sign In</button>
-          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 text-xs uppercase tracking-[0.14em] text-muted-foreground"><span className="h-px bg-border" />or<span className="h-px bg-border" /></div>
-          <button type="button" onClick={() => setNote(true)} className={`${ghostButton} w-full`}><KeyRound className="size-4" aria-hidden /> Sign in with a passkey</button>
+          <PasswordField id="login-password" name="password" text="Password" autoComplete="current-password" extra={<Link to="/auth/forgot-password/request" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Forgot password?</Link>} />
+          {problem && <p role="alert" className={problemBox}>{problem}</p>}
+          <button type="submit" disabled={waiting} className={`${primaryButton} w-full`}>Sign In</button>
         </form>
       ) : (
-        <form onSubmit={onSubmit} role="tabpanel" id="panel-Register" aria-labelledby="tab-Register" className="mt-6 grid gap-5">
-          <div><label htmlFor="register-name" className={label}>Full Name</label><input id="register-name" name="full_name" type="text" placeholder="John Doe" autoComplete="name" required className={field} /></div>
+        <form onSubmit={register} className="grid gap-5">
+          <div><label htmlFor="register-name" className={label}>Full Name</label><input id="register-name" name="full_name" type="text" placeholder="Ama Mensah" autoComplete="name" required minLength={2} maxLength={80} className={field} /></div>
           <div><label htmlFor="register-email" className={label}>Email</label><input id="register-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required className={field} /></div>
-          <div><label htmlFor="register-phone" className={label}>Phone</label><input id="register-phone" name="phone" type="tel" placeholder="+233 123 456 789" autoComplete="tel" required className={field} /></div>
-          <PasswordField id="register-password" name="password" text="Password" />
-          <PasswordField id="register-password-confirmation" name="password_confirmation" text="Password Confirmation" />
-          <div className="flex items-start gap-3 text-sm text-muted-foreground">
-            <input id="register-terms" type="checkbox" name="terms" required className={`${checkbox} mt-0.5`} />
-            <label htmlFor="register-terms">I agree to the <Link to="/terms" className={inlineLink}>Terms of Service</Link> and <Link to="/privacy-policy" className={inlineLink}>Privacy Policy</Link></label>
-          </div>
-          {preview}
-          <button type="submit" className={`${primaryButton} w-full`}>Create Account</button>
+          <div><label htmlFor="register-phone" className={label}>Phone (optional)</label><input id="register-phone" name="phone" type="tel" placeholder="024 123 4567" autoComplete="tel" className={field} /></div>
+          <PasswordField id="register-password" name="password" text="Password" autoComplete="new-password" />
+          <PasswordField id="register-password-confirmation" name="password_confirmation" text="Confirm password" autoComplete="new-password" />
+          {problem && <p role="alert" className={problemBox}>{problem}</p>}
+          <button type="submit" disabled={waiting} className={`${primaryButton} w-full`}>Create Account</button>
         </form>
       )}
 
-      <p className="mt-8 text-center text-xs leading-relaxed text-muted-foreground">By clicking continue, you agree to our <Link to="/terms" className={inlineLink}>Terms of Service</Link> and <Link to="/privacy-policy" className={inlineLink}>Privacy Policy.</Link></p>
+      <p className="mt-6 text-center text-sm text-muted-foreground">
+        {mode === "login" ? "New to Affordables?" : "Already have an account?"}{" "}
+        <button type="button" onClick={() => { setMode(mode === "login" ? "register" : "login"); setProblem(undefined); }} className={inlineLink}>{mode === "login" ? "Create an account" : "Sign in"}</button>
+      </p>
+      <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">By continuing, you agree to our <Link to="/terms" className={inlineLink}>Terms of Service</Link> and <Link to="/privacy-policy" className={inlineLink}>Privacy Policy.</Link></p>
     </AuthLayout>
   );
 }
