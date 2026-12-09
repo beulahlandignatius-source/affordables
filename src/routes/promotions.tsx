@@ -11,7 +11,7 @@ export const Route = createFileRoute("/promotions")({
   component: Promotions,
 });
 
-const CODE = "TESTPROMO";
+const CODE = "WELCOME5";
 const DEAL = getProduct("test-product-discounted");
 
 function Promotions() {

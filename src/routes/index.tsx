@@ -147,7 +147,7 @@ function Hero() {
   return (
     <section className="relative overflow-hidden bg-card">
       <div aria-hidden className="hero-dots absolute inset-0 opacity-70" />
-      <div className={`${container} relative grid items-end gap-6 pt-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-40`}>
+      <div className={`${container} relative grid items-end gap-6 pt-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-32`}>
         <div className="min-w-0 pb-6 lg:pb-28">
           <p className="anim-rise text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">New in · With blue light protection</p>
           <h1 className="mt-5 text-5xl font-semibold leading-[0.98] tracking-tighter text-foreground sm:text-6xl lg:text-7xl">
@@ -262,7 +262,7 @@ function Deals() {
           <p className="mt-4 max-w-md text-base leading-relaxed text-foreground/75">Don't miss out on these exclusive discounts on your favourite frames and lenses.</p>
           <p className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-foreground/20 px-4 py-3 text-sm text-foreground/80">
             5% off everything with
-            <span className="rounded-full bg-foreground/15 px-3 py-1 font-semibold tracking-widest text-foreground">TESTPROMO</span>
+            <span className="rounded-full bg-foreground/15 px-3 py-1 font-semibold tracking-widest text-foreground">WELCOME5</span>
           </p>
           <div className="mt-8">
             <Link to="/promotions" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">View all offers <ArrowRight className="size-4" aria-hidden /></Link>

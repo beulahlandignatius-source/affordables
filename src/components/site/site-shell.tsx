@@ -38,7 +38,7 @@ function AnnouncementBar({ onClose }: { onClose: () => void }) {
       <span className="hidden! items-center! gap-1.5! text-panel-foreground/70! lg:flex!"><Truck className="size-3.5!" aria-hidden /> Delivery nationwide</span>
       <p className="truncate! tracking-wide!">
         5% off everything this season <span className="mx-1.5! text-panel-foreground/50!">·</span> Use code{" "}
-        <span className="rounded-full! bg-panel-foreground/15! px-2! py-0.5! font-semibold! tracking-widest!">TESTPROMO</span>
+        <span className="rounded-full! bg-panel-foreground/15! px-2! py-0.5! font-semibold! tracking-widest!">WELCOME5</span>
         <Link to="/promotions" className="ml-3! font-medium! text-panel-foreground! underline! underline-offset-4! hover:text-gold!">Details</Link>
       </p>
       <span className="hidden! items-center! gap-1.5! text-panel-foreground/70! lg:flex!"><RotateCcw className="size-3.5!" aria-hidden /> 30-day returns</span>
@@ -172,6 +172,10 @@ const headerActionIcon = "size-5 transition-transform duration-300 group-hover/a
 const headerActionLabel = "hidden text-[11px] font-medium leading-none lg:block";
 const navLink = "relative inline-flex h-11 items-center px-3 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-tint after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none";
 
+/** Home menu: clear over the top section, solid once the page scrolls. */
+const homeLink = "inline-flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[15px] font-semibold text-foreground/80 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-foreground/10 aria-[current=page]:text-gold";
+const homeIcon = "grid size-10 shrink-0 place-items-center rounded-full text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
+
 function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; stuck: boolean }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -193,6 +197,41 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
     const timer = window.setInterval(() => setHint((value) => (value + 1) % SEARCH_HINTS.length), 3200);
     return () => window.clearInterval(timer);
   }, []);
+
+  if (pathname === "/") {
+    return (
+      <>
+        <header
+          data-site-shell=""
+          data-stuck={stuck ? "true" : undefined}
+          style={{ top }}
+          className="site-shell fixed inset-x-0 z-50 border-b border-transparent text-foreground transition-[background-color,box-shadow,border-color] duration-300 data-[stuck=true]:border-border data-[stuck=true]:bg-background/90 data-[stuck=true]:shadow-float data-[stuck=true]:backdrop-blur-xl"
+        >
+          <div className="mx-auto grid h-16 w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 md:px-8 lg:h-[72px] lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-6">
+            <Link to="/" aria-label="AffordablesGH home" className="flex min-w-0 items-center text-primary transition-opacity hover:opacity-80"><Logo className="h-7 lg:h-8" /></Link>
+
+            <nav aria-label="Main" className="hidden items-center justify-center gap-0.5 lg:flex">
+              {PRIMARY_NAV.map((item) => (
+                <Link key={item.to} to={item.to} aria-current={isActive(pathname, item.to) ? "page" : undefined} className={homeLink}>{item.label}</Link>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-0.5">
+              <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className={homeIcon}><Search className="size-5" aria-hidden /></button>
+              <Link to="/cart" aria-label="Cart" className={homeIcon}><ShoppingBag className="size-5" aria-hidden /></Link>
+              <Link to="/auth" className={`${homeLink} ml-1 hidden sm:inline-flex`}>Sign in</Link>
+              <Link to="/store" className="ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-5 text-[15px] font-semibold text-panel transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
+                Shop now <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" className={`${homeIcon} lg:hidden`}><Menu className="size-5" aria-hidden /></button>
+            </div>
+          </div>
+        </header>
+        <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+        <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} pathname={pathname} onSearch={() => setSearchOpen(true)} />
+      </>
+    );
+  }
 
   return (
     <>
