@@ -47,27 +47,66 @@ export type Database = {
       orders: {
         Row: {
           created_at: string
+          customer_name: string | null
+          delivery_fee: number | null
+          destination: Json | null
+          discount: number | null
           email: string
+          fulfilment: string | null
           id: string
+          items: Json | null
+          payment_details: Json | null
+          payment_method: string | null
+          payment_status: string
+          phone: string | null
+          promo: string | null
           reference: string
           status: Database["public"]["Enums"]["order_status"]
+          subtotal: number | null
+          total: number | null
           updated_at: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
+          customer_name?: string | null
+          delivery_fee?: number | null
+          destination?: Json | null
+          discount?: number | null
           email: string
+          fulfilment?: string | null
           id?: string
+          items?: Json | null
+          payment_details?: Json | null
+          payment_method?: string | null
+          payment_status?: string
+          phone?: string | null
+          promo?: string | null
           reference: string
           status?: Database["public"]["Enums"]["order_status"]
+          subtotal?: number | null
+          total?: number | null
           updated_at?: string
         }
         Update: {
           created_at?: string
+          customer_name?: string | null
+          delivery_fee?: number | null
+          destination?: Json | null
+          discount?: number | null
           email?: string
+          fulfilment?: string | null
           id?: string
+          items?: Json | null
+          payment_details?: Json | null
+          payment_method?: string | null
+          payment_status?: string
+          phone?: string | null
+          promo?: string | null
           reference?: string
           status?: Database["public"]["Enums"]["order_status"]
+          subtotal?: number | null
+          total?: number | null
           updated_at?: string
         }
         Relationships: []
