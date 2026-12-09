@@ -581,6 +581,15 @@
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
 
+/* Homepage top section: fine dot pattern and the soft glow behind the portrait. */
+@utility hero-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 14%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+@utility hero-glow {
+  background-image: radial-gradient(closest-side, color-mix(in oklab, var(--tint) 38%, transparent), transparent);
+}
+
 /* The captured menus, banners and footers stay in the imported page files but are replaced by
    the shared ones. This layer is declared first in __root.tsx so its !important rules win. */
 @layer site-shell-hide {
