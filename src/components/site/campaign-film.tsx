@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
-import film from "@/assets/home/campaign-film.mp4.asset.json";
+import film from "@/assets/home/campaign-film-2.mp4.asset.json";
 import poster from "@/assets/home/campaign-poster.webp.asset.json";
 import { formatPrice, getProduct, startingPrice } from "@/lib/catalog";
 
@@ -9,17 +9,17 @@ import { formatPrice, getProduct, startingPrice } from "@/lib/catalog";
 const SCENES = [
   { start: 0, label: "Crafted", line: "Every piece comes together" },
   { start: 6.9, label: "Cased", line: "Kept safe on the way to you" },
-  { start: 11.65, label: "Worn", line: "Then it becomes yours" },
+  { start: 11.05, label: "Worn", line: "Then it becomes yours" },
 ];
-const LENGTH = 18.9;
-/** From this second the film shows the second frame (the sunglasses). */
-const SECOND_FRAME_AT = 15.15;
+const LENGTH = 18.2;
+/** From this second the film shows the second look (the sunglasses). */
+const SECOND_FRAME_AT = 14.5;
 const FRAMES = ["test-product-featured", "gavyn-sunnies-602600"];
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-/** Home top section: a short campaign film (parts assemble, the case, people wearing the frames) beside the headline and shop buttons. */
-/** The film starts by itself unless the visitor prefers reduced motion, rests while off screen, and has a pause button and scene buttons. */
+/** Home top section: a short campaign film (parts assemble, the case, then slow push-ins on photos of people in eyewear) beside the headline and shop buttons. */
+/** The film always starts by itself (the owner asked for it), rests while off screen, and has a pause button and scene buttons. */
 export function CampaignFilm() {
   const video = useRef<HTMLVideoElement>(null);
   const controls = useRef<HTMLDivElement>(null);
@@ -42,11 +42,10 @@ export function CampaignFilm() {
     setSecond(time >= SECOND_FRAME_AT);
   };
 
-  // Decided after load: only then is the visitor's motion setting known.
   useEffect(() => {
     const node = video.current;
     if (!node) return;
-    wanted.current = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    wanted.current = true;
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.some((entry) => entry.isIntersecting);
       if (visible && wanted.current) void node.play().catch(() => undefined);
@@ -92,10 +91,11 @@ export function CampaignFilm() {
             src={film.url}
             poster={poster.url}
             muted
+            autoPlay
             loop
             playsInline
             preload="auto"
-            aria-label="Campaign film: the parts of a frame come together, the glasses rest in their case, then a woman and a man wear them"
+            aria-label="Campaign film: the parts of a frame come together, the glasses rest in their case, then close-ups of two people wearing glasses and sunglasses"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onSeeked={sync}
@@ -104,7 +104,7 @@ export function CampaignFilm() {
         </div>
         <Link key={worn.slug} to={worn.to} className={`anim-swap glass-chip absolute right-3 top-3 z-10 grid max-w-[12.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl py-1.5 pl-3 pr-1.5 lg:max-w-[15rem] lg:gap-3 lg:py-2 lg:pl-3.5 lg:pr-2 transition-transform hover:-translate-y-0.5 motion-reduce:transition-none lg:bottom-28 lg:right-8 lg:top-auto ${focus}`}>
           <span className="min-w-0">
-            <span className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground/65 lg:block">In the film</span>
+            <span className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground/65 lg:block">Shop the look</span>
             <span className="block truncate text-sm font-semibold">{worn.name}</span>
             <span className="block text-xs text-foreground/80">{formatPrice(startingPrice(worn).price)}</span>
           </span>
