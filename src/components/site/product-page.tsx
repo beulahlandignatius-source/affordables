@@ -5,6 +5,7 @@ import { ProductCard } from "@/components/site/product-card";
 import { FrameSize, LensPicker } from "@/components/site/lens-picker";
 import { MAX_QUANTITY, cart } from "@/lib/cart";
 import { useWishlist } from "@/hooks/use-wishlist";
+import { recordView } from "@/lib/shopper";
 import { frameMeasures, type LensChoice } from "@/lib/lenses";
 import { COLOUR_LABELS, SWATCHES, choosePick, discountPercent, formatPrice, getProduct, matchingVariants, startingPrice, type Product, type ProductReview } from "@/lib/catalog";
 
@@ -237,6 +238,8 @@ export function ProductPage({ slug }: { slug: string }) {
   }, []);
   const wishlist = useWishlist();
   const wished = wishlist.has(product.slug);
+  // Opening a product puts it in the shopper's "Recently viewed".
+  useEffect(() => recordView(product.slug), [product.slug]);
   const [added, setAdded] = useState(false);
   const [tab, setTab] = useState<"description" | "faqs">("description");
 
@@ -363,7 +366,7 @@ export function ProductPage({ slug }: { slug: string }) {
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {cartButton("w-full")}
             {wishlist.ready && !wishlist.signedIn ? (
-              <Link to="/auth" className={`${ghostButton} w-full`}><Heart className="size-4" aria-hidden /> Sign in to save</Link>
+              <Link to="/auth" search={{ next: product.to }} className={`${ghostButton} w-full`}><Heart className="size-4" aria-hidden /> Sign in to save</Link>
             ) : (
               <button type="button" aria-pressed={wished} disabled={!wishlist.ready} onClick={() => wishlist.toggle(product.slug, !wished)} className={`${ghostButton} w-full`}>
                 <Heart key={String(wished)} className={`size-4 ${wished ? "anim-pop fill-gold text-gold" : ""}`} aria-hidden /> {wished ? "Added to Wishlist" : "Add to Wishlist"}

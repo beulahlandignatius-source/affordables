@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, CircleCheck, PackageSearch, Printer } from "lucide-react";
 import { DARK_DOCUMENT, Page, card, container, eyebrow, ghostButton, pageHead, primaryButton } from "@/components/site/page-kit";
 import { formatPrice } from "@/lib/catalog";
+import { useSession } from "@/lib/auth-session";
 import { destinationLines, paymentLabel, paymentNextStep, readPlacedOrders, type PlacedOrder } from "@/lib/checkout";
 
 export const Route = createFileRoute("/order-confirmed/$reference")({
@@ -46,7 +47,9 @@ function OrderConfirmed() {
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">Your order number is <span className="font-semibold tracking-wider text-foreground">{order.reference}</span>. Keep it with your email address to follow your order.</p>
           <p className="mx-auto mt-5 max-w-xl rounded-2xl border border-border bg-card px-5 py-4 text-sm leading-relaxed text-foreground" role="status">{paymentNextStep(order)}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link to="/order-tracking" className={primaryButton}><PackageSearch className="size-4" aria-hidden /> Track order</Link>
+            {signedIn
+              ? <Link to="/account/orders" className={primaryButton}><PackageSearch className="size-4" aria-hidden /> See it in my orders</Link>
+              : <Link to="/order-tracking" className={primaryButton}><PackageSearch className="size-4" aria-hidden /> Track order</Link>}
             <button type="button" onClick={() => window.print()} className={ghostButton}><Printer className="size-4" aria-hidden /> Print invoice</button>
           </div>
         </div>
