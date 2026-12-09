@@ -14,6 +14,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteShell } from "../components/site/site-shell";
+import { InstallPrompt } from "../components/site/install-prompt";
+import { registerAppWorker } from "../lib/pwa";
 
 function NotFoundComponent() {
   return (
@@ -86,6 +88,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "AffordablesGH" },
       { name: "description", content: "Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions." },
       { name: "author", content: "AffordablesGH" },
+      { name: "theme-color", content: "#0a0e12" },
+      { name: "apple-mobile-web-app-title", content: "Affordables" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { property: "og:title", content: "AffordablesGH" },
       { property: "og:description", content: "Premium eyewear for every style. Quality lenses, fashionable frames, and expert prescriptions." },
       { property: "og:type", content: "website" },
@@ -97,6 +103,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" },
@@ -135,6 +143,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    void registerAppWorker();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -142,6 +153,7 @@ function RootComponent() {
       <SiteShell>
         <Outlet />
       </SiteShell>
+      <InstallPrompt />
     </QueryClientProvider>
   );
 }
