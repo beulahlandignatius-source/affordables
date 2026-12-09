@@ -89,3 +89,7 @@
 - [x] Bottom tabs on phones (Home, Shop, Saved, Cart, Me) only when the app is installed (user's answer 2026-12-09). Checked by forcing the installed look; not tried on a real installed phone.
 - [ ] The cart is saved on the device, not in the account, so it does not follow a customer to another phone or computer. Needs a decision from the user before building.
 - [ ] Rest of the uploaded customer-app brief: cinematic packing animation per order step (case, carton, sealing), nine-step journey and cancelled orders (the shop has five steps today), search suggestions and recent searches, the five named categories, payment history, notifications inbox, splash screen. Not started.
+
+# Hero portraits and wording (2026-12-09)
+- [x] Four uploaded portraits follow the film in the home top section, each drifting and pushing in, fitted for phones; new headline "See clearly. Look unforgettable." with words over the picture on phones.
+- [ ] The four portraits are pictures from other sources (one carried another person's handle, cropped out). Waiting on the user: permission to use them, or their own photos.

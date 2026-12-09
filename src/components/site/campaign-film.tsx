@@ -119,7 +119,7 @@ export function CampaignFilm() {
     ...(colours > 1 ? [{ label: "Colours", value: `${colours} to choose` }] : []),
     ...(frame.prescription ? [{ label: "Lenses", value: "Prescription-ready" }] : []),
   ];
-  /** Restarts the word and label animations whenever the picture changes. */
+  /** Swaps the small label whenever the picture changes; the headline stays put so it can always be read. */
   const beat = still >= 0 ? `still-${still}` : `scene-${scene}`;
   const shopPill = "inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-semibold text-background transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none";
 
@@ -197,7 +197,7 @@ export function CampaignFilm() {
               {HEADLINE.map((line) => (
                 <span key={line.words[0]} className={`block ${line.soft ? "text-foreground/65" : ""}`}>
                   {line.words.map((text, at) => (
-                    <span key={text}><span className="inline-block overflow-hidden pb-[0.12em] align-bottom"><span key={beat} style={{ "--i": line.from + at } as CSSProperties} className="anim-rise inline-block">{text}</span></span>{" "}</span>
+                    <span key={text}><span className="inline-block overflow-hidden pb-[0.12em] align-bottom"><span style={{ "--i": line.from + at } as CSSProperties} className="anim-rise inline-block">{text}</span></span>{" "}</span>
                   ))}
                 </span>
               ))}
