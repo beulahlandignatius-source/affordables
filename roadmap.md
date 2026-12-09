@@ -9,4 +9,4 @@
 - [x] Phase 1: shared floating menu with search, announcement strip, footer, light look on every page.
 - [x] Phase 2: homepage.
 - [x] Phase 3: store and product pages.
-- [ ] Phase 4: supporting pages (About, Contact, FAQ, Reviews, policies).
+- [x] Phase 4: all supporting pages (About, Contact, FAQ, Help, Reviews, Promotions, Resources and articles, Guides, policies, Order tracking, Cart, Virtual try-on, Sign in).
