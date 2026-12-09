@@ -183,9 +183,9 @@ export function CartDrawer() {
                 <CartPromo />
                 <CartTotals />
                 <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
-                  <Dialog.Close className={`h-12 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted ${focus}`}>Keep shopping</Dialog.Close>
-                  <Link to="/cart" onClick={close} className={`group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground ${focus}`}>
-                    View cart <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
+                  <Link to="/cart" onClick={close} className={`inline-flex h-12 items-center rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted ${focus}`}>View cart</Link>
+                  <Link to="/checkout" onClick={close} className={`group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground ${focus}`}>
+                    Checkout <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
                   </Link>
                 </div>
               </footer>

@@ -703,3 +703,15 @@
   animation: cart-bump 0.4s ease-out;
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
+
+/* Printing (the invoice): no menu or footer, dark ink on white paper. */
+@media print {
+  [data-site-shell], [data-no-print] { display: none !important; }
+  html, body { background: white !important; }
+  .site-shell {
+    --background: white; --foreground: black; --card: white; --muted: oklch(0.96 0 0); --muted-foreground: oklch(0.35 0 0);
+    --border: oklch(0.8 0 0); --tint: oklch(0.35 0 0); --gold: oklch(0.45 0.1 84); --panel: white; --panel-foreground: black;
+    color-scheme: light;
+    padding-top: 0 !important;
+  }
+}
