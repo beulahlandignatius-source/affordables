@@ -47,7 +47,7 @@ function SkuLookup() {
           <label className="relative block min-w-0">
             <span className="sr-only">Product code</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-            <input value={typed} onChange={(event) => setTyped(event.target.value)} placeholder="e.g. ASOVAL-2101-BLK" autoCapitalize="characters" autoComplete="off" spellCheck={false} maxLength={40} className={`${field} pl-11 font-medium uppercase tracking-wide placeholder:normal-case placeholder:tracking-normal`} />
+            <input name="code" value={typed} onChange={(event) => setTyped(event.target.value)} placeholder="e.g. ASOVAL-2101-BLK" autoCapitalize="characters" autoComplete="off" spellCheck={false} maxLength={40} className={`${field} pl-11 font-medium uppercase tracking-wide placeholder:normal-case placeholder:tracking-normal`} />
           </label>
           <button type="submit" className={primaryButton}><ScanSearch className="size-4" aria-hidden /> Look up</button>
         </form>
