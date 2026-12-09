@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Eye, EyeOff, MailCheck } from "lucide-react";
 import { AuthLayout } from "@/components/site/auth-layout";
-import { GoogleButton, LovableButton } from "@/components/site/auth-buttons";
+import { GoogleButton } from "@/components/site/auth-buttons";
 import { DARK_DOCUMENT, field, ghostButton, label, pageHead, primaryButton } from "@/components/site/page-kit";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
@@ -52,10 +52,10 @@ function Auth() {
     if (user) void navigate({ to: "/account", replace: true });
   }, [user, navigate]);
 
-  const social = async (provider: "google" | "lovable") => {
+  const social = async () => {
     setProblem(undefined);
     setBusy(true);
-    const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/auth` });
+    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` });
     if (result.redirected) return;
     setBusy(false);
     if (result.error) setProblem("Sign-in didn't finish. Please try again.");
@@ -129,8 +129,7 @@ function Auth() {
   return (
     <AuthLayout text={mode === "login" ? "Sign in to follow your orders, saved frames and addresses." : "Create your account to follow orders and save your favourite frames."}>
       <div className="grid gap-3">
-        <GoogleButton onClick={() => void social("google")} disabled={waiting} />
-        <LovableButton onClick={() => void social("lovable")} disabled={waiting} />
+        <GoogleButton onClick={() => void social()} disabled={waiting} />
       </div>
       <div className="my-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 text-xs uppercase tracking-[0.14em] text-muted-foreground"><span className="h-px bg-border" />or<span className="h-px bg-border" /></div>
 
