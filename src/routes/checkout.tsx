@@ -110,7 +110,7 @@ function Checkout() {
       requestAnimationFrame(() => document.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
       return;
     }
-    order.mutate({ data: input as Parameters<typeof place>[0]["data"] });
+    order.mutate({ data: input });
   };
 
   return (
