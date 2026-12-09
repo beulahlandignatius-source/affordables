@@ -4,7 +4,7 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight, Flag, Heart, ImageOff, Li
 import { ProductCard } from "@/components/site/product-card";
 import { FrameSize, LensPicker } from "@/components/site/lens-picker";
 import { MAX_QUANTITY, cart } from "@/lib/cart";
-import { frameMeasures, lensPrice, type LensChoice } from "@/lib/lenses";
+import { frameMeasures, type LensChoice } from "@/lib/lenses";
 import { choosePick, discountPercent, formatPrice, getProduct, matchingVariants, startingPrice, type Product, type ProductReview } from "@/lib/catalog";
 
 const container = "mx-auto w-full max-w-7xl px-4 md:px-8";
@@ -203,9 +203,9 @@ export function ProductPage({ slug }: { slug: string }) {
   const only = product.variants.length === 1 ? product.variants[0] : undefined;
   const [picks, setPicks] = useState<Record<string, string>>(only?.picks ?? {});
   const [quantity, setQuantity] = useState(1);
-  const [lens, setLens] = useState<{ choice?: LensChoice; ready: boolean }>({ ready: true });
-  const changeLens = useCallback((choice: LensChoice | undefined, ready: boolean) => {
-    setLens(choice ? { choice, ready } : { ready });
+  const [lens, setLens] = useState<{ choice?: LensChoice; ready: boolean; price: number }>({ ready: true, price: 0 });
+  const changeLens = useCallback((choice: LensChoice | undefined, ready: boolean, price: number) => {
+    setLens(choice ? { choice, ready, price } : { ready, price });
     setAdded(false);
   }, []);
   const [wished, setWished] = useState(false);
@@ -217,7 +217,7 @@ export function ProductPage({ slug }: { slug: string }) {
   const shownPicks = selected?.picks ?? picks;
   const from = startingPrice(product);
   /** Price of one pair with the chosen lenses. */
-  const unit = selected ? selected.price + lensPrice(lens.choice) : 0;
+  const unit = selected ? selected.price + lens.price : 0;
   const measures = frameMeasures(shownPicks);
   const change = (label: string, value: string) => { setPicks(choosePick(product, picks, label, value)); setAdded(false); };
 
@@ -316,7 +316,7 @@ export function ProductPage({ slug }: { slug: string }) {
             <div className="text-right">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Total Payable:</p>
               <p className="mt-1 text-2xl font-bold tracking-tight" data-testid="total-payable">{selected ? formatPrice(unit * quantity) : `from ${formatPrice(from.price)}`}</p>
-              {selected?.was !== undefined && <p className="text-sm text-muted-foreground line-through">{formatPrice((selected.was + lensPrice(lens.choice)) * quantity)}</p>}
+              {selected?.was !== undefined && <p className="text-sm text-muted-foreground line-through">{formatPrice((selected.was + lens.price) * quantity)}</p>}
             </div>
           </div>
 

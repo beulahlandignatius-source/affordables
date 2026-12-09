@@ -43,9 +43,9 @@ function EyeRow({ name, short, value, onChange }: { name: string; short: string;
 
 /**
  * Lens choice for a frame: frame only, or a lens type plus how the prescription is given.
- * Reports the choice and whether it is complete enough to go in the cart.
+ * Reports the choice, whether it is complete enough to go in the cart, and the lens price (known before the prescription is complete).
  */
-export function LensPicker({ onChange }: { onChange: (lens: LensChoice | undefined, ready: boolean) => void }) {
+export function LensPicker({ onChange }: { onChange: (lens: LensChoice | undefined, ready: boolean, price: number) => void }) {
   const id = useId();
   const [type, setType] = useState<LensType | "none">("none");
   const [mode, setMode] = useState<Mode>("manual");
@@ -68,7 +68,8 @@ export function LensPicker({ onChange }: { onChange: (lens: LensChoice | undefin
     return { type, rx: { mode, right: toEye(right), left: toEye(left), pd: Number(pd) } };
   }, [type, mode, right, left, pd, fileName, problems]);
 
-  useEffect(() => { onChange(choice, problems.length === 0); }, [choice, problems, onChange]);
+  const price = LENS_TYPES.find((lens) => lens.id === type)?.price ?? 0;
+  useEffect(() => { onChange(choice, problems.length === 0, price); }, [choice, problems, price, onChange]);
 
   const pickFile = (file: File | undefined) => {
     if (!file) return;
