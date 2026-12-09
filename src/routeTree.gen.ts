@@ -24,6 +24,7 @@ import { Route as OrderTrackingRouteImport } from './routes/order-tracking'
 import { Route as PrescriptionsRouteImport } from './routes/prescriptions'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PromotionsRouteImport } from './routes/promotions'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReturnsPolicyRouteImport } from './routes/returns-policy'
 import { Route as ReviewsRouteImport } from './routes/reviews'
@@ -130,6 +131,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
 const PromotionsRoute = PromotionsRouteImport.update({
   id: '/promotions',
   path: '/promotions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResourcesRoute = ResourcesRouteImport.update({
@@ -324,6 +330,7 @@ export interface FileRoutesByFullPath {
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/promotions': typeof PromotionsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
   '/reviews': typeof ReviewsRoute
@@ -372,6 +379,7 @@ export interface FileRoutesByTo {
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/promotions': typeof PromotionsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
   '/reviews': typeof ReviewsRoute
@@ -421,6 +429,7 @@ export interface FileRoutesById {
   '/prescriptions': typeof PrescriptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/promotions': typeof PromotionsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/returns-policy': typeof ReturnsPolicyRoute
   '/reviews': typeof ReviewsRoute
@@ -471,6 +480,7 @@ export interface FileRouteTypes {
     | '/prescriptions'
     | '/privacy-policy'
     | '/promotions'
+    | '/reset-password'
     | '/resources'
     | '/returns-policy'
     | '/reviews'
@@ -519,6 +529,7 @@ export interface FileRouteTypes {
     | '/prescriptions'
     | '/privacy-policy'
     | '/promotions'
+    | '/reset-password'
     | '/resources'
     | '/returns-policy'
     | '/reviews'
@@ -567,6 +578,7 @@ export interface FileRouteTypes {
     | '/prescriptions'
     | '/privacy-policy'
     | '/promotions'
+    | '/reset-password'
     | '/resources'
     | '/returns-policy'
     | '/reviews'
@@ -616,6 +628,7 @@ export interface RootRouteChildren {
   PrescriptionsRoute: typeof PrescriptionsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   PromotionsRoute: typeof PromotionsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
   ReturnsPolicyRoute: typeof ReturnsPolicyRoute
   ReviewsRoute: typeof ReviewsRoute
@@ -754,6 +767,13 @@ declare module '@tanstack/react-router' {
       path: '/promotions'
       fullPath: '/promotions'
       preLoaderRoute: typeof PromotionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -992,6 +1012,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrescriptionsRoute: PrescriptionsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   PromotionsRoute: PromotionsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
   ReturnsPolicyRoute: ReturnsPolicyRoute,
   ReviewsRoute: ReviewsRoute,
