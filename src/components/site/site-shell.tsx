@@ -95,7 +95,7 @@ function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (op
               onKeyDown={onKeyDown}
               placeholder="Search frames, pages and guides"
               aria-label="Search"
-              className="h-14! w-full! min-w-0! bg-transparent! text-base! text-foreground! outline-hidden! placeholder:text-muted-foreground!"
+              className="h-14! w-full! min-w-0! border-0! bg-transparent! px-0! text-base! text-foreground! outline-hidden! [box-shadow:none]! placeholder:text-muted-foreground!"
             />
             <Dialog.Close aria-label="Close search" className="rounded-md! border! border-border! px-1.5! py-0.5! text-[11px]! font-medium! text-muted-foreground! hover:text-foreground!">Esc</Dialog.Close>
           </div>
@@ -253,8 +253,8 @@ function SiteFooter() {
           <p>Delivery nationwide · 30-day returns</p>
         </div>
       </div>
-      <div aria-hidden className="pointer-events-none! mx-auto! -mb-[4%]! flex! max-w-6xl! px-5! text-primary-foreground/10! md:px-8!">
-        <span style={{ ...LOGO_MASK, maskPosition: "center bottom", WebkitMaskPosition: "center bottom" }} className="block! aspect-[450/149]! w-full! bg-current!" />
+      <div aria-hidden className="pointer-events-none! mx-auto! h-16! max-w-6xl! overflow-hidden! px-5! text-primary-foreground/10! sm:h-28! md:h-40! md:px-8!">
+        <span style={LOGO_MASK} className="block! aspect-[450/149]! w-full! bg-current!" />
       </div>
     </footer>
   );
