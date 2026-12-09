@@ -20,3 +20,4 @@
 - [x] Rebuild the home page after the uploaded reference picture (dark brand colours).
 - [x] Shop front: colour-card slider in the top section, scroll-in animations, phone tab bar.
 - [x] Home page colours: user confirmed the dark brand colours with gold.
+- [x] Home top section in liquid glass, five swipeable people photos, star icons removed, half-screen product preview on tap (home and shop front).

@@ -173,7 +173,7 @@ const headerActionLabel = "hidden text-[11px] font-medium leading-none lg:block"
 const navLink = "relative inline-flex h-11 items-center px-3 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-tint after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none";
 
 /** Home menu: clear over the top section, solid once the page scrolls. */
-const homeLink = "inline-flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[15px] font-semibold text-foreground/80 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-foreground/10 aria-[current=page]:text-gold";
+const homeLink = "inline-flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[15px] font-semibold text-foreground/80 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-foreground/10 aria-[current=page]:text-foreground";
 const homeIcon = "grid size-10 shrink-0 place-items-center rounded-full text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
 function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; stuck: boolean }) {

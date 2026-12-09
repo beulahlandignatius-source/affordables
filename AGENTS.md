@@ -49,4 +49,6 @@ use the editor.
 - Scroll-in reveals and the midnight countdown come from `src/components/site/motion.tsx` (`Reveal`, `useMidnightCountdown`); `Reveal` hides only content below the fold after load. Why: content stays visible without scripts and under reduced motion.
 - The shop front's top slider is `ShowcaseSlider` (`src/components/site/showcase-slider.tsx`); it auto-advances with a pause button and takes card colours from the `--tone-*` tokens in the `shop-front` scope. Why: auto-moving content needs a stop control and token colours.
 - `AppTabs` in `site-shell.tsx` renders the phone bottom tab bar on `/` and `/store` only. Why: product pages have their own bottom buy bar.
-- The home page top picture is a CDN asset with a transparent background (`src/assets/home-hero.webp.asset.json`). Why: it sits directly on the dark page surface.
+- The home page top section is a swipeable scroll-snap slider of people photos (CDN assets `src/assets/hero-person-*.webp.asset.json`); its surfaces use the `glass` / `glass-water` utilities and the `--aqua` token in `src/styles.css`. Why: the user wants a liquid-glass look there instead of gold.
+- Product links on `/` and `/store` open a half-screen preview: wrap the page in `PeekProvider` and pass `usePeek(product)` as the link's `onClick` (`src/components/site/product-peek.tsx`); outside a provider the link navigates normally. Why: one tap animation for every product tile without changing product pages.
+- No star-rating icons on the home page, shop front or product tiles. Why: the user had them removed.
