@@ -85,5 +85,7 @@
 
 
 # Account connected to shopping (2026-12-09)
-- [ ] Sign-in returns to the page the shopper was on; account menu in the header; account home as a shopping page (orders by status, cart, saved frames, recently viewed, recommended); heart on product tiles; buy again; animated journey inside each order.
-- [ ] Bottom tabs on phones (Home, Shop, Saved, Cart, Me) only when the app is installed (user's answer 2026-12-09).
+- [x] Sign-in returns to the page the shopper was on; account menu in the header; account home as a shopping page (orders by step, cart, saved frames, recently viewed, picks); heart on product tiles; buy again; animated journey inside each order; shop front greets signed-in customers.
+- [x] Bottom tabs on phones (Home, Shop, Saved, Cart, Me) only when the app is installed (user's answer 2026-12-09). Checked by forcing the installed look; not tried on a real installed phone.
+- [ ] The cart is saved on the device, not in the account, so it does not follow a customer to another phone or computer. Needs a decision from the user before building.
+- [ ] Rest of the uploaded customer-app brief: cinematic packing animation per order step (case, carton, sealing), nine-step journey and cancelled orders (the shop has five steps today), search suggestions and recent searches, the five named categories, payment history, notifications inbox, splash screen. Not started.
