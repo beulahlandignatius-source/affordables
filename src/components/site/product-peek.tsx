@@ -3,7 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ShoppingCart, X } from "lucide-react";
 import { cart } from "@/lib/cart";
-import { discountPercent, formatPrice, startingPrice, type Product } from "@/lib/catalog";
+import { SWATCHES, colourOption, discountPercent, formatPrice, matchingVariants, startingPrice, type Product } from "@/lib/catalog";
 
 const PeekContext = createContext<((product: Product) => void) | undefined>(undefined);
 
@@ -24,11 +24,16 @@ export function usePeek(product: Product | undefined) {
 export function PeekProvider({ children, scope = "" }: { children: ReactNode; scope?: string }) {
   const [product, setProduct] = useState<Product>();
   const [open, setOpen] = useState(false);
-  const show = useCallback((next: Product) => { setProduct(next); setOpen(true); }, []);
-  const image = product ? product.cardImage ?? product.images[0] : undefined;
-  const cost = product ? startingPrice(product) : undefined;
-  // A product with one version can go straight into the cart; others need a choice on their page first.
-  const only = product?.variants.length === 1 ? product.variants[0] : undefined;
+  const [colour, setColour] = useState<string>();
+  const show = useCallback((next: Product) => { setProduct(next); setColour(undefined); setOpen(true); }, []);
+  const colours = product ? colourOption(product) : undefined;
+  /** The colour shown: the one tapped, else the product's first. */
+  const shade = colour ?? colours?.values[0];
+  const image = product ? (colour === undefined ? undefined : product.colourPhotos?.[colour]) ?? product.cardImage ?? product.images[0] : undefined;
+  // Once the colour settles which version it is, it can go straight into the cart; a product with more to choose (a size) needs its page first.
+  const matches = product ? matchingVariants(product, colours && shade !== undefined ? { [colours.label]: shade } : {}) : [];
+  const only = matches.length === 1 ? matches[0] : undefined;
+  const cost = product ? only ? (only.was === undefined ? { price: only.price } : { price: only.price, was: only.was }) : startingPrice(product) : undefined;
   return (
     <PeekContext.Provider value={show}>
       {children}
@@ -42,7 +47,7 @@ export function PeekProvider({ children, scope = "" }: { children: ReactNode; sc
             <span aria-hidden className="absolute left-1/2 top-3 h-1 w-10 -translate-x-1/2 rounded-full bg-foreground/25" />
             <div aria-hidden className="peek-pop pointer-events-none absolute inset-x-0 -top-24 mx-auto size-48">
               <div className="peek-sway size-full overflow-hidden rounded-[2rem] border border-foreground/20 bg-muted shadow-float">
-                {image && <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" className="size-full object-cover" />}
+                {image && <img key={image.src} src={image.src} alt="" width={image.width} height={image.height} decoding="async" className="anim-swap size-full object-cover" />}
               </div>
             </div>
             <Dialog.Close aria-label="Close preview" className="absolute right-4 top-4 glass-chip grid size-10 place-items-center rounded-full transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
@@ -58,6 +63,16 @@ export function PeekProvider({ children, scope = "" }: { children: ReactNode; sc
                   {cost.was !== undefined && <span className="text-sm text-muted-foreground line-through">{formatPrice(cost.was)}</span>}
                   {cost.was !== undefined && <span className="rounded-md bg-foreground px-1.5 py-0.5 text-[11px] font-bold text-background">-{discountPercent(cost.price, cost.was)}%</span>}
                 </p>
+                {colours && colours.values.length > 1 && (
+                  <div role="group" aria-label="Colour" className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                    {colours.values.map((value) => (
+                      <button key={value} type="button" aria-pressed={shade === value} onClick={() => setColour(value)} className={`inline-flex h-10 items-center gap-2 rounded-full border bg-card pl-2 pr-3.5 text-xs font-semibold transition-[border-color,scale] duration-300 active:scale-95 focus-visible:outline-2 focus-visible:outline-ring ${shade === value ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}>
+                        <span aria-hidden style={{ backgroundColor: SWATCHES[value] }} className="block size-5 rounded-full border border-foreground/25" />
+                        {value}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div className="mt-auto grid grid-cols-[auto_minmax(0,1fr)] gap-3 pt-6">
                   {only ? (
                     <button type="button" onClick={() => { setOpen(false); cart.add({ slug: product.slug, sku: only.sku, quantity: 1 }); }} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"><ShoppingCart className="size-4" aria-hidden /> Add to cart</button>
