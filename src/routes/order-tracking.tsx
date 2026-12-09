@@ -58,6 +58,7 @@ function Journey({ lookup }: { lookup: Lookup }) {
   const finished = !idle && step === STAGES.length - 1;
   const percent = idle ? 0 : (step / (STAGES.length - 1)) * 100;
   const current = idle ? undefined : STAGES[step];
+  const SceneIcon = finished ? Check : current?.icon ?? PackageSearch;
   const times = order ? stageTimes(order) : [];
   const heading = lookup.state === "loading" ? "Finding your order…" : lookup.state === "missing" ? "Order not found" : lookup.state === "error" ? "Something went wrong" : current ? current.title : "Follow every step";
   const detail =
@@ -77,14 +78,18 @@ function Journey({ lookup }: { lookup: Lookup }) {
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{detail}</p>
           {order && !idle && step === target && <p className="anim-rise mt-2 text-xs text-muted-foreground">Last updated {WHEN.format(new Date(order.updatedAt))}</p>}
         </div>
-        <span className={`grid size-12 shrink-0 place-items-center rounded-full bg-muted text-tint ${moving ? "anim-pulse" : ""}`}><PackageSearch className="size-6" aria-hidden /></span>
+        <span aria-hidden className="relative grid size-16 shrink-0 place-items-center md:size-20">
+          <span className={`absolute inset-0 rounded-full border border-dashed border-tint/60 ${finished ? "" : "anim-spin"}`} />
+          <span className={`absolute inset-2 rounded-full bg-muted ${moving ? "anim-pulse" : ""}`} />
+          <SceneIcon key={heading} className="anim-pop relative size-7 text-tint md:size-8" />
+        </span>
       </div>
 
       {/* Truck on the road */}
       <div aria-hidden className="relative mx-5 mt-10 h-16">
-        <div className={`absolute inset-x-0 bottom-0 h-0.5 ${idle || finished ? "bg-border" : "anim-road"}`} />
+        <div className={`absolute inset-x-0 bottom-0 h-0.5 ${finished ? "bg-border" : "anim-road"}`} />
         <div className="absolute inset-x-0 bottom-5 h-1.5 overflow-hidden rounded-full bg-muted">
-          <div className="h-full rounded-full bg-tint transition-[width] duration-700 ease-out motion-reduce:transition-none" style={{ width: `${percent}%` }} />
+          <div className="h-full rounded-full bg-linear-to-r from-tint/50 to-tint transition-[width] duration-700 ease-out motion-reduce:transition-none" style={{ width: `${percent}%` }} />
         </div>
         {STAGES.map((stage, index) => {
           const done = !idle && index <= step;
@@ -100,7 +105,9 @@ function Journey({ lookup }: { lookup: Lookup }) {
           style={{ left: `${percent}%` }}
           className="absolute bottom-8 grid size-10 -translate-x-1/2 place-items-center rounded-full bg-primary text-primary-foreground shadow-float transition-[left] duration-700 ease-out motion-reduce:transition-none"
         >
-          <Truck className={`size-5 ${idle || finished ? "" : "anim-bob"}`} />
+          {moving && [0, 1, 2].map((index) => <span key={index} style={{ "--i": index, top: `${28 + index * 22}%` } as CSSProperties} className="anim-streak absolute right-full mr-1 h-0.5 w-3 rounded-full bg-tint" />)}
+          {finished ? <MapPin key="arrived" className="anim-pop size-5" /> : <Truck className={`size-5 ${moving ? "anim-bob -rotate-3" : "anim-bob"}`} />}
+          {finished && <span className="anim-pulse absolute inset-0 rounded-full" />}
         </span>
       </div>
 
@@ -112,9 +119,14 @@ function Journey({ lookup }: { lookup: Lookup }) {
           const now = !idle && !done && index === step;
           const time = times[index];
           return (
-            <li key={stage.title} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl px-2 py-2.5">
-              <span className={`relative grid size-10 shrink-0 place-items-center rounded-full border transition-colors duration-500 ${done ? "border-tint bg-tint text-background" : now ? "border-tint bg-muted text-tint" : "border-border text-muted-foreground"}`}>
-                {done ? <Check key="done" className="anim-rise size-5" aria-hidden /> : <Icon className="size-5" aria-hidden />}
+            <li key={stage.title} style={{ "--i": index } as CSSProperties} className={`anim-rise grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl px-2 py-2.5 transition-colors duration-500 ${now ? "bg-muted/60" : ""}`}>
+              <span className={`relative grid size-10 shrink-0 place-items-center rounded-full border transition-colors duration-500 ${done ? "border-tint bg-tint text-background" : now ? "anim-pulse border-tint bg-muted text-tint" : "border-border text-muted-foreground"}`}>
+                {index < STAGES.length - 1 && (
+                  <span aria-hidden className="absolute left-1/2 top-full z-0 mt-px h-6 w-px -translate-x-1/2 bg-border">
+                    <span style={{ scale: `1 ${!idle && index < step ? 1 : 0}` }} className="block size-full origin-top bg-tint transition-[scale] duration-700 ease-out motion-reduce:transition-none" />
+                  </span>
+                )}
+                {done ? <Check key="done" className="anim-pop size-5" aria-hidden /> : <Icon className="size-5" aria-hidden />}
               </span>
               <div className={`min-w-0 transition-opacity duration-500 ${done || now ? "opacity-100" : "opacity-55"}`}>
                 <p className="truncate text-sm font-semibold text-foreground">{stage.title}</p>
