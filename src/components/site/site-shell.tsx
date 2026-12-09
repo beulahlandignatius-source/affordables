@@ -1,8 +1,10 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ArrowUpRight, Flame, Mail, Menu, PackageSearch, Phone, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronRight, CircleHelp, Flame, Glasses, Home, Info, Mail, Menu, MessageCircle, PackageSearch, Phone, ScanFace, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
 import { useEffect, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, searchSite, type SearchEntry } from "@/lib/site-nav";
+import { Button } from "@/components/ui/button";
+import { FEATURED_PRODUCT } from "@/lib/catalog";
 
 /*
  * Every utility here carries the important flag (`!`): imported pages still load their captured
@@ -129,36 +131,62 @@ function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (op
 
 function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean; onOpenChange: (open: boolean) => void; pathname: string; onSearch: () => void }) {
   const close = () => onOpenChange(false);
+  const primaryIcons = [Home, Glasses, ScanFace, BookOpen, CircleHelp, Info, Mail];
+  const secondaryIcons = [Flame, PackageSearch, MessageCircle, CircleHelp];
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="site-shell fixed! inset-0! z-[60]! bg-panel/70! backdrop-blur-sm! lg:hidden!" />
-        <Dialog.Content aria-describedby={undefined} className="site-shell fixed! inset-x-3! top-3! z-[61]! flex! max-h-[calc(100dvh-1.5rem)]! flex-col! overflow-y-auto! rounded-[1.75rem]! border! border-border! bg-background! p-5! text-foreground! shadow-float! outline-hidden! lg:hidden!">
+        <Dialog.Overlay className="site-shell fixed inset-0 z-[60] bg-panel/80 backdrop-blur-md data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 motion-reduce:animate-none lg:hidden" />
+        <Dialog.Content aria-describedby={undefined} className="site-shell fixed inset-y-3 right-3 z-[61] flex w-[calc(100%-1.5rem)] max-w-[440px] flex-col overflow-hidden rounded-3xl border border-border bg-background text-foreground shadow-float outline-hidden duration-300 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-4 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-4 motion-reduce:animate-none lg:hidden">
           <Dialog.Title className="sr-only!">Menu</Dialog.Title>
-          <div className="flex! items-center! justify-between!">
-            <Link to="/" onClick={close} aria-label="AffordablesGH home" className="flex! text-primary!"><Logo className="h-7!" /></Link>
-            <Dialog.Close aria-label="Close menu" className={iconButton}><X className="size-5!" aria-hidden /></Dialog.Close>
+          <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-4">
+            <Link to="/" onClick={close} aria-label="AffordablesGH home" className="flex text-primary"><Logo className="h-7" /></Link>
+            <Dialog.Close asChild><Button variant="ghost" size="icon" aria-label="Close menu" className="size-10 rounded-full border border-border bg-card"><X aria-hidden /></Button></Dialog.Close>
           </div>
-          <button type="button" onClick={() => { close(); onSearch(); }} className="mt-5! flex! h-12! w-full! items-center! gap-3! rounded-full! bg-muted! px-5! text-left! text-sm! text-muted-foreground!">
-            <Search className="size-4! shrink-0!" aria-hidden /> Search frames, pages and guides
-          </button>
-          <nav aria-label="Main" className="mt-4! flex! flex-col!">
-            {PRIMARY_NAV.map((item) => (
-              <Link key={item.to} to={item.to} onClick={close} aria-current={isActive(pathname, item.to) ? "page" : undefined}
-                className="flex! items-center! justify-between! border-b! border-border! py-3.5! text-2xl! font-semibold! tracking-tight! text-foreground! aria-[current=page]:text-tint!">
-                {item.label}
-                <ArrowUpRight className="size-5! text-muted-foreground!" aria-hidden />
-              </Link>
-            ))}
-          </nav>
-          <div className="mt-5! grid! grid-cols-2! gap-x-4! gap-y-3!">
-            {SECONDARY_NAV.map((item) => (
-              <Link key={item.to} to={item.to} onClick={close} className="text-sm! text-muted-foreground! hover:text-foreground!">{item.label}</Link>
-            ))}
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5">
+            <Button variant="outline" onClick={() => { close(); onSearch(); }} aria-label="Search eyewear" className="h-12 w-full justify-start rounded-lg border-border bg-card px-4 text-muted-foreground shadow-none">
+              <Search aria-hidden /><span className="min-w-0 truncate">Search eyewear</span><ArrowRight className="ml-auto" aria-hidden />
+            </Button>
+            <div className="mb-3 mt-6 flex items-center justify-between">
+              <p className="text-xs font-medium text-muted-foreground">Discover Affordables</p>
+              <span className="h-px w-12 bg-border" aria-hidden />
+            </div>
+            <nav aria-label="Main" className="grid grid-cols-2 gap-2.5">
+              {PRIMARY_NAV.slice(1, 3).map((item) => {
+                const shop = item.to === "/store";
+                return (
+                  <Button key={item.to} asChild variant="ghost" className={`group relative flex h-36 min-w-0 flex-col items-start justify-end overflow-hidden whitespace-normal rounded-lg border p-3.5 text-left ${shop ? "border-gold/25 bg-gold/10 hover:bg-gold/15" : "border-aqua/20 bg-aqua/10 hover:bg-aqua/15"}`}>
+                    <Link to={item.to} onClick={close} aria-current={isActive(pathname, item.to) ? "page" : undefined}>
+                      {shop ? <img src={FEATURED_PRODUCT.image} alt="" className="absolute inset-x-0 top-0 h-20 w-full object-cover mix-blend-luminosity transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" /> : <ScanFace className="absolute right-4 top-4 size-12! text-aqua" strokeWidth={1} aria-hidden />}
+                      <span className="relative flex w-full items-center justify-between text-base font-semibold text-foreground">{shop ? "Shop eyewear" : "Virtual try-on"}<ArrowUpRight className={shop ? "text-gold" : "text-aqua"} aria-hidden /></span>
+                      <span className="relative text-xs font-normal text-muted-foreground">{shop ? "Find your next pair" : "Find your perfect fit"}</span>
+                    </Link>
+                  </Button>
+                );
+              })}
+              {PRIMARY_NAV.map((item, index) => {
+                if (index === 1 || index === 2) return null;
+                const Icon = primaryIcons[index] ?? ChevronRight;
+                return (
+                  <Button key={item.to} asChild variant="ghost" className={`h-14 min-w-0 justify-start gap-3 rounded-lg border border-border bg-card px-3.5 text-foreground hover:bg-muted ${index === 0 ? "col-span-2" : ""}`}>
+                    <Link to={item.to} onClick={close} aria-current={isActive(pathname, item.to) ? "page" : undefined} className="aria-[current=page]:border-gold/40 aria-[current=page]:bg-gold/10 aria-[current=page]:text-gold">
+                      <Icon className="text-muted-foreground" aria-hidden /><span className="min-w-0 truncate">{item.label}</span>{index === 0 && <ChevronRight className="ml-auto text-muted-foreground" aria-hidden />}
+                    </Link>
+                  </Button>
+                );
+              })}
+            </nav>
+            <p className="mb-2 mt-6 text-xs font-medium text-muted-foreground">Your shopping essentials</p>
+            <nav aria-label="Shopping essentials" className="flex flex-col">
+              {SECONDARY_NAV.map((item, index) => {
+                const Icon = secondaryIcons[index] ?? ChevronRight;
+                return <Button key={item.to} asChild variant="ghost" className="h-12 justify-start gap-3 rounded-lg px-2 text-foreground/80"><Link to={item.to} onClick={close} aria-current={isActive(pathname, item.to) ? "page" : undefined}><Icon className={index === 0 ? "text-gold" : "text-muted-foreground"} aria-hidden /><span>{item.label}</span><ChevronRight className="ml-auto text-muted-foreground" aria-hidden /></Link></Button>;
+              })}
+            </nav>
           </div>
-          <div className="mt-6! grid! grid-cols-2! gap-3!">
-            <Link to="/auth" onClick={close} className="flex! h-12! items-center! justify-center! gap-2! rounded-full! border! border-border! text-sm! font-medium! text-foreground!"><User className="size-4!" aria-hidden /> Sign in</Link>
-            <Link to="/cart" onClick={close} className="flex! h-12! items-center! justify-center! gap-2! rounded-full! bg-primary! text-sm! font-medium! text-primary-foreground!"><ShoppingBag className="size-4!" aria-hidden /> Cart</Link>
+          <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-border bg-background px-5 py-4">
+            <Button asChild variant="outline" className="h-12 rounded-lg border-border bg-card"><Link to="/auth" onClick={close}><User aria-hidden /> Sign in</Link></Button>
+            <Button asChild className="h-12 rounded-lg bg-gold text-panel hover:bg-gold/90"><Link to="/cart" onClick={close}><ShoppingBag aria-hidden /> Cart<ArrowRight className="ml-auto" aria-hidden /></Link></Button>
           </div>
         </Dialog.Content>
       </Dialog.Portal>
