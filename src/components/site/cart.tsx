@@ -2,7 +2,7 @@ import { useState, type FormEvent, type MouseEvent, type ReactNode } from "react
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Check, Glasses, Minus, Plus, ShoppingBag, Tag, Trash2, Truck, X } from "lucide-react";
-import { formatPrice } from "@/lib/catalog";
+import { formatPrice, productPhoto } from "@/lib/catalog";
 import { lensInfo, prescriptionLabel } from "@/lib/lenses";
 import { FREE_DELIVERY_FROM, MAX_QUANTITY, PROMO_CODES, cart, useCart, type CartItem } from "@/lib/cart";
 

@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Banknote, CreditCard, Landmark, Loader2, Lock, MapPin, ShoppingBag, Smartphone, Store, Truck } from "lucide-react";
 import { DARK_DOCUMENT, Page, card, container, eyebrow, field, pageHead, primaryButton } from "@/components/site/page-kit";
 import { cart, useCart } from "@/lib/cart";
-import { formatPrice } from "@/lib/catalog";
+import { formatPrice, productPhoto } from "@/lib/catalog";
 import { BRANCHES, MOMO_NETWORKS, PAYMENT_METHODS, REGIONS, checkoutErrors, deliveryFee, rememberPlacedOrder, type PaymentMethod, type Region } from "@/lib/checkout";
 import { placeOrder } from "@/lib/checkout.functions";
 
