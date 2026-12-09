@@ -15,3 +15,8 @@
 - [x] Rebuild only the shop front page like Alibaba/1688: old site blue, category rail, featured and hot-selling rows, no Previous/Next.
 - [x] Replace every "test" name, label and picture with real-looking product names and photos, on the shop front and product pages.
 - [ ] Promo code "TESTPROMO" (announcement strip, Promotions) and the `/products/test-product-*` web addresses still say "test". Waiting on the user: the real promo code, and whether to rename the addresses.
+
+# Home page and shop front as a new shop (2026-12-09)
+- [x] Rebuild the home page after the uploaded reference picture (dark brand colours).
+- [x] Shop front: colour-card slider in the top section, scroll-in animations, phone tab bar.
+- [ ] Home page colours: waiting on the user's answer (dark brand, white/orange like the picture, or white with blue).

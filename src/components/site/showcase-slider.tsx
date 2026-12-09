@@ -65,7 +65,7 @@ export function ShowcaseSlider({ products }: { products: Product[] }) {
               <Link
                 to={product.to}
                 style={{ "--tone": TONES[index % TONES.length] } as CSSProperties}
-                className={`group relative block h-52 overflow-hidden rounded-3xl bg-(--tone) p-4 text-brand-foreground transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none md:h-56 ${on ? "" : "scale-[0.94] opacity-70"} ${focus}`}
+                className={`group relative block h-52 overflow-hidden rounded-3xl bg-(--tone) p-4 text-brand-foreground transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none md:h-56 lg:h-[17rem] ${on ? "" : "scale-[0.94] opacity-70"} ${focus}`}
               >
                 <span aria-hidden className="absolute -right-10 -top-10 size-40 rounded-full bg-brand-foreground/10" />
                 <span className="relative block max-w-[62%]">
