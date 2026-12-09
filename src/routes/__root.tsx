@@ -1,3 +1,4 @@
+import { THEME_SCRIPT } from "@/lib/theme";
 import { useMatches as useImportedMatches } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -129,8 +130,9 @@ declare module "@tanstack/react-router" {
 function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
   return (
-    <html lang="en" {...importedDocument?.html}>
+    <html lang="en" {...importedDocument?.html} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <style href="site-import-inline" precedence="imported-inline">{"@layer site-shell-hide, imported-inline;"}</style>
         <HeadContent />
       </head>

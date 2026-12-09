@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { FEATURED_PRODUCT } from "@/lib/catalog";
 import { CartDrawer, CartLink } from "@/components/site/cart";
 import { useSession } from "@/lib/auth-session";
+import { ThemeToggle } from "@/components/site/theme-toggle";
+import { SOCIALS } from "@/lib/site-content";
 
 /*
  * Every utility here carries the important flag (`!`): imported pages still load their captured
@@ -144,7 +146,8 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
           <Dialog.Title className="sr-only!">Menu</Dialog.Title>
           <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
             <Link to="/" onClick={close} aria-label="AffordablesGH home" className="flex text-primary"><Logo className="h-7" /></Link>
-            <Dialog.Close asChild><Button variant="ghost" size="icon" aria-label="Close menu" className="size-10 rounded-full border border-border bg-card"><X aria-hidden /></Button></Dialog.Close>
+<div className="flex items-center gap-2"><ThemeToggle className="size-10 rounded-full border border-border bg-card text-foreground" />
+            <Dialog.Close asChild><Button variant="ghost" size="icon" aria-label="Close menu" className="size-10 rounded-full border border-border bg-card"><X aria-hidden /></Button></Dialog.Close></div>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
             <Button variant="outline" onClick={() => { close(); onSearch(); }} aria-label="Search eyewear" className="h-11 w-full justify-start rounded-lg border-border bg-card px-4 text-muted-foreground shadow-none">
@@ -249,6 +252,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
               <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className="grid size-10 shrink-0 place-items-center rounded-full text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring xl:flex xl:w-auto xl:gap-2 xl:border xl:border-foreground/10 xl:bg-foreground/5 xl:px-3.5 xl:text-sm xl:text-muted-foreground">
                 <Search className="size-[1.125rem]" aria-hidden /><span className="hidden xl:block">Search</span>
               </button>
+              <ThemeToggle className={homeIcon} />
               <Link to={signedIn ? "/account" : "/auth"} aria-label={signedIn ? "My account" : "Sign in"} className={`${homeIcon} hidden sm:grid`}><User className="size-[1.125rem]" aria-hidden /></Link>
               <CartLink className={homeIcon}><ShoppingBag className="size-[1.125rem]" aria-hidden /></CartLink>
               <Link to="/store" className="group/shop ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-5 text-sm font-semibold text-panel transition-transform hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
@@ -295,6 +299,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
             <Link to="/order-tracking" aria-label="Track order" className={`${headerAction} hidden lg:grid`}>
               <PackageSearch className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Track order</span>
             </Link>
+            <ThemeToggle className="size-10 rounded-full text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring" />
             <Link to={signedIn ? "/account" : "/auth"} aria-label={signedIn ? "My account" : "Sign in"} className={`${headerAction} hidden sm:grid`}>
               <User className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Account</span>
             </Link>
@@ -350,6 +355,12 @@ function SiteFooter() {
             <ul className="mt-5! flex! flex-col! gap-3! text-sm!">
               <li><a href="tel:+233300000001" className="inline-flex! items-center! gap-2.5! text-panel-foreground/80! transition-colors! hover:text-panel-foreground!"><Phone className="size-4!" aria-hidden /> +233 30 000 0001</a></li>
               <li><a href="mailto:hello@affordablesgh.com" className="inline-flex! items-center! gap-2.5! text-panel-foreground/80! transition-colors! hover:text-panel-foreground!"><Mail className="size-4!" aria-hidden /> hello@affordablesgh.com</a></li>
+            </ul>
+            <p className="mt-8! text-[11px]! font-semibold! uppercase! tracking-[0.18em]! text-panel-foreground/50!">Follow and chat</p>
+            <ul className="mt-4! flex! flex-wrap! gap-2!">
+              {SOCIALS.map((social) => (
+                <li key={social.href}><a href={social.href} target="_blank" rel="noopener noreferrer" className="inline-flex! h-9! items-center! gap-2! rounded-full! border! border-panel-foreground/20! px-3.5! text-xs! font-medium! text-panel-foreground/85! transition-colors! hover:border-panel-foreground/50! hover:text-panel-foreground!"><span className="text-panel-foreground/55!">{social.network}</span> {social.handle}</a></li>
+              ))}
             </ul>
           </div>
           {FOOTER_COLUMNS.map((column) => (
