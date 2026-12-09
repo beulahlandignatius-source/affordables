@@ -22,6 +22,13 @@
       "when": 1796813101263,
       "tag": "0002_customer_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796858261710,
+      "tag": "0003_customer_reviews",
+      "breakpoints": true
     }
   ]
 }

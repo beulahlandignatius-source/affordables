@@ -134,3 +134,33 @@ export function formatWhen(iso: string): string {
   const date = new Date(iso);
   return Number.isNaN(date.getTime()) ? "" : date.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Accra" });
 }
+
+/** How far an order has come, as a share of the journey from 0 to 1. */
+export function orderProgress(status: OrderStatus): number {
+  return stageIndex(status) / (ORDER_STATUSES.length - 1);
+}
+
+/**
+ * Product slugs a customer may review: every product still in the shop that arrived in a
+ * delivered order, each once, most recent order first.
+ */
+export function reviewableSlugs(orders: readonly { status: OrderStatus; items: readonly OrderItem[] }[]): string[] {
+  const slugs = orders
+    .filter((order) => order.status === "delivered")
+    .flatMap((order) => order.items.flatMap((item) => {
+      const match = item.sku ? lookupSku(item.sku).exact : undefined;
+      return match ? [match.product.slug] : [];
+    }));
+  return [...new Set(slugs)];
+}
+
+export const REVIEW_MAX = 1000;
+export const REVIEW_SCORES = [1, 2, 3, 4, 5] as const;
+export const SCORE_WORDS: Record<number, string> = { 1: "Poor", 2: "Fair", 3: "Good", 4: "Very good", 5: "Excellent" };
+
+/** A review needs a whole score from 1 to 5; the comment is optional and at most 1,000 characters. */
+export function reviewProblem(rating: number | undefined, body: string): string | undefined {
+  if (rating === undefined || !Number.isInteger(rating) || rating < 1 || rating > 5) return "Choose a score from 1 to 5.";
+  if (body.trim().length > REVIEW_MAX) return `Keep your comment under ${REVIEW_MAX.toLocaleString("en-GB")} characters.`;
+  return undefined;
+}

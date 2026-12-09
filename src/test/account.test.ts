@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressErrors, destinationLines, initials, isActiveOrder, orderMatches, passwordProblem, readItems, reorderLines, safeNext } from "@/lib/account";
+import { addressErrors, destinationLines, initials, isActiveOrder, orderMatches, orderProgress, passwordProblem, readItems, reorderLines, reviewProblem, reviewableSlugs, safeNext } from "@/lib/account";
 import { PRODUCTS } from "@/lib/catalog";
 import { pushRecent, recommendFor } from "@/lib/shopper";
 
@@ -86,5 +86,33 @@ describe("shopping stays connected to the account", () => {
     ]);
     expect(result.lines).toEqual([{ slug: product.slug, sku, quantity: 2 }]);
     expect(result.skipped).toBe(2);
+  });
+});
+
+describe("reviews and order progress", () => {
+  const sku = PRODUCTS[0]?.variants[0]?.sku ?? "";
+  const slug = PRODUCTS[0]?.slug ?? "";
+  const item = { name: "Frame", sku, detail: "", quantity: 1, total: 10 };
+
+  it("lets a customer review only products from delivered orders, each once", () => {
+    expect(reviewableSlugs([{ status: "on_the_way", items: [item] }])).toEqual([]);
+    expect(reviewableSlugs([{ status: "delivered", items: [item, item] }, { status: "delivered", items: [item] }])).toEqual([slug]);
+    expect(reviewableSlugs([{ status: "delivered", items: [{ ...item, sku: "NOT-A-CODE" }] }])).toEqual([]);
+  });
+
+  it("needs a whole score from 1 to 5 and a comment of at most 1,000 characters", () => {
+    expect(reviewProblem(undefined, "")).toBeDefined();
+    expect(reviewProblem(0, "")).toBeDefined();
+    expect(reviewProblem(6, "")).toBeDefined();
+    expect(reviewProblem(4.5, "")).toBeDefined();
+    expect(reviewProblem(5, "")).toBeUndefined();
+    expect(reviewProblem(3, "x".repeat(1000))).toBeUndefined();
+    expect(reviewProblem(3, "x".repeat(1001))).toBeDefined();
+  });
+
+  it("shows order progress from nothing at placed to full at delivered", () => {
+    expect(orderProgress("placed")).toBe(0);
+    expect(orderProgress("packed")).toBe(0.5);
+    expect(orderProgress("delivered")).toBe(1);
   });
 });
