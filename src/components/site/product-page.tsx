@@ -297,7 +297,7 @@ export function ProductPage({ slug }: { slug: string }) {
               <div className="mt-2 inline-flex items-center rounded-full border border-border">
                 <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity(quantity - 1)} className={`grid size-11 place-items-center rounded-full disabled:opacity-40 ${focus}`}><Minus className="size-4" aria-hidden /></button>
                 <span className="w-10 text-center text-base font-semibold tabular-nums" aria-live="polite">{quantity}</span>
-                <button type="button" aria-label="Increase quantity" disabled={quantity >= MAX_QUANTITY} onClick={() => setQuantity(quantity + 1)} className={`grid size-11 place-items-center rounded-full ${focus}`}><Plus className="size-4" aria-hidden /></button>
+                <button type="button" aria-label="Increase quantity" disabled={quantity >= MAX_QUANTITY} onClick={() => setQuantity(quantity + 1)} className={`grid size-11 place-items-center rounded-full disabled:opacity-40 ${focus}`}><Plus className="size-4" aria-hidden /></button>
               </div>
             </div>
             <div className="text-right">
