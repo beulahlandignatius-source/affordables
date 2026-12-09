@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, ScanSearch, Search, ShieldCheck, SlidersHorizontal, MessageCircleHeart, Tag, Truck, X, Zap } from "lucide-react";
+import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, ScanSearch, Search, ShieldCheck, SlidersHorizontal, MessageCircleHeart, Tag, Timer, Truck, X } from "lucide-react";
 import { z } from "zod";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider } from "@/components/site/product-peek";
@@ -87,7 +87,7 @@ function Countdown() {
 }
 
 const bubble = "group flex w-[4.75rem] flex-col items-center gap-2 rounded-2xl py-1 text-center md:w-24";
-const bubbleDisc = "grid size-16 place-items-center overflow-hidden rounded-full border-2 bg-card transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 motion-reduce:transition-none md:size-[4.5rem]";
+const bubbleDisc = "grid size-16 place-items-center overflow-hidden rounded-full border-2 bg-card transition-[transform,border-color] duration-300 group-hover:-translate-y-1 group-hover:scale-105 motion-reduce:transition-none md:size-[4.5rem]";
 const container = "mx-auto w-full max-w-7xl px-4 md:px-8";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
@@ -142,41 +142,41 @@ function Store() {
       </section>
 
       {/* Welcome and search */}
-      <section className={`${container} mt-4`}>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
-          <div className="shop-banner relative flex flex-col justify-center overflow-hidden rounded-3xl p-5 md:p-7">
+      <section className={`${container} mt-6 md:mt-8`}>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-10">
+          <div className="flex flex-col justify-center py-2 lg:py-4">
             <div className="anim-rise min-w-0">
-              <p className="inline-flex items-center gap-2 rounded-full bg-brand-foreground/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-foreground">Premium Eyewear</p>
-              <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-[2rem]">Welcome to Our Shop</h1>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-foreground/80 md:text-base">Discover your perfect style from our curated collection of premium eyewear</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-tint">Premium Eyewear</p>
+              <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-5xl">Welcome to Our Shop</h1>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">Discover your perfect style from our curated collection of premium eyewear</p>
               <form
                 role="search"
                 onSubmit={(event) => { event.preventDefault(); showProducts(); }}
-                className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1 rounded-full bg-foreground p-1.5 shadow-float"
+                className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1 rounded-full border border-border bg-card p-1.5 transition-colors focus-within:border-tint/70"
               >
                 <label className="relative block min-w-0">
                   <span className="sr-only">Search products</span>
-                  <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-background/60" aria-hidden />
+                  <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
                   <input
                     type="search"
                     value={search.q}
                     onChange={(event) => update({ q: event.target.value })}
                     placeholder="Search products..."
-                    className="h-12 w-full rounded-full bg-transparent pl-12 pr-3 text-base text-background placeholder:text-background/55 focus-visible:outline-hidden"
+                    className="h-12 w-full rounded-full bg-transparent pl-12 pr-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-hidden"
                   />
                 </label>
-                <button type="submit" className={`inline-flex h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-bright md:px-8 ${focus}`}>
+                <button type="submit" className={`inline-flex h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-[background-color,scale] hover:bg-brand-bright active:scale-[0.97] md:px-7 ${focus}`}>
                   Search
                 </button>
               </form>
-              <div className="-mx-5 mt-4 flex items-center gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
-                <span className="shrink-0 text-xs font-medium text-brand-foreground/75">Popular:</span>
+              <div className="-mx-4 mt-4 flex items-center gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+                <span className="shrink-0 text-xs font-medium text-muted-foreground">Popular:</span>
                 {POPULAR.map((word) => (
                   <button
                     key={word}
                     type="button"
                     onClick={() => { update({ q: word }); showProducts(); }}
-                    className={`inline-flex h-8 shrink-0 items-center rounded-full border border-brand-foreground/25 bg-brand-foreground/10 px-3 text-xs font-medium text-brand-foreground transition-colors hover:bg-brand-foreground/20 ${focus}`}
+                    className={`inline-flex h-8 shrink-0 items-center rounded-full border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:border-tint/60 ${focus}`}
                   >
                     {word}
                   </button>
@@ -239,10 +239,9 @@ function Store() {
         </div>
 
         <div className="relative flex flex-col gap-4 overflow-hidden rounded-3xl border border-gold/40 bg-gold/10 p-5">
-          <span aria-hidden className="anim-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-linear-to-r from-transparent via-gold/20 to-transparent" />
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
             <div className="min-w-0">
-              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold"><Zap className="anim-bob size-4 fill-gold" aria-hidden /> Limited time</p>
+              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold"><Timer className="size-4" aria-hidden /> Limited time</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">Hot Deals</h2>
               <p className="mt-1 text-sm text-foreground/80">Save up to 40% on selected items</p>
             </div>
@@ -325,14 +324,13 @@ function Store() {
 
       {/* Try-on and reviews */}
       <section className={`${container} mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]`}>
-        <Link to="/virtual-try-on" className={`shop-banner group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 overflow-hidden rounded-3xl p-5 md:p-7 ${focus}`}>
-          <span aria-hidden className="anim-shine pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-linear-to-r from-transparent via-brand-foreground/15 to-transparent" />
+        <Link to="/virtual-try-on" className={`group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 overflow-hidden rounded-3xl border border-border bg-card p-5 transition-colors hover:border-tint/50 md:p-7 ${focus}`}>
           <span className="min-w-0">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-foreground/75">Virtual Try-On</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-tint">Virtual Try-On</span>
             <span className="mt-2 block text-2xl font-semibold tracking-tight md:text-3xl">See frames on your face</span>
-            <span className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-brand-foreground px-4 text-sm font-semibold text-background transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none">Try it now <ArrowRight className="size-4" aria-hidden /></span>
+            <span className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none">Try it now <ArrowRight className="size-4" aria-hidden /></span>
           </span>
-          <span aria-hidden className="anim-float grid size-20 shrink-0 place-items-center rounded-full border border-brand-foreground/25 bg-brand-foreground/10 md:size-28"><ScanFace className="size-10 md:size-14" /></span>
+          <span aria-hidden className="anim-float grid size-20 shrink-0 place-items-center rounded-full border border-border bg-muted text-tint md:size-28"><ScanFace className="size-10 md:size-14" strokeWidth={1.25} /></span>
         </Link>
         <Link to="/reviews" className={`group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-border bg-card p-5 transition-colors hover:border-tint/50 md:p-7 ${focus}`}>
           <span className="min-w-0">
@@ -347,14 +345,14 @@ function Store() {
       {/* All products */}
       <section id="products" aria-labelledby="products-title" className={`${container} mt-8 scroll-mt-24 lg:scroll-mt-32`}>
         <div className="grid min-h-10 grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-          <h2 id="products-title" className="truncate text-xl font-semibold tracking-tight md:text-2xl">{heading}</h2>
+          <h2 id="products-title" className="truncate text-2xl font-semibold tracking-[-0.03em] md:text-[2rem] md:leading-tight">{heading}</h2>
           <div className="flex items-center gap-2">
             {active > 0 && (
               <button type="button" onClick={showAll} className={`inline-flex h-10 items-center gap-1 rounded-full border border-border bg-card px-3.5 text-sm font-medium transition-colors hover:border-tint/60 ${focus}`}>
                 <X className="size-4" aria-hidden /> Show all
               </button>
             )}
-            <button type="button" onClick={() => setPanel(true)} className={`inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors ${narrowed > 0 ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-tint/60"} ${focus}`}>
+            <button type="button" onClick={() => setPanel(true)} className={`inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors ${narrowed > 0 ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-tint/60"} active:scale-[0.97] ${focus}`}>
               <SlidersHorizontal className="size-4" aria-hidden /> Filter
               {narrowed > 0 && <span className="grid size-5 place-items-center rounded-full bg-primary-foreground text-[11px] font-bold tabular-nums text-primary">{narrowed}</span>}
             </button>
@@ -362,9 +360,9 @@ function Store() {
         </div>
 
         {items.length > 0 ? (
-          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
             {items.map((item, index) => (
-              <div key={item.key} style={{ "--i": Math.min(index, 9) } as CSSProperties} className="anim-rise flex min-w-0 rounded-2xl transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-float motion-reduce:transition-none">
+              <div key={item.key} style={{ "--i": Math.min(index, 9) } as CSSProperties} className="anim-rise flex min-w-0 rounded-3xl transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-float motion-reduce:transition-none">
                 <ProductCard item={item} market />
               </div>
             ))}
@@ -380,8 +378,8 @@ function Store() {
     </main>
     <Dialog.Root open={panel} onOpenChange={setPanel}>
       <Dialog.Portal>
-        <Dialog.Overlay className="site-shell shop-front peek-fade fixed inset-0 z-[72] bg-panel/70 backdrop-blur-sm" />
-        <Dialog.Content aria-describedby={undefined} className="site-shell shop-front cart-slide fixed inset-y-0 right-0 z-[73] flex w-full max-w-sm flex-col border-l border-border bg-card text-foreground shadow-float outline-hidden">
+        <Dialog.Overlay className="site-shell shop-front peek-fade glass-veil fixed inset-0 z-[72]" />
+        <Dialog.Content aria-describedby={undefined} className="site-shell shop-front cart-slide fixed inset-y-0 right-0 z-[73] glass-sheet flex w-full max-w-sm flex-col border-l border-border text-foreground outline-hidden">
           <header className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
             <Dialog.Title className="flex items-center gap-2.5 text-lg font-semibold tracking-tight"><SlidersHorizontal className="size-5 text-tint" aria-hidden /> Filter and sort</Dialog.Title>
             <Dialog.Close aria-label="Close filters" className={`grid size-10 place-items-center rounded-full bg-muted text-foreground transition-colors hover:bg-accent ${focus}`}><X className="size-5" aria-hidden /></Dialog.Close>
