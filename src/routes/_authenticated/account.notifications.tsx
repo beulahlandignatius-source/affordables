@@ -15,9 +15,9 @@ export const Route = createFileRoute("/_authenticated/account/notifications")({
 });
 
 const CHANNELS = [
-  { key: "whatsapp", column: "notify_whatsapp", title: "WhatsApp", text: "Order receipts and delivery rider contacts." },
-  { key: "sms", column: "notify_sms", title: "SMS", text: "Short text alerts when your order moves." },
-  { key: "email", column: "notify_email", title: "Email", text: "Order confirmations and status updates." },
+  { key: "whatsapp", title: "WhatsApp", text: "Order receipts and delivery rider contacts." },
+  { key: "sms", title: "SMS", text: "Short text alerts when your order moves." },
+  { key: "email", title: "Email", text: "Order confirmations and status updates." },
 ] as const;
 
 function Notifications() {
@@ -27,8 +27,9 @@ function Notifications() {
   const updates = orders.flatMap((order) => order.events.map((event) => ({ ...event, reference: order.reference }))).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 30);
 
   const save = useMutation({
-    mutationFn: async ({ column, on }: { key: keyof AccountProfile["notify"]; column: (typeof CHANNELS)[number]["column"]; on: boolean }) => {
-      const { error } = await supabase.from("profiles").upsert({ id: profile.id, [column]: on, updated_at: new Date().toISOString() });
+    mutationFn: async ({ key, on }: { key: keyof AccountProfile["notify"]; on: boolean }) => {
+      const choice = key === "whatsapp" ? { notify_whatsapp: on } : key === "sms" ? { notify_sms: on } : { notify_email: on };
+      const { error } = await supabase.from("profiles").upsert({ id: profile.id, ...choice, updated_at: new Date().toISOString() });
       if (error) throw new Error("save failed");
     },
     onMutate: ({ key, on }) => {
@@ -68,7 +69,7 @@ function Notifications() {
                 <span className="block text-sm font-medium text-foreground">{channel.title}</span>
                 <span className="block text-xs text-muted-foreground">{channel.text}</span>
               </label>
-              <Switch id={`notify-${channel.key}`} checked={profile.notify[channel.key]} onCheckedChange={(on) => save.mutate({ key: channel.key, column: channel.column, on })} />
+              <Switch id={`notify-${channel.key}`} checked={profile.notify[channel.key]} onCheckedChange={(on) => save.mutate({ key: channel.key, on })} />
             </li>
           ))}
         </ul>
