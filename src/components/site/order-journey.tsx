@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type CSSProperties } from "react";
-import { Check, ClipboardCheck, Glasses, MapPin, PackageCheck, PackageSearch, Play, Truck } from "lucide-react";
+import { Check, ClipboardCheck, Glasses, MapPin, PackageCheck, PackageSearch, Truck } from "lucide-react";
 import { stageIndex, stageTimes, type TrackedOrder } from "@/lib/order-status";
 import { OrderScene } from "@/components/site/order-scenes";
 import { card } from "@/components/site/page-kit";
@@ -136,7 +136,7 @@ export function Journey({ lookup }: { lookup: Lookup }) {
                   aria-label={`${now ? "Now" : "Done"}: show the ${stage.title} picture`}
                   className={`anim-rise inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${shown === index ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}
                 >
-                  <Play className="size-3" aria-hidden /> {now ? "Now" : "Done"}
+                  {now ? "Now" : "Done"}
                 </button>
               )}
             </li>

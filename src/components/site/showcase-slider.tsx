@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { discountPercent, formatPrice, startingPrice, type Product } from "@/lib/catalog";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const TONES = ["var(--tone-1)", "var(--tone-2)", "var(--tone-3)", "var(--tone-4)", "var(--tone-5)"];
 
-/** Shop front slider: one colour card per product; it moves on by itself and can be swiped or paused. */
+/** Shop front slider: one colour card per product; it moves on by itself until the shopper touches it, and can be swiped. */
 export function ShowcaseSlider({ products }: { products: Product[] }) {
   const row = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
@@ -50,12 +50,9 @@ export function ShowcaseSlider({ products }: { products: Product[] }) {
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => setPlaying((value) => !value)} aria-label={playing ? "Pause the slider" : "Play the slider"} className={`grid size-8 place-items-center rounded-full border border-border text-foreground transition-colors hover:bg-muted ${focus}`}>
-            {playing ? <Pause className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
-          </button>
         </div>
       </div>
-      <ol ref={row} onScroll={onScroll} className="relative mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 [scrollbar-width:none] md:scroll-px-5 md:px-5">
+      <ol ref={row} onScroll={onScroll} onPointerDown={() => setPlaying(false)} onFocus={() => setPlaying(false)} className="relative mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 [scrollbar-width:none] md:scroll-px-5 md:px-5">
         {products.map((product, index) => {
           const image = product.cardImage ?? product.images[0];
           const { price, was } = startingPrice(product);

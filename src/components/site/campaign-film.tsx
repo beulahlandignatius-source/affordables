@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import film from "@/assets/home/hero-worn.mp4.asset.json";
 import poster from "@/assets/home/hero-worn-poster.webp.asset.json";
 import manThinker from "@/assets/home/hero-man-thinker.webp.asset.json";
@@ -54,7 +54,7 @@ const ease = "ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none";
 export function CampaignFilm() {
   const video = useRef<HTMLVideoElement>(null);
   /** Whether the visitor wants motion; scrolling away only rests it. */
-  const [running, setRunning] = useState(true);
+  const running = true;
   const [visible, setVisible] = useState(true);
   /** Which portrait is showing; -1 while the film plays. */
   const [still, setStill] = useState(-1);
@@ -166,9 +166,6 @@ export function CampaignFilm() {
         {/* Keeps the words readable where they sit over the picture on phones. */}
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-background from-25% via-background/80 via-60% to-transparent lg:hidden" />
 
-        <button type="button" onClick={() => setRunning((value) => !value)} aria-label={running ? "Pause film" : "Play film"} className={`glass-chip absolute right-3 top-28 z-10 grid size-10 place-items-center rounded-full transition-[scale] active:scale-90 lg:right-8 lg:top-32 ${focus}`}>
-          {running ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-        </button>
 
         {/* From laptops up: the frame on show slides up as the picture pushes in. */}
         <div inert={!close} className={`absolute bottom-8 right-8 z-10 hidden w-[34rem] transition-[translate,opacity] duration-700 lg:block ${ease} ${close ? "translate-y-0 opacity-100 delay-500" : "translate-y-[130%] opacity-0"}`}>
