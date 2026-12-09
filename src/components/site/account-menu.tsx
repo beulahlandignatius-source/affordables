@@ -55,6 +55,20 @@ export function AccountMenu({ className, children }: { className: string; childr
   );
 }
 
+/** The header's saved-frames heart with a live count. Signed out it leads to sign in, then on to the saved frames. */
+export function WishlistLink({ className, children }: { className: string; children: ReactNode }) {
+  const { user } = useSession();
+  const saved = useQuery({ ...wishlistQuery, enabled: user !== null });
+  const total = user ? (saved.data ?? []).length : 0;
+  const badge = total > 0 && (
+    <span key={total} aria-hidden className="cart-bump absolute right-0 top-0 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-gold px-1 text-[10px] font-bold leading-none tabular-nums text-panel">
+      {total > 99 ? "99+" : total}
+    </span>
+  );
+  if (!user) return <Link to="/auth" search={{ next: "/account/wishlist" }} aria-label="Saved frames" className={className}>{children}</Link>;
+  return <Link to="/account/wishlist" aria-label={total > 0 ? `Saved frames, ${total}` : "Saved frames"} className={className}>{children}{badge}</Link>;
+}
+
 const tab = "relative grid h-14 min-w-0 place-items-center content-center gap-0.5 text-[11px] font-medium text-muted-foreground transition-colors aria-[current=page]:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 /** Bottom tabs for phones, shown only when the shop runs as the installed app (never in a browser tab). */
