@@ -35,7 +35,15 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VirtualTryOnRouteImport } from './routes/virtual-try-on'
 import { Route as WarrantyRouteImport } from './routes/warranty'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as GuidesCaringForYourGlassesRouteImport } from './routes/guides_.caring-for-your-glasses'
+import { Route as GuidesChoosingYourLensesRouteImport } from './routes/guides_.choosing-your-lenses'
+import { Route as GuidesDeliveryPickupAndTrackingRouteImport } from './routes/guides_.delivery-pickup-and-tracking'
+import { Route as GuidesFindYourFrameSizeRouteImport } from './routes/guides_.find-your-frame-size'
+import { Route as GuidesGettingUsedToNewGlassesRouteImport } from './routes/guides_.getting-used-to-new-glasses'
+import { Route as GuidesHowToMeasureYourPdRouteImport } from './routes/guides_.how-to-measure-your-pd'
+import { Route as GuidesHowToReadYourPrescriptionRouteImport } from './routes/guides_.how-to-read-your-prescription'
 import { Route as GuidesMailSetupOnYourDeviceRouteImport } from './routes/guides_.mail-setup-on-your-device'
+import { Route as GuidesOrderingPrescriptionGlassesRouteImport } from './routes/guides_.ordering-prescription-glasses'
 import { Route as GuidesUsingYourAccountRouteImport } from './routes/guides_.using-your-account'
 import { Route as OrderConfirmedReferenceRouteImport } from './routes/order-confirmed.$reference'
 import { Route as ProductsGavynSunnies602600RouteImport } from './routes/products_.gavyn-sunnies-602600'
@@ -49,6 +57,14 @@ import { Route as ProductsTestProductLongTextRouteImport } from './routes/produc
 import { Route as ProductsTestProductLowStockRouteImport } from './routes/products_.test-product-low-stock'
 import { Route as ProductsTestProductNoImageRouteImport } from './routes/products_.test-product-no-image'
 import { Route as ProductsTestProductVariantsRouteImport } from './routes/products_.test-product-variants'
+import { Route as ResourcesAcetateMetalOrTr90RouteImport } from './routes/resources_.acetate-metal-or-tr90'
+import { Route as ResourcesFrameSizeNumbersExplainedRouteImport } from './routes/resources_.frame-size-numbers-explained'
+import { Route as ResourcesFramesForYourFaceShapeRouteImport } from './routes/resources_.frames-for-your-face-shape'
+import { Route as ResourcesGlassesCareInHeatAndDustRouteImport } from './routes/resources_.glasses-care-in-heat-and-dust'
+import { Route as ResourcesHowGlassesShouldFitRouteImport } from './routes/resources_.how-glasses-should-fit'
+import { Route as ResourcesLensTypesInPlainWordsRouteImport } from './routes/resources_.lens-types-in-plain-words'
+import { Route as ResourcesScreenTimeAndYourEyesRouteImport } from './routes/resources_.screen-time-and-your-eyes'
+import { Route as ResourcesSunglassesUvAndPolarisedRouteImport } from './routes/resources_.sunglasses-uv-and-polarised'
 import { Route as ResourcesTestArticleCaretipsRouteImport } from './routes/resources_.test-article-caretips'
 import { Route as ResourcesTestArticleEyehealthRouteImport } from './routes/resources_.test-article-eyehealth'
 import { Route as ResourcesTestArticleFaceshapeRouteImport } from './routes/resources_.test-article-faceshape'
@@ -195,10 +211,57 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const GuidesCaringForYourGlassesRoute =
+  GuidesCaringForYourGlassesRouteImport.update({
+    id: '/guides_/caring-for-your-glasses',
+    path: '/guides/caring-for-your-glasses',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesChoosingYourLensesRoute =
+  GuidesChoosingYourLensesRouteImport.update({
+    id: '/guides_/choosing-your-lenses',
+    path: '/guides/choosing-your-lenses',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesDeliveryPickupAndTrackingRoute =
+  GuidesDeliveryPickupAndTrackingRouteImport.update({
+    id: '/guides_/delivery-pickup-and-tracking',
+    path: '/guides/delivery-pickup-and-tracking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesFindYourFrameSizeRoute = GuidesFindYourFrameSizeRouteImport.update({
+  id: '/guides_/find-your-frame-size',
+  path: '/guides/find-your-frame-size',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesGettingUsedToNewGlassesRoute =
+  GuidesGettingUsedToNewGlassesRouteImport.update({
+    id: '/guides_/getting-used-to-new-glasses',
+    path: '/guides/getting-used-to-new-glasses',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesHowToMeasureYourPdRoute =
+  GuidesHowToMeasureYourPdRouteImport.update({
+    id: '/guides_/how-to-measure-your-pd',
+    path: '/guides/how-to-measure-your-pd',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesHowToReadYourPrescriptionRoute =
+  GuidesHowToReadYourPrescriptionRouteImport.update({
+    id: '/guides_/how-to-read-your-prescription',
+    path: '/guides/how-to-read-your-prescription',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesMailSetupOnYourDeviceRoute =
   GuidesMailSetupOnYourDeviceRouteImport.update({
     id: '/guides_/mail-setup-on-your-device',
     path: '/guides/mail-setup-on-your-device',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesOrderingPrescriptionGlassesRoute =
+  GuidesOrderingPrescriptionGlassesRouteImport.update({
+    id: '/guides_/ordering-prescription-glasses',
+    path: '/guides/ordering-prescription-glasses',
     getParentRoute: () => rootRouteImport,
   } as any)
 const GuidesUsingYourAccountRoute = GuidesUsingYourAccountRouteImport.update({
@@ -274,6 +337,54 @@ const ProductsTestProductVariantsRoute =
   ProductsTestProductVariantsRouteImport.update({
     id: '/products_/test-product-variants',
     path: '/products/test-product-variants',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesAcetateMetalOrTr90Route =
+  ResourcesAcetateMetalOrTr90RouteImport.update({
+    id: '/resources_/acetate-metal-or-tr90',
+    path: '/resources/acetate-metal-or-tr90',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesFrameSizeNumbersExplainedRoute =
+  ResourcesFrameSizeNumbersExplainedRouteImport.update({
+    id: '/resources_/frame-size-numbers-explained',
+    path: '/resources/frame-size-numbers-explained',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesFramesForYourFaceShapeRoute =
+  ResourcesFramesForYourFaceShapeRouteImport.update({
+    id: '/resources_/frames-for-your-face-shape',
+    path: '/resources/frames-for-your-face-shape',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesGlassesCareInHeatAndDustRoute =
+  ResourcesGlassesCareInHeatAndDustRouteImport.update({
+    id: '/resources_/glasses-care-in-heat-and-dust',
+    path: '/resources/glasses-care-in-heat-and-dust',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesHowGlassesShouldFitRoute =
+  ResourcesHowGlassesShouldFitRouteImport.update({
+    id: '/resources_/how-glasses-should-fit',
+    path: '/resources/how-glasses-should-fit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesLensTypesInPlainWordsRoute =
+  ResourcesLensTypesInPlainWordsRouteImport.update({
+    id: '/resources_/lens-types-in-plain-words',
+    path: '/resources/lens-types-in-plain-words',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesScreenTimeAndYourEyesRoute =
+  ResourcesScreenTimeAndYourEyesRouteImport.update({
+    id: '/resources_/screen-time-and-your-eyes',
+    path: '/resources/screen-time-and-your-eyes',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesSunglassesUvAndPolarisedRoute =
+  ResourcesSunglassesUvAndPolarisedRouteImport.update({
+    id: '/resources_/sunglasses-uv-and-polarised',
+    path: '/resources/sunglasses-uv-and-polarised',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ResourcesTestArticleCaretipsRoute =
@@ -393,7 +504,15 @@ export interface FileRoutesByFullPath {
   '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
   '/account': typeof AuthenticatedAccountRouteWithChildren
+  '/guides/caring-for-your-glasses': typeof GuidesCaringForYourGlassesRoute
+  '/guides/choosing-your-lenses': typeof GuidesChoosingYourLensesRoute
+  '/guides/delivery-pickup-and-tracking': typeof GuidesDeliveryPickupAndTrackingRoute
+  '/guides/find-your-frame-size': typeof GuidesFindYourFrameSizeRoute
+  '/guides/getting-used-to-new-glasses': typeof GuidesGettingUsedToNewGlassesRoute
+  '/guides/how-to-measure-your-pd': typeof GuidesHowToMeasureYourPdRoute
+  '/guides/how-to-read-your-prescription': typeof GuidesHowToReadYourPrescriptionRoute
   '/guides/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
+  '/guides/ordering-prescription-glasses': typeof GuidesOrderingPrescriptionGlassesRoute
   '/guides/using-your-account': typeof GuidesUsingYourAccountRoute
   '/order-confirmed/$reference': typeof OrderConfirmedReferenceRoute
   '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
@@ -407,6 +526,14 @@ export interface FileRoutesByFullPath {
   '/products/test-product-low-stock': typeof ProductsTestProductLowStockRoute
   '/products/test-product-no-image': typeof ProductsTestProductNoImageRoute
   '/products/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources/acetate-metal-or-tr90': typeof ResourcesAcetateMetalOrTr90Route
+  '/resources/frame-size-numbers-explained': typeof ResourcesFrameSizeNumbersExplainedRoute
+  '/resources/frames-for-your-face-shape': typeof ResourcesFramesForYourFaceShapeRoute
+  '/resources/glasses-care-in-heat-and-dust': typeof ResourcesGlassesCareInHeatAndDustRoute
+  '/resources/how-glasses-should-fit': typeof ResourcesHowGlassesShouldFitRoute
+  '/resources/lens-types-in-plain-words': typeof ResourcesLensTypesInPlainWordsRoute
+  '/resources/screen-time-and-your-eyes': typeof ResourcesScreenTimeAndYourEyesRoute
+  '/resources/sunglasses-uv-and-polarised': typeof ResourcesSunglassesUvAndPolarisedRoute
   '/resources/test-article-caretips': typeof ResourcesTestArticleCaretipsRoute
   '/resources/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
   '/resources/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
@@ -448,7 +575,15 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
+  '/guides/caring-for-your-glasses': typeof GuidesCaringForYourGlassesRoute
+  '/guides/choosing-your-lenses': typeof GuidesChoosingYourLensesRoute
+  '/guides/delivery-pickup-and-tracking': typeof GuidesDeliveryPickupAndTrackingRoute
+  '/guides/find-your-frame-size': typeof GuidesFindYourFrameSizeRoute
+  '/guides/getting-used-to-new-glasses': typeof GuidesGettingUsedToNewGlassesRoute
+  '/guides/how-to-measure-your-pd': typeof GuidesHowToMeasureYourPdRoute
+  '/guides/how-to-read-your-prescription': typeof GuidesHowToReadYourPrescriptionRoute
   '/guides/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
+  '/guides/ordering-prescription-glasses': typeof GuidesOrderingPrescriptionGlassesRoute
   '/guides/using-your-account': typeof GuidesUsingYourAccountRoute
   '/order-confirmed/$reference': typeof OrderConfirmedReferenceRoute
   '/products/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
@@ -462,6 +597,14 @@ export interface FileRoutesByTo {
   '/products/test-product-low-stock': typeof ProductsTestProductLowStockRoute
   '/products/test-product-no-image': typeof ProductsTestProductNoImageRoute
   '/products/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources/acetate-metal-or-tr90': typeof ResourcesAcetateMetalOrTr90Route
+  '/resources/frame-size-numbers-explained': typeof ResourcesFrameSizeNumbersExplainedRoute
+  '/resources/frames-for-your-face-shape': typeof ResourcesFramesForYourFaceShapeRoute
+  '/resources/glasses-care-in-heat-and-dust': typeof ResourcesGlassesCareInHeatAndDustRoute
+  '/resources/how-glasses-should-fit': typeof ResourcesHowGlassesShouldFitRoute
+  '/resources/lens-types-in-plain-words': typeof ResourcesLensTypesInPlainWordsRoute
+  '/resources/screen-time-and-your-eyes': typeof ResourcesScreenTimeAndYourEyesRoute
+  '/resources/sunglasses-uv-and-polarised': typeof ResourcesSunglassesUvAndPolarisedRoute
   '/resources/test-article-caretips': typeof ResourcesTestArticleCaretipsRoute
   '/resources/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
   '/resources/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
@@ -506,7 +649,15 @@ export interface FileRoutesById {
   '/virtual-try-on': typeof VirtualTryOnRoute
   '/warranty': typeof WarrantyRoute
   '/_authenticated/account': typeof AuthenticatedAccountRouteWithChildren
+  '/guides_/caring-for-your-glasses': typeof GuidesCaringForYourGlassesRoute
+  '/guides_/choosing-your-lenses': typeof GuidesChoosingYourLensesRoute
+  '/guides_/delivery-pickup-and-tracking': typeof GuidesDeliveryPickupAndTrackingRoute
+  '/guides_/find-your-frame-size': typeof GuidesFindYourFrameSizeRoute
+  '/guides_/getting-used-to-new-glasses': typeof GuidesGettingUsedToNewGlassesRoute
+  '/guides_/how-to-measure-your-pd': typeof GuidesHowToMeasureYourPdRoute
+  '/guides_/how-to-read-your-prescription': typeof GuidesHowToReadYourPrescriptionRoute
   '/guides_/mail-setup-on-your-device': typeof GuidesMailSetupOnYourDeviceRoute
+  '/guides_/ordering-prescription-glasses': typeof GuidesOrderingPrescriptionGlassesRoute
   '/guides_/using-your-account': typeof GuidesUsingYourAccountRoute
   '/order-confirmed/$reference': typeof OrderConfirmedReferenceRoute
   '/products_/gavyn-sunnies-602600': typeof ProductsGavynSunnies602600Route
@@ -520,6 +671,14 @@ export interface FileRoutesById {
   '/products_/test-product-low-stock': typeof ProductsTestProductLowStockRoute
   '/products_/test-product-no-image': typeof ProductsTestProductNoImageRoute
   '/products_/test-product-variants': typeof ProductsTestProductVariantsRoute
+  '/resources_/acetate-metal-or-tr90': typeof ResourcesAcetateMetalOrTr90Route
+  '/resources_/frame-size-numbers-explained': typeof ResourcesFrameSizeNumbersExplainedRoute
+  '/resources_/frames-for-your-face-shape': typeof ResourcesFramesForYourFaceShapeRoute
+  '/resources_/glasses-care-in-heat-and-dust': typeof ResourcesGlassesCareInHeatAndDustRoute
+  '/resources_/how-glasses-should-fit': typeof ResourcesHowGlassesShouldFitRoute
+  '/resources_/lens-types-in-plain-words': typeof ResourcesLensTypesInPlainWordsRoute
+  '/resources_/screen-time-and-your-eyes': typeof ResourcesScreenTimeAndYourEyesRoute
+  '/resources_/sunglasses-uv-and-polarised': typeof ResourcesSunglassesUvAndPolarisedRoute
   '/resources_/test-article-caretips': typeof ResourcesTestArticleCaretipsRoute
   '/resources_/test-article-eyehealth': typeof ResourcesTestArticleEyehealthRoute
   '/resources_/test-article-faceshape': typeof ResourcesTestArticleFaceshapeRoute
@@ -564,7 +723,15 @@ export interface FileRouteTypes {
     | '/virtual-try-on'
     | '/warranty'
     | '/account'
+    | '/guides/caring-for-your-glasses'
+    | '/guides/choosing-your-lenses'
+    | '/guides/delivery-pickup-and-tracking'
+    | '/guides/find-your-frame-size'
+    | '/guides/getting-used-to-new-glasses'
+    | '/guides/how-to-measure-your-pd'
+    | '/guides/how-to-read-your-prescription'
     | '/guides/mail-setup-on-your-device'
+    | '/guides/ordering-prescription-glasses'
     | '/guides/using-your-account'
     | '/order-confirmed/$reference'
     | '/products/gavyn-sunnies-602600'
@@ -578,6 +745,14 @@ export interface FileRouteTypes {
     | '/products/test-product-low-stock'
     | '/products/test-product-no-image'
     | '/products/test-product-variants'
+    | '/resources/acetate-metal-or-tr90'
+    | '/resources/frame-size-numbers-explained'
+    | '/resources/frames-for-your-face-shape'
+    | '/resources/glasses-care-in-heat-and-dust'
+    | '/resources/how-glasses-should-fit'
+    | '/resources/lens-types-in-plain-words'
+    | '/resources/screen-time-and-your-eyes'
+    | '/resources/sunglasses-uv-and-polarised'
     | '/resources/test-article-caretips'
     | '/resources/test-article-eyehealth'
     | '/resources/test-article-faceshape'
@@ -619,7 +794,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/virtual-try-on'
     | '/warranty'
+    | '/guides/caring-for-your-glasses'
+    | '/guides/choosing-your-lenses'
+    | '/guides/delivery-pickup-and-tracking'
+    | '/guides/find-your-frame-size'
+    | '/guides/getting-used-to-new-glasses'
+    | '/guides/how-to-measure-your-pd'
+    | '/guides/how-to-read-your-prescription'
     | '/guides/mail-setup-on-your-device'
+    | '/guides/ordering-prescription-glasses'
     | '/guides/using-your-account'
     | '/order-confirmed/$reference'
     | '/products/gavyn-sunnies-602600'
@@ -633,6 +816,14 @@ export interface FileRouteTypes {
     | '/products/test-product-low-stock'
     | '/products/test-product-no-image'
     | '/products/test-product-variants'
+    | '/resources/acetate-metal-or-tr90'
+    | '/resources/frame-size-numbers-explained'
+    | '/resources/frames-for-your-face-shape'
+    | '/resources/glasses-care-in-heat-and-dust'
+    | '/resources/how-glasses-should-fit'
+    | '/resources/lens-types-in-plain-words'
+    | '/resources/screen-time-and-your-eyes'
+    | '/resources/sunglasses-uv-and-polarised'
     | '/resources/test-article-caretips'
     | '/resources/test-article-eyehealth'
     | '/resources/test-article-faceshape'
@@ -676,7 +867,15 @@ export interface FileRouteTypes {
     | '/virtual-try-on'
     | '/warranty'
     | '/_authenticated/account'
+    | '/guides_/caring-for-your-glasses'
+    | '/guides_/choosing-your-lenses'
+    | '/guides_/delivery-pickup-and-tracking'
+    | '/guides_/find-your-frame-size'
+    | '/guides_/getting-used-to-new-glasses'
+    | '/guides_/how-to-measure-your-pd'
+    | '/guides_/how-to-read-your-prescription'
     | '/guides_/mail-setup-on-your-device'
+    | '/guides_/ordering-prescription-glasses'
     | '/guides_/using-your-account'
     | '/order-confirmed/$reference'
     | '/products_/gavyn-sunnies-602600'
@@ -690,6 +889,14 @@ export interface FileRouteTypes {
     | '/products_/test-product-low-stock'
     | '/products_/test-product-no-image'
     | '/products_/test-product-variants'
+    | '/resources_/acetate-metal-or-tr90'
+    | '/resources_/frame-size-numbers-explained'
+    | '/resources_/frames-for-your-face-shape'
+    | '/resources_/glasses-care-in-heat-and-dust'
+    | '/resources_/how-glasses-should-fit'
+    | '/resources_/lens-types-in-plain-words'
+    | '/resources_/screen-time-and-your-eyes'
+    | '/resources_/sunglasses-uv-and-polarised'
     | '/resources_/test-article-caretips'
     | '/resources_/test-article-eyehealth'
     | '/resources_/test-article-faceshape'
@@ -733,7 +940,15 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   VirtualTryOnRoute: typeof VirtualTryOnRoute
   WarrantyRoute: typeof WarrantyRoute
+  GuidesCaringForYourGlassesRoute: typeof GuidesCaringForYourGlassesRoute
+  GuidesChoosingYourLensesRoute: typeof GuidesChoosingYourLensesRoute
+  GuidesDeliveryPickupAndTrackingRoute: typeof GuidesDeliveryPickupAndTrackingRoute
+  GuidesFindYourFrameSizeRoute: typeof GuidesFindYourFrameSizeRoute
+  GuidesGettingUsedToNewGlassesRoute: typeof GuidesGettingUsedToNewGlassesRoute
+  GuidesHowToMeasureYourPdRoute: typeof GuidesHowToMeasureYourPdRoute
+  GuidesHowToReadYourPrescriptionRoute: typeof GuidesHowToReadYourPrescriptionRoute
   GuidesMailSetupOnYourDeviceRoute: typeof GuidesMailSetupOnYourDeviceRoute
+  GuidesOrderingPrescriptionGlassesRoute: typeof GuidesOrderingPrescriptionGlassesRoute
   GuidesUsingYourAccountRoute: typeof GuidesUsingYourAccountRoute
   OrderConfirmedReferenceRoute: typeof OrderConfirmedReferenceRoute
   ProductsGavynSunnies602600Route: typeof ProductsGavynSunnies602600Route
@@ -747,6 +962,14 @@ export interface RootRouteChildren {
   ProductsTestProductLowStockRoute: typeof ProductsTestProductLowStockRoute
   ProductsTestProductNoImageRoute: typeof ProductsTestProductNoImageRoute
   ProductsTestProductVariantsRoute: typeof ProductsTestProductVariantsRoute
+  ResourcesAcetateMetalOrTr90Route: typeof ResourcesAcetateMetalOrTr90Route
+  ResourcesFrameSizeNumbersExplainedRoute: typeof ResourcesFrameSizeNumbersExplainedRoute
+  ResourcesFramesForYourFaceShapeRoute: typeof ResourcesFramesForYourFaceShapeRoute
+  ResourcesGlassesCareInHeatAndDustRoute: typeof ResourcesGlassesCareInHeatAndDustRoute
+  ResourcesHowGlassesShouldFitRoute: typeof ResourcesHowGlassesShouldFitRoute
+  ResourcesLensTypesInPlainWordsRoute: typeof ResourcesLensTypesInPlainWordsRoute
+  ResourcesScreenTimeAndYourEyesRoute: typeof ResourcesScreenTimeAndYourEyesRoute
+  ResourcesSunglassesUvAndPolarisedRoute: typeof ResourcesSunglassesUvAndPolarisedRoute
   ResourcesTestArticleCaretipsRoute: typeof ResourcesTestArticleCaretipsRoute
   ResourcesTestArticleEyehealthRoute: typeof ResourcesTestArticleEyehealthRoute
   ResourcesTestArticleFaceshapeRoute: typeof ResourcesTestArticleFaceshapeRoute
@@ -942,11 +1165,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/guides_/caring-for-your-glasses': {
+      id: '/guides_/caring-for-your-glasses'
+      path: '/guides/caring-for-your-glasses'
+      fullPath: '/guides/caring-for-your-glasses'
+      preLoaderRoute: typeof GuidesCaringForYourGlassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/choosing-your-lenses': {
+      id: '/guides_/choosing-your-lenses'
+      path: '/guides/choosing-your-lenses'
+      fullPath: '/guides/choosing-your-lenses'
+      preLoaderRoute: typeof GuidesChoosingYourLensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/delivery-pickup-and-tracking': {
+      id: '/guides_/delivery-pickup-and-tracking'
+      path: '/guides/delivery-pickup-and-tracking'
+      fullPath: '/guides/delivery-pickup-and-tracking'
+      preLoaderRoute: typeof GuidesDeliveryPickupAndTrackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/find-your-frame-size': {
+      id: '/guides_/find-your-frame-size'
+      path: '/guides/find-your-frame-size'
+      fullPath: '/guides/find-your-frame-size'
+      preLoaderRoute: typeof GuidesFindYourFrameSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/getting-used-to-new-glasses': {
+      id: '/guides_/getting-used-to-new-glasses'
+      path: '/guides/getting-used-to-new-glasses'
+      fullPath: '/guides/getting-used-to-new-glasses'
+      preLoaderRoute: typeof GuidesGettingUsedToNewGlassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/how-to-measure-your-pd': {
+      id: '/guides_/how-to-measure-your-pd'
+      path: '/guides/how-to-measure-your-pd'
+      fullPath: '/guides/how-to-measure-your-pd'
+      preLoaderRoute: typeof GuidesHowToMeasureYourPdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/how-to-read-your-prescription': {
+      id: '/guides_/how-to-read-your-prescription'
+      path: '/guides/how-to-read-your-prescription'
+      fullPath: '/guides/how-to-read-your-prescription'
+      preLoaderRoute: typeof GuidesHowToReadYourPrescriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides_/mail-setup-on-your-device': {
       id: '/guides_/mail-setup-on-your-device'
       path: '/guides/mail-setup-on-your-device'
       fullPath: '/guides/mail-setup-on-your-device'
       preLoaderRoute: typeof GuidesMailSetupOnYourDeviceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/ordering-prescription-glasses': {
+      id: '/guides_/ordering-prescription-glasses'
+      path: '/guides/ordering-prescription-glasses'
+      fullPath: '/guides/ordering-prescription-glasses'
+      preLoaderRoute: typeof GuidesOrderingPrescriptionGlassesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides_/using-your-account': {
@@ -1038,6 +1317,62 @@ declare module '@tanstack/react-router' {
       path: '/products/test-product-variants'
       fullPath: '/products/test-product-variants'
       preLoaderRoute: typeof ProductsTestProductVariantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/acetate-metal-or-tr90': {
+      id: '/resources_/acetate-metal-or-tr90'
+      path: '/resources/acetate-metal-or-tr90'
+      fullPath: '/resources/acetate-metal-or-tr90'
+      preLoaderRoute: typeof ResourcesAcetateMetalOrTr90RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/frame-size-numbers-explained': {
+      id: '/resources_/frame-size-numbers-explained'
+      path: '/resources/frame-size-numbers-explained'
+      fullPath: '/resources/frame-size-numbers-explained'
+      preLoaderRoute: typeof ResourcesFrameSizeNumbersExplainedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/frames-for-your-face-shape': {
+      id: '/resources_/frames-for-your-face-shape'
+      path: '/resources/frames-for-your-face-shape'
+      fullPath: '/resources/frames-for-your-face-shape'
+      preLoaderRoute: typeof ResourcesFramesForYourFaceShapeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/glasses-care-in-heat-and-dust': {
+      id: '/resources_/glasses-care-in-heat-and-dust'
+      path: '/resources/glasses-care-in-heat-and-dust'
+      fullPath: '/resources/glasses-care-in-heat-and-dust'
+      preLoaderRoute: typeof ResourcesGlassesCareInHeatAndDustRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/how-glasses-should-fit': {
+      id: '/resources_/how-glasses-should-fit'
+      path: '/resources/how-glasses-should-fit'
+      fullPath: '/resources/how-glasses-should-fit'
+      preLoaderRoute: typeof ResourcesHowGlassesShouldFitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/lens-types-in-plain-words': {
+      id: '/resources_/lens-types-in-plain-words'
+      path: '/resources/lens-types-in-plain-words'
+      fullPath: '/resources/lens-types-in-plain-words'
+      preLoaderRoute: typeof ResourcesLensTypesInPlainWordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/screen-time-and-your-eyes': {
+      id: '/resources_/screen-time-and-your-eyes'
+      path: '/resources/screen-time-and-your-eyes'
+      fullPath: '/resources/screen-time-and-your-eyes'
+      preLoaderRoute: typeof ResourcesScreenTimeAndYourEyesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources_/sunglasses-uv-and-polarised': {
+      id: '/resources_/sunglasses-uv-and-polarised'
+      path: '/resources/sunglasses-uv-and-polarised'
+      fullPath: '/resources/sunglasses-uv-and-polarised'
+      preLoaderRoute: typeof ResourcesSunglassesUvAndPolarisedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources_/test-article-caretips': {
@@ -1207,7 +1542,16 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   VirtualTryOnRoute: VirtualTryOnRoute,
   WarrantyRoute: WarrantyRoute,
+  GuidesCaringForYourGlassesRoute: GuidesCaringForYourGlassesRoute,
+  GuidesChoosingYourLensesRoute: GuidesChoosingYourLensesRoute,
+  GuidesDeliveryPickupAndTrackingRoute: GuidesDeliveryPickupAndTrackingRoute,
+  GuidesFindYourFrameSizeRoute: GuidesFindYourFrameSizeRoute,
+  GuidesGettingUsedToNewGlassesRoute: GuidesGettingUsedToNewGlassesRoute,
+  GuidesHowToMeasureYourPdRoute: GuidesHowToMeasureYourPdRoute,
+  GuidesHowToReadYourPrescriptionRoute: GuidesHowToReadYourPrescriptionRoute,
   GuidesMailSetupOnYourDeviceRoute: GuidesMailSetupOnYourDeviceRoute,
+  GuidesOrderingPrescriptionGlassesRoute:
+    GuidesOrderingPrescriptionGlassesRoute,
   GuidesUsingYourAccountRoute: GuidesUsingYourAccountRoute,
   OrderConfirmedReferenceRoute: OrderConfirmedReferenceRoute,
   ProductsGavynSunnies602600Route: ProductsGavynSunnies602600Route,
@@ -1221,6 +1565,17 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsTestProductLowStockRoute: ProductsTestProductLowStockRoute,
   ProductsTestProductNoImageRoute: ProductsTestProductNoImageRoute,
   ProductsTestProductVariantsRoute: ProductsTestProductVariantsRoute,
+  ResourcesAcetateMetalOrTr90Route: ResourcesAcetateMetalOrTr90Route,
+  ResourcesFrameSizeNumbersExplainedRoute:
+    ResourcesFrameSizeNumbersExplainedRoute,
+  ResourcesFramesForYourFaceShapeRoute: ResourcesFramesForYourFaceShapeRoute,
+  ResourcesGlassesCareInHeatAndDustRoute:
+    ResourcesGlassesCareInHeatAndDustRoute,
+  ResourcesHowGlassesShouldFitRoute: ResourcesHowGlassesShouldFitRoute,
+  ResourcesLensTypesInPlainWordsRoute: ResourcesLensTypesInPlainWordsRoute,
+  ResourcesScreenTimeAndYourEyesRoute: ResourcesScreenTimeAndYourEyesRoute,
+  ResourcesSunglassesUvAndPolarisedRoute:
+    ResourcesSunglassesUvAndPolarisedRoute,
   ResourcesTestArticleCaretipsRoute: ResourcesTestArticleCaretipsRoute,
   ResourcesTestArticleEyehealthRoute: ResourcesTestArticleEyehealthRoute,
   ResourcesTestArticleFaceshapeRoute: ResourcesTestArticleFaceshapeRoute,
