@@ -76,7 +76,7 @@ export function CampaignFilm() {
 
   return (
     <section aria-labelledby="campaign-title" className="relative isolate overflow-hidden bg-background">
-      <div className="relative mt-24 aspect-[4/5] w-full sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[70%]">
+      <div className="relative mt-24 aspect-[4/5] w-full sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[62%]">
         <div className="film-mask absolute inset-0 overflow-hidden">
           <div style={{ transformOrigin: current?.origin ?? "50% 50%" }} className={`absolute inset-0 transition-transform duration-[2200ms] ${ease} ${close ? "scale-[1.18]" : "scale-100"}`}>
             <img src={poster.url} alt="" width={1280} height={720} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
@@ -126,17 +126,17 @@ export function CampaignFilm() {
       </div>
 
       <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-col px-4 pb-10 pt-6 md:px-8 lg:h-[min(86svh,42rem)] lg:justify-center lg:pb-16 lg:pt-28">
-        <div className="pointer-events-auto max-w-xl lg:max-w-[30rem]">
+        <div className="pointer-events-auto max-w-xl lg:max-w-[27rem]">
           <div className={`transition-[opacity,translate] duration-700 ${ease} ${close ? "lg:-translate-x-6 lg:opacity-0" : ""}`}>
             <p key={scene} className="anim-swap flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold">
               <span aria-hidden className="h-px w-8 bg-gold/60" />
               {current?.label}
             </p>
-            <h1 id="campaign-title" className="mt-4 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[4.25rem]">
+            <h1 id="campaign-title" className="mt-4 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[3.75rem]">
               {HEADLINE.map((line) => (
                 <span key={line.words[0]} className={line.soft ? "text-foreground/55" : undefined}>
                   {line.words.map((text, at) => (
-                    <span key={text} className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span key={scene} style={{ "--i": line.from + at } as CSSProperties} className="anim-rise inline-block">{text}</span>{" "}</span>
+                    <span key={text}><span className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span key={scene} style={{ "--i": line.from + at } as CSSProperties} className="anim-rise inline-block">{text}</span></span>{" "}</span>
                   ))}
                 </span>
               ))}
