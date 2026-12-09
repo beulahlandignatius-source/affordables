@@ -22,7 +22,6 @@ function Drawing({ label, children }: { label: string; children: ReactNode }) {
 /** The frame's parts coming together, then the glasses resting in their case. Starts by itself unless the visitor prefers less motion. */
 export function PrepareFilm() {
   const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const node = video.current;
     if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
