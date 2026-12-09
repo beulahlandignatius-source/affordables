@@ -115,18 +115,24 @@ function Hero() {
     const node = row.current;
     if (!node) return;
     const onScroll = () => setActive(Math.round(node.scrollLeft / node.clientWidth));
+    const onEnd = () => { target.current = Math.round(node.scrollLeft / node.clientWidth); };
     node.addEventListener("scroll", onScroll, { passive: true });
-    return () => node.removeEventListener("scroll", onScroll);
+    node.addEventListener("scrollend", onEnd);
+    return () => { node.removeEventListener("scroll", onScroll); node.removeEventListener("scrollend", onEnd); };
   }, []);
   const [playing, setPlaying] = useState(false);
-  const go = (index: number) => row.current?.scrollTo({ left: ((index + PEOPLE.length) % PEOPLE.length) * row.current.clientWidth, behavior: "smooth" });
+  // The person being moved to, so quick taps add up while the row is still sliding.
+  const target = useRef(0);
+  const go = (index: number) => {
+    target.current = (index + PEOPLE.length) % PEOPLE.length;
+    row.current?.scrollTo({ left: target.current * row.current.clientWidth, behavior: "smooth" });
+  };
   // Decided after load: only then is the visitor's motion setting known.
   useEffect(() => setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
   useEffect(() => {
     if (!playing) return;
     const timer = window.setInterval(() => {
-      const node = row.current;
-      if (node) go(Math.round(node.scrollLeft / node.clientWidth) + 1);
+      go(target.current + 1);
     }, PERSON_SECONDS * 1000);
     return () => window.clearInterval(timer);
   }, [playing]);
@@ -172,8 +178,8 @@ function Hero() {
               </div>
             );
           })}
-          <button type="button" aria-label="Previous person" onClick={() => pick(active - 1)} className={`${arrow} left-0`}><ChevronLeft className="size-5" aria-hidden /></button>
-          <button type="button" aria-label="Next person" onClick={() => pick(active + 1)} className={`${arrow} left-12`}><ChevronRight className="size-5" aria-hidden /></button>
+          <button type="button" aria-label="Previous person" onClick={() => pick(target.current - 1)} className={`${arrow} left-0`}><ChevronLeft className="size-5" aria-hidden /></button>
+          <button type="button" aria-label="Next person" onClick={() => pick(target.current + 1)} className={`${arrow} left-12`}><ChevronRight className="size-5" aria-hidden /></button>
           <button type="button" aria-label={playing ? "Pause people" : "Play people"} onClick={() => setPlaying((value) => !value)} className={`${arrow} left-24`}>
             {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
           </button>
