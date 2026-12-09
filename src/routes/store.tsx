@@ -1,9 +1,9 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, Search, ShieldCheck, SlidersHorizontal, Sparkles, Star, Tag, Truck, X, Zap } from "lucide-react";
+import { ArrowRight, Flame, Headphones, LayoutGrid, LifeBuoy, PackageSearch, RotateCcw, ScanFace, Search, ShieldCheck, Sparkles, Star, Tag, Truck, X, Zap } from "lucide-react";
 import { z } from "zod";
 import { ProductCard } from "@/components/site/product-card";
-import { HOT_SELLING, PRODUCTS, STORE_GROUPS, discountPercent, formatPrice, getProduct, startingPrice, storeFilterGroups, storeItems } from "@/lib/catalog";
+import { HOT_SELLING, PRODUCTS, STORE_GROUPS, discountPercent, formatPrice, getProduct, startingPrice, storeItems } from "@/lib/catalog";
 
 const TITLE = "Shop Eyewear — Affordables";
 const DESCRIPTION = "Shop frames, lenses and eyewear accessories from AffordablesGH.";
@@ -35,14 +35,6 @@ export const Route = createFileRoute("/store")({
   component: Store,
 });
 
-const SORTS = [
-  ["default", "Default"],
-  ["price-asc", "Price: Low to High"],
-  ["price-desc", "Price: High to Low"],
-  ["name-asc", "Name: A to Z"],
-  ["name-desc", "Name: Z to A"],
-] as const;
-
 const PROMISES = [
   { icon: Truck, title: "Delivery nationwide", text: "Priced by your location" },
   { icon: RotateCcw, title: "Free returns", text: "30-day money-back guarantee" },
@@ -51,8 +43,6 @@ const PROMISES = [
 ];
 
 const POPULAR = ["Sunglasses", "Blue Light", "Aspen", "Frames"];
-/** Filter rows shown before "More filters" is opened. */
-const MAIN_FILTERS = ["Categories", "Color", "Frame Shape", "Material"];
 
 const SERVICES = [
   { icon: Tag, label: "Hot Deals", to: "/promotions" },
@@ -64,9 +54,9 @@ const SERVICES = [
 
 /** Where the three floating photos sit in the welcome banner. */
 const SHOWCASE_SPOTS = [
-  { style: "left-10 top-6 z-10 size-52", tilt: "-4deg" },
-  { style: "right-0 top-0 size-32", tilt: "7deg" },
-  { style: "bottom-0 right-6 size-36", tilt: "-8deg" },
+  { style: "left-10 top-4 z-10 size-44", tilt: "-4deg" },
+  { style: "right-0 top-0 size-28", tilt: "7deg" },
+  { style: "bottom-0 right-8 size-28", tilt: "-8deg" },
 ];
 
 /** Time left until midnight, as a ticking clock for the deals panel. */
@@ -102,17 +92,12 @@ const bubble = "group flex w-[4.75rem] flex-col items-center gap-2 rounded-2xl p
 const bubbleDisc = "grid size-16 place-items-center overflow-hidden rounded-full border-2 bg-card transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 motion-reduce:transition-none md:size-[4.5rem]";
 const container = "mx-auto w-full max-w-7xl px-4 md:px-8";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-const chip = `inline-flex h-9 shrink-0 items-center rounded-full border px-3.5 text-sm transition-colors ${focus}`;
-const chipOn = "border-primary bg-primary font-semibold text-primary-foreground";
-const chipOff = "border-border bg-background text-foreground/90 hover:border-tint/60";
 
 function Store() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const update = (patch: Partial<typeof DEFAULTS>) => void navigate({ to: ".", search: (prev) => ({ ...prev, ...patch }), replace: true, resetScroll: false });
-  const toggleFilter = (key: string) => update({ f: search.f.includes(key) ? search.f.filter((entry) => entry !== key) : [...search.f, key] });
+  const showAll = () => update(DEFAULTS);
   const showProducts = () => document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   const items = storeItems({ q: search.q, sort: search.sort, group: search.group, list: search.list, filters: search.f });
@@ -134,13 +119,9 @@ function Store() {
     .flatMap((product) => (product.cardImage ? [product.cardImage] : []))
     .slice(0, 3)
     .map((image, index) => ({ image, ...SHOWCASE_SPOTS[index]! }));
-  const active = search.f.length + (search.q ? 1 : 0) + (search.group !== "all" ? 1 : 0);
+  const active = search.f.length + (search.q ? 1 : 0) + (search.group !== "all" ? 1 : 0) + (search.sort !== "default" ? 1 : 0) + (search.list !== "products" ? 1 : 0);
   const groups = [{ id: "all", label: "All Products", count: PRODUCTS.length }, ...STORE_GROUPS.map((group) => ({ id: group, label: group, count: PRODUCTS.filter((product) => product.group === group).length }))];
-  const unit = search.list === "variants" ? "variants" : "items";
-  const filterGroups = storeFilterGroups();
-  const shownFilters = filterGroups.filter((group) => moreOpen || MAIN_FILTERS.includes(group.label) || search.f.some((key) => key.startsWith(`${group.label}:`)));
-  const sort = SORTS.some(([id]) => id === search.sort) ? search.sort : "default";
-  const list = search.list === "variants" ? "variants" : "products";
+  const heading = search.q ? `Results for “${search.q}”` : search.group !== "all" ? search.group : "Recommended for You";
 
   return (
     <main className="site-shell shop-front bg-background pb-24 pt-20 text-foreground lg:pt-32">
@@ -163,11 +144,11 @@ function Store() {
 
       {/* Welcome and search */}
       <section className={`${container} mt-4`}>
-        <div className="shop-banner relative overflow-hidden rounded-3xl p-5 md:p-8">
+        <div className="shop-banner relative overflow-hidden rounded-3xl p-5 md:px-8 md:py-6">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
             <div className="anim-rise min-w-0">
               <p className="inline-flex items-center gap-2 rounded-full bg-brand-foreground/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-foreground"><Sparkles className="size-3.5" aria-hidden /> Premium Eyewear</p>
-              <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-5xl">Welcome to Our Shop</h1>
+              <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Welcome to Our Shop</h1>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-foreground/80 md:text-base">Discover your perfect style from our curated collection of premium eyewear</p>
               <form
                 role="search"
@@ -202,16 +183,8 @@ function Store() {
                   </button>
                 ))}
               </div>
-              <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-                {[["14+", "Products"], ["3+", "Categories"], ["1", "On Sale"]].map(([value, label]) => (
-                  <div key={label} className="flex items-baseline gap-2">
-                    <dd className="text-2xl font-bold tracking-tight">{value}</dd>
-                    <dt className="text-xs text-brand-foreground/75">{label}</dt>
-                  </div>
-                ))}
-              </dl>
             </div>
-            <div aria-hidden className="relative hidden h-80 lg:block">
+            <div aria-hidden className="relative hidden h-64 lg:block">
               {showcase.map(({ image, style, tilt }, index) => (
                 <div key={image.src} style={{ "--i": index, "--tilt": tilt } as CSSProperties} className={`anim-float absolute overflow-hidden rounded-3xl border border-brand-foreground/20 bg-muted shadow-float ${style}`}>
                   <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" className="size-full object-cover" />
@@ -380,107 +353,28 @@ function Store() {
 
       {/* All products */}
       <section id="products" aria-labelledby="products-title" className={`${container} mt-8 scroll-mt-24 lg:scroll-mt-32`}>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
-          <h2 id="products-title" className="text-xl font-semibold tracking-tight md:text-2xl">Recommended for You</h2>
-          <p className="text-sm text-muted-foreground" aria-live="polite"><span className="font-semibold text-foreground">{items.length}</span> {unit} found</p>
-        </div>
-
-        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
-          {groups.map((group) => {
-            const on = search.group === group.id;
-            return (
-              <button
-                key={group.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => update({ group: group.id })}
-                className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${focus} ${on ? chipOn : "border-border bg-card text-foreground hover:border-tint/60"}`}
-              >
-                {group.label}
-                <span className={`rounded-full px-1.5 py-0.5 text-[11px] ${on ? "bg-primary-foreground/15" : "bg-muted text-muted-foreground"}`}>{group.count}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <button
-          type="button"
-          aria-expanded={filtersOpen}
-          onClick={() => setFiltersOpen((open) => !open)}
-          className={`mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium md:hidden ${focus}`}
-        >
-          <SlidersHorizontal className="size-4" aria-hidden /> {filtersOpen ? "Hide filters" : "Filters"}{search.f.length > 0 && ` (${search.f.length})`}
-        </button>
-
-        <div className={`${filtersOpen ? "block" : "hidden"} mt-3 rounded-2xl border border-border bg-card md:block`}>
-          <div role="group" aria-label="Filters" className="divide-y divide-border">
-            {shownFilters.map((group) => (
-              <div key={group.label} className="grid gap-2 px-4 py-3 md:grid-cols-[9rem_minmax(0,1fr)] md:items-start md:gap-4">
-                <p className="text-sm font-medium text-muted-foreground md:pt-2">{group.label}</p>
-                <div className="-mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
-                  {group.values.map((value) => {
-                    const key = `${group.label}:${value}`;
-                    const on = search.f.includes(key);
-                    return (
-                      <button key={key} type="button" aria-pressed={on} onClick={() => toggleFilter(key)} className={`${chip} ${on ? chipOn : chipOff}`}>
-                        {value}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border px-4 py-2">
-            <button type="button" aria-expanded={moreOpen} onClick={() => setMoreOpen((open) => !open)} className={`inline-flex h-10 items-center gap-1.5 justify-self-start rounded-full px-2 text-sm font-medium text-tint hover:underline ${focus}`}>
-              {moreOpen ? "Fewer filters" : "More filters"} <ChevronDown className={`size-4 transition-transform ${moreOpen ? "rotate-180" : ""}`} aria-hidden />
+        <div className="grid min-h-10 grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+          <h2 id="products-title" className="truncate text-xl font-semibold tracking-tight md:text-2xl">{heading}</h2>
+          {active > 0 && (
+            <button type="button" onClick={showAll} className={`inline-flex h-10 items-center gap-1 rounded-full border border-border bg-card px-3.5 text-sm font-medium transition-colors hover:border-tint/60 ${focus}`}>
+              <X className="size-4" aria-hidden /> Show all
             </button>
-            {active > 0 && (
-              <button type="button" onClick={() => update({ f: [], q: "", group: "all" })} className={`inline-flex h-10 items-center gap-1 rounded-full px-2 text-sm font-medium text-tint hover:underline ${focus}`}>
-                <X className="size-4" aria-hidden /> Clear all
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-3 grid gap-2 rounded-2xl border border-border bg-card p-2 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-          <div role="group" aria-label="Sort by" className="flex min-w-0 gap-1 overflow-x-auto">
-            {SORTS.map(([id, label]) => (
-              <button key={id} type="button" aria-pressed={sort === id} onClick={() => update({ sort: id })} className={`inline-flex h-10 shrink-0 items-center rounded-full px-3.5 text-sm transition-colors ${focus} ${sort === id ? "bg-primary font-semibold text-primary-foreground" : "text-foreground/85 hover:bg-muted"}`}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <div role="group" aria-label="List by" className="grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] items-center gap-1 md:flex">
-            <span className="px-2 text-xs text-muted-foreground">List by</span>
-            {(["products", "variants"] as const).map((id) => (
-              <button key={id} type="button" aria-pressed={list === id} onClick={() => update({ list: id })} className={`inline-flex h-10 items-center justify-center rounded-full px-3.5 text-sm capitalize transition-colors ${focus} ${list === id ? "bg-muted font-semibold text-foreground" : "text-foreground/85 hover:bg-muted"}`}>
-                {id}
-              </button>
-            ))}
-          </div>
+          )}
         </div>
 
         {items.length > 0 ? (
-          <>
-            <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-              {items.map((item, index) => (
-                <div key={item.key} style={{ "--i": Math.min(index, 9) } as CSSProperties} className="anim-rise flex min-w-0 rounded-2xl transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-float motion-reduce:transition-none">
-                  <ProductCard item={item} market />
-                </div>
-              ))}
-            </div>
-            <p className="mt-8 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 text-sm text-muted-foreground">
-              <span className="h-px bg-border" aria-hidden />
-              Showing all {items.length} {unit}
-              <span className="h-px bg-border" aria-hidden />
-            </p>
-          </>
+          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {items.map((item, index) => (
+              <div key={item.key} style={{ "--i": Math.min(index, 9) } as CSSProperties} className="anim-rise flex min-w-0 rounded-2xl transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-float motion-reduce:transition-none">
+                <ProductCard item={item} market />
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="mt-4 rounded-2xl border border-dashed border-border p-10 text-center">
             <p className="text-base font-semibold">No products found</p>
-            <p className="mt-1 text-sm text-muted-foreground">Try a different search or remove some filters.</p>
-            <button type="button" onClick={() => update({ f: [], q: "", group: "all" })} className={`mt-5 inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground ${focus}`}>Clear all filters</button>
+            <p className="mt-1 text-sm text-muted-foreground">Try a different search.</p>
+            <button type="button" onClick={showAll} className={`mt-5 inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground ${focus}`}>Show all products</button>
           </div>
         )}
       </section>
