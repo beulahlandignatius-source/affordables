@@ -213,7 +213,7 @@ function TryOn() {
         <div className="min-w-0 p-6 md:p-10 lg:self-center">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Virtual Try-On</p>
           <h2 id="tryon-title" className="mt-3 text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl">See them on you first.</h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">Upload your photo or use your camera, and try on our frames virtually to find your perfect match.</p>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">Turn on your camera and the frame follows your face as you move. Nothing leaves your phone.</p>
           <ol className="mt-6 divide-y divide-border border-y border-border">
             {TRY_STEPS.map(({ title, text }, index) => (
               <li key={title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2 py-3.5">
