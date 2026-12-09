@@ -10,3 +10,7 @@
 - [x] Phase 2: homepage.
 - [x] Phase 3: store and product pages.
 - [x] Phase 4: all supporting pages (About, Contact, FAQ, Help, Reviews, Promotions, Resources and articles, Guides, policies, Order tracking, Cart, Virtual try-on, Sign in).
+
+# Shop front page (marketplace look)
+- [ ] Rebuild only the shop front page like Alibaba/1688: old site blue, category rail, featured and hot-selling rows, no Previous/Next.
+- [ ] Replace every "test" name, label and picture with real-looking product names and photos, on the shop front and product pages.

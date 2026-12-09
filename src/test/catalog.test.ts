@@ -10,14 +10,14 @@ describe("store listing", () => {
   });
 
   it("matches the group counts shown on the store (3, 1, 7)", () => {
-    expect(storeItems({ ...base, group: "Test Group" })).toHaveLength(3);
-    expect(storeItems({ ...base, group: "eyewear" })).toHaveLength(1);
-    expect(storeItems({ ...base, group: "Frame" })).toHaveLength(7);
+    expect(storeItems({ ...base, group: "Blue Light Glasses" })).toHaveLength(3);
+    expect(storeItems({ ...base, group: "Sunglasses" })).toHaveLength(1);
+    expect(storeItems({ ...base, group: "Optical Frames" })).toHaveLength(7);
   });
 
   it("filters by option value and sorts by price", () => {
     expect(storeItems({ ...base, filters: ["Frame Shape:Round"] }).map((item) => item.product.slug)).toEqual(["quavo-frames-824191"]);
-    expect(storeItems({ ...base, filters: ["Color:Leopard"], list: "variants" }).map((item) => item.key)).toEqual(["TEST-VARIANTS-03"]);
+    expect(storeItems({ ...base, filters: ["Color:Leopard"], list: "variants" }).map((item) => item.key)).toEqual(["ASDUOC-2105-03"]);
     expect(storeItems({ ...base, sort: "price-desc" })[0]?.product.slug).toBe("quavo-frames-824191");
   });
 });
@@ -27,11 +27,11 @@ describe("product options", () => {
 
   it("needs a choice before a variant is selected", () => {
     expect(matchingVariants(product, {})).toHaveLength(3);
-    expect(matchingVariants(product, { Size: "42 18 155", Color: "Black" }).map((variant) => variant.sku)).toEqual(["TEST-VARIANTS-02"]);
+    expect(matchingVariants(product, { Size: "42 18 155", Color: "Black" }).map((variant) => variant.sku)).toEqual(["ASDUOC-2105-02"]);
   });
 
   it("selects the only variant of a size and drops picks that cannot combine", () => {
-    expect(matchingVariants(product, choosePick(product, { Color: "Blue" }, "Size", "47 19 135"))[0]).toMatchObject({ sku: "TEST-VARIANTS-03", price: 39.99 });
+    expect(matchingVariants(product, choosePick(product, { Color: "Blue" }, "Size", "47 19 135"))[0]).toMatchObject({ sku: "ASDUOC-2105-03", price: 39.99 });
   });
 
   it("shows the discounted product at GH₵39.99, down 20% from GH₵49.99", () => {
