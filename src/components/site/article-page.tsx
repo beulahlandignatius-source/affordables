@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, Link2, MessageCircle } from "lucide-react";
-import { Crumbs, Page, card, container, ghostButton, pageHead, sectionTitle } from "@/components/site/page-kit";
-import { ARTICLE_IMAGE, articleCategoryLabel, getArticle, relatedArticles } from "@/lib/site-content";
+import { ArrowLeft, ArrowUpRight, CalendarDays, Check, Clock, Link2, MessageCircle } from "lucide-react";
+import { Accent, Kicker } from "@/components/site/editorial";
+import { Reveal } from "@/components/site/motion";
+import { Crumbs, Page, container, ghostButton, pageHead, primaryButton } from "@/components/site/page-kit";
+import { WHATSAPP, articleCategoryLabel, getArticle, relatedArticles, ARTICLES } from "@/lib/site-content";
+
+/* Article text is the shop's own static content, saved as HTML in src/content/articles. */
+const BODIES = import.meta.glob<string>("../../content/articles/*.html", { query: "?raw", import: "default", eager: true });
+const body = (slug: string) => BODIES[`../../content/articles/${slug}.html`] ?? "";
 
 export function articleHead(slug: string) {
   const article = getArticle(slug);
@@ -12,7 +18,8 @@ export function articleHead(slug: string) {
 /** One resource article; every article route renders this with its slug. */
 export function ArticlePage({ slug }: { slug: string }) {
   const article = getArticle(slug);
-  const related = relatedArticles(article);
+  const same = relatedArticles(article);
+  const more = [...same, ...ARTICLES.filter((other) => other.slug !== article.slug && !same.includes(other))].slice(0, 3);
   const [copied, setCopied] = useState(false);
   const share = () => window.open(`https://wa.me/?text=${encodeURIComponent(`${article.title} ${window.location.href}`)}`, "_blank", "noopener");
   const copy = () => {
@@ -21,48 +28,70 @@ export function ArticlePage({ slug }: { slug: string }) {
   };
   return (
     <Page>
-      <article className={`${container} max-w-4xl`}>
-        <Link to="/resources" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" aria-hidden /> Back to Resources</Link>
-        <Crumbs items={[{ label: "Home", to: "/" }, { label: "Resources", to: "/resources" }, { label: article.title }]} />
-        <Link to="/resources" search={{ category: article.category }} className="inline-flex rounded-full border border-border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-tint hover:bg-muted">{articleCategoryLabel(article.category)}</Link>
-        <h1 className="mt-5 text-4xl font-semibold leading-[1.02] tracking-tighter text-foreground sm:text-5xl lg:text-6xl">{article.title}</h1>
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" aria-hidden /> {article.date}</span>
-          <span className="inline-flex items-center gap-1.5"><Clock className="size-4" aria-hidden /> 1 min read</span>
-          <span>By Affordables Test Team</span>
-        </div>
-        {article.tags.length > 0 && (
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {article.tags.map((tag) => <li key={tag} className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-foreground">{tag}</li>)}
-          </ul>
-        )}
-        <div className="mt-10 overflow-hidden rounded-[2rem] bg-muted">
-          <img src={ARTICLE_IMAGE.src} alt={article.title} width={ARTICLE_IMAGE.width} height={ARTICLE_IMAGE.height} fetchPriority="high" decoding="async" className="aspect-[3/1] w-full object-cover" />
-        </div>
-        <div className="site-prose mx-auto mt-12 max-w-2xl text-lg">
-          <h2>{article.title}</h2>
-          <p>{article.text}</p>
-          {article.points.length > 0 && <ul>{article.points.map((point) => <li key={point}>{point}</li>)}</ul>}
-        </div>
-        <div className="mx-auto mt-12 flex max-w-2xl flex-wrap gap-3 border-t border-border pt-8">
-          <button type="button" onClick={share} className={ghostButton}><MessageCircle className="size-4" aria-hidden /> WhatsApp</button>
-          <button type="button" onClick={copy} className={ghostButton}>{copied ? <Check className="size-4" aria-hidden /> : <Link2 className="size-4" aria-hidden />} Copy Link</button>
+      <article className={container}>
+        <header className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-end lg:gap-16">
+          <div className="anim-rise min-w-0">
+            <Link to="/resources" className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" aria-hidden /> Back to Resources</Link>
+            <Crumbs items={[{ label: "Home", to: "/" }, { label: "Resources", to: "/resources" }, { label: article.title }]} />
+            <Link to="/resources" search={{ category: article.category }} className="inline-flex rounded-full border border-border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-tint hover:bg-muted">{articleCategoryLabel(article.category)}</Link>
+            <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.04] tracking-tighter text-foreground sm:text-5xl lg:text-6xl">{article.title}</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{article.summary}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" aria-hidden /> {article.date}</span>
+              <span className="inline-flex items-center gap-1.5"><Clock className="size-4" aria-hidden /> {article.minutes} min read</span>
+              <span>By the Affordables team</span>
+            </div>
+            {article.tags.length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {article.tags.map((tag) => <li key={tag} className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-foreground">{tag}</li>)}
+              </ul>
+            )}
+          </div>
+          <div style={{ "--i": 2 } as React.CSSProperties} className="anim-rise relative mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] bg-muted lg:max-w-none">
+            <img src={article.image} alt={article.imageAlt} width={720} height={900} fetchPriority="high" decoding="async" className="anim-kenburns aspect-[4/5] w-full object-cover" />
+          </div>
+        </header>
+
+        <div className="mt-14 grid gap-12 border-t border-border pt-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
+          <div className="site-prose min-w-0 max-w-2xl text-lg" dangerouslySetInnerHTML={{ __html: body(slug) }} />
+          <aside className="min-w-0">
+            <div className="grid gap-4 lg:sticky lg:top-36">
+              <div className="rounded-[1.75rem] border border-border bg-card p-6">
+                <p className="text-sm font-semibold text-foreground">Share this article</p>
+                <div className="mt-4 grid gap-2">
+                  <button type="button" onClick={share} className={`${ghostButton} h-11 justify-start`}><MessageCircle className="size-4" aria-hidden /> WhatsApp</button>
+                  <button type="button" onClick={copy} className={`${ghostButton} h-11 justify-start`}>{copied ? <Check className="anim-pop size-4" aria-hidden /> : <Link2 className="size-4" aria-hidden />} {copied ? "Link copied" : "Copy Link"}</button>
+                </div>
+              </div>
+              <div className="rounded-[1.75rem] bg-panel p-6 text-panel-foreground">
+                <p className="text-lg font-semibold leading-snug tracking-tight">Still deciding? Ask us.</p>
+                <p className="mt-2 text-sm leading-relaxed text-panel-foreground/70">Send your question or prescription on WhatsApp, {WHATSAPP.number}.</p>
+                <a href={WHATSAPP.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-panel-foreground px-5 text-sm font-semibold text-panel transition-transform hover:-translate-y-0.5">Chat with us <ArrowUpRight className="size-4" aria-hidden /></a>
+              </div>
+            </div>
+          </aside>
         </div>
       </article>
-      {related.length > 0 && (
-        <section className={`${container} mt-20 max-w-4xl md:mt-28`}>
-          <h2 className={sectionTitle}>Related Articles</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {related.map((other) => (
-              <div key={other.slug} className={`${card} flex flex-col p-6`}>
-                <h3 className="text-xl font-semibold tracking-tight text-foreground">{other.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{other.summary}</p>
-                <Link to={other.to} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline-offset-4 hover:underline">Read Article <ArrowRight className="size-4" aria-hidden /></Link>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+
+      <section aria-labelledby="more-title" className={`${container} mt-24 md:mt-32`}>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div><Kicker>Keep reading</Kicker><h2 id="more-title" className="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Related <Accent>Articles</Accent></h2></div>
+          <Link to="/resources" className={primaryButton}>All articles</Link>
+        </div>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {more.map((other, index) => (
+            <Reveal key={other.slug} delay={index * 70} className="flex">
+              <Link to={other.to} className="group flex w-full min-w-0 flex-col rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+                <span className="relative block aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-muted">
+                  <img src={other.image} alt={other.imageAlt} width={720} height={540} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none" />
+                </span>
+                <span className="mt-4 block px-1 text-xs text-muted-foreground">{articleCategoryLabel(other.category)} · {other.minutes} min</span>
+                <span className="mt-1 block px-1 text-xl font-semibold leading-snug tracking-tight text-foreground">{other.title}</span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
     </Page>
   );
 }

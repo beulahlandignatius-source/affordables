@@ -21,11 +21,12 @@ describe("FAQ filtering", () => {
 describe("Resource articles", () => {
   it("filters by category and search text", () => {
     expect(filterArticles("all", "")).toHaveLength(ARTICLES.length);
-    expect(filterArticles("caretips", "").map((article) => article.slug)).toEqual(["test-article-search-laravel", "test-article-caretips"]);
-    expect(filterArticles("all", "laravel").map((article) => article.slug)).toEqual(["test-article-search-laravel"]);
+    expect(filterArticles("lensguide", "").map((article) => article.slug)).toEqual(["lens-types-in-plain-words", "sunglasses-uv-and-polarised"]);
+    expect(filterArticles("all", "POLARISED").map((article) => article.slug)).toEqual(["sunglasses-uv-and-polarised"]);
+    expect(ARTICLES.every((article) => !/test/i.test(`${article.slug} ${article.title}`))).toBe(true);
   });
   it("relates articles of the same category only", () => {
-    expect(relatedArticles(getArticle("test-article-caretips")).map((article) => article.slug)).toEqual(["test-article-search-laravel"]);
-    expect(relatedArticles(getArticle("test-article-eyehealth"))).toHaveLength(0);
+    expect(relatedArticles(getArticle("lens-types-in-plain-words")).map((article) => article.slug)).toEqual(["sunglasses-uv-and-polarised"]);
+    expect(relatedArticles(getArticle("screen-time-and-your-eyes"))).toHaveLength(0);
   });
 });
