@@ -8,7 +8,7 @@ import capturedCSS from "../styles/pages/privacy-policy.css?raw";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({ meta: [{ title: "Privacy Policy — Affordables" }, { name: "description", content: "How AffordablesGH collects, uses and protects your information." }, { property: "og:title", content: "Privacy Policy — Affordables" }, { property: "og:description", content: "How AffordablesGH collects, uses and protects your information." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
-  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

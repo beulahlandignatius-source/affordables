@@ -8,7 +8,7 @@ import capturedCSS from "../styles/pages/products.quavo-frames-824191.css?raw";
 
 export const Route = createFileRoute("/products_/quavo-frames-824191")({
   head: () => ({ meta: [{ title: "quavo frames — Affordables" }, { name: "description", content: "quavo frames: price, options and details at AffordablesGH." }, { property: "og:title", content: "quavo frames — Affordables" }, { property: "og:description", content: "quavo frames: price, options and details at AffordablesGH." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
-  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

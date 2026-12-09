@@ -9,7 +9,7 @@ import capturedCSS from "../styles/pages/terms.css?raw";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({ meta: [{"title": "Terms of Service — Affordables"}, {"name": "description", "content": "You pay through the methods offered at checkout: card, or mobile money through our payment providers."}, {"property": "og:title", "content": "Terms of Service — Affordables"}, {"property": "og:description", "content": "You pay through the methods offered at checkout: card, or mobile money through our payment providers."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

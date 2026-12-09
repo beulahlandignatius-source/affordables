@@ -88,13 +88,14 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
   { group: "Guides & articles", label: "Guides", to: "/guides", hint: "Step-by-step help" },
   { group: "Guides & articles", label: "Using your account", to: "/guides/using-your-account" },
   { group: "Guides & articles", label: "Set up your shop e-mail", to: "/guides/mail-setup-on-your-device" },
-  { group: "Guides & articles", label: "Eyewear care tips", to: "/resources/test-article-caretips" },
-  { group: "Guides & articles", label: "Eye health", to: "/resources/test-article-eyehealth" },
-  { group: "Guides & articles", label: "Frames for your face shape", to: "/resources/test-article-faceshape" },
-  { group: "Guides & articles", label: "Fit guide", to: "/resources/test-article-fitguide" },
-  { group: "Guides & articles", label: "Frame materials", to: "/resources/test-article-framematerial" },
-  { group: "Guides & articles", label: "Frame sizes", to: "/resources/test-article-framesize" },
-  { group: "Guides & articles", label: "Lens guide", to: "/resources/test-article-lensguide" },
+  { group: "Guides & articles", label: "Test Article Caretips", to: "/resources/test-article-caretips" },
+  { group: "Guides & articles", label: "Test Article Eyehealth", to: "/resources/test-article-eyehealth" },
+  { group: "Guides & articles", label: "Test Article Faceshape", to: "/resources/test-article-faceshape" },
+  { group: "Guides & articles", label: "Test Article Fitguide", to: "/resources/test-article-fitguide" },
+  { group: "Guides & articles", label: "Test Article Framematerial", to: "/resources/test-article-framematerial" },
+  { group: "Guides & articles", label: "Test Article Framesize", to: "/resources/test-article-framesize" },
+  { group: "Guides & articles", label: "Test Article Lensguide", to: "/resources/test-article-lensguide" },
+  { group: "Guides & articles", label: "Laravel Search Test Article", to: "/resources/test-article-search-laravel" },
 ];
 
 export function searchSite(query: string): SearchEntry[] {
