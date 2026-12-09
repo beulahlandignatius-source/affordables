@@ -1,11 +1,13 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronRight, CircleHelp, Flame, Glasses, Home, Info, Mail, Menu, MessageCircle, PackageSearch, Phone, ScanFace, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronRight, CircleHelp, Flame, Glasses, Heart, Home, Info, Mail, Menu, MessageCircle, PackageSearch, Phone, ScanFace, Search, ShoppingBag, Truck, RotateCcw, User, X } from "lucide-react";
 import { useEffect, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { FOOTER_COLUMNS, PRIMARY_NAV, SECONDARY_NAV, isBarePath, searchSite, type SearchEntry } from "@/lib/site-nav";
 import { Button } from "@/components/ui/button";
 import { FEATURED_PRODUCT } from "@/lib/catalog";
 import { CartDrawer, CartLink } from "@/components/site/cart";
+import { AccountMenu, AppTabs } from "@/components/site/account-menu";
+import { useCart } from "@/lib/cart";
 import { useSession } from "@/lib/auth-session";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { SocialLinks } from "@/components/site/social-links";
@@ -193,7 +195,7 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
             </nav>
           </div>
           <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-border px-4 py-3">
-            <Button asChild variant="outline" className="h-12 rounded-lg border-border bg-card"><Link to={signedIn ? "/account" : "/auth"} onClick={close}><User aria-hidden /> {signedIn ? "My account" : "Sign in"}</Link></Button>
+            <Button asChild variant="outline" className="h-12 rounded-lg border-border bg-card">{signedIn ? <Link to="/account" onClick={close}><User aria-hidden /> My account</Link> : <Link to="/auth" search={{ next: pathname }} onClick={close}><User aria-hidden /> Sign in</Link>}</Button>
             <Button asChild className="h-12 rounded-lg bg-gold text-panel hover:bg-gold/90"><Link to="/cart" onClick={close}><ShoppingBag aria-hidden /> Cart<ArrowRight className="ml-auto" aria-hidden /></Link></Button>
           </div>
         </Dialog.Content>
@@ -213,7 +215,6 @@ const homeLink = "group/link relative inline-flex h-10 items-center whitespace-n
 const homeIcon = "relative grid size-10 shrink-0 place-items-center rounded-full text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
 function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; stuck: boolean }) {
-  const signedIn = useSession().user !== null;
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hint, setHint] = useState(0);
@@ -253,7 +254,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
                 <Search className="size-[1.125rem]" aria-hidden /><span className="hidden xl:block">Search</span>
               </button>
               <ThemeToggle className={homeIcon} />
-              <Link to={signedIn ? "/account" : "/auth"} aria-label={signedIn ? "My account" : "Sign in"} className={`${homeIcon} hidden sm:grid`}><User className="size-[1.125rem]" aria-hidden /></Link>
+              <AccountMenu className={`${homeIcon} hidden sm:grid`}><User className="size-[1.125rem]" aria-hidden /></AccountMenu>
               <CartLink className={homeIcon}><ShoppingBag className="size-[1.125rem]" aria-hidden /></CartLink>
               <Link to="/store" className="group/shop ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-5 text-sm font-semibold text-panel transition-transform hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
                 Shop now <ArrowRight className="size-4 transition-transform group-hover/shop:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
@@ -300,9 +301,9 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
               <PackageSearch className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Track order</span>
             </Link>
             <ThemeToggle className="size-10 rounded-full text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring" />
-            <Link to={signedIn ? "/account" : "/auth"} aria-label={signedIn ? "My account" : "Sign in"} className={`${headerAction} hidden sm:grid`}>
+            <AccountMenu className={`${headerAction} hidden sm:grid`}>
               <User className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Account</span>
-            </Link>
+            </AccountMenu>
             <CartLink className={headerAction}>
               <ShoppingBag className={headerActionIcon} aria-hidden /><span className={headerActionLabel}>Cart</span>
             </CartLink>
@@ -389,6 +390,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [announcementOpen, setAnnouncementOpen] = useState(true);
   const [scrolled, setScrolled] = useState(0);
   const [stuck, setStuck] = useState(false);
+  const cartCount = useCart().count;
 
   useEffect(() => {
     const onScroll = () => {
@@ -409,6 +411,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <SiteHeader top={top} pathname={pathname} stuck={stuck} />
       <div key={pathname} className="anim-page">{children}</div>
       <SiteFooter />
+      <AppTabs pathname={pathname} cartCount={cartCount} icons={{ home: <Home className="size-5" aria-hidden />, shop: <Glasses className="size-5" aria-hidden />, saved: <Heart className="size-5" aria-hidden />, cart: <ShoppingBag className="size-5" aria-hidden />, me: <User className="size-5" aria-hidden /> }} />
       <CartDrawer />
     </>
   );

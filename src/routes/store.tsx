@@ -6,6 +6,7 @@ import { z } from "zod";
 import shopCrew from "@/assets/home/day-friends.webp.asset.json";
 import { ProductCard } from "@/components/site/product-card";
 import { PeekProvider } from "@/components/site/product-peek";
+import { ShopperStrip } from "@/components/site/shopper";
 import { ShowcaseSlider } from "@/components/site/showcase-slider";
 import { HOT_SELLING, PRICE_BANDS, PRODUCTS, SORT_CHOICES, STORE_GROUPS, discountPercent, formatPrice, getProduct, shopFacets, startingPrice, storeItems } from "@/lib/catalog";
 
@@ -175,6 +176,9 @@ function Store() {
           </div>
         </div>
       </section>
+
+      {/* The shopper's own things: order in progress, saved frames, cart, recently viewed */}
+      <div className={`${container} mt-6 empty:hidden md:mt-8`}><ShopperStrip /></div>
 
       {/* Search beside the moving product cards */}
       <section className={`${container} mt-6 md:mt-8`}>

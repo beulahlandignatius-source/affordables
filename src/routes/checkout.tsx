@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, createFileRoute, useHydrated, useNavigate } from "@tanstack/react-router";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Banknote, CreditCard, Landmark, Loader2, Lock, MapPin, ShoppingBag, Smartphone, Store, Truck } from "lucide-react";
 import { DARK_DOCUMENT, Page, card, container, eyebrow, field, pageHead, primaryButton } from "@/components/site/page-kit";
@@ -8,7 +8,7 @@ import { cart, useCart } from "@/lib/cart";
 import { formatPrice, productPhoto } from "@/lib/catalog";
 import { BRANCHES, MOMO_NETWORKS, PAYMENT_METHODS, REGIONS, checkoutErrors, deliveryFee, rememberPlacedOrder, type PaymentMethod, type Region } from "@/lib/checkout";
 import { placeOrder } from "@/lib/checkout.functions";
-import { addressesQuery, profileQuery, type SavedAddress } from "@/lib/account-data";
+import { addressesQuery, ordersQuery, profileQuery, type SavedAddress } from "@/lib/account-data";
 import { useSession } from "@/lib/auth-session";
 
 export const Route = createFileRoute("/checkout")({
@@ -45,6 +45,7 @@ function Step({ number, title, children }: { number: number; title: string; chil
 function Checkout() {
   const hydrated = useHydrated();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const summary = useCart();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -88,6 +89,8 @@ function Checkout() {
       if (!placed) throw new Error("empty");
       setLeaving(true);
       rememberPlacedOrder(placed);
+      // The new order shows up in "My orders" straight away.
+      void queryClient.invalidateQueries({ queryKey: ordersQuery.queryKey });
       await navigate({ to: "/order-confirmed/$reference", params: { reference: placed.reference } });
       cart.clear();
     },

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Eye, ImageOff, ShoppingBag } from "lucide-react";
 import { usePeek } from "@/components/site/product-peek";
+import { SaveButton } from "@/components/site/save-button";
 import { SWATCHES, colourOption, discountPercent, formatPrice, productPhoto, type StoreItem } from "@/lib/catalog";
 
 /** How many colour swatches a tile shows before "+n". */
@@ -45,6 +46,7 @@ export function ProductCard({ item, eager = false, market = false }: { item: Sto
             <span className="flex flex-col items-center gap-2 text-xs"><ImageOff className="size-7" aria-hidden /> No image</span>
           </div>
         )}
+        <SaveButton product={product} className="absolute right-2 top-2" />
         <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
           {was !== undefined && <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold text-panel">-{discountPercent(price, was)}%</span>}
           {product.badge && <span className="glass-chip rounded-full px-2 py-0.5 text-[11px] font-semibold">{product.badge}</span>}

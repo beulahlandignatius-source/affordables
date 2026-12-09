@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { addressErrors, destinationLines, initials, isActiveOrder, orderMatches, passwordProblem, readItems } from "@/lib/account";
+import { addressErrors, destinationLines, initials, isActiveOrder, orderMatches, passwordProblem, readItems, reorderLines, safeNext } from "@/lib/account";
+import { PRODUCTS } from "@/lib/catalog";
+import { pushRecent, recommendFor } from "@/lib/shopper";
 
 const address = { label: "Home", recipient: "Ama Mensah", phone: "024 123 4567", gps: "ga-183-9022", street: "", area: "East Legon", region: "Greater Accra", landmark: "", isDefault: false };
 
@@ -13,9 +15,10 @@ describe("account rules", () => {
   it("treats an order as active until it is delivered", () => {
     expect(isActiveOrder("on_the_way")).toBe(true);
     expect(isActiveOrder("delivered")).toBe(false);
-    expect(orderMatches("packed", "active")).toBe(true);
-    expect(orderMatches("packed", "completed")).toBe(false);
-    expect(orderMatches("delivered", "completed")).toBe(true);
+    expect(orderMatches("packed", "preparing")).toBe(true);
+    expect(orderMatches("packed", "delivered")).toBe(false);
+    expect(orderMatches("on_the_way", "on_the_way")).toBe(true);
+    expect(orderMatches("delivered", "delivered")).toBe(true);
     expect(orderMatches("delivered", "all")).toBe(true);
   });
 
@@ -44,5 +47,44 @@ describe("account rules", () => {
   it("describes where an order goes", () => {
     expect(destinationLines({ mode: "pickup", branch: "osu" }, (id) => (id === "osu" ? "Osu branch" : undefined))).toEqual({ pickup: true, lines: ["Osu branch"] });
     expect(destinationLines({ mode: "delivery", gps: "GA-183-9022", town: "Osu", region: "Greater Accra", landmark: "" }, () => undefined)).toEqual({ pickup: false, lines: ["GA-183-9022", "Osu", "Greater Accra"] });
+  });
+});
+
+describe("shopping stays connected to the account", () => {
+  it("returns a shopper only to a page of this site after sign-in", () => {
+    expect(safeNext("/store?f=Sunglasses")).toBe("/store?f=Sunglasses");
+    expect(safeNext("/account/wishlist")).toBe("/account/wishlist");
+    expect(safeNext("https://evil.example")).toBeUndefined();
+    expect(safeNext("//evil.example")).toBeUndefined();
+    expect(safeNext("/auth")).toBeUndefined();
+    expect(safeNext("/auth?next=/auth")).toBeUndefined();
+    expect(safeNext(undefined)).toBeUndefined();
+  });
+
+  it("keeps recently viewed newest first, once each, up to the limit", () => {
+    expect(pushRecent(["a", "b"], "c")).toEqual(["c", "a", "b"]);
+    expect(pushRecent(["a", "b", "c"], "b")).toEqual(["b", "a", "c"]);
+    expect(pushRecent(["a", "b", "c"], "d", 3)).toEqual(["d", "a", "b"]);
+  });
+
+  it("never recommends what the shopper already viewed or saved, and puts similar frames first", () => {
+    const seed = PRODUCTS[0]!;
+    const picks = recommendFor(PRODUCTS, [seed.slug], 4);
+    expect(picks.length).toBeLessThanOrEqual(4);
+    expect(picks.map((product) => product.slug)).not.toContain(seed.slug);
+    const similar = PRODUCTS.filter((product) => product.slug !== seed.slug && (product.category === seed.category || product.group === seed.group));
+    if (similar.length > 0) expect(similar).toContain(picks[0]);
+  });
+
+  it("buys an order again without lens items or unknown codes", () => {
+    const product = PRODUCTS.find((entry) => entry.variants.length > 0)!;
+    const sku = product.variants[0]!.sku;
+    const result = reorderLines([
+      { name: product.name, sku, detail: "", quantity: 2, total: 0 },
+      { name: product.name, sku, detail: "", lens: "Single vision", quantity: 1, total: 0 },
+      { name: "Gone", sku: "NOPE-000", detail: "", quantity: 1, total: 0 },
+    ]);
+    expect(result.lines).toEqual([{ slug: product.slug, sku, quantity: 2 }]);
+    expect(result.skipped).toBe(2);
   });
 });

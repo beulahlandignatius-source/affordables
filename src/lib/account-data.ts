@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { queryOptions, type QueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { readItems, type OrderItem } from "@/lib/account";
 import { isOrderStatus, type OrderEvent, type OrderStatus } from "@/lib/order-status";
@@ -116,3 +116,10 @@ export const wishlistQuery = queryOptions({
     return data.map((row) => row.product_key);
   },
 });
+
+/** Signs the customer out and forgets their account data; the cart on this device stays. */
+export async function signOutCustomer(queryClient: QueryClient): Promise<void> {
+  await queryClient.cancelQueries({ queryKey: ["account"] });
+  await supabase.auth.signOut();
+  queryClient.removeQueries({ queryKey: ["account"] });
+}

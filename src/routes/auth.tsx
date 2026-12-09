@@ -1,18 +1,22 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { Eye, EyeOff, MailCheck } from "lucide-react";
 import { AuthLayout } from "@/components/site/auth-layout";
 import { GoogleButton } from "@/components/site/auth-buttons";
 import { DARK_DOCUMENT, field, ghostButton, label, pageHead, primaryButton } from "@/components/site/page-kit";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import { passwordProblem } from "@/lib/account";
+import { passwordProblem, safeNext } from "@/lib/account";
 import { useSession } from "@/lib/auth-session";
 import { normalisePhone } from "@/lib/checkout";
 
 export const Route = createFileRoute("/auth")({
   head: () => pageHead("Sign In — Affordables", "Sign in or create your AffordablesGH account with Google or your email."),
   staticData: DARK_DOCUMENT,
+  validateSearch: (search: Record<string, unknown>): { next?: string } => {
+    const next = safeNext(search["next"]);
+    return next ? { next } : {};
+  },
   component: Auth,
 });
 
@@ -37,8 +41,12 @@ function PasswordField({ id, name, text, extra, autoComplete }: { id: string; na
   );
 }
 
+/** Where the page to return to after sign-in is kept for this browser tab. */
+const NEXT_KEY = "agh-after-sign-in";
+
 function Auth() {
-  const navigate = useNavigate();
+  const router = useRouter();
+  const { next } = Route.useSearch();
   const { ready, user } = useSession();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [busy, setBusy] = useState(false);
@@ -47,10 +55,18 @@ function Auth() {
   const [pending, setPending] = useState<{ email: string; sent: boolean }>();
   const [resent, setResent] = useState(false);
 
-  // Already signed in (or just came back from Google): go to the account area.
+  // Remember the page the customer was shopping on; it survives the trip to Google and back.
   useEffect(() => {
-    if (user) void navigate({ to: "/account", replace: true });
-  }, [user, navigate]);
+    if (next) window.sessionStorage.setItem(NEXT_KEY, next);
+  }, [next]);
+
+  // Signed in (or just came back from Google): carry on where they were, else open their own page.
+  useEffect(() => {
+    if (!user) return;
+    const saved = safeNext(window.sessionStorage.getItem(NEXT_KEY));
+    window.sessionStorage.removeItem(NEXT_KEY);
+    router.history.replace(saved ?? "/account");
+  }, [user, router]);
 
   const social = async () => {
     setProblem(undefined);
