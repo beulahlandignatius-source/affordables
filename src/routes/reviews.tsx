@@ -18,7 +18,7 @@ const starLabel = (stars: number) => `${stars} of 5`;
 function Rating({ rating, className = "text-xs" }: { rating: number; className?: string }) {
   return (
     <span role="img" aria-label={`Rated ${rating.toFixed(1)} out of 5`} className={`inline-flex items-baseline gap-1 rounded-full bg-gold/15 px-2.5 py-0.5 font-bold tabular-nums text-gold ${className}`}>
-      {rating.toFixed(1)}<span className="font-medium text-gold/70">/ 5</span>
+      {rating.toFixed(1)}<span className="font-medium text-gold/90">/ 5</span>
     </span>
   );
 }

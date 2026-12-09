@@ -88,11 +88,8 @@ const TRY_STEPS = [
   { title: "Find your match", text: "View the details and add your favourite to the cart." },
 ];
 
-/** Reading rows in the "Guides" section: the shop's guides, then the article library. */
-const READING = [
-  ...GUIDES.slice(0, 4).map((guide) => ({ title: guide.title, text: guide.summary, link: { to: guide.to } })),
-  { title: "Eyewear resources", text: "Expert guides, tips, and information to help you make informed decisions about your eyewear and eye health.", link: { to: "/resources" as const } },
-];
+/** The picture on the home page's Guides box: the first guide's own photo. */
+const GUIDE_COVER = GUIDES[0];
 
 /** Campaign portraits, in two columns that drift against each other while the page scrolls. */
 const CAMPAIGN = [
@@ -238,28 +235,22 @@ function TryOn() {
 
 function Guides() {
   return (
-    <section aria-labelledby="guides-title" className={`${container} mt-14 grid gap-6 md:mt-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12`}>
-      <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Guides</p>
-        <h2 id="guides-title" className="mt-3 text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-foreground md:text-4xl">Good to know before you buy.</h2>
-        <Link to="/guides" className={`${viewAll} mt-4 text-sm font-medium text-muted-foreground`}>All guides <ArrowRight className={viewArrow} aria-hidden /></Link>
-      </div>
-      <ul className="min-w-0 divide-y divide-border border-y border-border">
-        {READING.map(({ title, text, link }, index) => (
-          <li key={title}>
-            <Reveal delay={index * 70}>
-              <Link {...link} className={`group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-2xl py-5 md:grid-cols-[2.5rem_minmax(0,1fr)_auto] ${focus}`}>
-                <span aria-hidden className="hidden font-mono text-xs tabular-nums text-muted-foreground md:block">0{index + 1}</span>
-                <span className="min-w-0">
-                  <span className="block text-lg font-semibold tracking-tight text-foreground md:text-xl">{title}</span>
-                  <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{text}</span>
-                </span>
-                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-border text-foreground transition-[transform,background-color,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-foreground group-hover:text-background motion-reduce:transition-none"><ArrowUpRight className="size-4" /></span>
-              </Link>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+    <section aria-labelledby="guides-title" className={`${container} mt-14 md:mt-24`}>
+      <Reveal>
+        <Link to="/guides" className={`group grid overflow-hidden rounded-[2rem] border border-border bg-card md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] ${focus}`}>
+          <span className="relative block aspect-[4/3] overflow-hidden bg-muted md:aspect-auto md:min-h-80">
+            {GUIDE_COVER && <img src={GUIDE_COVER.image} alt={GUIDE_COVER.alt} width={1200} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />}
+          </span>
+          <span className="flex min-w-0 flex-col justify-center p-6 md:p-12">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Help centre</span>
+            <span id="guides-title" role="heading" aria-level={2} className="mt-3 text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl">Guides</span>
+            <span className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">Step-by-step help with your prescription, your frame size, your lenses and your order.</span>
+            <span className="mt-7 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none">
+              See more <ArrowRight className={viewArrow} aria-hidden />
+            </span>
+          </span>
+        </Link>
+      </Reveal>
     </section>
   );
 }

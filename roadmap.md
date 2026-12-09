@@ -69,3 +69,10 @@
 - [x] Order journey animated further (turning ring and changing icon for the current step, streaks behind the truck, connecting line that fills, arrival pin).
 - [x] Promotions page redesigned after the second uploaded reference, brand colours and font kept.
 - [x] Find by product code page restyled in the same manner.
+
+# Hero motion, guides pictures, sky-blue light theme, socials (2026-12-09)
+- [x] Hero: scene bar and numbered line removed; short label; headline then push-in with a product panel sliding up; first Worn photo removed.
+- [x] Guides: pictures on the guides list and each guide; home Guides is one box with See more.
+- [x] Light theme: sky blue with deep navy; contrast checked on 13 pages in both themes.
+- [x] Social links restyled after the Enski community site (the name "Enski Dreamers Trybe" matched no project; "Enski Community" holds the Dreamers Trybe pages).
+- [ ] Five guide pictures (prescription, PD ruler, care kit, account, e-mail) are generated still-lifes without people; the rest are the shop's Instagram photos. Waiting on the user: real photos if preferred.

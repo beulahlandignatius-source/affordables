@@ -8,7 +8,7 @@ import { FEATURED_PRODUCT } from "@/lib/catalog";
 import { CartDrawer, CartLink } from "@/components/site/cart";
 import { useSession } from "@/lib/auth-session";
 import { ThemeToggle } from "@/components/site/theme-toggle";
-import { SOCIALS } from "@/lib/site-content";
+import { SocialLinks } from "@/components/site/social-links";
 
 /*
  * Every utility here carries the important flag (`!`): imported pages still load their captured
@@ -40,7 +40,7 @@ function isActive(pathname: string, to: string) {
 
 function AnnouncementBar({ onClose }: { onClose: () => void }) {
   return (
-    <div data-site-shell="" className="site-shell relative! z-40! flex! print:hidden! h-10! items-center! justify-center! gap-6! bg-panel! px-12! text-xs! text-panel-foreground!">
+    <div data-site-shell="" data-deep="" className="site-shell relative! z-40! flex! print:hidden! h-10! items-center! justify-center! gap-6! bg-panel! px-12! text-xs! text-panel-foreground!">
       <span className="hidden! items-center! gap-1.5! text-panel-foreground/70! lg:flex!"><Truck className="size-3.5!" aria-hidden /> Delivery nationwide</span>
       <p className="truncate! tracking-wide!">
         5% off everything this season <span className="mx-1.5! text-panel-foreground/50!">·</span> Use code{" "}
@@ -335,7 +335,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
 
 function SiteFooter() {
   return (
-    <footer data-site-shell="" className="site-shell relative! overflow-hidden! bg-panel! text-panel-foreground!">
+    <footer data-site-shell="" data-deep="" className="site-shell relative! overflow-hidden! bg-panel! text-panel-foreground!">
       <div className="mx-auto! max-w-6xl! px-5! md:px-8!">
         <div className="grid! gap-8! border-b! border-panel-foreground/15! py-14! md:grid-cols-[minmax(0,1fr)_auto]! md:items-end! md:py-20!">
           <div>
@@ -357,11 +357,7 @@ function SiteFooter() {
               <li><a href="mailto:hello@affordablesgh.com" className="inline-flex! items-center! gap-2.5! text-panel-foreground/80! transition-colors! hover:text-panel-foreground!"><Mail className="size-4!" aria-hidden /> hello@affordablesgh.com</a></li>
             </ul>
             <p className="mt-8! text-[11px]! font-semibold! uppercase! tracking-[0.18em]! text-panel-foreground/50!">Follow and chat</p>
-            <ul className="mt-4! flex! flex-wrap! gap-2!">
-              {SOCIALS.map((social) => (
-                <li key={social.href}><a href={social.href} target="_blank" rel="noopener noreferrer" className="inline-flex! h-9! items-center! gap-2! rounded-full! border! border-panel-foreground/20! px-3.5! text-xs! font-medium! text-panel-foreground/85! transition-colors! hover:border-panel-foreground/50! hover:text-panel-foreground!"><span className="text-panel-foreground/55!">{social.network}</span> {social.handle}</a></li>
-              ))}
-            </ul>
+            <SocialLinks deep className="mt-4! max-w-sm!" />
           </div>
           {FOOTER_COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title}>
