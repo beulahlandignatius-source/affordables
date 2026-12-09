@@ -127,8 +127,8 @@ export function CampaignFilm() {
         </div>
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-6xl flex-col px-4 pb-10 pt-6 md:px-8 lg:h-[min(84svh,40rem)] lg:justify-center lg:pb-16 lg:pt-28">
-        <div className="max-w-xl lg:max-w-[30rem]">
+      <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-col px-4 pb-10 pt-6 md:px-8 lg:h-[min(84svh,40rem)] lg:justify-center lg:pb-16 lg:pt-28">
+        <div className="pointer-events-auto max-w-xl lg:max-w-[30rem]">
           <p key={scene} className="anim-swap flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold">
             <span className="tabular-nums">0{scene + 1}</span>
             <span aria-hidden className="h-px w-8 bg-gold/60" />
