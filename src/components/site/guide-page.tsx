@@ -52,16 +52,30 @@ export function GuidePage({ slug }: { slug: string }) {
           <Crumbs items={[{ label: "Guides", to: "/guides" }, { label: guide.group }, { label: guide.title }]} />
           <h1 className="text-4xl font-semibold leading-[1.05] tracking-tighter text-foreground md:text-5xl">{guide.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{guide.summary}</p>
+          <figure className="anim-rise relative mt-8 aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-muted md:aspect-[16/8]">
+            <img src={guide.image} alt={guide.alt} width={1200} height={900} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
+            <figcaption className="glass-chip absolute bottom-3 left-3 rounded-full px-3 py-1.5 text-xs font-semibold">{guide.group} guide</figcaption>
+          </figure>
           <details className={`${card} mt-8 p-5 lg:hidden`}>
             <summary className="cursor-pointer text-sm font-semibold text-foreground">Contents</summary>
             <div className="mt-3">{list}</div>
           </details>
           <div className="site-prose mt-10 border-t border-border pt-10" dangerouslySetInnerHTML={{ __html: html }} />
           {seeAlso.length > 0 && (
-            <section className={`${card} mt-12 p-6`}>
-              <h2 className="text-sm font-semibold text-foreground">See also</h2>
-              <ul className="mt-2 grid gap-1 text-sm">
-                {seeAlso.map((other) => <li key={other.slug}><Link to={other.to} className="text-tint underline-offset-4 hover:underline">{other.title}</Link></li>)}
+            <section className="mt-14 border-t border-border pt-10">
+              <h2 className="text-xl font-semibold tracking-tight text-foreground">See also</h2>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {seeAlso.map((other) => (
+                  <li key={other.slug} className="min-w-0">
+                    <Link to={other.to} className={`${card} group grid h-full grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-4 overflow-hidden p-3 transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-tint/50 motion-reduce:transition-none`}>
+                      <img src={other.image} alt="" width={1200} height={900} loading="lazy" decoding="async" className="aspect-square w-full rounded-2xl object-cover" />
+                      <span className="min-w-0">
+                        <span className="block font-semibold tracking-tight text-foreground">{other.title}</span>
+                        <span className="mt-1 line-clamp-2 text-sm text-muted-foreground">{other.summary}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </section>
           )}

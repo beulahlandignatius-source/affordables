@@ -15,8 +15,8 @@ const SCENES = [
   { start: 10.55, close: 12.7, label: "Worn your way", frame: "gavyn-sunnies-602600", origin: "52% 32%" },
 ];
 const HEADLINE = [
-  { words: ["Made", "piece", "by", "piece."], soft: false },
-  { words: ["Worn", "your", "way."], soft: true },
+  { words: ["Made", "piece", "by", "piece."], soft: false, from: 0 },
+  { words: ["Worn", "your", "way."], soft: true, from: 4 },
 ];
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -73,7 +73,6 @@ export function CampaignFilm() {
     ...(colours > 1 ? [{ label: "Colours", value: `${colours} to choose` }] : []),
     ...(frame.prescription ? [{ label: "Lenses", value: "Prescription-ready" }] : []),
   ];
-  let word = 0;
 
   return (
     <section aria-labelledby="campaign-title" className="relative isolate overflow-hidden bg-background">
@@ -136,8 +135,8 @@ export function CampaignFilm() {
             <h1 id="campaign-title" className="mt-4 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[4.25rem]">
               {HEADLINE.map((line) => (
                 <span key={line.words[0]} className={line.soft ? "text-foreground/55" : undefined}>
-                  {line.words.map((text) => (
-                    <span key={text} className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span key={scene} style={{ "--i": word++ } as CSSProperties} className="anim-rise inline-block">{text}</span>{" "}</span>
+                  {line.words.map((text, at) => (
+                    <span key={text} className="inline-block overflow-hidden pb-[0.08em] align-bottom"><span key={scene} style={{ "--i": line.from + at } as CSSProperties} className="anim-rise inline-block">{text}</span>{" "}</span>
                   ))}
                 </span>
               ))}
