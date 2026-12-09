@@ -86,8 +86,8 @@ function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (op
   return (
     <Dialog.Root open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <Dialog.Portal>
-        <Dialog.Overlay className="site-shell fixed! inset-0! z-[60]! bg-panel/70! backdrop-blur-sm!" />
-        <Dialog.Content aria-describedby={undefined} className="site-shell fixed! left-1/2! top-20! z-[61]! w-[calc(100%-1.5rem)]! max-w-xl! -translate-x-1/2! overflow-hidden! rounded-3xl! border! border-border! bg-background! text-foreground! shadow-float! outline-hidden!">
+        <Dialog.Overlay className="site-shell peek-fade! glass-veil! fixed! inset-0! z-[60]!" />
+        <Dialog.Content aria-describedby={undefined} className="site-shell fixed! left-1/2! top-20! z-[61]! w-[calc(100%-1.5rem)]! max-w-xl! -translate-x-1/2! overflow-hidden! rounded-3xl! border! border-border! glass-sheet! anim-drop! text-foreground! outline-hidden!">
           <Dialog.Title className="sr-only!">Search AffordablesGH</Dialog.Title>
           <div className="flex! items-center! gap-3! border-b! border-border! px-5!">
             <Search className="size-4.5! shrink-0! text-muted-foreground!" aria-hidden />
@@ -137,8 +137,8 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="site-shell fixed inset-0 z-[60] bg-panel/80 backdrop-blur-md data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 motion-reduce:animate-none lg:hidden" />
-        <Dialog.Content aria-describedby={undefined} className="site-shell fixed inset-y-3 right-3 z-[61] flex w-[calc(100%-1.5rem)] max-w-[440px] flex-col overflow-hidden rounded-3xl border border-border bg-background text-foreground shadow-float outline-hidden duration-300 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-4 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-4 motion-reduce:animate-none lg:hidden">
+        <Dialog.Overlay className="site-shell fixed inset-0 z-[60] glass-veil data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 motion-reduce:animate-none lg:hidden" />
+        <Dialog.Content aria-describedby={undefined} className="site-shell fixed inset-y-3 right-3 z-[61] flex w-[calc(100%-1.5rem)] max-w-[440px] flex-col overflow-hidden rounded-3xl border border-border glass-sheet text-foreground outline-hidden duration-300 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-4 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-4 motion-reduce:animate-none lg:hidden">
           <Dialog.Title className="sr-only!">Menu</Dialog.Title>
           <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
             <Link to="/" onClick={close} aria-label="AffordablesGH home" className="flex text-primary"><Logo className="h-7" /></Link>
@@ -178,7 +178,7 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
               })}
             </nav>
           </div>
-          <div className="shrink-0 border-t border-border bg-background px-4 pb-3 pt-3">
+          <div className="shrink-0 border-t border-border px-4 pb-3 pt-3">
             <p className="mb-3 text-sm font-semibold text-foreground">Your shopping essentials</p>
             <nav aria-label="Shopping essentials" className="grid grid-cols-2 gap-2">
               {SECONDARY_NAV.map((item, index) => {
@@ -187,7 +187,7 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
               })}
             </nav>
           </div>
-          <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-border bg-background px-4 py-3">
+          <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-border px-4 py-3">
             <Button asChild variant="outline" className="h-12 rounded-lg border-border bg-card"><Link to="/auth" onClick={close}><User aria-hidden /> Sign in</Link></Button>
             <Button asChild className="h-12 rounded-lg bg-gold text-panel hover:bg-gold/90"><Link to="/cart" onClick={close}><ShoppingBag aria-hidden /> Cart<ArrowRight className="ml-auto" aria-hidden /></Link></Button>
           </div>
@@ -233,7 +233,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
     return (
       <>
         <header data-site-shell="" data-stuck={stuck ? "true" : undefined} style={{ top }} className="site-shell group/bar fixed inset-x-0 z-50 px-3 pt-2 text-foreground md:px-8 lg:pt-3">
-          <div className="anim-rise mx-auto grid h-14 w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-foreground/10 bg-background/55 pl-5 pr-2 shadow-float backdrop-blur-xl transition-[background-color,border-color] duration-300 group-data-[stuck=true]/bar:border-border group-data-[stuck=true]/bar:bg-background/90 lg:h-[60px] lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-4 lg:pl-6">
+          <div className="anim-rise mx-auto grid h-14 w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 glass-bar rounded-full border border-foreground/10 pl-5 pr-2 transition-[background-color,border-color] duration-300 group-data-[stuck=true]/bar:border-foreground/15 group-data-[stuck=true]/bar:bg-background/80 lg:h-[60px] lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-4 lg:pl-6">
             <Link to="/" aria-label="AffordablesGH home" className="flex min-w-0 items-center text-primary transition-opacity hover:opacity-80"><Logo className="h-6 lg:h-7" /></Link>
 
             <nav aria-label="Main" className="hidden items-center justify-center lg:flex">
@@ -248,7 +248,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
               </button>
               <Link to="/auth" aria-label="Sign in" className={`${homeIcon} hidden sm:grid`}><User className="size-[1.125rem]" aria-hidden /></Link>
               <CartLink className={homeIcon}><ShoppingBag className="size-[1.125rem]" aria-hidden /></CartLink>
-              <Link to="/store" className="group/shop ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-5 text-sm font-semibold text-panel transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
+              <Link to="/store" className="group/shop ml-1 hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-5 text-sm font-semibold text-panel transition-transform hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:inline-flex">
                 Shop now <ArrowRight className="size-4 transition-transform group-hover/shop:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
               </Link>
               <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground/10 text-foreground transition-transform active:scale-95 lg:hidden"><Menu className="size-[1.125rem]" aria-hidden /></button>
@@ -267,7 +267,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
         data-site-shell=""
         data-stuck={stuck ? "true" : undefined}
         style={{ top }}
-        className="site-shell fixed inset-x-0 z-50 border-b border-border bg-background/85 text-foreground backdrop-blur-xl transition-shadow duration-300 data-[stuck=true]:shadow-float"
+        className="site-shell glass-bar fixed inset-x-0 z-50 border-b border-border text-foreground transition-[background-color] duration-300 data-[stuck=true]:bg-background/80"
       >
         <div className="mx-auto grid h-14 w-full max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:gap-3 md:px-8 lg:h-16 lg:gap-8">
           <Link to="/" aria-label="AffordablesGH home" className="flex min-w-0 items-center text-primary transition-opacity hover:opacity-80"><Logo className="h-7 lg:h-8" /></Link>
@@ -397,7 +397,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <>
       {announcementOpen && <AnnouncementBar onClose={() => setAnnouncementOpen(false)} />}
       <SiteHeader top={top} pathname={pathname} stuck={stuck} />
-      {children}
+      <div key={pathname} className="anim-page">{children}</div>
       <SiteFooter />
       <CartDrawer />
     </>

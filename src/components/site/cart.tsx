@@ -154,8 +154,8 @@ export function CartDrawer() {
   return (
     <Dialog.Root open={open} onOpenChange={cart.setOpen}>
       <Dialog.Portal>
-        <Dialog.Overlay className="site-shell peek-fade fixed inset-0 z-[72] bg-panel/70 backdrop-blur-sm" />
-        <Dialog.Content aria-describedby={undefined} className="site-shell cart-slide fixed inset-y-0 right-0 z-[73] flex w-full max-w-md flex-col border-l border-border bg-card text-foreground shadow-float outline-hidden">
+        <Dialog.Overlay className="site-shell peek-fade glass-veil fixed inset-0 z-[72]" />
+        <Dialog.Content aria-describedby={undefined} className="site-shell cart-slide fixed inset-y-0 right-0 z-[73] glass-sheet flex w-full max-w-md flex-col border-l border-border text-foreground outline-hidden">
           <header className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
             <Dialog.Title className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
               <ShoppingBag className="size-5 text-tint" aria-hidden /> Your cart

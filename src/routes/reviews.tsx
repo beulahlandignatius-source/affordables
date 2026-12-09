@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Flag, PenLine, Search, Star, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Flag, PenLine, Search, ThumbsDown, ThumbsUp } from "lucide-react";
 import { DARK_DOCUMENT, Page, PageHero, PreviewNote, card, container, field, ghostButton, pageHead, primaryButton } from "@/components/site/page-kit";
 import { SITE_REVIEWS } from "@/lib/site-content";
 
@@ -12,12 +12,13 @@ export const Route = createFileRoute("/reviews")({
 
 const SORTS = ["Newest First", "Highest Rated", "Most Helpful"];
 const AVERAGE = SITE_REVIEWS.reduce((sum, review) => sum + review.rating, 0) / SITE_REVIEWS.length;
-const starLabel = (stars: number) => `${stars} ${stars === 1 ? "star" : "stars"}`;
+const starLabel = (stars: number) => `${stars} of 5`;
 
-function Stars({ rating, className = "size-4" }: { rating: number; className?: string }) {
+/** A rating as a plain number out of five. */
+function Rating({ rating, className = "text-xs" }: { rating: number; className?: string }) {
   return (
-    <span role="img" aria-label={`${rating} out of 5 stars`} className="inline-flex gap-0.5">
-      {[1, 2, 3, 4, 5].map((star) => <Star key={star} aria-hidden className={`${className} ${star <= Math.round(rating) ? "fill-gold text-gold" : "text-muted-foreground/40"}`} />)}
+    <span role="img" aria-label={`Rated ${rating.toFixed(1)} out of 5`} className={`inline-flex items-baseline gap-1 rounded-full bg-gold/15 px-2.5 py-0.5 font-bold tabular-nums text-gold ${className}`}>
+      {rating.toFixed(1)}<span className="font-medium text-gold/70">/ 5</span>
     </span>
   );
 }
@@ -50,7 +51,7 @@ function Reviews() {
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5">
               <p className="text-6xl font-semibold tracking-tighter text-foreground">{AVERAGE.toFixed(1)}</p>
               <div className="min-w-0">
-                <Stars rating={AVERAGE} className="size-5" />
+                <Rating rating={AVERAGE} className="text-sm" />
                 <p className="mt-1 text-sm text-muted-foreground">{SITE_REVIEWS.length} {SITE_REVIEWS.length === 1 ? "review" : "reviews"}</p>
               </div>
             </div>
@@ -98,7 +99,7 @@ function Reviews() {
                 <article key={review.title} className={`${card} p-6 md:p-8`}>
                   <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
                     <div className="min-w-0">
-                      <Stars rating={review.rating} />
+                      <Rating rating={review.rating} />
                       <h3 className="mt-3 text-xl font-semibold tracking-tight text-foreground">{review.title}</h3>
                       <p className="mt-1 text-sm text-muted-foreground">{review.author}</p>
                     </div>

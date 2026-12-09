@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Camera, ImageUp, MousePointerClick, Sparkles, Upload } from "lucide-react";
+import { ArrowRight, Camera, ImageUp, MousePointerClick, ShoppingBag, Upload } from "lucide-react";
 import { Band, DARK_DOCUMENT, Page, PageHero, card, chip, chipOff, chipOn, container, ghostButton, pageHead, primaryButton, sectionTitle } from "@/components/site/page-kit";
 import { getProduct } from "@/lib/catalog";
 
@@ -23,7 +23,7 @@ const FRAMES = [
 const STEPS = [
   { icon: ImageUp, title: "Upload Your Photo", text: "Choose a front-facing photo with good lighting for the best results." },
   { icon: MousePointerClick, title: "Select Frames", text: "Browse our collection and click on any frame to see how it looks on you." },
-  { icon: Sparkles, title: "Find Your Perfect Match", text: "Once you find a frame you like, view details and add it to your cart." },
+  { icon: ShoppingBag, title: "Find Your Perfect Match", text: "Once you find a frame you like, view details and add it to your cart." },
 ];
 
 function VirtualTryOn() {
