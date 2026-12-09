@@ -57,3 +57,13 @@
 - [ ] "Women's Eyewear", "Men's Eyewear" and "Accessories" open the whole shop: products are not labelled for women or men and there are no accessory products yet. Waiting on the user: which frames are women's / men's, and any accessories to sell.
 - [x] Home page: New Arrivals row, Virtual Try-On section and Guides section added back. New Arrivals shows the catalog's last entries (no real arrival dates yet); the try-on photo is the AI stand-in from the film.
 - [x] Home page: collection, everyday, try-on photos and the film's "Worn" scene now use the user's uploaded photos (cut from screenshots, so low resolution; they are other brands' pictures and need permission or replacing before going live). Film always auto-plays.
+
+# About, Resources, guides, theme switch (2026-12-09)
+- [ ] About and Resources pages redone after the uploaded "Trexlens" reference, in brand colours, with photos from the brand's Instagram.
+- [ ] Eight real articles and eight new eyewear guides; old test article addresses redirect.
+- [ ] Light/dark theme switch with an animated reveal; social links (Instagram x2, Threads, WhatsApp) in the footer and on About/Resources.
+
+# Order journey, Promotions, Find by code (2026-12-09)
+- [ ] Animate the order journey on the order tracking page.
+- [ ] Promotions page: improved design after the second uploaded reference, brand colours and font kept.
+- [ ] Find by product code page: premium restyle in the same manner.
