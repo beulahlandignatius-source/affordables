@@ -5,7 +5,7 @@ import { FrameSize } from "@/components/site/lens-picker";
 import { Accent, Kicker, Pin, SectionIntro, displayTitle } from "@/components/site/editorial";
 import { Reveal } from "@/components/site/motion";
 import framesTrio from "@/assets/brand/frames-trio.webp.asset.json";
-import { Crumbs, DARK_DOCUMENT, Page, card, container, eyebrow, field, ghostButton, pageHead, primaryButton, sectionTitle } from "@/components/site/page-kit";
+import { Crumbs, DARK_DOCUMENT, Page, card, container, eyebrow, ghostButton, pageHead, primaryButton, sectionTitle } from "@/components/site/page-kit";
 import { cart } from "@/lib/cart";
 import { COLOUR_LABELS, discountPercent, formatPrice, lookupSku, type SkuMatch } from "@/lib/catalog";
 import { BRANCHES } from "@/lib/checkout";
