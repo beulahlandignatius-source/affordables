@@ -8,7 +8,7 @@ import capturedCSS from "../styles/pages/help.css?raw";
 
 export const Route = createFileRoute("/help")({
   head: () => ({ meta: [{ title: "Support \u0026 Help" }, { name: "description", content: "Support and help from AffordablesGH: answers, guides and ways to reach us." }, { property: "og:title", content: "Support \u0026 Help" }, { property: "og:description", content: "Support and help from AffordablesGH: answers, guides and ways to reach us." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

@@ -9,7 +9,7 @@ import capturedCSS from "../styles/pages/order-tracking.css?raw";
 
 export const Route = createFileRoute("/order-tracking")({
   head: () => ({ meta: [{"title": "Track Your Order — Affordables"}, {"name": "description", "content": "See where your order is, from being prepared to being delivered or collected"}, {"property": "og:title", "content": "Track Your Order — Affordables"}, {"property": "og:description", "content": "See where your order is, from being prepared to being delivered or collected"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

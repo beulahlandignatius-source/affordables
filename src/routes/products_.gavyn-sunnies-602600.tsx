@@ -8,7 +8,7 @@ import capturedCSS from "../styles/pages/products.gavyn-sunnies-602600.css?raw";
 
 export const Route = createFileRoute("/products_/gavyn-sunnies-602600")({
   head: () => ({ meta: [{ title: "gavyn sunnies — Affordables" }, { name: "description", content: "gavyn sunnies: price, options and details at AffordablesGH." }, { property: "og:title", content: "gavyn sunnies — Affordables" }, { property: "og:description", content: "gavyn sunnies: price, options and details at AffordablesGH." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

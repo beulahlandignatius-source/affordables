@@ -9,7 +9,7 @@ import capturedCSS from "../styles/pages/resources.test-article-search-laravel.c
 
 export const Route = createFileRoute("/resources_/test-article-search-laravel")({
   head: () => ({ meta: [{"title": "Test Article Caretips — AffordablesGH"}, {"name": "description", "content": "This seeded article mentions Laravel so a search for it has one match."}, {"property": "og:title", "content": "Test Article Caretips — AffordablesGH"}, {"property": "og:description", "content": "This seeded article mentions Laravel so a search for it has one match."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

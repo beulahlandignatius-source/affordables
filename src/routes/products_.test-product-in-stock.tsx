@@ -8,7 +8,7 @@ import capturedCSS from "../styles/pages/products.test-product-in-stock.css?raw"
 
 export const Route = createFileRoute("/products_/test-product-in-stock")({
   head: () => ({ meta: [{ title: "test product in stock — Affordables" }, { name: "description", content: "test product in stock: price, options and details at AffordablesGH." }, { property: "og:title", content: "test product in stock — Affordables" }, { property: "og:description", content: "test product in stock: price, options and details at AffordablesGH." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "document-menu-ownership", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

@@ -9,7 +9,7 @@ import capturedCSS from "../styles/pages/auth.css?raw";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{"title": "Sign In — Affordables"}, {"name": "description", "content": "Sign in or register for your AffordablesGH customer account."}, {"property": "og:title", "content": "Sign In — Affordables"}, {"property": "og:description", "content": "Sign in or register for your AffordablesGH customer account."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "limit", "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-site-import-popup-incomplete": "limit", "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 

@@ -8,7 +8,7 @@ import capturedCSS from "../styles/pages/faq.css?raw";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({ meta: [{"title": "FAQ unavailable — AffordablesGH"}, {"name": "description", "content": "The page you're looking for doesn't exist or has been moved."}, {"property": "og:title", "content": "FAQ unavailable — AffordablesGH"}, {"property": "og:description", "content": "The page you're looking for doesn't exist or has been moved."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
-  staticData: { importedDocument: { html: { "lang": "en", "style": { colorScheme: "light" } as import("react").CSSProperties }, body: { "data-sveltekit-preload-data": "hover" } } },
+  staticData: { importedDocument: { html: { "className": "dark", "lang": "en", "style": { colorScheme: "dark" } as import("react").CSSProperties }, body: { "data-sveltekit-preload-data": "hover" } } },
   component: Index,
 });
 
