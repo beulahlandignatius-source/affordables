@@ -182,9 +182,9 @@ function Store() {
               Shop Now
               <span aria-hidden className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none"><ArrowUpRight className="size-4" /></span>
             </button>
-            <ul style={{ "--i": 4 } as CSSProperties} className="anim-rise mt-7 grid grid-cols-3 divide-x divide-border border-t border-border pt-5">
+            <ul style={{ "--i": 4 } as CSSProperties} className="anim-rise mt-7 grid grid-cols-[repeat(3,minmax(0,1fr))] divide-x divide-border border-t border-border pt-5">
               {BANNER_PERKS.map(({ icon: Icon, title }) => (
-                <li key={title} className="flex min-w-0 flex-col items-center gap-1.5 px-2 text-center text-[11px] font-semibold leading-tight sm:flex-row sm:justify-center sm:gap-2.5 sm:text-left sm:text-xs">
+                <li key={title} className="flex min-w-0 flex-col items-center gap-1.5 px-2 text-center text-[11px] font-semibold leading-tight sm:text-xs sm:max-md:flex-row sm:max-md:justify-center sm:max-md:gap-2.5 sm:max-md:text-left xl:flex-row xl:justify-center xl:gap-2.5 xl:text-left">
                   <Icon className="size-5 shrink-0 text-tint" aria-hidden />{title}
                 </li>
               ))}

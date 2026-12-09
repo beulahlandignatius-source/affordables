@@ -288,7 +288,7 @@ function SiteHeader({ top, pathname, stuck }: { top: number; pathname: string; s
             className="group/search grid h-10 min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-border bg-muted/70 pl-3.5 pr-1 max-[379px]:justify-self-end max-[379px]:border-transparent max-[379px]:bg-transparent max-[379px]:pl-0 text-left text-sm text-muted-foreground transition-colors hover:border-tint/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring lg:h-11 lg:max-w-2xl lg:justify-self-center lg:w-full"
           >
             <Search className="hidden size-4 shrink-0 min-[380px]:block" aria-hidden />
-            <span className="col-start-2 block h-5 min-w-0 overflow-hidden">
+            <span className="col-start-2 block h-5 min-w-0 overflow-hidden max-[379px]:invisible">
               <span key={hint} className="anim-rise block truncate leading-5">Search {SEARCH_HINTS[hint]}</span>
             </span>
             <span className="flex items-center gap-1.5">
