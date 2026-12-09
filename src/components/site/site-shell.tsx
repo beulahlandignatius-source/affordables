@@ -139,26 +139,26 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
         <Dialog.Overlay className="site-shell fixed inset-0 z-[60] bg-panel/80 backdrop-blur-md data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 motion-reduce:animate-none lg:hidden" />
         <Dialog.Content aria-describedby={undefined} className="site-shell fixed inset-y-3 right-3 z-[61] flex w-[calc(100%-1.5rem)] max-w-[440px] flex-col overflow-hidden rounded-3xl border border-border bg-background text-foreground shadow-float outline-hidden duration-300 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-4 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-4 motion-reduce:animate-none lg:hidden">
           <Dialog.Title className="sr-only!">Menu</Dialog.Title>
-          <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-4">
+          <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
             <Link to="/" onClick={close} aria-label="AffordablesGH home" className="flex text-primary"><Logo className="h-7" /></Link>
             <Dialog.Close asChild><Button variant="ghost" size="icon" aria-label="Close menu" className="size-10 rounded-full border border-border bg-card"><X aria-hidden /></Button></Dialog.Close>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5">
-            <Button variant="outline" onClick={() => { close(); onSearch(); }} aria-label="Search eyewear" className="h-12 w-full justify-start rounded-lg border-border bg-card px-4 text-muted-foreground shadow-none">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
+            <Button variant="outline" onClick={() => { close(); onSearch(); }} aria-label="Search eyewear" className="h-11 w-full justify-start rounded-lg border-border bg-card px-4 text-muted-foreground shadow-none">
               <Search aria-hidden /><span className="min-w-0 truncate">Search eyewear</span><ArrowRight className="ml-auto" aria-hidden />
             </Button>
-            <div className="mb-3 mt-6 flex items-center justify-between">
+            <div className="mb-2 mt-3 flex items-center justify-between">
               <p className="text-xs font-medium text-muted-foreground">Discover Affordables</p>
               <span className="h-px w-12 bg-border" aria-hidden />
             </div>
-            <nav aria-label="Main" className="grid grid-cols-2 gap-2.5">
+            <nav aria-label="Main" className="grid grid-cols-2 gap-2">
               {PRIMARY_NAV.slice(1, 3).map((item) => {
                 const shop = item.to === "/store";
                 return (
-                  <Button key={item.to} asChild variant="ghost" className={`group relative flex h-36 min-w-0 flex-col items-start justify-end overflow-hidden whitespace-normal rounded-lg border p-3.5 text-left ${shop ? "border-gold/25 bg-gold/10 hover:bg-gold/15" : "border-aqua/20 bg-aqua/10 hover:bg-aqua/15"}`}>
+                  <Button key={item.to} asChild variant="ghost" className={`group relative flex h-28 min-w-0 flex-col items-start justify-end overflow-hidden whitespace-normal rounded-lg border p-3 text-left ${shop ? "border-gold/25 bg-gold/10 hover:bg-gold/15" : "border-aqua/20 bg-aqua/10 hover:bg-aqua/15"}`}>
                     <Link to={item.to} onClick={close} aria-current={isActive(pathname, item.to) ? "page" : undefined}>
-                      {shop ? <img src={FEATURED_PRODUCT.image} alt="" className="absolute inset-x-0 top-0 h-20 w-full object-cover mix-blend-luminosity transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" /> : <ScanFace className="absolute right-4 top-4 size-12! text-aqua" strokeWidth={1} aria-hidden />}
-                      <span className="relative flex w-full items-center justify-between text-base font-semibold text-foreground">{shop ? "Shop eyewear" : "Virtual try-on"}<ArrowUpRight className={shop ? "text-gold" : "text-aqua"} aria-hidden /></span>
+                      {shop ? <img src={FEATURED_PRODUCT.image} alt="" className="absolute inset-x-0 top-0 h-14 w-full object-cover mix-blend-luminosity transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" /> : <ScanFace className="absolute right-3 top-2 size-9! text-aqua" strokeWidth={1} aria-hidden />}
+                      <span className="relative flex w-full items-center justify-between text-sm font-semibold text-foreground">{shop ? "Shop eyewear" : "Virtual try-on"}<ArrowUpRight className={shop ? "text-gold" : "text-aqua"} aria-hidden /></span>
                       <span className="relative text-xs font-normal text-muted-foreground">{shop ? "Find your next pair" : "Find your perfect fit"}</span>
                     </Link>
                   </Button>
@@ -168,7 +168,7 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
                 if (index === 1 || index === 2) return null;
                 const Icon = primaryIcons[index] ?? ChevronRight;
                 return (
-                  <Button key={item.to} asChild variant="ghost" className={`h-14 min-w-0 justify-start gap-3 rounded-lg border border-border bg-card px-3.5 text-foreground hover:bg-muted ${index === 0 ? "col-span-2" : ""}`}>
+                  <Button key={item.to} asChild variant="ghost" className={`h-11 min-w-0 justify-start gap-3 rounded-lg border border-border bg-card px-3 text-foreground hover:bg-muted ${index === 0 ? "col-span-2" : ""}`}>
                     <Link to={item.to} onClick={close} aria-current={isActive(pathname, item.to) ? "page" : undefined} className="aria-[current=page]:border-gold/40 aria-[current=page]:bg-gold/10 aria-[current=page]:text-gold">
                       <Icon className="text-muted-foreground" aria-hidden /><span className="min-w-0 truncate">{item.label}</span>{index === 0 && <ChevronRight className="ml-auto text-muted-foreground" aria-hidden />}
                     </Link>
@@ -176,15 +176,17 @@ function MobileMenu({ open, onOpenChange, pathname, onSearch }: { open: boolean;
                 );
               })}
             </nav>
-            <p className="mb-2 mt-6 text-xs font-medium text-muted-foreground">Your shopping essentials</p>
-            <nav aria-label="Shopping essentials" className="flex flex-col">
+          </div>
+          <div className="shrink-0 border-t border-border bg-background px-4 pb-3 pt-3">
+            <p className="mb-3 text-sm font-semibold text-foreground">Your shopping essentials</p>
+            <nav aria-label="Shopping essentials" className="grid grid-cols-2 gap-2">
               {SECONDARY_NAV.map((item, index) => {
                 const Icon = secondaryIcons[index] ?? ChevronRight;
-                return <Button key={item.to} asChild variant="ghost" className="h-12 justify-start gap-3 rounded-lg px-2 text-foreground/80"><Link to={item.to} onClick={close} aria-current={isActive(pathname, item.to) ? "page" : undefined}><Icon className={index === 0 ? "text-gold" : "text-muted-foreground"} aria-hidden /><span>{item.label}</span><ChevronRight className="ml-auto text-muted-foreground" aria-hidden /></Link></Button>;
+                return <Button key={item.to} asChild variant="ghost" className="h-14 min-w-0 justify-start gap-2 whitespace-normal rounded-lg border border-border bg-card px-3 text-left text-foreground hover:bg-muted"><Link to={item.to} onClick={close} aria-current={isActive(pathname, item.to) ? "page" : undefined} className="aria-[current=page]:border-gold/40 aria-[current=page]:bg-gold/10"><Icon className={index === 0 ? "text-gold" : "text-aqua"} aria-hidden /><span className="min-w-0 text-xs font-medium leading-snug">{item.label}</span></Link></Button>;
               })}
             </nav>
           </div>
-          <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-border bg-background px-5 py-4">
+          <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-border bg-background px-4 py-3">
             <Button asChild variant="outline" className="h-12 rounded-lg border-border bg-card"><Link to="/auth" onClick={close}><User aria-hidden /> Sign in</Link></Button>
             <Button asChild className="h-12 rounded-lg bg-gold text-panel hover:bg-gold/90"><Link to="/cart" onClick={close}><ShoppingBag aria-hidden /> Cart<ArrowRight className="ml-auto" aria-hidden /></Link></Button>
           </div>
