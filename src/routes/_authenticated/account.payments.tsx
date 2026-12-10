@@ -36,7 +36,8 @@ function Payments() {
                   <span className="grid size-11 place-items-center rounded-full bg-muted text-tint"><Icon className="size-5" aria-hidden /></span>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-foreground">{PAYMENT_LABELS[order.paymentMethod] ?? "Payment"}</p>
-                    <p className="truncate text-xs text-muted-foreground">Ref. {order.reference} · {formatWhen(order.placedAt)}</p>
+                    <p className="truncate text-xs text-muted-foreground">Ref. {order.reference}</p>
+                    <p className="truncate text-xs text-muted-foreground">{formatWhen(order.placedAt)}</p>
                   </div>
                   <p className="whitespace-nowrap text-right text-base font-bold tabular-nums text-foreground">{formatPrice(order.total)}</p>
                   <div className="col-span-3 flex flex-wrap items-center justify-between gap-2 pl-[3.75rem]">

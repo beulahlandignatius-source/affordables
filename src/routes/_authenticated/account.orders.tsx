@@ -77,8 +77,8 @@ function OrderCard({ order, startOpen }: { order: AccountOrder; startOpen: boole
 
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
           <button type="button" aria-expanded={view === "track"} onClick={() => toggle("track")} className={`${primaryButton} col-span-2 h-11 px-5`}><Truck className="size-4" aria-hidden /> Track order</button>
-          <button type="button" aria-expanded={view === "details"} onClick={() => toggle("details")} className={`${ghostButton} h-11 px-4`}><ReceiptText className="size-4" aria-hidden /> View details</button>
-          <button type="button" onClick={buyAgain} className={`${ghostButton} h-11 px-4`}><RotateCcw className="size-4" aria-hidden /> Buy again</button>
+          <button type="button" aria-expanded={view === "details"} onClick={() => toggle("details")} className={`${ghostButton} h-11 px-3 sm:px-4`}><ReceiptText className="size-4" aria-hidden /> View details</button>
+          <button type="button" onClick={buyAgain} className={`${ghostButton} h-11 px-3 sm:px-4`}><RotateCcw className="size-4" aria-hidden /> Buy again</button>
         </div>
         <p role="status" className="-mt-2 text-right text-xs text-muted-foreground empty:hidden">{again}</p>
 
