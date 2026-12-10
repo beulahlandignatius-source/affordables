@@ -188,7 +188,7 @@ function ForYou() {
         )}
 
         <Categories />
-        <ProductRail id="offers-title" title="On offer now" products={ON_OFFER} action={<Link to="/promotions" className={railLink}>See offers <ArrowRight className="size-4" aria-hidden /></Link>} />
+        <ProductRail id="offers-title" title="On offer now" products={ON_OFFER.length > 3 ? ON_OFFER : []} action={<Link to="/promotions" className={railLink}>See offers <ArrowRight className="size-4" aria-hidden /></Link>} />
         <ProductRail id="saved-title" title="Saved frames" products={productsBySlug(wishlist)} action={<Link to="/account/wishlist" className={railLink}>See all <ArrowRight className="size-4" aria-hidden /></Link>} />
         <ProductRail id="recent-title" title="Recently viewed" products={productsBySlug(recent)} />
 

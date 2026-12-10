@@ -47,6 +47,7 @@ const shortDay = (iso: string) => {
 /** An order's journey as a row of steps: reached steps are filled, the current one pulses, later ones stay quiet. Dates show only for steps the order really reached. */
 export function OrderSteps({ reference, status, placedAt, events }: { reference: string; status: OrderStatus; placedAt: string; events: OrderEvent[] }) {
   const current = stageIndex(status);
+  const finished = current === ORDER_STATUSES.length - 1;
   const times = stageTimes({ reference, status, updatedAt: placedAt, events });
   return (
     <ol aria-label={`Progress: ${STATUS_LABELS[status]}`} className="relative grid grid-cols-5">
@@ -57,9 +58,9 @@ export function OrderSteps({ reference, status, placedAt, events }: { reference:
         const reached = index <= current;
         const at = times[index];
         return (
-          <li key={step} aria-current={index === current ? "step" : undefined} className="relative grid min-w-0 justify-items-center gap-1.5 text-center">
-            <span className={`grid size-8 place-items-center rounded-full border-2 ${index < current ? "border-gold bg-gold text-panel" : index === current ? "anim-pulse border-gold bg-card text-gold" : "border-muted bg-card text-muted-foreground"}`}>
-              {index < current ? <Check className="size-4" aria-hidden /> : <Icon className="size-4" aria-hidden />}
+          <li key={step} aria-current={index === current ? "step" : undefined} className="relative grid min-w-0 content-start justify-items-center gap-1.5 text-center">
+            <span className={`grid size-8 place-items-center rounded-full border-2 ${index < current || finished ? "border-gold bg-gold text-panel" : index === current ? "anim-pulse border-gold bg-card text-gold" : "border-muted bg-card text-muted-foreground"}`}>
+              {index < current || (finished && index === current) ? <Check className="size-4" aria-hidden /> : <Icon className="size-4" aria-hidden />}
             </span>
             <span className={`text-[10px] font-semibold leading-tight sm:text-xs ${reached ? "text-foreground" : "text-muted-foreground"}`}>{STEP_SHORT[step]}</span>
             {at && <span className="text-[10px] leading-none text-muted-foreground">{shortDay(at)}</span>}
@@ -70,7 +71,12 @@ export function OrderSteps({ reference, status, placedAt, events }: { reference:
   );
 }
 
+/** "Paid", "Refunded" or "Not paid yet", from the order's payment status. */
+export function paymentStatusLabel(status: string): string {
+  return status === "paid" ? "Paid" : status === "refunded" ? "Refunded" : "Not paid yet";
+}
+
 export function PaymentBadge({ status }: { status: string }) {
   const paid = status === "paid";
-  return <span className={`inline-flex h-7 shrink-0 items-center rounded-full border px-3 text-xs font-semibold ${paid ? "border-border bg-muted text-foreground" : "border-border text-muted-foreground"}`}>{paid ? "Paid" : "Not paid yet"}</span>;
+  return <span className={`inline-flex h-7 shrink-0 items-center rounded-full border px-3 text-xs font-semibold ${paid ? "border-border bg-muted text-foreground" : "border-border text-muted-foreground"}`}>{paymentStatusLabel(status)}</span>;
 }

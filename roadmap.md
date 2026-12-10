@@ -114,3 +114,10 @@
 - [x] Saved heart with live count in the header from tablet width up.
 - [x] Fixed sideways scrolling on `/store` and `/cart` at 320-375px; prices in summaries stay on one line; tablet banner perks no longer overlap.
 - [x] Wider page containers from 1700px; checked Home, Shop, Product, Cart, Checkout, Tracking and Account at 320-1920px.
+
+# Customer account as a shopping app (2026-12-10)
+- [x] Account frame: greeting band, section list (side list on wide screens, round shortcuts on phones).
+- [x] For you: offer code banner, order steps, category shortcuts, cart, saved, recently viewed, picks.
+- [x] Orders with a step-by-step progress row, Track order / View details / Buy again.
+- [x] New pages: My reviews (saved to the account), Payments, Help & support.
+- [ ] Not built: a notifications feed and bell in the header (no notification data exists), an Accessories category (no such products), cancelled/confirmed order states (orders have five steps only), public display of customer reviews. Waiting on the user's decision and real data.
