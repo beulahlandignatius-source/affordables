@@ -70,7 +70,12 @@ export function OrderSteps({ reference, status, placedAt, events }: { reference:
   );
 }
 
+/** "Paid", "Refunded" or "Not paid yet", from the order's payment status. */
+export function paymentStatusLabel(status: string): string {
+  return status === "paid" ? "Paid" : status === "refunded" ? "Refunded" : "Not paid yet";
+}
+
 export function PaymentBadge({ status }: { status: string }) {
   const paid = status === "paid";
-  return <span className={`inline-flex h-7 shrink-0 items-center rounded-full border px-3 text-xs font-semibold ${paid ? "border-border bg-muted text-foreground" : "border-border text-muted-foreground"}`}>{paid ? "Paid" : "Not paid yet"}</span>;
+  return <span className={`inline-flex h-7 shrink-0 items-center rounded-full border px-3 text-xs font-semibold ${paid ? "border-border bg-muted text-foreground" : "border-border text-muted-foreground"}`}>{paymentStatusLabel(status)}</span>;
 }

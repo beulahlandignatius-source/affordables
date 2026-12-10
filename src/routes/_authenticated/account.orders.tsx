@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Package, ReceiptText, RotateCcw, Store, Truck } from "lucide-react";
-import { EmptyState, ItemThumb, OrderSteps, PaymentBadge, StatusBadge, panel } from "@/components/site/account-kit";
+import { EmptyState, ItemThumb, OrderSteps, PaymentBadge, StatusBadge, panel, paymentStatusLabel } from "@/components/site/account-kit";
 import { DARK_DOCUMENT, pageHead, chip, chipOff, chipOn, ghostButton, primaryButton } from "@/components/site/page-kit";
 import { Journey } from "@/components/site/order-journey";
 import { ORDER_FILTERS, PAYMENT_LABELS, destinationLines, formatWhen, orderMatches, reorderLines, type OrderFilter } from "@/lib/account";
@@ -96,7 +96,7 @@ function OrderCard({ order, startOpen }: { order: AccountOrder; startOpen: boole
               {order.discount > 0 && <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Discount{order.promo ? ` (${order.promo})` : ""}</dt><dd className="shrink-0 whitespace-nowrap tabular-nums text-foreground">−{formatPrice(order.discount)}</dd></div>}
               <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{place.pickup ? "Pickup" : "Delivery"}</dt><dd className="shrink-0 whitespace-nowrap tabular-nums text-foreground">{order.deliveryFee > 0 ? formatPrice(order.deliveryFee) : "Free"}</dd></div>
               <div className="mt-1 flex justify-between gap-4 border-t border-border pt-2 font-semibold"><dt className="text-foreground">Total</dt><dd className="shrink-0 whitespace-nowrap tabular-nums text-foreground">{formatPrice(order.total)}</dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Payment</dt><dd className="text-foreground">{order.paymentStatus === "paid" ? "Paid" : "Not paid yet"}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Payment</dt><dd className="text-foreground">{paymentStatusLabel(order.paymentStatus)}</dd></div>
             </dl>
           </div>
         )}
